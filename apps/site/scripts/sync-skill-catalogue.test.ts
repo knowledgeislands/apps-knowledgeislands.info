@@ -11,6 +11,7 @@ import {
   parseCatalogue,
   parseFunctionalAreas,
   readCatalogueSources,
+  SOURCE_PATHS,
   withFunctionalAreas
 } from './sync-skill-catalogue.ts'
 
@@ -286,7 +287,10 @@ describe('withFunctionalAreas', () => {
 })
 
 /** Real Git objects prove that the adapter cannot substitute working-tree files. */
-const localFixture = async (missing?: string) => {
+const [INDEX_PATH, README_PATH] = SOURCE_PATHS
+
+/** Commits the catalogue at `catalogue` (the new home by default) beside the areas table, leaving out `missing`. */
+const localFixture = async (missing?: string, catalogue: string = INDEX_PATH) => {
   const root = await mkdtemp(join(tmpdir(), 'ki-catalogue $; '))
   const git = (...args: string[]): string =>
     execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
@@ -294,7 +298,7 @@ const localFixture = async (missing?: string) => {
   const readme = block(`${governance}\n${processSkill}`)
   const functions = areasModule(`${fundamentals},\n${delivery}`)
   for (const [path, content] of [
-    ['skills/README.md', readme],
+    [catalogue, readme],
     [AREAS_PATH, functions]
   ]) {
     if (path === missing) continue
@@ -316,7 +320,7 @@ const localFixture = async (missing?: string) => {
     'test fixture'
   )
   git('tag', 'v1.2.3')
-  return { root, git, ref: git('rev-parse', 'HEAD'), readme, functions }
+  return { root, git, ref: git('rev-parse', 'HEAD'), readme, functions, catalogue }
 }
 
 describe('readCatalogueSources', () => {
@@ -325,14 +329,56 @@ describe('readCatalogueSources', () => {
       throw new Error('unexpected network')
     })
     const fixture = await localFixture()
-    await writeFile(join(fixture.root, 'skills/README.md'), 'dirty README')
+    await writeFile(join(fixture.root, INDEX_PATH), 'dirty index')
     await writeFile(join(fixture.root, AREAS_PATH), 'dirty functions')
     for (const ref of [fixture.ref, 'v1.2.3']) {
       const sources = await readCatalogueSources(ref, fixture.root)
-      assert.deepEqual(sources, [fixture.readme, fixture.functions])
-      assert.equal(withFunctionalAreas(parseCatalogue(sources[0]), parseFunctionalAreas(sources[1])).counts.total, 2)
+      assert.deepEqual(sources, { path: INDEX_PATH, catalogue: fixture.readme, functions: fixture.functions })
+      assert.equal(
+        withFunctionalAreas(parseCatalogue(sources.catalogue), parseFunctionalAreas(sources.functions)).counts.total,
+        2
+      )
     }
     assert.equal(fetch.mock.calls.length, 0)
+    t.mock.restoreAll()
+  })
+
+  test('falls back to skills/README.md at a ref cut before the catalogue moved', async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', () => {
+      throw new Error('unexpected network')
+    })
+    const fixture = await localFixture(undefined, README_PATH)
+    // An untracked new-home file must not be preferred over the committed old one.
+    await writeFile(join(fixture.root, INDEX_PATH), 'untracked index')
+    assert.deepEqual(await readCatalogueSources(fixture.ref, fixture.root), {
+      path: README_PATH,
+      catalogue: fixture.readme,
+      functions: fixture.functions
+    })
+    assert.equal(fetch.mock.calls.length, 0)
+    t.mock.restoreAll()
+  })
+
+  test('prefers skills/_index.md when a ref holds both catalogue paths', async (t) => {
+    const fixture = await localFixture()
+    await writeFile(join(fixture.root, README_PATH), 'stale README')
+    fixture.git('add', '--', README_PATH)
+    fixture.git(
+      '-c',
+      'user.name=t',
+      '-c',
+      'user.email=t@example.invalid',
+      '-c',
+      'core.hooksPath=/dev/null',
+      '-c',
+      'commit.gpgsign=false',
+      'commit',
+      '-qm',
+      'both'
+    )
+    const sources = await readCatalogueSources(fixture.git('rev-parse', 'HEAD'), fixture.root)
+    assert.equal(sources.path, INDEX_PATH)
+    assert.equal(sources.catalogue, fixture.readme)
     t.mock.restoreAll()
   })
 
@@ -353,14 +399,17 @@ describe('readCatalogueSources', () => {
     t.mock.restoreAll()
   })
 
-  for (const missing of ['skills/README.md', AREAS_PATH]) {
+  for (const missing of [INDEX_PATH, AREAS_PATH]) {
     test(`fails closed when the pinned commit lacks ${missing}`, async (t) => {
       const fetch = t.mock.method(globalThis, 'fetch', () => {
         throw new Error('unexpected network')
       })
       const { root, ref } = await localFixture(missing)
-      await mkdir(dirname(join(root, missing)), { recursive: true })
-      await writeFile(join(root, missing), 'untracked file cannot replace absent blob')
+      // With the catalogue absent from both homes, the untracked files stand in for both.
+      for (const path of missing === INDEX_PATH ? SOURCE_PATHS : [missing]) {
+        await mkdir(dirname(join(root, path)), { recursive: true })
+        await writeFile(join(root, path), 'untracked file cannot replace absent blob')
+      }
       await assert.rejects(readCatalogueSources(ref, root), /cat-file/)
       assert.equal(fetch.mock.calls.length, 0)
       t.mock.restoreAll()
@@ -372,7 +421,7 @@ describe('readCatalogueSources', () => {
       throw new Error('unexpected network')
     })
     const { root, git, ref } = await localFixture()
-    const blob = git('rev-parse', `${ref}:skills/README.md`)
+    const blob = git('rev-parse', `${ref}:${INDEX_PATH}`)
     await rename(join(root, '.git/objects', blob.slice(0, 2), blob.slice(2)), join(root, 'withheld-blob'))
     git('config', 'extensions.partialClone', 'origin')
     git('config', 'remote.origin.promisor', 'true')
@@ -391,21 +440,63 @@ describe('readCatalogueSources', () => {
     t.mock.restoreAll()
   })
 
-  test('retains the two existing GitHub source URLs when local input is omitted', async (t) => {
+  const rawUrl = (ref: string, path: string): string =>
+    `https://raw.githubusercontent.com/knowledgeislands/ki-agent-backpack/${ref}/${path}`
+
+  test('reads skills/_index.md and the areas table from GitHub when local input is omitted', async (t) => {
     const ref = '8'.repeat(40)
     const fetch = t.mock.method(
       globalThis,
       'fetch',
       async (url: string | URL | Request) =>
-        new Response(String(url).endsWith('/skills/README.md') ? 'remote README' : 'remote functions')
+        new Response(String(url).endsWith(`/${INDEX_PATH}`) ? 'remote index' : 'remote functions')
     )
-    assert.deepEqual(await readCatalogueSources(ref), ['remote README', 'remote functions'])
+    assert.deepEqual(await readCatalogueSources(ref), {
+      path: INDEX_PATH,
+      catalogue: 'remote index',
+      functions: 'remote functions'
+    })
     assert.deepEqual(
       fetch.mock.calls.map((call) => String(call.arguments[0])).sort(),
-      ['skills/README.md', AREAS_PATH]
-        .map((path) => `https://raw.githubusercontent.com/knowledgeislands/ki-agent-backpack/${ref}/${path}`)
-        .sort()
+      [INDEX_PATH, AREAS_PATH].map((path) => rawUrl(ref, path)).sort()
     )
+    t.mock.restoreAll()
+  })
+
+  test('falls back to skills/README.md on GitHub only when skills/_index.md is a 404', async (t) => {
+    const ref = '9'.repeat(40)
+    const fetch = t.mock.method(globalThis, 'fetch', async (url: string | URL | Request) => {
+      const href = String(url)
+      if (href.endsWith(`/${INDEX_PATH}`)) return new Response('404: Not Found', { status: 404 })
+      return new Response(href.endsWith(`/${README_PATH}`) ? 'remote README' : 'remote functions')
+    })
+    assert.deepEqual(await readCatalogueSources(ref), {
+      path: README_PATH,
+      catalogue: 'remote README',
+      functions: 'remote functions'
+    })
+    assert.deepEqual(
+      fetch.mock.calls.map((call) => String(call.arguments[0])).sort(),
+      [INDEX_PATH, README_PATH, AREAS_PATH].map((path) => rawUrl(ref, path)).sort()
+    )
+    t.mock.restoreAll()
+  })
+
+  test('does not fall back on GitHub when skills/_index.md is refused rather than absent', async (t) => {
+    const ref = 'a'.repeat(40)
+    const fetch = t.mock.method(globalThis, 'fetch', async (url: string | URL | Request) =>
+      String(url).endsWith(`/${INDEX_PATH}`) ? new Response('', { status: 429 }) : new Response('unused')
+    )
+    await assert.rejects(readCatalogueSources(ref), /GitHub declined further requests \(HTTP 429\)/)
+    assert.ok(!fetch.mock.calls.some((call) => String(call.arguments[0]).endsWith(`/${README_PATH}`)))
+    t.mock.restoreAll()
+  })
+
+  test('fails closed on GitHub when a ref holds neither catalogue path', async (t) => {
+    t.mock.method(globalThis, 'fetch', async (url: string | URL | Request) =>
+      String(url).endsWith(AREAS_PATH) ? new Response('remote functions') : new Response('', { status: 404 })
+    )
+    await assert.rejects(readCatalogueSources('b'.repeat(40)), /HTTP 404 for .*skills\/README\.md/)
     t.mock.restoreAll()
   })
 

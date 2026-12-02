@@ -30,7 +30,7 @@ The `ki` command reference had the opposite symptom and the same cause. It was t
 
 **The site vendors a published inventory as data rather than restating it, and the parse carries whatever burden the upstream interface does not.**
 
-`apps/site/scripts/sync-skill-catalogue.ts` resolves `skills/README.md` at an explicit immutable ref, parses the marker-delimited block, and writes `apps/site/src/_data/skillCatalogue.json5`. `apps/site/scripts/sync-cli-commands.ts` fetches `man/ki.1` at a pinned release, parses both inventory sections, reconciles them, and writes `apps/site/src/_data/cliCommands.json5`. Each page keeps its framing prose and renders the inventory from that data.
+`apps/site/scripts/sync-skill-catalogue.ts` resolves the catalogue at an explicit immutable ref, reading `skills/_index.md`, its home since the backpack's [repository shapes change](https://github.com/knowledgeislands/ki-agent-backpack/commit/c8dc541e3), and falling back to `skills/README.md` only when an older ref does not hold the new path; it records which path it read. It parses the marker-delimited block, and writes `apps/site/src/_data/skillCatalogue.json5`. `apps/site/scripts/sync-cli-commands.ts` fetches `man/ki.1` at a pinned release, parses both inventory sections, reconciles them, and writes `apps/site/src/_data/cliCommands.json5`. Each page keeps its framing prose and renders the inventory from that data.
 
 Four properties hold in both cases:
 

@@ -26,13 +26,19 @@ import { writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { promisify } from 'node:util'
 import JSON5 from 'json5'
-import { githubFetchOk } from './lib/github.ts'
+import { githubFetch, githubFetchOk, isRateLimited, rateLimitMessage } from './lib/github.ts'
 
 export const CATALOGUE_START = '<!-- ki-repo-backpack:capability-catalogue:start -->'
 export const CATALOGUE_END = '<!-- ki-repo-backpack:capability-catalogue:end -->'
 
 const SOURCE_REPOSITORY = 'knowledgeislands/ki-agent-backpack'
-const SOURCE_PATH = 'skills/README.md'
+/**
+ * The catalogue's home, newest first. The backpack moved it from `skills/README.md` to
+ * `skills/_index.md`; refs cut before that move still carry it at the old path, so the sync reads the
+ * first path the pinned commit holds and records which one it read.
+ */
+export const SOURCE_PATHS = ['skills/_index.md', 'skills/README.md'] as const
+export type SourcePath = (typeof SOURCE_PATHS)[number]
 /** The functional-area table the backpack skill diagrams are generated from; read at the same commit. */
 export const AREAS_PATH = 'skills/repository/ki-repo-backpack/scripts/rubric/contexts/skill-functions.ts'
 
@@ -136,7 +142,8 @@ const parseSkill = (name: string, body: string): ParsedSkill => {
 }
 
 /**
- * Parses the marker-delimited block out of the backpack's `skills/README.md`.
+ * Parses the marker-delimited block out of the backpack's catalogue file (`skills/_index.md`, or
+ * `skills/README.md` at refs cut before the move).
  *
  * Every failure here is thrown rather than worked around. The block is a published contract, so a
  * shape this parser does not recognise means the contract changed — and a catalogue that silently
@@ -352,12 +359,15 @@ export function withFunctionalAreas(catalogue: ParsedCatalogue, areas: Functiona
 }
 
 /** Kept verbatim so the emitted file explains itself to whoever opens it next. */
-const header = (ref: string): string => `// Vendored snapshot of the backpack's generated capability catalogue.
+const header = (
+  ref: string,
+  path: SourcePath
+): string => `// Vendored snapshot of the backpack's generated capability catalogue.
 //
 // GENERATED FILE — do not edit. Regenerate with:
 //   bun run --cwd apps/site sync:skills -- --ref <tag-or-commit>
 //
-// Parsed from ${SOURCE_REPOSITORY} ${SOURCE_PATH} between the
+// Parsed from ${SOURCE_REPOSITORY} ${path} between the
 // ki-repo-backpack:capability-catalogue markers, which that standard names normatively, and from
 // ${AREAS_PATH},
 // the functional-area table its skill diagrams are drawn from, read at the same commit. The second
@@ -372,8 +382,21 @@ const header = (ref: string): string => `// Vendored snapshot of the backpack's 
 
 const execFileAsync = promisify(execFile)
 
-/** Reads both source blobs at the same immutable ref; local mode never reaches GitHub. */
-export async function readCatalogueSources(ref: string, from?: string): Promise<[string, string]> {
+export interface CatalogueSources {
+  /** The catalogue path the pinned commit holds: `skills/_index.md`, or `skills/README.md` for older refs. */
+  path: SourcePath
+  catalogue: string
+  functions: string
+}
+
+/**
+ * Reads both source blobs at the same immutable ref; local mode never reaches GitHub.
+ *
+ * The catalogue is read from the first of `SOURCE_PATHS` the commit holds. Only absence moves on to
+ * the older path: any other failure — a rate limit, a withheld blob — still stops the sync, and a
+ * commit holding neither path fails closed on the last one.
+ */
+export async function readCatalogueSources(ref: string, from?: string): Promise<CatalogueSources> {
   if (!tagPattern.test(ref) && !commitPattern.test(ref)) {
     throw new Error(`${ref} is not an immutable ref; pass an exact tag or a 40-character commit`)
   }
@@ -389,16 +412,42 @@ export async function readCatalogueSources(ref: string, from?: string): Promise<
       return stdout
     }
     const commit = (await git(['rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`])).trim()
-    return Promise.all([
-      git(['cat-file', 'blob', `${commit}:${SOURCE_PATH}`]),
+    // The tree says whether a path exists without reading its blob, so a withheld blob is not mistaken for absence.
+    const listed = async (path: string): Promise<boolean> =>
+      (await git(['ls-tree', '--name-only', commit, '--', path])).trim() === path
+    let path: SourcePath = SOURCE_PATHS[SOURCE_PATHS.length - 1]
+    for (const candidate of SOURCE_PATHS) {
+      if (await listed(candidate)) {
+        path = candidate
+        break
+      }
+    }
+    const [catalogue, functions] = await Promise.all([
+      git(['cat-file', 'blob', `${commit}:${path}`]),
       git(['cat-file', 'blob', `${commit}:${AREAS_PATH}`])
     ])
+    return { path, catalogue, functions }
   }
   const raw = (path: string): string => `https://raw.githubusercontent.com/${SOURCE_REPOSITORY}/${ref}/${path}`
-  return Promise.all([
-    githubFetchOk(raw(SOURCE_PATH)).then((response) => response.text()),
+  const readCatalogue = async (): Promise<{ path: SourcePath; catalogue: string }> => {
+    const [newest, ...older] = SOURCE_PATHS
+    // Only a 404 means the path is absent at this ref; every other refusal is thrown as usual.
+    let path: SourcePath = newest
+    let response = await githubFetch(raw(path))
+    for (const fallback of older) {
+      if (response.status !== 404) break
+      path = fallback
+      response = await githubFetch(raw(path))
+    }
+    if (isRateLimited(response.status)) throw new Error(`${raw(path)}: ${rateLimitMessage(response.status)}`)
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${raw(path)}`)
+    return { path, catalogue: await response.text() }
+  }
+  const [{ path, catalogue }, functions] = await Promise.all([
+    readCatalogue(),
     githubFetchOk(raw(AREAS_PATH)).then((response) => response.text())
   ])
+  return { path, catalogue, functions }
 }
 
 async function main(): Promise<void> {
@@ -409,16 +458,16 @@ async function main(): Promise<void> {
   if (!ref || (fromFlag !== -1 && (!from || from.startsWith('--')))) {
     throw new Error('usage: sync-skill-catalogue.ts --ref <tag-or-commit> [--from <repository>]')
   }
-  const [readme, functions] = await readCatalogueSources(ref, from)
+  const sources = await readCatalogueSources(ref, from)
 
-  const catalogue = withFunctionalAreas(parseCatalogue(readme), parseFunctionalAreas(functions))
+  const catalogue = withFunctionalAreas(parseCatalogue(sources.catalogue), parseFunctionalAreas(sources.functions))
   const payload = {
-    source: { repository: SOURCE_REPOSITORY, path: SOURCE_PATH, roster: AREAS_PATH, ref },
+    source: { repository: SOURCE_REPOSITORY, path: sources.path, roster: AREAS_PATH, ref },
     ...catalogue
   }
 
   const target = resolve(import.meta.dirname, '../src/_data/skillCatalogue.json5')
-  await writeFile(target, `${header(ref)}${JSON.stringify(payload, null, 2)}\n`)
+  await writeFile(target, `${header(ref, sources.path)}${JSON.stringify(payload, null, 2)}\n`)
 
   console.log(
     `sync-skill-catalogue: ${catalogue.counts.total} skills (${catalogue.counts.governance} governance, ${catalogue.counts.process} process, ${catalogue.counts.knowledge} knowledge) across ${catalogue.domains.length} domains and ${catalogue.areas.length} functional areas at ${ref}`
