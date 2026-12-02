@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-WEBSITE-001
+ki-id: GDR-KI-WEBSITE-001
 title: 'Adopting Decision Records'
 date: 2026-07-18
-status: current
-decision_type: governance
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-status: current
+ki-decision-type: governance
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
 ---
 
 # GDR-KI-WEBSITE-001: Adopting Decision Records

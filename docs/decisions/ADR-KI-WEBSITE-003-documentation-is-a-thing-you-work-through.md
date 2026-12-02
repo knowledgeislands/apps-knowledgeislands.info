@@ -1,11 +1,11 @@
 ---
-id: ADR-KI-WEBSITE-003
+ki-id: ADR-KI-WEBSITE-003
 title: 'Documentation Is A Thing You Work Through'
 date: 2026-09-25
-status: current
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/adr
-decision_type: architecture
-decision_depends_on: ['GDR-KI-WEBSITE-002', 'ADR-KI-WEBSITE-002']
+ki-status: current
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/adr
+ki-decision-type: architecture
+ki-decision-depends-on: ['GDR-KI-WEBSITE-002', 'ADR-KI-WEBSITE-002']
 ---
 
 # ADR-KI-WEBSITE-003: Documentation Is A Thing You Work Through

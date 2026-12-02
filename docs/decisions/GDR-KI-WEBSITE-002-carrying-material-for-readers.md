@@ -1,10 +1,10 @@
 ---
-id: GDR-KI-WEBSITE-002
+ki-id: GDR-KI-WEBSITE-002
 title: 'Carrying Material for Readers'
 date: 2026-09-22
-status: current
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/gdr
-decision_type: governance
+ki-status: current
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/gdr
+ki-decision-type: governance
 ---
 
 # GDR-KI-WEBSITE-002: Carrying Material for Readers

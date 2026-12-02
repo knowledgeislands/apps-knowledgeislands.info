@@ -1,11 +1,11 @@
 ---
-id: ADR-KI-WEBSITE-001
+ki-id: ADR-KI-WEBSITE-001
 title: 'Vendoring a Published Inventory'
 date: 2026-09-22
-status: current
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/adr
-decision_type: architecture
-decision_depends_on: ['GDR-KI-WEBSITE-002']
+ki-status: current
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/adr
+ki-decision-type: architecture
+ki-decision-depends-on: ['GDR-KI-WEBSITE-002']
 ---
 
 # ADR-KI-WEBSITE-001: Vendoring a Published Inventory

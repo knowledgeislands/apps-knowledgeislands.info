@@ -1,6 +1,6 @@
 ---
-areas: { SITE: 48 }
-work: ki.summit
+ki-areas: { SITE: 48 }
+ki-work: ki.summit
 ---
 
 # Roadmap issue ledger

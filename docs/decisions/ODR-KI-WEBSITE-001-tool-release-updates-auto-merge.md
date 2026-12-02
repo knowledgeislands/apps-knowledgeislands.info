@@ -1,10 +1,10 @@
 ---
-id: ODR-KI-WEBSITE-001
+ki-id: ODR-KI-WEBSITE-001
 title: 'Tool Release Updates Auto-Merge'
 date: 2026-10-05
-status: current
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/odr
-decision_type: operations
+ki-status: current
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/odr
+ki-decision-type: operations
 ---
 
 # ODR-KI-WEBSITE-001: Tool Release Updates Auto-Merge

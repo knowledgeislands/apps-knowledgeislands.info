@@ -1,10 +1,10 @@
 ---
-id: ADR-KI-WEBSITE-002
+ki-id: ADR-KI-WEBSITE-002
 title: 'One Section For Every Project'
 date: 2026-09-22
-status: current
-decision_type_url: https://knowledgeislands.info/specifications/decision-records/adr
-decision_type: architecture
+ki-status: current
+ki-decision-type-url: https://knowledgeislands.info/specifications/decision-records/adr
+ki-decision-type: architecture
 ---
 
 # ADR-KI-WEBSITE-002: One Section For Every Project
