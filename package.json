@@ -48,7 +48,7 @@
   "scripts": {
     "build": "turbo run build",
     "clean": "turbo run clean && rm -rf node_modules .turbo",
-    "ki:deps:update": "bun update --latest",
+    "ki:deps:update": "bun update --latest --recursive",
     "ki:site:build": "bun run --cwd apps/site build",
     "ki:site:clean": "bun run --cwd apps/site clean",
     "ki:site:deploy": "bun run --cwd apps/site deploy",
