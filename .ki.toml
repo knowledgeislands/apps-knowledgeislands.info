@@ -85,6 +85,7 @@ budgets.mcp_servers = 20
 adapter = "roadmap"
 
 [skills.ki-work-roadmap]
+project_required = true
 
 [skills.ki-work-roadmap.areas]
 SITE = "Website content and delivery"
