@@ -1,64 +1,73 @@
 /**
- * Vendors the Knowledge Islands design system from a local Tessera checkout (`packages-tessera`, formerly
- * `ki-design`) into the site.
+ * Renders the site's design-system files from the Tessera layers it vendors.
  *
- * Tessera owns the tokens, the line glyphs, the symbol library and the drawn Arcadia; the site carries
- * a copy of each, source-labelled with the commit it was taken from, so `apps/site/dist/` builds without
- * Tessera present (GDR-KI-WEBSITE-002, ADR-KI-WEBSITE-001). Nothing here runs during the build.
+ * Tessera is a layered package. The site vendors each layer it uses whole, under that layer's own lock
+ * (`packages/<layer>/` and `<layer>-lock.json`, kept by `bun run self:<layer>:sync`), and this command renders from
+ * those copies and nothing else: never a sibling checkout, never the network. The package repository standard
+ * settles it (4.8). It runs after the layers are synced, never inside the vendoring tools, and commits its output
+ * with its provenance: `src/_data/tesseraRender.json5` records the release, commit and tree hash of every layer the
+ * output was rendered from, and `verify:provenance` fails the build when a lock has moved on without a re-render.
  *
- * It reads a checkout rather than fetching from GitHub because the generated artefacts (the token CSS, the
- * glyph sprite) are build outputs of Tessera's own TypeScript, which is imported here and rendered the
- * way Tessera renders them. The checkout must be clean, so the recorded commit is the content copied.
+ * The layers are the tokens (the CSS), the icons (the glyph sprite), the symbols (the library), the hex map renderer
+ * (the islands chart) and the assets (Tessera's own brand art: the Arcadia painting, the logo roundel and favicon,
+ * and the site preview's hero and plate). The copies are checked in Tessera and only verified here, against their
+ * locks; they are left out of this repository's own lint, format, typecheck, unused-code and dependency checks.
  *
- * Only `official` and `agreed` symbols are vendored (GDR-KI-DESIGN-002). A `proposed` entry is an open question in
- * Tessera, and the site must not publish a proposal beside official entries as if it were settled; leaving it out of the snapshot
- * means no template can publish it by accident.
+ * Every symbol is kept: the snapshot, `data/tesseraSymbols.json5`, holds proposed symbols as well as official and
+ * agreed ones (GDR-KI-DESIGN-002). Withholding the proposals is a matter of presentation, done where the Field Guide's
+ * data is made (`src/_data/kiSymbols.ts`, through `src/lib/symbols.ts`), so no filtering happens here.
  *
- * The chosen Arcadia painting is the one vendored file not taken at the checkout's HEAD. It is chosen art rather
- * than a build output, so it is pinned to the commit `PAINTING.ref` names and read from that commit with
- * `git show`; a re-sync reproduces the same responsive images whatever the checkout has since moved to, and
- * advancing the painting is a deliberate edit of that ref. Its manifest, `src/_data/arcadiaPainting.json5`,
- * records the source and every variant, and `verify:provenance` holds it to the ref /arcadia/ cites.
+ * The chosen Arcadia painting comes from the assets layer and is re-encoded here into responsive images. Its
+ * manifest, `src/_data/arcadiaPainting.json5`, records the source and every variant, and `verify:provenance` holds it
+ * to the ref /arcadia/ cites.
  *
- * The islands chart on /arcadia/ is the one vendored file drawn from this site's own data. Tessera's archipelago
- * renderer (`packages/tessera-hexmap`) draws the committed dated snapshot, `src/_data/arcadiaSnapshot.json5`
- * (GDR-KI-DESIGN-031), here at sync time, so the build stays offline and needs no Tessera. Its manifest,
- * `src/_data/arcadiaArchipelago.json5`, records the renderer's commit and the snapshot it drew, and
- * `verify:provenance` fails the build when the chart and the snapshot disagree. After `sync:arcadia`, re-run this.
+ * The islands chart on /arcadia/ is the one rendered file drawn from this site's own data, so it stays the site's
+ * own and sits outside the vendoring contract. Tessera's archipelago renderer (the hex map layer) draws the committed
+ * dated snapshot, `src/_data/arcadiaSnapshot.json5` (GDR-KI-DESIGN-031), here at sync time, so the build stays
+ * offline. Its manifest, `src/_data/arcadiaArchipelago.json5`, records the renderer's commit and the snapshot it
+ * drew, and `verify:provenance` fails the build when the chart and the snapshot disagree. After `sync:arcadia`,
+ * re-run this.
  *
- * Usage: bun scripts/sync-ki-design.ts [--from <path-to-packages-tessera>]   (default: ../packages-tessera beside this repo)
+ * Usage: bun scripts/sync-ki-design.ts
  * See docs/guides/developer/page-provenance.md.
  */
 
-import { execFileSync } from 'node:child_process'
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import JSON5 from 'json5'
 import sharp from 'sharp'
 import type { ArcadiaSnapshot } from './lib/arcadia-snapshot.ts'
+import {
+  LAYERS,
+  type LayerRecord,
+  layerFile,
+  layerRecord,
+  resolveLayersWithin,
+  verifyLayer
+} from './lib/tessera-layers.ts'
 
 export const SOURCE_REPOSITORY = 'knowledgeislands/packages-tessera'
-/** The site preview Tessera's Storybook serves, which the hero, the plate and the logos come from. */
-export const PREVIEW = 'apps/storybook/site-preview'
 export const SYMBOLS_PATH = 'packages/tessera-symbols/src/symbols.ts'
-
-/** The statuses the site publishes. `proposed` is withheld by design; see the header. */
-export const PUBLISHED_STATUSES = ['official', 'agreed'] as const
-export type PublishedStatus = (typeof PUBLISHED_STATUSES)[number]
-
-export const PLATE_START = '<!-- arcadia:start -->'
-export const PLATE_END = '<!-- arcadia:end -->'
 
 const commitPattern = /^[0-9a-f]{40}$/
 
+/** Where the assets layer keeps each file the site takes (its `src/index.ts` is the list). */
+export const ASSETS = {
+  layer: 'tessera-assets',
+  painting: 'art/arcadia.png',
+  roundel: 'brand/logo-roundel.png',
+  favicon: 'brand/favicon.png',
+  hero: 'preview/hero-arcadia.svg',
+  plate: 'preview/arcadia-plate.svg'
+} as const
+
 /**
- * The chosen Arcadia painting (Tessera docs/briefs/arcadia-handoff.md) and the commit it is taken from. It is
+ * The chosen Arcadia painting (Tessera docs/briefs/arcadia-handoff.md), as the assets layer carries it. It is
  * generated reference art whose licence Tessera has yet to record, and the manifest says so.
  */
 export const PAINTING = {
-  path: 'docs/briefs/references/arcadia.png',
-  ref: 'c73cefe7fc9d7c0d7d6ccd6229c2d06f4d5dafba',
+  path: `packages/${ASSETS.layer}/${ASSETS.painting}`,
   width: 1672,
   height: 941,
   licence: 'generated reference art; licence to be recorded (KI-DESIGN-ART-002)',
@@ -133,13 +142,12 @@ export interface PaintingManifest {
 
 const renderPaintingManifest = (manifest: PaintingManifest): string =>
   [
-    '// Vendored manifest of the chosen Arcadia painting and the responsive images made from it.',
+    '// Rendered manifest of the chosen Arcadia painting and the responsive images made from it.',
     '//',
     '// GENERATED FILE — do not edit. Regenerate with:',
     '//   bun run --cwd apps/site sync:design',
     '//',
-    `// Taken from ${SOURCE_REPOSITORY} ${PAINTING.path},`,
-    "// read at the pinned commit below rather than at the checkout's HEAD.",
+    `// Taken from ${SOURCE_REPOSITORY} ${PAINTING.path}, the file the locked assets layer carries.`,
     `// Licence: ${PAINTING.licence}.`,
     '// The ref below must match the ref declared in the sources frontmatter of src/arcadia/index.njk;',
     '// verify:provenance fails the build when they disagree.',
@@ -149,16 +157,16 @@ const renderPaintingManifest = (manifest: PaintingManifest): string =>
     ''
   ].join('\n')
 
-/** Encodes the pinned painting into every planned variant and writes its manifest. */
-export async function vendorPainting(from: string, out: (path: string) => string): Promise<PaintingManifest> {
-  const png = execFileSync('git', ['-C', from, 'show', `${PAINTING.ref}:${PAINTING.path}`], {
-    maxBuffer: 64 * 1024 * 1024
-  })
+/** Encodes the painting of the locked assets layer into every planned variant and writes its manifest. */
+export async function vendorPainting(
+  root: string,
+  ref: string,
+  out: (path: string) => string
+): Promise<PaintingManifest> {
+  const png = await readFile(layerFile(root, ASSETS.layer, ASSETS.painting))
   const { width, height } = await sharp(png).metadata()
   if (width !== PAINTING.width || height !== PAINTING.height) {
-    throw new Error(
-      `${PAINTING.path} at ${PAINTING.ref} is ${width}x${height}, not ${PAINTING.width}x${PAINTING.height}`
-    )
+    throw new Error(`${PAINTING.path} is ${width}x${height}, not ${PAINTING.width}x${PAINTING.height}`)
   }
   await mkdir(out(PAINTING.outDir), { recursive: true })
   const variants = planPainting(width, height)
@@ -169,7 +177,7 @@ export async function vendorPainting(from: string, out: (path: string) => string
     variant.bytes = encoded.length
   }
   const manifest: PaintingManifest = {
-    source: { repository: SOURCE_REPOSITORY, path: PAINTING.path, ref: PAINTING.ref },
+    source: { repository: SOURCE_REPOSITORY, path: PAINTING.path, ref },
     licence: PAINTING.licence,
     width,
     height,
@@ -180,7 +188,7 @@ export async function vendorPainting(from: string, out: (path: string) => string
   return manifest
 }
 
-/** One upstream symbol, as `tessera-symbols` types it. */
+/** One symbol of the library, as `tessera-symbols` types it. */
 export interface UpstreamSymbol {
   id: string
   name: string
@@ -192,84 +200,43 @@ export interface UpstreamSymbol {
 }
 
 /**
- * One vendored symbol: the fields the Field Guide renders, no more. Upstream `notes` are left behind: they
- * hold open questions and asides that name proposed vocabulary, which is exactly what the site withholds.
+ * The snapshot of the library: every symbol, proposed ones included, with the fields the site may present and not
+ * the upstream `notes`, which hold open questions and asides. Which symbols are shown is decided where they are
+ * presented (`src/lib/symbols.ts`), never here.
  */
-export interface VendoredSymbol {
-  id: string
-  name: string
-  meaning: string
-  status: PublishedStatus
-  icon?: string
-}
-
-export interface VendoredCategory {
-  id: string
-  symbols: VendoredSymbol[]
-}
-
 export interface SymbolSnapshot {
   source: { repository: string; path: string; ref: string }
-  counts: { upstream: number; published: number; withheldProposed: number }
-  categories: VendoredCategory[]
+  counts: { symbols: number }
+  categories: string[]
+  symbols: { id: string; name: string; meaning: string; status: string; category: string; icon?: string }[]
 }
 
-const isPublished = (status: string): status is PublishedStatus =>
-  (PUBLISHED_STATUSES as readonly string[]).includes(status)
-
-/**
- * Filters and groups the library. Refuses anything it does not recognise — an unknown status, a category
- * outside the declared list, a duplicate id, an entry without a meaning — rather than publishing around it.
- */
-export function buildSymbolSnapshot(
+/** Takes the library whole. Refuses an empty library, a duplicate id or a ref that is not a commit. */
+export function snapshotSymbols(
   library: readonly UpstreamSymbol[],
   categories: readonly string[],
   ref: string
 ): SymbolSnapshot {
   if (!commitPattern.test(ref)) throw new Error(`"${ref}" is not a 40-character commit`)
+  if (library.length === 0) throw new Error('the symbol library is empty; refusing to take an empty snapshot')
   const seen = new Set<string>()
-  let withheldProposed = 0
-  const grouped = new Map<string, VendoredSymbol[]>(categories.map((c) => [c, []]))
-
   for (const entry of library) {
     if (seen.has(entry.id)) throw new Error(`${entry.id}: duplicate symbol id`)
     seen.add(entry.id)
-    if (entry.meaning.trim() === '') throw new Error(`${entry.id}: symbol carries no meaning`)
-    const group = grouped.get(entry.category)
-    if (!group) throw new Error(`${entry.id}: unknown category "${entry.category}"`)
-    if (entry.status === 'proposed') {
-      withheldProposed += 1
-      continue
-    }
-    if (!isPublished(entry.status)) throw new Error(`${entry.id}: unknown status "${entry.status}"`)
-    group.push({
+  }
+  return {
+    source: { repository: SOURCE_REPOSITORY, path: SYMBOLS_PATH, ref },
+    counts: { symbols: library.length },
+    categories: [...categories],
+    symbols: library.map((entry) => ({
       id: entry.id,
       name: entry.name,
       meaning: entry.meaning,
       status: entry.status,
+      category: entry.category,
       ...(entry.icon ? { icon: entry.icon } : {})
-    })
+    }))
   }
-
-  const published = library.length - withheldProposed
-  if (published === 0) throw new Error('no official or agreed symbols found; refusing to vendor an empty library')
-  return {
-    source: { repository: SOURCE_REPOSITORY, path: SYMBOLS_PATH, ref },
-    counts: { upstream: library.length, published, withheldProposed },
-    categories: [...grouped.entries()]
-      .filter(([, symbols]) => symbols.length > 0)
-      .map(([id, symbols]) => ({ id, symbols }))
-  }
-}
-
-/** Returns the markup between the preview's `arcadia` markers, which hold the daylight plate. */
-export function extractPlate(html: string): string {
-  const start = html.indexOf(PLATE_START)
-  const end = html.indexOf(PLATE_END)
-  if (start === -1 || end === -1 || end < start) throw new Error('the arcadia plate markers were not found')
-  const svg = html.slice(start + PLATE_START.length, end).trim()
-  if (!svg.startsWith('<svg') || !svg.endsWith('</svg>')) throw new Error('the arcadia plate is not one <svg>')
-  return svg
 }
 
 /**
@@ -397,20 +364,21 @@ export async function vendorArchipelago(
   return manifest
 }
 
-/** The provenance line every vendored file carries, in the comment syntax of its own format. */
+/** The provenance line every rendered file carries, in the comment syntax of its own format. */
 export const provenance = (path: string, ref: string, note = 'unchanged below this comment'): string =>
   `Vendored from ${SOURCE_REPOSITORY} at ${ref}: ${path}, ${note}. Do not edit here; refresh with ` +
   '`bun run --cwd apps/site sync:design` (GDR-KI-WEBSITE-002, ADR-KI-WEBSITE-001).'
 
 const renderSnapshot = (snapshot: SymbolSnapshot): string =>
   [
-    '// Vendored snapshot of the Tessera symbol library: official and agreed entries, without their notes.',
+    '// Snapshot of the Tessera symbol library, taken from the locked symbols layer: every symbol, proposed ones',
+    '// included, without their notes. It sits outside src/ so no template can read it; the Field Guide takes its',
+    '// symbols through src/_data/kiSymbols.ts, which withholds the proposals.',
     '//',
     '// GENERATED FILE — do not edit. Regenerate with:',
     '//   bun run --cwd apps/site sync:design',
     '//',
-    `// Taken from ${SOURCE_REPOSITORY} ${SYMBOLS_PATH}. Proposed entries are withheld: the site`,
-    '// does not publish a proposal beside official entries. The ref below must match the ref declared in the sources',
+    `// Taken from ${SOURCE_REPOSITORY} ${SYMBOLS_PATH}. The ref below must match the ref declared in the sources`,
     '// frontmatter of src/field-guide/index.njk; verify:provenance fails the build when they disagree.',
     '//',
     `// Snapshot taken at ${snapshot.source.ref}.`,
@@ -418,92 +386,139 @@ const renderSnapshot = (snapshot: SymbolSnapshot): string =>
     ''
   ].join('\n')
 
-const git = (cwd: string, ...args: string[]): string =>
-  execFileSync('git', ['-C', cwd, ...args])
-    .toString()
-    .trim()
+/** What a render is recorded as: the layers it read, by release, commit and tree hash, and the files it wrote. */
+export interface RenderManifest {
+  layers: LayerRecord[]
+  files: string[]
+}
+
+const renderRenderManifest = (manifest: RenderManifest): string =>
+  [
+    '// Provenance of everything `sync:design` rendered from the locked Tessera layers.',
+    '//',
+    '// GENERATED FILE — do not edit. Regenerate with:',
+    '//   bun run --cwd apps/site sync:design',
+    '//',
+    '// Each layer is the release, Tessera commit and tree hash its lock recorded when the files were rendered.',
+    '// verify:provenance compares them with the locks now, and fails the build when a layer was synced again',
+    '// without a re-render.',
+    JSON.stringify(manifest, null, 2),
+    ''
+  ].join('\n')
 
 async function main(): Promise<void> {
   const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-  const fromFlag = process.argv.indexOf('--from')
-  const from = resolve(fromFlag === -1 ? resolve(siteRoot, '../../../packages-tessera') : process.argv[fromFlag + 1])
+  const root = resolve(siteRoot, '../..')
 
-  const ref = git(from, 'rev-parse', 'HEAD')
-  // Tracked files only: build output such as packages/tessera-tokens/dist/ is ignored upstream and never read here.
-  const dirty = git(from, 'status', '--porcelain', '--untracked-files=no', '--', 'packages', PREVIEW)
-  if (dirty !== '') {
-    throw new Error(`${from} has uncommitted changes under packages/ or ${PREVIEW}/; commit them first`)
+  // The copies are only verified against their locks here: a local edit would render as if it were Tessera's.
+  for (const layer of LAYERS) {
+    const result = verifyLayer(root, layer)
+    if (!result.ok) throw new Error(`${layer} does not match its lock:\n${result.output}`)
+  }
+  const layers = LAYERS.map((layer) => layerRecord(root, layer))
+  const revisionOf = (layer: string): string => {
+    const record = layers.find((candidate) => candidate.layer === layer)
+    if (!record) throw new Error(`${layer} is not a layer the site vendors`)
+    return record.revision
   }
 
-  const load = async <T>(path: string): Promise<T> => (await import(pathToFileURL(resolve(from, path)).href)) as T
-  const css = await load<{ renderCss: () => string; renderTailwindTheme: () => string }>(
-    'packages/tessera-tokens/src/css.ts'
-  )
+  resolveLayersWithin(root)
+  const load = async <T>(layer: string, path: string): Promise<T> =>
+    (await import(pathToFileURL(layerFile(root, layer, path)).href)) as T
+
+  const css = await load<{ renderCss: () => string; renderTailwindTheme: () => string }>('tessera-tokens', 'src/css.ts')
   const icons = await load<{
     sprite: () => string
     iconBodies: Record<string, string>
     isIconName: (id: string) => boolean
-  }>('packages/tessera-icons/src/index.ts')
-  const hexmap = await load<Hexmap>('packages/tessera-hexmap/src/index.ts')
+  }>('tessera-icons', 'src/index.ts')
+  const hexmap = await load<Hexmap>('tessera-hexmap', 'src/index.ts')
   const library = await load<{ symbols: readonly UpstreamSymbol[]; symbolCategories: readonly string[] }>(
-    'packages/tessera-symbols/src/index.ts'
+    'tessera-symbols',
+    'src/index.ts'
   )
 
   const out = (path: string): string => resolve(siteRoot, path)
   await mkdir(out('src/assets/css/ki-design'), { recursive: true })
   await mkdir(out('src/_includes/ki-design'), { recursive: true })
   await mkdir(out('src/assets/images/ki-design'), { recursive: true })
+  await mkdir(out('data'), { recursive: true })
 
-  const cssHeader = (path: string): string =>
-    `/* ${provenance(path, ref, 'the build output of packages/tessera-tokens, unchanged below this comment')}\n   The site's own aliases live in ../tokens.css. */\n`
-  const svgHeader = (path: string, note?: string): string => `<!-- ${provenance(path, ref, note)} -->\n`
-  const preview = await readFile(resolve(from, PREVIEW, 'index.html'), 'utf-8')
-  const snapshot = buildSymbolSnapshot(library.symbols, library.symbolCategories, ref)
+  const asset = (path: string): string => layerFile(root, ASSETS.layer, path)
+  const assetPath = (path: string): string => `packages/${ASSETS.layer}/${path}`
+  const cssHeader = (path: string, layer: string): string =>
+    `/* ${provenance(path, revisionOf(layer), 'the build output of the locked tokens layer, unchanged below this comment')}\n The site's own aliases live in ../tokens.css. */\n`
+  const svgHeader = (path: string, layer: string, note?: string): string =>
+    `<!-- ${provenance(path, revisionOf(layer), note)} -->\n`
 
+  const symbolsRef = revisionOf('tessera-symbols')
+  const snapshot = snapshotSymbols(library.symbols, library.symbolCategories, symbolsRef)
+  const assetsRef = revisionOf(ASSETS.layer)
+  const [hero, plate, roundel, favicon] = await Promise.all([
+    readFile(asset(ASSETS.hero), 'utf-8'),
+    readFile(asset(ASSETS.plate), 'utf-8'),
+    readFile(asset(ASSETS.roundel)),
+    readFile(asset(ASSETS.favicon))
+  ])
   await Promise.all([
     writeFile(
       out('src/assets/css/ki-design/tokens.css'),
-      cssHeader('packages/tessera-tokens/dist/tokens.css') + css.renderCss()
+      cssHeader('packages/tessera-tokens/dist/tokens.css', 'tessera-tokens') + css.renderCss()
     ),
     writeFile(
       out('src/assets/css/ki-design/theme.css'),
-      cssHeader('packages/tessera-tokens/dist/theme.css') + css.renderTailwindTheme()
+      cssHeader('packages/tessera-tokens/dist/theme.css', 'tessera-tokens') + css.renderTailwindTheme()
     ),
     writeFile(
       out('src/_includes/ki-design/glyphs.svg'),
-      `${svgHeader('packages/tessera-icons (sprite() of every glyph)', 'as rendered by the package')}${icons.sprite()}\n`
+      `${svgHeader('packages/tessera-icons (sprite() of every glyph)', 'tessera-icons', 'as rendered by the package')}${icons.sprite()}\n`
     ),
-    readFile(resolve(from, PREVIEW, 'hero-arcadia.svg'), 'utf-8').then((svg) =>
-      writeFile(out('src/_includes/ki-design/hero-arcadia.svg'), svgHeader(`${PREVIEW}/hero-arcadia.svg`) + svg)
-    ),
+    writeFile(out('src/_includes/ki-design/hero-arcadia.svg'), svgHeader(assetPath(ASSETS.hero), ASSETS.layer) + hero),
     writeFile(
       out('src/_includes/ki-design/arcadia-plate.svg'),
-      `${svgHeader(`${PREVIEW}/index.html`, 'the block between its arcadia markers')}${extractPlate(preview)}\n`
+      svgHeader(assetPath(ASSETS.plate), ASSETS.layer) + plate
     ),
-    ...['logo-roundel.png', 'favicon.png'].map((image) =>
-      copyFile(resolve(from, PREVIEW, 'assets', image), out(`src/assets/images/ki-design/${image}`))
-    ),
-    writeFile(out('src/_data/kiSymbols.json5'), renderSnapshot(snapshot))
+    writeFile(out('src/assets/images/ki-design/logo-roundel.png'), roundel),
+    writeFile(out('src/assets/images/ki-design/favicon.png'), favicon),
+    writeFile(out('data/tesseraSymbols.json5'), renderSnapshot(snapshot))
   ])
-  const painting = await vendorPainting(from, out)
+
+  const painting = await vendorPainting(root, assetsRef, out)
   const archipelago = await vendorArchipelago(
     hexmap,
     (id) => (icons.isIconName(id) ? icons.iconBodies[id] : undefined),
-    ref,
+    revisionOf('tessera-hexmap'),
     out
   )
 
+  const manifest: RenderManifest = {
+    layers,
+    files: [
+      'src/assets/css/ki-design/tokens.css',
+      'src/assets/css/ki-design/theme.css',
+      'src/_includes/ki-design/glyphs.svg',
+      'src/_includes/ki-design/hero-arcadia.svg',
+      'src/_includes/ki-design/arcadia-plate.svg',
+      'src/assets/images/ki-design/logo-roundel.png',
+      'src/assets/images/ki-design/favicon.png',
+      'data/tesseraSymbols.json5',
+      'src/_data/arcadiaPainting.json5',
+      ...Object.values(archipelago.files),
+      ARCHIPELAGO.manifest
+    ]
+  }
+  await writeFile(out('src/_data/tesseraRender.json5'), renderRenderManifest(manifest))
+
   console.log(
-    `sync-ki-design: vendored ${SOURCE_REPOSITORY} at ${ref} (${snapshot.counts.published} symbols published, ${snapshot.counts.withheldProposed} proposed withheld)`
+    `sync-ki-design: rendered from ${layers.map((l) => `${l.layer} v${l.release} (${l.revision.slice(0, 7)})`).join(', ')}`
   )
-  console.log(
-    `sync-ki-design: vendored ${PAINTING.path} at ${PAINTING.ref} as ${painting.variants.length} responsive images`
-  )
+  console.log(`sync-ki-design: ${snapshot.counts.symbols} symbols in the snapshot, proposed ones included`)
+  console.log(`sync-ki-design: ${PAINTING.path} as ${painting.variants.length} responsive images`)
   console.log(
     `sync-ki-design: drew ${archipelago.drawnFrom.islands.length} islands charted ${archipelago.drawnFrom.charted} as ${Object.keys(archipelago.files).length} archipelago layouts`
   )
   console.log(
-    'Advance the packages-tessera ref in src/field-guide/index.njk and src/arcadia/index.njk sources to match.'
+    'Advance the packages-tessera refs in the sources of src/field-guide/index.njk and src/arcadia/index.njk to match.'
   )
 }
 

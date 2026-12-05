@@ -4,16 +4,13 @@ import type { ArcadiaSnapshot } from './lib/arcadia-snapshot.ts'
 import {
   ARCHIPELAGO,
   archipelagoFromSnapshot,
-  buildSymbolSnapshot,
-  extractPlate,
   ISLAND_GLYPHS,
   islandGlyph,
   PAINTING,
-  PLATE_END,
-  PLATE_START,
   paintingFallback,
   planPainting,
   renderArchipelagoManifest,
+  snapshotSymbols,
   type UpstreamSymbol
 } from './sync-ki-design.ts'
 
@@ -30,9 +27,9 @@ const entry = (overrides: Partial<UpstreamSymbol>): UpstreamSymbol => ({
   ...overrides
 })
 
-describe('buildSymbolSnapshot', () => {
-  test('publishes official and agreed entries and withholds every proposal', () => {
-    const snapshot = buildSymbolSnapshot(
+describe('snapshotSymbols', () => {
+  test('takes every symbol, proposed ones included, grouped by the library, not filtered', () => {
+    const snapshot = snapshotSymbols(
       [
         entry({}),
         entry({ id: 'port', name: 'Port', status: 'agreed', category: 'structure', icon: 'port' }),
@@ -42,35 +39,26 @@ describe('buildSymbolSnapshot', () => {
       categories,
       ref
     )
-    assert.deepEqual(snapshot.counts, { upstream: 4, published: 2, withheldProposed: 2 })
+    assert.deepEqual(snapshot.counts, { symbols: 4 })
     assert.deepEqual(
-      snapshot.categories.map((c) => [c.id, c.symbols.map((s) => s.id)]),
+      snapshot.symbols.map((s) => [s.id, s.status]),
       [
-        ['geography', ['island']],
-        ['structure', ['port']]
+        ['island', 'official'],
+        ['port', 'agreed'],
+        ['workshop', 'proposed'],
+        ['role-steward', 'proposed']
       ]
     )
-  })
-
-  test('drops a category whose entries are all proposed', () => {
-    const snapshot = buildSymbolSnapshot(
-      [entry({}), entry({ id: 'role-scout', status: 'proposed', category: 'role' })],
-      categories,
-      ref
-    )
-    assert.equal(
-      snapshot.categories.some((c) => c.id === 'role'),
-      false
-    )
+    assert.deepEqual(snapshot.categories, categories)
   })
 
   test('leaves upstream notes behind', () => {
-    const snapshot = buildSymbolSnapshot([entry({ notes: 'Open question naming a proposal.' })], categories, ref)
-    assert.equal('notes' in snapshot.categories[0].symbols[0], false)
+    const snapshot = snapshotSymbols([entry({ notes: 'Open question naming a proposal.' })], categories, ref)
+    assert.equal('notes' in (snapshot.symbols[0] ?? {}), false)
   })
 
   test('records the source it was taken from', () => {
-    const snapshot = buildSymbolSnapshot([entry({})], categories, ref)
+    const snapshot = snapshotSymbols([entry({})], categories, ref)
     assert.deepEqual(snapshot.source, {
       repository: 'knowledgeislands/packages-tessera',
       path: 'packages/tessera-symbols/src/symbols.ts',
@@ -78,25 +66,10 @@ describe('buildSymbolSnapshot', () => {
     })
   })
 
-  test('refuses what it does not recognise', () => {
-    assert.throws(() => buildSymbolSnapshot([entry({ status: 'rumoured' })], categories, ref), /unknown status/)
-    assert.throws(() => buildSymbolSnapshot([entry({ category: 'weather' })], categories, ref), /unknown category/)
-    assert.throws(() => buildSymbolSnapshot([entry({}), entry({})], categories, ref), /duplicate/)
-    assert.throws(() => buildSymbolSnapshot([entry({ meaning: ' ' })], categories, ref), /no meaning/)
-    assert.throws(() => buildSymbolSnapshot([entry({})], categories, 'main'), /40-character commit/)
-    assert.throws(() => buildSymbolSnapshot([entry({ status: 'proposed' })], categories, ref), /empty library/)
-  })
-})
-
-describe('extractPlate', () => {
-  test('returns the one svg between the markers', () => {
-    const html = `<p>before</p>\n${PLATE_START}\n<svg viewBox="0 0 1 1"><g/></svg>\n${PLATE_END}\n<p>after</p>`
-    assert.equal(extractPlate(html), '<svg viewBox="0 0 1 1"><g/></svg>')
-  })
-
-  test('refuses a preview without the markers or without an svg between them', () => {
-    assert.throws(() => extractPlate('<svg/>'), /markers were not found/)
-    assert.throws(() => extractPlate(`${PLATE_START}<p>no map</p>${PLATE_END}`), /not one <svg>/)
+  test('refuses an empty library, a duplicate id and a ref that is not a commit', () => {
+    assert.throws(() => snapshotSymbols([], categories, ref), /empty/)
+    assert.throws(() => snapshotSymbols([entry({}), entry({})], categories, ref), /duplicate/)
+    assert.throws(() => snapshotSymbols([entry({})], categories, 'main'), /40-character commit/)
   })
 })
 
@@ -122,8 +95,8 @@ describe('planPainting', () => {
     assert.throws(() => planPainting(1200, 675), /would upscale/)
   })
 
-  test('pins the painting to a commit and records its licence state', () => {
-    assert.match(PAINTING.ref, /^[0-9a-f]{40}$/)
+  test('takes the painting from the assets layer and records its licence state', () => {
+    assert.equal(PAINTING.path, 'packages/tessera-assets/art/arcadia.png')
     assert.match(PAINTING.licence, /KI-DESIGN-ART-002/)
   })
 })

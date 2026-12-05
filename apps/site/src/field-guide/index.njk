@@ -19,20 +19,20 @@ sources:
     ref: ff513b9bfa6551b0e7a40f2bcbecb74eb43ef7ec
     governs: 'The seven official roles and what each maps onto, enacted by GDR-KI-PRINCIPAL-014'
     reviewed: '2026-10-19'
-  - repository: knowledgeislands/ki-design
-    path: packages/symbols/src/symbols.ts
-    ref: 481ebeffe44a45e0323f832dd428e07408a8d318
-    governs: 'Every card: name, meaning, status (Official or Agreed, GDR-KI-DESIGN-002) and glyph, vendored in src/_data/kiSymbols.json5'
-    reviewed: '2026-10-19'
+  - repository: knowledgeislands/packages-tessera
+    path: packages/tessera-symbols/src/symbols.ts
+    ref: 1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3
+    governs: 'Every card: name, meaning, status (Official or Agreed, GDR-KI-DESIGN-002) and glyph, taken whole in data/tesseraSymbols.json5 from the locked symbols layer, with the proposals withheld where the cards are made, in src/_data/kiSymbols.ts'
+    reviewed: '2026-12-05'
 ---
 {% from "macros/icons.njk" import kiGlyph %}
 {#
   The Atlas's Field Guide, after the Tessera site preview (apps/storybook/site-preview/field-guide.html).
 
-  The cards are rendered from src/_data/kiSymbols.json5, a vendored snapshot of the Tessera symbol
-  library refreshed by `bun run --cwd apps/site sync:design`. The snapshot carries only official and agreed
-  entries: proposed vocabulary is withheld at the sync, so no template here can publish a proposal beside
-  official entries. The framing below — the group titles, their introductions and where the Voyage explains them — is
+  The cards are rendered from `kiSymbols` (src/_data/kiSymbols.ts), which filters data/tesseraSymbols.json5,
+  a snapshot of the Tessera symbol library rendered from the locked symbols layer by
+  `bun run --cwd apps/site sync:design`. The snapshot holds every symbol; proposed vocabulary is withheld where
+  `kiSymbols` is made, so no template here can publish a proposal beside official entries. The framing below — the group titles, their introductions and where the Voyage explains them — is
   this site's own and survives a refresh.
 
   The status chips read Official and Agreed (GDR-KI-DESIGN-002), styled by `badge-official` and

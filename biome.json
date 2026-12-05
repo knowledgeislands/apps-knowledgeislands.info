@@ -16,7 +16,9 @@
       "!apps/site/src/assets/css/ki-design",
       "!apps/site/src/_includes/ki-design",
       "!apps/site/src/assets/diagrams",
-      "!apps/site/vendor"
+      "!apps/site/vendor",
+      "!packages/tessera*",
+      "!tessera*-lock.json"
     ],
     "ignoreUnknown": true
   },

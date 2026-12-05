@@ -56,12 +56,32 @@
     "ki:site:preview": "bun run --cwd apps/site preview",
     "ki:site:upload": "bun run --cwd apps/site upload",
     "prepare": "git config core.hooksPath .githooks && bun install --frozen-lockfile --cwd tooling/depcruise",
+    "self:tessera-assets:defer": "bun packages/tessera-assets/tooling/tessera.ts defer",
+    "self:tessera-assets:drift": "bun packages/tessera-assets/tooling/tessera.ts drift",
+    "self:tessera-assets:sync": "bun packages/tessera-assets/tooling/tessera.ts sync",
+    "self:tessera-assets:verify": "bun packages/tessera-assets/tooling/tessera.ts verify",
+    "self:tessera-hexmap:defer": "bun packages/tessera-hexmap/tooling/tessera.ts defer",
+    "self:tessera-hexmap:drift": "bun packages/tessera-hexmap/tooling/tessera.ts drift",
+    "self:tessera-hexmap:sync": "bun packages/tessera-hexmap/tooling/tessera.ts sync",
+    "self:tessera-hexmap:verify": "bun packages/tessera-hexmap/tooling/tessera.ts verify",
+    "self:tessera-icons:defer": "bun packages/tessera-icons/tooling/tessera.ts defer",
+    "self:tessera-icons:drift": "bun packages/tessera-icons/tooling/tessera.ts drift",
+    "self:tessera-icons:sync": "bun packages/tessera-icons/tooling/tessera.ts sync",
+    "self:tessera-icons:verify": "bun packages/tessera-icons/tooling/tessera.ts verify",
+    "self:tessera-symbols:defer": "bun packages/tessera-symbols/tooling/tessera.ts defer",
+    "self:tessera-symbols:drift": "bun packages/tessera-symbols/tooling/tessera.ts drift",
+    "self:tessera-symbols:sync": "bun packages/tessera-symbols/tooling/tessera.ts sync",
+    "self:tessera-symbols:verify": "bun packages/tessera-symbols/tooling/tessera.ts verify",
+    "self:tessera-tokens:defer": "bun packages/tessera-tokens/tooling/tessera.ts defer",
+    "self:tessera-tokens:drift": "bun packages/tessera-tokens/tooling/tessera.ts drift",
+    "self:tessera-tokens:sync": "bun packages/tessera-tokens/tooling/tessera.ts sync",
+    "self:tessera-tokens:verify": "bun packages/tessera-tokens/tooling/tessera.ts verify",
     "self:typecheck": "bunx tsc --noEmit && turbo run typecheck",
     "test": "turbo run test"
   },
   "type": "module",
   "workspaces": [
-    "packages/*",
+    "packages/boundaries",
     "apps/*"
   ]
 }

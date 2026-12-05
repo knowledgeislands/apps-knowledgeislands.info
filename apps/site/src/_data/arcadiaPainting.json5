@@ -1,20 +1,19 @@
-// Vendored manifest of the chosen Arcadia painting and the responsive images made from it.
+// Rendered manifest of the chosen Arcadia painting and the responsive images made from it.
 //
 // GENERATED FILE — do not edit. Regenerate with:
 //   bun run --cwd apps/site sync:design
 //
-// Taken from knowledgeislands/ki-design docs/briefs/references/arcadia.png,
-// read at the pinned commit below rather than at the checkout's HEAD.
+// Taken from knowledgeislands/packages-tessera packages/tessera-assets/art/arcadia.png, the file the locked assets layer carries.
 // Licence: generated reference art; licence to be recorded (KI-DESIGN-ART-002).
 // The ref below must match the ref declared in the sources frontmatter of src/arcadia/index.njk;
 // verify:provenance fails the build when they disagree.
 //
-// Painting taken at c73cefe7fc9d7c0d7d6ccd6229c2d06f4d5dafba.
+// Painting taken at 1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3.
 {
   "source": {
-    "repository": "knowledgeislands/ki-design",
-    "path": "docs/briefs/references/arcadia.png",
-    "ref": "c73cefe7fc9d7c0d7d6ccd6229c2d06f4d5dafba"
+    "repository": "knowledgeislands/packages-tessera",
+    "path": "packages/tessera-assets/art/arcadia.png",
+    "ref": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3"
   },
   "licence": "generated reference art; licence to be recorded (KI-DESIGN-ART-002)",
   "width": 1672,
@@ -26,21 +25,21 @@
       "width": 1672,
       "height": 941,
       "src": "/assets/images/ki-design/arcadia/arcadia-painting-1672.avif",
-      "bytes": 238564
+      "bytes": 239874
     },
     {
       "format": "avif",
       "width": 960,
       "height": 540,
       "src": "/assets/images/ki-design/arcadia/arcadia-painting-960.avif",
-      "bytes": 102697
+      "bytes": 103264
     },
     {
       "format": "avif",
       "width": 480,
       "height": 270,
       "src": "/assets/images/ki-design/arcadia/arcadia-painting-480.avif",
-      "bytes": 29321
+      "bytes": 29556
     },
     {
       "format": "webp",
@@ -68,7 +67,7 @@
       "width": 1672,
       "height": 941,
       "src": "/assets/images/ki-design/arcadia/arcadia-painting-1672.jpg",
-      "bytes": 329376
+      "bytes": 329371
     }
   ]
 }

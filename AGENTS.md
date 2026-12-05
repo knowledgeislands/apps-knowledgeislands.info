@@ -18,6 +18,12 @@ The public-facing **Knowledge Islands** website — a static site built with the
 - **Hosting** follows `ki-repo-website-cloudflare` (Workers Static Assets serving `apps/site/dist/`); `wrangler.jsonc` lives in `apps/site/` (`assets.directory: "dist"`), and the `ki:site:deploy` / `ki:site:preview` / `ki:site:clean` scripts are the entry points.
 - **A bulk rewrite never touches `docs/roadmap/`.** A `sed` run across tracked files — a URL map, a filename rename, any of them — also rewrites what `docs/decisions/` and `docs/roadmap/` quote, and those are historical statements of what an address or a filename was at the time. Rewriting them falsifies the record rather than updating it: a rename sweep once left `KI-WEBSITE-SITE-031` arguing in its own Context that `what-to-publish.md` should be renamed to `what-to-publish.md`. Decision records are living present-state documents and do want repointing; roadmap records do not. Scope the file list deliberately, and read `git diff --stat -- docs/` before staging.
 
+## Vendored Tessera layers
+
+The site vendors the Tessera layers it uses, `tessera-tokens`, `tessera-icons`, `tessera-symbols`, `tessera-hexmap` and `tessera-assets`, whole under their locks, and `sync:design` renders from those copies (`ki-repo-packages` 4.8). They are checked in `packages-tessera` and left out of this repository's lint, format, typecheck, unused-code and dependency checks and its workspaces; here they are only verified against their locks. They carry every symbol; proposed symbols are withheld where the Field Guide's data is made, `src/_data/kiSymbols.ts`. Run `bun run self:<layer>:sync` for each layer, then `bun run --cwd apps/site sync:design`. The paragraph below is the one `packages-tessera` publishes, carried word for word:
+
+> Each `packages/tessera*/` folder is a vendored copy of one package of `packages-tessera`, at the release in its `<package>-lock.json`. Never edit one here. Change it upstream first, in `packages-tessera` where your brief allows or by asking its owner, then re-vendor with `bun run self:<package>:sync`. `self:<package>:verify` fails the build on any local edit; `self:<package>:drift` shows what upstream has changed since, to accept with `sync` or reject with `defer`.
+
 ## Toolchain
 
 [Bun](https://bun.sh) for install/dev.

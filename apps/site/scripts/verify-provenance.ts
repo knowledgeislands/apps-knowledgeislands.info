@@ -27,9 +27,11 @@ import { fileURLToPath } from 'node:url'
 import JSON5 from 'json5'
 import { readFrontmatter } from './lib/frontmatter.ts'
 import { githubFetch, isRateLimited, rateLimitMessage } from './lib/github.ts'
+import { LAYERS, type LayerRecord, layerRecord, verifyLayer } from './lib/tessera-layers.ts'
 import { byExtension, walk } from './lib/walk.ts'
 
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const repositoryRoot = resolve(siteRoot, '../..')
 const publishedDirs = ['src/docs'].map((dir) => resolve(siteRoot, dir))
 const sourcesPartial = 'partials/sources.njk'
 const proseLayout = resolve(siteRoot, 'src/_includes/layouts/page.njk')
@@ -41,7 +43,7 @@ const handBuiltPages = ['src/field-guide/index.njk', 'src/arcadia/index.njk'].ma
 /** Vendored snapshots, each held to the ref its citing page declares. */
 const vendoredData = [
   'src/_data/skillCatalogue.json5',
-  'src/_data/kiSymbols.json5',
+  'data/tesseraSymbols.json5',
   'src/_data/arcadiaPainting.json5',
   'src/_data/arcadiaSnapshot.json5',
   'src/_data/arcadiaArchipelago.json5',
@@ -534,6 +536,77 @@ const checkArchipelago = (): void => {
 }
 
 checkArchipelago()
+
+/**
+ * Holds the files rendered from the vendored Tessera layers to the layers as they are locked now.
+ *
+ * Each layer is vendored whole under its lock and checked in Tessera; here it is only verified against that lock, by
+ * the copy's own `verify`. The rendering (`sync:design`) records the release, commit and tree hash of every layer it
+ * read in `src/_data/tesseraRender.json5`, so a layer synced again without a re-render, or a render that read a copy
+ * other than the locked one, fails here rather than publishing files no lock vouches for. Each snapshot's ref must
+ * also be the commit its own layer is locked at.
+ */
+const checkTesseraLayers = (): void => {
+  for (const layer of LAYERS) {
+    const result = verifyLayer(repositoryRoot, layer)
+    if (!result.ok) fail(`packages/${layer}: does not match ${layer}-lock.json.\n${result.output}`)
+  }
+
+  const manifestPath = resolve(siteRoot, 'src/_data/tesseraRender.json5')
+  const where = relative(siteRoot, manifestPath)
+  let manifest: { layers?: LayerRecord[]; files?: string[] }
+  try {
+    manifest = JSON5.parse(readFileSync(manifestPath, 'utf-8'))
+  } catch (error) {
+    fail(`${where}: could not be read (${(error as Error).message}).`)
+    return
+  }
+
+  const rendered = new Map((manifest.layers ?? []).map((record) => [record.layer, record]))
+  for (const layer of LAYERS) {
+    const locked = layerRecord(repositoryRoot, layer)
+    const record = rendered.get(layer)
+    if (!record) {
+      fail(`${where}: does not record ${layer}, which the site vendors.`)
+    } else if (
+      record.release !== locked.release ||
+      record.revision !== locked.revision ||
+      record.treeHash !== locked.treeHash
+    ) {
+      fail(
+        `${where}: rendered from ${layer} v${record.release} (${record.revision.slice(0, 7)}), but ${layer}-lock.json records v${locked.release} (${locked.revision.slice(0, 7)}) or a different tree. Re-run sync:design.`
+      )
+    }
+  }
+  for (const layer of rendered.keys()) {
+    if (!(LAYERS as readonly string[]).includes(layer))
+      fail(`${where}: records ${layer}, which is not a vendored layer.`)
+  }
+  for (const file of manifest.files ?? []) {
+    if (!existsSync(resolve(siteRoot, file))) fail(`${where}: lists ${file}, which does not exist.`)
+  }
+
+  // Each snapshot names the layer it was taken from, and must name the commit that layer is locked at.
+  const snapshots: [string, string][] = [
+    ['data/tesseraSymbols.json5', 'tessera-symbols'],
+    ['src/_data/arcadiaPainting.json5', 'tessera-assets'],
+    ['src/_data/arcadiaArchipelago.json5', 'tessera-hexmap']
+  ]
+  for (const [file, layer] of snapshots) {
+    try {
+      const { source } = JSON5.parse(readFileSync(resolve(siteRoot, file), 'utf-8')) as { source?: Source }
+      const locked = layerRecord(repositoryRoot, layer)
+      if (!source?.path?.startsWith(`packages/${layer}/`)) fail(`${file}: must be taken from packages/${layer}/.`)
+      if (source?.ref !== locked.revision) {
+        fail(`${file}: taken at ${source?.ref}, but ${layer}-lock.json records ${locked.revision}. Re-run sync:design.`)
+      }
+    } catch (error) {
+      fail(`${file}: could not be checked against ${layer}-lock.json (${(error as Error).message}).`)
+    }
+  }
+}
+
+checkTesseraLayers()
 
 if (network && failures.length === 0) {
   for (const { page, source } of repositorySources) {

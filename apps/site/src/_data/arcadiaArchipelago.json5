@@ -3,16 +3,16 @@
 // GENERATED FILE — do not edit. Regenerate with:
 //   bun run --cwd apps/site sync:design
 //
-// Drawn by knowledgeislands/ki-design packages/hexmap/src/archipelago.ts from src/_data/arcadiaSnapshot.json5.
+// Drawn by knowledgeislands/packages-tessera packages/tessera-hexmap/src/archipelago.ts from src/_data/arcadiaSnapshot.json5.
 // The source ref must match the ref declared in the sources frontmatter of src/arcadia/index.njk, and
 // drawnFrom must match the snapshot; verify:provenance fails the build when either disagrees.
 //
-// Drawn at 6fe35574ae4698cc16b741e92909785c743621c1.
+// Drawn at 1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3.
 {
   "source": {
-    "repository": "knowledgeislands/ki-design",
-    "path": "packages/hexmap/src/archipelago.ts",
-    "ref": "6fe35574ae4698cc16b741e92909785c743621c1"
+    "repository": "knowledgeislands/packages-tessera",
+    "path": "packages/tessera-hexmap/src/archipelago.ts",
+    "ref": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3"
   },
   "drawnFrom": {
     "path": "src/_data/arcadiaSnapshot.json5",

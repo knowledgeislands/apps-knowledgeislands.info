@@ -1,0 +1,56 @@
+// Provenance of everything `sync:design` rendered from the locked Tessera layers.
+//
+// GENERATED FILE — do not edit. Regenerate with:
+//   bun run --cwd apps/site sync:design
+//
+// Each layer is the release, Tessera commit and tree hash its lock recorded when the files were rendered.
+// verify:provenance compares them with the locks now, and fails the build when a layer was synced again
+// without a re-render.
+{
+  "layers": [
+    {
+      "layer": "tessera-tokens",
+      "release": "0.3.1",
+      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
+      "treeHash": "ff58c670def5e12dedbe04274769a8508f5be0c126be275cc9a28e59f1f496b5"
+    },
+    {
+      "layer": "tessera-icons",
+      "release": "0.3.1",
+      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
+      "treeHash": "4cd33f8679df0cb3872c25efd6fb3fb382db74fe039d4da3791b0a2f6daee16a"
+    },
+    {
+      "layer": "tessera-symbols",
+      "release": "0.3.1",
+      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
+      "treeHash": "05d0cdc837b99913aca2171b548729e83862a837de139ac0d571592fb544d528"
+    },
+    {
+      "layer": "tessera-hexmap",
+      "release": "0.3.1",
+      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
+      "treeHash": "baf95cbf584094f086e348aa83a7c5e0156d79234f7dc447ce4dfb891d1a1dab"
+    },
+    {
+      "layer": "tessera-assets",
+      "release": "0.3.1",
+      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
+      "treeHash": "ffb702030903239372fe0b8549b9da0463f20ef0ebae1bbff22c7002111a6e17"
+    }
+  ],
+  "files": [
+    "src/assets/css/ki-design/tokens.css",
+    "src/assets/css/ki-design/theme.css",
+    "src/_includes/ki-design/glyphs.svg",
+    "src/_includes/ki-design/hero-arcadia.svg",
+    "src/_includes/ki-design/arcadia-plate.svg",
+    "src/assets/images/ki-design/logo-roundel.png",
+    "src/assets/images/ki-design/favicon.png",
+    "data/tesseraSymbols.json5",
+    "src/_data/arcadiaPainting.json5",
+    "src/_includes/ki-design/arcadia-archipelago.svg",
+    "src/_includes/ki-design/arcadia-archipelago-tall.svg",
+    "src/_data/arcadiaArchipelago.json5"
+  ]
+}
