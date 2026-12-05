@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "source": "../packages-tessera",
+  "package": "tessera-symbols",
+  "release": "0.3.1",
+  "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
+  "vendored": "2026-12-05",
+  "files": {
+    "README.md": "c9dcc4286604a36527883da904e0550bdfbd50551b30ef24c5ec2eb261b6515d",
+    "package.json": "c97ea5bab3faff0cd09165992f7cfcb24295dbcd75bf1656e2accf4434ddc56d",
+    "src/index.ts": "691bcc302a4b2d7c0bdf8be2a9f278749c06b4c751f891d9668a3c6a15720e85",
+    "src/symbols.test.ts": "194f6712f664e8eb2b27fb240c0bb94a277fa4f6b79ce507f881984f8232dff8",
+    "src/symbols.ts": "9139d78a385013d94d32a81d5888f3894171be7b71855a81d9f5a37e0b3d4355",
+    "src/types.ts": "c3c09180cfe3743984514850250206a92d4ba23b8604dd5ce578333f5dfa9bf1",
+    "tooling/lock.ts": "5b3bae7a28ea24d53c5e356c055a61857f7067c3dc18a1094446920f13c75bc7",
+    "tooling/tessera.ts": "29161c6bb5d3e82597b03c987a0888dadae3e826c134a0944379233e4a7846c4",
+    "tooling/tooling.test.ts": "e280b2bd6561fa736d6762a8b50a334f577c19dcb79d2872f35ca12b2f8f2832",
+    "tsconfig.json": "5a8977dc09384651affb691153c8165e5ab29f12770a2078697e549824c03c06"
+  },
+  "deferred": []
+}

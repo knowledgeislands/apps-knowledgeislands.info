@@ -1,0 +1,22 @@
+{
+  "name": "tessera-icons",
+  "description": "Knowledge Islands line glyphs: 24 × 24 SVG sources, string renderers and a symbol sprite.",
+  "version": "0.3.1",
+  "exports": {
+    ".": "./src/index.ts",
+    "./svg/*": "./svg/*"
+  },
+  "files": [
+    "src",
+    "svg",
+    "tooling"
+  ],
+  "private": true,
+  "scripts": {
+    "build": "bun src/build.ts",
+    "contact-sheet": "bun scripts/contact-sheet.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "type": "module"
+}
