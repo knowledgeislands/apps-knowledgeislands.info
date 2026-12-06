@@ -45,6 +45,12 @@ export default function (eleventyConfig: UserConfig) {
   // Add any static asset directories that should be copied verbatim to dist.
   eleventyConfig.addPassthroughCopy('src/assets/images')
   eleventyConfig.addPassthroughCopy('src/assets/js')
+  // The two Tessera brand images are served from the vendored tessera-assets folder at their long-standing URLs, so
+  // the site keeps no second copy of them (ki-repo-packages CONSUMER-5).
+  eleventyConfig.addPassthroughCopy({
+    '../../packages/tessera-assets/brand/logo-roundel.png': 'assets/images/ki-design/logo-roundel.png',
+    '../../packages/tessera-assets/brand/favicon.png': 'assets/images/ki-design/favicon.png'
+  })
   eleventyConfig.addPassthroughCopy({ 'src/assets/diagrams': 'diagrams' })
   eleventyConfig.addPassthroughCopy({ '../../docs/diagrams/*.html': 'diagrams/site' })
   eleventyConfig.addPassthroughCopy({ '../../docs/diagrams/*.svg': 'diagrams/site' })

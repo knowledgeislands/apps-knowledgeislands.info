@@ -454,11 +454,9 @@ async function main(): Promise<void> {
   const symbolsRef = revisionOf('tessera-symbols')
   const snapshot = snapshotSymbols(library.symbols, library.symbolCategories, symbolsRef)
   const assetsRef = revisionOf(ASSETS.layer)
-  const [hero, plate, roundel, favicon] = await Promise.all([
+  const [hero, plate] = await Promise.all([
     readFile(asset(ASSETS.hero), 'utf-8'),
-    readFile(asset(ASSETS.plate), 'utf-8'),
-    readFile(asset(ASSETS.roundel)),
-    readFile(asset(ASSETS.favicon))
+    readFile(asset(ASSETS.plate), 'utf-8')
   ])
   await Promise.all([
     writeFile(
@@ -478,8 +476,6 @@ async function main(): Promise<void> {
       out('src/_includes/ki-design/arcadia-plate.svg'),
       svgHeader(assetPath(ASSETS.plate), ASSETS.layer) + plate
     ),
-    writeFile(out('src/assets/images/ki-design/logo-roundel.png'), roundel),
-    writeFile(out('src/assets/images/ki-design/favicon.png'), favicon),
     writeFile(out('data/tesseraSymbols.json5'), renderSnapshot(snapshot))
   ])
 
@@ -499,8 +495,6 @@ async function main(): Promise<void> {
       'src/_includes/ki-design/glyphs.svg',
       'src/_includes/ki-design/hero-arcadia.svg',
       'src/_includes/ki-design/arcadia-plate.svg',
-      'src/assets/images/ki-design/logo-roundel.png',
-      'src/assets/images/ki-design/favicon.png',
       'data/tesseraSymbols.json5',
       'src/_data/arcadiaPainting.json5',
       ...Object.values(archipelago.files),
