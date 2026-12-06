@@ -66,10 +66,15 @@ export const vendoredManifest = (root = siteRoot): VendoredDiagrams =>
 /** Installed harnesses work in CI too; generation may explicitly select another installation. */
 export function findDiagramSkill(): string | undefined {
   const relative = 'skills/authoring/ki-diagrams'
+  // CI installs KI under a temporary XDG_DATA_HOME, so a fixed ~/.local/share path misses it.
+  const xdgDataHome = process.env.XDG_DATA_HOME || resolve(homedir(), '.local/share')
   const candidates = [
     process.env.KI_DIAGRAMS_HOME,
+    resolve(repositoryRoot, '.agents/skills/ki-diagrams'),
     resolve(homedir(), '.agents/skills/ki-diagrams'),
     resolve(homedir(), '.claude/skills/ki-diagrams'),
+    resolve(xdgDataHome, 'ki/backpacks', harnessRepository, relative),
+    resolve(homedir(), '.local/share/ki/backpacks', harnessRepository, relative),
     resolve(homedir(), '.local/share/ki/harnesses', harnessRepository, relative),
     resolve(repositoryRoot, '../ki-agent-backpack', relative)
   ]
