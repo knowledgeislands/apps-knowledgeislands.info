@@ -8,7 +8,15 @@
   // Files that govern every workspace while living outside all of them. The
   // boundary rules and their tooling root are read only by packages/boundaries,
   // whose own turbo.json declares them as inputs.
-  "globalDependencies": ["tsconfig.json", "biome.json"],
+  "globalDependencies": [
+    "tsconfig.json",
+    "biome.json",
+    "tessera-assets-lock.json",
+    "tessera-hexmap-lock.json",
+    "tessera-icons-lock.json",
+    "tessera-symbols-lock.json",
+    "tessera-tokens-lock.json"
+  ],
   "tasks": {
     // The site is a deployable: its input set is large and implicit (content,
     // assets, data, the Eleventy config and its plugins, the route verifiers),

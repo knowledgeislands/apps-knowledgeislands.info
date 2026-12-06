@@ -77,7 +77,7 @@
     "self:tessera-tokens:sync": "bun packages/tessera-tokens/tooling/tessera.ts sync",
     "self:tessera-tokens:verify": "bun packages/tessera-tokens/tooling/tessera.ts verify",
     "self:typecheck": "bunx tsc --noEmit && turbo run typecheck",
-    "test": "turbo run test"
+    "test": "bun run self:tessera-assets:verify && bun run self:tessera-hexmap:verify && bun run self:tessera-icons:verify && bun run self:tessera-symbols:verify && bun run self:tessera-tokens:verify && turbo run test"
   },
   "type": "module",
   "workspaces": [
