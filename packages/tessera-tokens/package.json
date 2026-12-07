@@ -1,18 +1,20 @@
 {
   "name": "tessera-tokens",
   "description": "Knowledge Islands design tokens: DTCG source, CSS variables, Tailwind v4 theme and WCAG contrast checks.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "exports": {
     ".": "./src/index.ts",
     "./tokens.json": "./tokens.json",
     "./tokens.css": "./dist/tokens.css",
-    "./theme.css": "./dist/theme.css"
+    "./theme.css": "./dist/theme.css",
+    "./catalogue.json": "./catalogue.json"
   },
   "files": [
     "src",
     "dist",
     "tokens.json",
-    "tooling"
+    "tooling",
+    "catalogue.json"
   ],
   "private": true,
   "scripts": {

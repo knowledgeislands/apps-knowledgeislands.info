@@ -5,11 +5,29 @@
 
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { execFileSync } from 'node:child_process'
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { changelogSince, compare, compareVersions, lockFile, packageDir, readLock } from './lock.ts'
-import { defer, deferredRevision, diff, drift, main, ownPackage, sync, verify } from './tessera.ts'
+import {
+  changelogSince,
+  compare,
+  compareVersions,
+  digestTree,
+  lockFile,
+  packageDir,
+  readLock,
+  stagingDir
+} from './lock.ts'
+import { defer, deferredRevision, diff, drift, main, ownPackage, recoverStaging, sync, verify } from './tessera.ts'
 
 Object.assign(process.env, {
   GIT_CONFIG_GLOBAL: '/dev/null',
@@ -128,6 +146,32 @@ describe('Vendoring', () => {
     expect(patch).toContain('+export const b = 2')
     git(site, ['checkout', '-q', '--', DIR])
     rmSync(join(site, DIR, 'src', 'extra.ts'))
+    expect(verify(site, NAME).code).toBe(0)
+  })
+
+  test('an interrupted sync is rolled back to the old copy and lock, and a finished one only cleared', () => {
+    expect(sync(site, upstream, NAME, { to: '0.1.0', commit: false }).code).toBe(0)
+    const lockBefore = readFileSync(join(site, lockFile(NAME)), 'utf8')
+    const copyBefore = digestTree(join(site, DIR))
+    // The state a sync killed after its swap and before its lock leaves: the old copy displaced into
+    // the staging folder, a new one in its place, and the lock untouched.
+    const staging = join(site, stagingDir(NAME))
+    mkdirSync(staging, { recursive: true })
+    writeFileSync(join(staging, 'plan.json'), JSON.stringify({ revision: 'f'.repeat(40) }))
+    writeFileSync(join(staging, 'had-copy'), '')
+    renameSync(join(site, DIR), join(staging, 'old'))
+    mkdirSync(join(site, DIR))
+    writeFileSync(join(site, DIR, 'stray.ts'), '// from the interrupted sync\n')
+    expect(verify(site, NAME).lines.join('\n')).toContain(stagingDir(NAME))
+    expect(recoverStaging(site, NAME)).toHaveLength(1)
+    expect(existsSync(staging)).toBe(false)
+    expect(readFileSync(join(site, lockFile(NAME)), 'utf8')).toBe(lockBefore)
+    expect(digestTree(join(site, DIR))).toEqual(copyBefore)
+    // The lock already records the plan's revision: the sync finished, and the copy stays.
+    mkdirSync(join(staging, 'old'), { recursive: true })
+    writeFileSync(join(staging, 'plan.json'), JSON.stringify({ revision: readLock(site, NAME).revision }))
+    recoverStaging(site, NAME)
+    expect(existsSync(staging)).toBe(false)
     expect(verify(site, NAME).code).toBe(0)
   })
 
