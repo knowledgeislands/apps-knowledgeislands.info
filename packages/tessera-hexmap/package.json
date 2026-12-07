@@ -1,8 +1,9 @@
 {
   "name": "tessera-hexmap",
   "description": "Pure TypeScript hex map engine: axial coordinates, flat and isometric geometry, islandmap/v1 and an SVG renderer.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "dependencies": {
+    "tessera-tiles": "workspace:*",
     "tessera-tokens": "workspace:*"
   },
   "devDependencies": {
@@ -10,12 +11,14 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./examples/*": "./examples/*"
+    "./examples/*": "./examples/*",
+    "./catalogue.json": "./catalogue.json"
   },
   "files": [
     "src",
     "examples",
-    "tooling"
+    "tooling",
+    "catalogue.json"
   ],
   "private": true,
   "scripts": {

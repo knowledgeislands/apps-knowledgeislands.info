@@ -1,0 +1,50 @@
+{
+  "$schema": "../../docs/design/catalogue.schema.json",
+  "ki-document-type": "toolkit-catalogue",
+  "catalogue": 1,
+  "package": {
+    "name": "tessera-hexmap",
+    "version": "0.4.0",
+    "repository": "knowledgeislands/packages-tessera",
+    "charter": "Pure TypeScript hex map engine: axial coordinates, flat and isometric geometry, islandmap/v1 and an SVG renderer.",
+    "siblings": ["tessera-tokens", "tessera-icons", "tessera-symbols", "tessera-tiles", "tessera-assets", "tessera"]
+  },
+  "components": [
+    {
+      "id": "render-flat-svg",
+      "name": "renderFlatSvg",
+      "kind": "render-function",
+      "summary": "Renders an island map as a standalone, deterministic SVG string.",
+      "status": "stable",
+      "entry": {
+        "specifier": "tessera-hexmap",
+        "export": "renderFlatSvg"
+      }
+    },
+    {
+      "id": "render-archipelago-svg",
+      "name": "renderArchipelagoSvg",
+      "kind": "render-function",
+      "summary": "Renders an archipelago as a standalone, deterministic SVG string with no script.",
+      "status": "stable",
+      "entry": {
+        "specifier": "tessera-hexmap",
+        "export": "renderArchipelagoSvg"
+      }
+    }
+  ],
+  "howItWorks": {
+    "documents": [
+      {
+        "catalogue": "spec-maps"
+      },
+      {
+        "catalogue": "spec-hex-terrain-mathematics"
+      }
+    ],
+    "layers": {
+      "render": ["render-flat-svg"],
+      "archipelago": ["render-archipelago-svg"]
+    }
+  }
+}

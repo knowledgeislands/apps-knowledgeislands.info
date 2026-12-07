@@ -1,3 +1,5 @@
+import { lattice } from 'tessera-tiles'
+
 /** Axial coordinates on a pointy-top hex grid. `r` grows southward, `q` eastward along a row. */
 export interface Axial {
   readonly q: number
@@ -21,15 +23,8 @@ export interface Offset {
 export const directionNames = ['e', 'ne', 'nw', 'w', 'sw', 'se'] as const
 export type Direction = (typeof directionNames)[number]
 
-/** Unit vectors for each direction, indexed as `directionNames`. */
-export const directions: readonly Axial[] = [
-  { q: 1, r: 0 },
-  { q: 1, r: -1 },
-  { q: 0, r: -1 },
-  { q: -1, r: 0 },
-  { q: -1, r: 1 },
-  { q: 0, r: 1 }
-]
+/** Unit vectors for each direction, indexed as `directionNames`. They are the lattice's neighbour rules in `tessera-tiles`. */
+export const directions: readonly Axial[] = lattice.neighbours.map(({ axial }) => axial)
 
 /** Normalises `-0` to `0` so keys and output stay deterministic. */
 const z = (n: number): number => (Object.is(n, -0) ? 0 : n)
