@@ -1,18 +1,16 @@
 {
   "name": "tessera-symbols",
   "description": "The Knowledge Islands symbol library as typed data.",
-  "version": "0.4.0",
+  "version": "0.3.1",
   "dependencies": {
     "tessera-icons": "workspace:*"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./catalogue.json": "./catalogue.json"
+    ".": "./src/index.ts"
   },
   "files": [
     "src",
-    "tooling",
-    "catalogue.json"
+    "tooling"
   ],
   "private": true,
   "scripts": {

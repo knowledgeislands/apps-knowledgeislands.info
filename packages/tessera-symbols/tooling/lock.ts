@@ -8,7 +8,7 @@
 // packages-tessera holds the copies together.
 
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
 /** The Tessera checkout, relative to a consuming repository's root. */
@@ -19,9 +19,6 @@ export const packageDir = (name: string): string => `packages/${name}`
 
 /** The lock at a consumer's root that pins one package. */
 export const lockFile = (name: string): string => `${name}-lock.json`
-
-/** Where `sync` stages a package's new copy at the consumer's root; one left behind means a sync was interrupted. */
-export const stagingDir = (name: string): string => `.${name}-sync`
 
 /** Files a checkout may hold that are never part of the vendored tree. */
 const IGNORED = new Set(['node_modules', '.DS_Store', 'dist', '.cache', '.turbo'])
@@ -102,10 +99,7 @@ export function readLock(root: string, name: string): TesseraLock {
 }
 
 export function writeLock(root: string, lock: TesseraLock): void {
-  // Written beside and renamed in, so an interruption never leaves half a lock.
-  const path = join(root, lockFile(lock.package))
-  writeFileSync(`${path}.tmp`, `${JSON.stringify(lock, null, 2)}\n`)
-  renameSync(`${path}.tmp`, path)
+  writeFileSync(join(root, lockFile(lock.package)), `${JSON.stringify(lock, null, 2)}\n`)
 }
 
 /** Compares two releases, `0.10.0` above `0.9.1`. */
