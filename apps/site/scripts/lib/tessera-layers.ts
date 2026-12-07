@@ -11,11 +11,12 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-/** The layers the site uses: the tokens, the glyphs, the symbols, the hex map renderer and the brand art. */
+/** The layers the site uses: the tokens, the glyphs, the symbols, the tile-set contract, the hex map renderer and the brand art. */
 export const LAYERS = [
   'tessera-tokens',
   'tessera-icons',
   'tessera-symbols',
+  'tessera-tiles',
   'tessera-hexmap',
   'tessera-assets'
 ] as const

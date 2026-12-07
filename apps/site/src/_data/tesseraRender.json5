@@ -10,33 +10,39 @@
   "layers": [
     {
       "layer": "tessera-tokens",
-      "release": "0.3.1",
-      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
-      "treeHash": "ff58c670def5e12dedbe04274769a8508f5be0c126be275cc9a28e59f1f496b5"
+      "release": "0.4.0",
+      "revision": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74",
+      "treeHash": "1b2d94ae2316b4566172c90c70b81ea13aeb7d53e4eb1b5eef343c7cb723141d"
     },
     {
       "layer": "tessera-icons",
-      "release": "0.3.1",
-      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
-      "treeHash": "4cd33f8679df0cb3872c25efd6fb3fb382db74fe039d4da3791b0a2f6daee16a"
+      "release": "0.4.0",
+      "revision": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74",
+      "treeHash": "7f459e23856eb0bbad97d21f70904349c92b98f36fd7aac849979651894dedce"
     },
     {
       "layer": "tessera-symbols",
-      "release": "0.3.1",
-      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
-      "treeHash": "05d0cdc837b99913aca2171b548729e83862a837de139ac0d571592fb544d528"
+      "release": "0.4.0",
+      "revision": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74",
+      "treeHash": "474da45ece82d8b0c5437b7bd3f06c5ca1592b9d6d215d2b7668fa35e1c41fff"
+    },
+    {
+      "layer": "tessera-tiles",
+      "release": "0.4.0",
+      "revision": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74",
+      "treeHash": "193079d4eaf34b91efc983a3441fa2cf84c4a2549352d7eb39b1c5f37747b14f"
     },
     {
       "layer": "tessera-hexmap",
-      "release": "0.3.1",
-      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
-      "treeHash": "baf95cbf584094f086e348aa83a7c5e0156d79234f7dc447ce4dfb891d1a1dab"
+      "release": "0.4.0",
+      "revision": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74",
+      "treeHash": "bdcc8ca4cbbafab266e8af292c71553af57ceea4c5a777efa3984966ed99a1e3"
     },
     {
       "layer": "tessera-assets",
-      "release": "0.3.1",
-      "revision": "1d8b74a3fd4a8e4b1c69d65a6fdecdac340d8ba3",
-      "treeHash": "ffb702030903239372fe0b8549b9da0463f20ef0ebae1bbff22c7002111a6e17"
+      "release": "0.4.0",
+      "revision": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74",
+      "treeHash": "2cfba3b1783eac2bfc7c2ad00885e47ab1986545f96c29d93fd9dd1703b9b1e8"
     }
   ],
   "files": [

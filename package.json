@@ -72,12 +72,16 @@
     "self:tessera-symbols:drift": "bun packages/tessera-symbols/tooling/tessera.ts drift",
     "self:tessera-symbols:sync": "bun packages/tessera-symbols/tooling/tessera.ts sync",
     "self:tessera-symbols:verify": "bun packages/tessera-symbols/tooling/tessera.ts verify",
+    "self:tessera-tiles:defer": "bun packages/tessera-tiles/tooling/tessera.ts defer",
+    "self:tessera-tiles:drift": "bun packages/tessera-tiles/tooling/tessera.ts drift",
+    "self:tessera-tiles:sync": "bun packages/tessera-tiles/tooling/tessera.ts sync",
+    "self:tessera-tiles:verify": "bun packages/tessera-tiles/tooling/tessera.ts verify",
     "self:tessera-tokens:defer": "bun packages/tessera-tokens/tooling/tessera.ts defer",
     "self:tessera-tokens:drift": "bun packages/tessera-tokens/tooling/tessera.ts drift",
     "self:tessera-tokens:sync": "bun packages/tessera-tokens/tooling/tessera.ts sync",
     "self:tessera-tokens:verify": "bun packages/tessera-tokens/tooling/tessera.ts verify",
     "self:typecheck": "bunx tsc --noEmit && turbo run typecheck",
-    "test": "bun run self:tessera-assets:verify && bun run self:tessera-hexmap:verify && bun run self:tessera-icons:verify && bun run self:tessera-symbols:verify && bun run self:tessera-tokens:verify && turbo run test"
+    "test": "bun run self:tessera-assets:verify && bun run self:tessera-hexmap:verify && bun run self:tessera-icons:verify && bun run self:tessera-symbols:verify && bun run self:tessera-tiles:verify && bun run self:tessera-tokens:verify && turbo run test"
   },
   "type": "module",
   "workspaces": [

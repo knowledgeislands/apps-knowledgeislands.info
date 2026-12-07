@@ -1,0 +1,650 @@
+{
+  "$schema": "../../docs/design/catalogue.schema.json",
+  "ki-document-type": "toolkit-catalogue",
+  "catalogue": 1,
+  "package": {
+    "name": "tessera-tokens",
+    "version": "0.4.0",
+    "repository": "knowledgeislands/packages-tessera",
+    "charter": "Knowledge Islands design tokens: DTCG source, CSS variables, Tailwind v4 theme and WCAG contrast checks.",
+    "siblings": ["tessera-icons", "tessera-symbols", "tessera-tiles", "tessera-hexmap", "tessera-assets", "tessera"]
+  },
+  "tokens": {
+    "files": [
+      {
+        "path": "tokens.json",
+        "format": "dtcg",
+        "themes": ["light", "night"]
+      },
+      {
+        "path": "dist/tokens.css",
+        "format": "css",
+        "themes": ["light", "night"]
+      },
+      {
+        "path": "dist/theme.css",
+        "format": "css"
+      },
+      {
+        "path": "dist/tokens.ts",
+        "format": "ts"
+      }
+    ],
+    "items": [
+      {
+        "name": "color.core.navy",
+        "group": "color",
+        "$type": "color",
+        "$description": "Deep sea; night paper.",
+        "$value": "#0f2440"
+      },
+      {
+        "name": "color.core.ocean",
+        "group": "color",
+        "$type": "color",
+        "$description": "Open water; the light accent.",
+        "$value": "#1b3a5c"
+      },
+      {
+        "name": "color.core.teal",
+        "group": "color",
+        "$type": "color",
+        "$description": "Shallows and currents.",
+        "$value": "#317070"
+      },
+      {
+        "name": "color.core.forest",
+        "group": "color",
+        "$type": "color",
+        "$description": "Old growth; the light ok role.",
+        "$value": "#2d5a3d"
+      },
+      {
+        "name": "color.core.moss",
+        "group": "color",
+        "$type": "color",
+        "$description": "Young growth and soft greens.",
+        "$value": "#4a7a5a"
+      },
+      {
+        "name": "color.core.sandstone",
+        "group": "color",
+        "$type": "color",
+        "$description": "Built stone and shoreline.",
+        "$value": "#c4a882"
+      },
+      {
+        "name": "color.core.parchment",
+        "group": "color",
+        "$type": "color",
+        "$description": "The chart paper; light paper.",
+        "$value": "#f5efe0"
+      },
+      {
+        "name": "color.core.gold",
+        "group": "color",
+        "$type": "color",
+        "$description": "Lantern light; decorative gold, the night warn role.",
+        "$value": "#c8963c"
+      },
+      {
+        "name": "color.core.text-gold",
+        "group": "color",
+        "$type": "color",
+        "$description": "Gold dark enough to read as text; the light warn role.",
+        "$value": "#8a5a12"
+      },
+      {
+        "name": "color.core.rust",
+        "group": "color",
+        "$type": "color",
+        "$description": "Iron oxide; the light bad role.",
+        "$value": "#9b2c1c"
+      },
+      {
+        "name": "color.core.mist",
+        "group": "color",
+        "$type": "color",
+        "$description": "Sea mist; cool neutral surface.",
+        "$value": "#eef1f5"
+      },
+      {
+        "name": "color.core.ink",
+        "group": "color",
+        "$type": "color",
+        "$description": "Body text on parchment.",
+        "$value": "#1a2030"
+      },
+      {
+        "name": "color.core.ink-light",
+        "group": "color",
+        "$type": "color",
+        "$description": "Secondary text on parchment.",
+        "$value": "#4a5568"
+      },
+      {
+        "name": "color.core.border",
+        "group": "color",
+        "$type": "color",
+        "$description": "Hairline rule on parchment.",
+        "$value": "#d4c9b4"
+      },
+      {
+        "name": "color.core.border-light",
+        "group": "color",
+        "$type": "color",
+        "$description": "Faint divider on parchment.",
+        "$value": "#e8e0d0"
+      },
+      {
+        "name": "color.role.paper",
+        "group": "color",
+        "$type": "color",
+        "$description": "Page background (navy).",
+        "$value": "#f5efe0",
+        "themes": {
+          "night": "#0f2440"
+        }
+      },
+      {
+        "name": "color.role.ink",
+        "group": "color",
+        "$type": "color",
+        "$description": "Body text.",
+        "$value": "#1a2030",
+        "themes": {
+          "night": "#f5efe0"
+        }
+      },
+      {
+        "name": "color.role.muted",
+        "group": "color",
+        "$type": "color",
+        "$description": "Secondary text.",
+        "$value": "#4a5568",
+        "themes": {
+          "night": "#a9b4c4"
+        }
+      },
+      {
+        "name": "color.role.accent",
+        "group": "color",
+        "$type": "color",
+        "$description": "Links and primary actions.",
+        "$value": "#1b3a5c",
+        "themes": {
+          "night": "#9fbbd8"
+        }
+      },
+      {
+        "name": "color.role.ok",
+        "group": "color",
+        "$type": "color",
+        "$description": "Healthy state.",
+        "$value": "#2d5a3d",
+        "themes": {
+          "night": "#8fc4a0"
+        }
+      },
+      {
+        "name": "color.role.teal",
+        "group": "color",
+        "$type": "color",
+        "$description": "Informational highlight.",
+        "$value": "#317070",
+        "themes": {
+          "night": "#7fc2c0"
+        }
+      },
+      {
+        "name": "color.role.warn",
+        "group": "color",
+        "$type": "color",
+        "$description": "Attention state (gold).",
+        "$value": "#8a5a12",
+        "themes": {
+          "night": "#c8963c"
+        }
+      },
+      {
+        "name": "color.role.bad",
+        "group": "color",
+        "$type": "color",
+        "$description": "Blocking or failed state.",
+        "$value": "#9b2c1c",
+        "themes": {
+          "night": "#f0947a"
+        }
+      },
+      {
+        "name": "color.role.rule",
+        "group": "color",
+        "$type": "color",
+        "$description": "Decorative hairline; not a control boundary.",
+        "$value": "#d4c9b4",
+        "themes": {
+          "night": "#24476e"
+        }
+      },
+      {
+        "name": "color.role.boundary",
+        "group": "color",
+        "$type": "color",
+        "$description": "Control boundary; must hold 3:1 on paper.",
+        "$value": "#9a8358",
+        "themes": {
+          "night": "#5f7896"
+        }
+      },
+      {
+        "name": "color.wash.ok",
+        "group": "color",
+        "$type": "color",
+        "$description": "Night ok 12 % into night paper (derived by the same rule as light).",
+        "$value": "#ddddcc",
+        "themes": {
+          "night": "#1e374c"
+        }
+      },
+      {
+        "name": "color.wash.warn",
+        "group": "color",
+        "$type": "color",
+        "$description": "Gold 8 % into night paper (derived by the same rule as light).",
+        "$value": "#f1e8d3",
+        "themes": {
+          "night": "#1e2d40"
+        }
+      },
+      {
+        "name": "color.wash.bad",
+        "group": "color",
+        "$type": "color",
+        "$description": "Night bad 12 % into night paper (derived by the same rule as light).",
+        "$value": "#ead8c8",
+        "themes": {
+          "night": "#2a3147"
+        }
+      },
+      {
+        "name": "color.terrain.grassland",
+        "group": "color",
+        "$type": "color",
+        "$description": "Open meadow.",
+        "$value": "#a9b97c"
+      },
+      {
+        "name": "color.terrain.forest",
+        "group": "color",
+        "$type": "color",
+        "$description": "Woodland canopy.",
+        "$value": "#4f7a57"
+      },
+      {
+        "name": "color.terrain.hills",
+        "group": "color",
+        "$type": "color",
+        "$description": "Rolling uplands.",
+        "$value": "#b9a56f"
+      },
+      {
+        "name": "color.terrain.mountain",
+        "group": "color",
+        "$type": "color",
+        "$description": "Bare rock heights.",
+        "$value": "#8c8577"
+      },
+      {
+        "name": "color.terrain.coastal",
+        "group": "color",
+        "$type": "color",
+        "$description": "Dune grass and shore turf.",
+        "$value": "#cfc79a"
+      },
+      {
+        "name": "color.terrain.cliffs",
+        "group": "color",
+        "$type": "color",
+        "$description": "Sea-cut stone faces.",
+        "$value": "#a2927c"
+      },
+      {
+        "name": "color.terrain.sand",
+        "group": "color",
+        "$type": "color",
+        "$description": "Beaches and spits.",
+        "$value": "#e4d4a6"
+      },
+      {
+        "name": "color.terrain.river",
+        "group": "color",
+        "$type": "color",
+        "$description": "Running fresh water.",
+        "$value": "#6f9db5"
+      },
+      {
+        "name": "color.terrain.marsh",
+        "group": "color",
+        "$type": "color",
+        "$description": "Reed beds and wetland.",
+        "$value": "#7f9070"
+      },
+      {
+        "name": "color.terrain.snow",
+        "group": "color",
+        "$type": "color",
+        "$description": "Snowfields and peaks (mist).",
+        "$value": "#eef1f5"
+      },
+      {
+        "name": "color.terrain.volcanic",
+        "group": "color",
+        "$type": "color",
+        "$description": "Basalt and ash.",
+        "$value": "#5b4743"
+      },
+      {
+        "name": "color.terrain.ocean",
+        "group": "color",
+        "$type": "color",
+        "$description": "Deprecated alias of color.tile.water (GDR-KI-DESIGN-023). The flat chart paints ocean hexes in color.sea, never in this.",
+        "$value": "{color.tile.water}"
+      },
+      {
+        "name": "color.tile.water",
+        "group": "color",
+        "$type": "color",
+        "$description": "Water of the isometric tiles only (the Modern ocean and coastal tiles). Never the flat chart's sea, which is color.sea; ink on it is only 2.16:1.",
+        "$value": "#2f5878"
+      },
+      {
+        "name": "color.fog",
+        "group": "color",
+        "$type": "color",
+        "$description": "The fog hatch by lantern-light (parchment on it 4.22:1; labels sit on a halo).",
+        "$value": "#cfd3d6",
+        "themes": {
+          "night": "#657384"
+        }
+      },
+      {
+        "name": "color.sea.deep",
+        "group": "color",
+        "$type": "color",
+        "$description": "Open ocean far from land.",
+        "$value": "#b9cfd2",
+        "themes": {
+          "night": "#0b1b31"
+        }
+      },
+      {
+        "name": "color.sea.sea",
+        "group": "color",
+        "$type": "color",
+        "$description": "Default water by lantern-light (the night paper).",
+        "$value": "#d6e3e1",
+        "themes": {
+          "night": "#0f2440"
+        }
+      },
+      {
+        "name": "color.sea.shallow",
+        "group": "color",
+        "$type": "color",
+        "$description": "Water within one hex of land.",
+        "$value": "#e4ece4",
+        "themes": {
+          "night": "#17345a"
+        }
+      },
+      {
+        "name": "color.sea.current",
+        "group": "color",
+        "$type": "color",
+        "$description": "Current lines.",
+        "$value": "#317070",
+        "themes": {
+          "night": "#7fc2c0"
+        }
+      },
+      {
+        "name": "color.sea.lane",
+        "group": "color",
+        "$type": "color",
+        "$description": "Trade-route lanes.",
+        "$value": "#8a5a12",
+        "themes": {
+          "night": "#c8963c"
+        }
+      },
+      {
+        "name": "font.site.display",
+        "group": "font",
+        "$type": "fontFamily",
+        "$description": "Site headings.",
+        "$value": ["Cormorant Garamond", "Georgia", "serif"]
+      },
+      {
+        "name": "font.site.smallcaps",
+        "group": "font",
+        "$type": "fontFamily",
+        "$description": "Site labels and small capitals.",
+        "$value": ["Cormorant SC", "Cormorant Garamond", "Georgia", "serif"]
+      },
+      {
+        "name": "font.site.body",
+        "group": "font",
+        "$type": "fontFamily",
+        "$description": "Site body text.",
+        "$value": ["Inter", "system-ui", "sans-serif"]
+      },
+      {
+        "name": "font.app.sans",
+        "group": "font",
+        "$type": "fontFamily",
+        "$description": "App interface text.",
+        "$value": ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"]
+      },
+      {
+        "name": "font.app.serif",
+        "group": "font",
+        "$type": "fontFamily",
+        "$description": "App reading text.",
+        "$value": ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"]
+      },
+      {
+        "name": "font.mono",
+        "group": "font",
+        "$type": "fontFamily",
+        "$description": "Code and data.",
+        "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"]
+      },
+      {
+        "name": "space.2",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      {
+        "name": "space.4",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      {
+        "name": "space.8",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      {
+        "name": "space.12",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      {
+        "name": "space.16",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      {
+        "name": "space.24",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      {
+        "name": "space.32",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      {
+        "name": "space.48",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      {
+        "name": "space.64",
+        "group": "space",
+        "$type": "dimension",
+        "$value": "64px"
+      },
+      {
+        "name": "space.96",
+        "group": "space",
+        "$type": "dimension",
+        "$description": "Hero rhythm: the open sea between Voyage chapters.",
+        "$value": "96px"
+      },
+      {
+        "name": "radius.sm",
+        "group": "radius",
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      {
+        "name": "radius.md",
+        "group": "radius",
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      {
+        "name": "radius.lg",
+        "group": "radius",
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      {
+        "name": "radius.round",
+        "group": "radius",
+        "$type": "dimension",
+        "$description": "Fully round: glyph roundels and journey step markers.",
+        "$value": "999px"
+      },
+      {
+        "name": "motion.fps",
+        "group": "motion",
+        "$type": "number",
+        "$description": "The animation clock: frames per second.",
+        "$value": 12
+      },
+      {
+        "name": "motion.cycle",
+        "group": "motion",
+        "$type": "number",
+        "$description": "Master cycle in frames; frame 0 is the still image.",
+        "$extensions": {
+          "uk.knowledgeislands.loops": [4, 6, 8, 12, 16, 24, 48]
+        },
+        "$value": 48
+      },
+      {
+        "name": "motion.easing.standard",
+        "group": "motion",
+        "$type": "cubicBezier",
+        "$description": "The one UI easing: no bounce, no overshoot, no spring.",
+        "$value": [0.4, 0, 0.2, 1]
+      },
+      {
+        "name": "motion.duration.state",
+        "group": "motion",
+        "$type": "duration",
+        "$description": "A state change.",
+        "$value": "160ms"
+      },
+      {
+        "name": "motion.duration.panel",
+        "group": "motion",
+        "$type": "duration",
+        "$description": "A panel opening or closing.",
+        "$value": "240ms"
+      },
+      {
+        "name": "motion.duration.map",
+        "group": "motion",
+        "$type": "duration",
+        "$description": "A map pan or zoom.",
+        "$value": "400ms"
+      }
+    ]
+  },
+  "howItWorks": {
+    "documents": [
+      {
+        "catalogue": "spec-colour"
+      },
+      {
+        "catalogue": "spec-typography"
+      },
+      {
+        "catalogue": "spec-motion"
+      },
+      {
+        "catalogue": "spec-accessibility"
+      }
+    ]
+  },
+  "demos": {
+    "items": [
+      {
+        "id": "tokens-foundations-colour-roles",
+        "title": "Foundations: Colour roles",
+        "story": "tokens-foundations--colour-roles"
+      },
+      {
+        "id": "tokens-foundations-washes",
+        "title": "Foundations: Washes",
+        "story": "tokens-foundations--washes"
+      },
+      {
+        "id": "tokens-foundations-terrain-and-sea",
+        "title": "Foundations: Terrain and sea",
+        "story": "tokens-foundations--terrain-and-sea"
+      },
+      {
+        "id": "tokens-foundations-type",
+        "title": "Foundations: Type",
+        "story": "tokens-foundations--type"
+      },
+      {
+        "id": "tokens-foundations-space-and-radius",
+        "title": "Foundations: Space and radius",
+        "story": "tokens-foundations--space-and-radius"
+      },
+      {
+        "id": "tokens-foundations-glyphs",
+        "title": "Foundations: Glyphs",
+        "story": "tokens-foundations--glyphs"
+      },
+      {
+        "id": "tokens-foundations-symbols",
+        "title": "Foundations: Symbols",
+        "story": "tokens-foundations--symbols"
+      }
+    ]
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "$schema": "../../docs/design/catalogue.schema.json",
+  "ki-document-type": "toolkit-catalogue",
+  "catalogue": 1,
+  "package": {
+    "name": "tessera-symbols",
+    "version": "0.4.0",
+    "repository": "knowledgeislands/packages-tessera",
+    "charter": "The Knowledge Islands symbol library as typed data.",
+    "siblings": ["tessera-tokens", "tessera-icons", "tessera-tiles", "tessera-hexmap", "tessera-assets", "tessera"]
+  },
+  "glyphs": {
+    "sets": [
+      {
+        "id": "symbols",
+        "name": "Symbol library",
+        "kind": "symbol",
+        "source": "src/symbols.ts",
+        "count": 50
+      }
+    ],
+    "items": [
+      {
+        "id": "island",
+        "name": "Island",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Domain of knowledge: a discrete, self-contained body of knowledge with its own shores; in practice, a repository.",
+        "category": "geography"
+      },
+      {
+        "id": "archipelago",
+        "name": "Archipelago",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "A territory, drawn; federated knowledge ecosystem: the territory's islands in one sea region, with a tinted border; an island may sit apart as an exclave.",
+        "category": "geography"
+      },
+      {
+        "id": "territory",
+        "name": "Territory",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Islands governed together under one Capital, drawn as an archipelago: its islands in one sea region with a tinted border.",
+        "category": "geography"
+      },
+      {
+        "id": "realm",
+        "name": "Realm",
+        "set": "symbols",
+        "status": "agreed",
+        "meaning": "The whole standard world, containing many territories laid out geographically.",
+        "category": "geography"
+      },
+      {
+        "id": "map-of-known-lands",
+        "name": "Map of Known Lands",
+        "set": "symbols",
+        "status": "agreed",
+        "meaning": "The chart of the realm: everything charted so far, often called simply Known Lands.",
+        "category": "geography"
+      },
+      {
+        "id": "terrain",
+        "name": "Terrain",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Depth / maturity: the character of the ground on a hex, from grassland to volcanic; elevation reads as maturity.",
+        "category": "geography"
+      },
+      {
+        "id": "ancient-forest",
+        "name": "Ancient forest",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Wisdom / continuity: old, deep-rooted knowledge at the heart of an island; slow-growing and protected.",
+        "category": "geography"
+      },
+      {
+        "id": "weave",
+        "name": "Weave",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Cross-domain synthesis: the fabric of cross-links that binds islands and their contents together.",
+        "category": "geography"
+      },
+      {
+        "id": "cartographic-grid",
+        "name": "Cartographic grid",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Structure / orientation: the hex grid every map is drawn on; the shared coordinate system of the realm.",
+        "category": "geography"
+      },
+      {
+        "id": "capital",
+        "name": "Capital",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Civic heart of an island: it holds the Library and the Council Hall; drawn as a square, never a fortress.",
+        "category": "zone"
+      },
+      {
+        "id": "pillars",
+        "name": "Pillars",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Internal knowledge owned by the island: philosophies, methodologies and approaches, kept in the Library.",
+        "category": "zone"
+      },
+      {
+        "id": "calendar",
+        "name": "Calendar",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Time-based notes: daily notes, meeting notes and periodic reviews.",
+        "category": "zone"
+      },
+      {
+        "id": "resources",
+        "name": "Resources",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "External knowledge: things that exist independently of the island and add value by being synthesised in it.",
+        "category": "zone"
+      },
+      {
+        "id": "streams",
+        "name": "Streams",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Knowledge in motion: finite forward work, runs of recurring obligations and their review evidence; not part of the Library.",
+        "category": "zone"
+      },
+      {
+        "id": "admin-governance",
+        "name": "Admin / Governance",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Local governance: what must hold, such as the Charter, Known Lands, policies and decisions.",
+        "category": "zone"
+      },
+      {
+        "id": "admin-operations",
+        "name": "Admin / Operations",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Local operations: how the island runs, such as activities, processes, live artefacts and lessons.",
+        "category": "zone"
+      },
+      {
+        "id": "library",
+        "name": "Library",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "The canonical record: governed, version-controlled ratified knowledge, holding the Calendar, Pillars and Resources zones.",
+        "category": "structure"
+      },
+      {
+        "id": "council-hall",
+        "name": "Council Hall",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Governance: where decisions are debated and made; the parliament of the island, in the Capital.",
+        "category": "structure"
+      },
+      {
+        "id": "observatory",
+        "name": "Observatory",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Insight / analytics: where an island looks out and reflects.",
+        "category": "structure"
+      },
+      {
+        "id": "lighthouse",
+        "name": "Lighthouse",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Guidance: standing direction that keeps travellers off the rocks.",
+        "category": "structure"
+      },
+      {
+        "id": "port",
+        "name": "Port",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Entry and exit; integration: where knowledge and work arrive and depart, by whatever mode of transport.",
+        "category": "structure"
+      },
+      {
+        "id": "causeway",
+        "name": "Causeway",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Translation layer: a causeway joins two grounds across shallow water, so that what crosses keeps its footing on both sides.",
+        "category": "structure"
+      },
+      {
+        "id": "workshop",
+        "name": "Workshop",
+        "set": "symbols",
+        "status": "proposed",
+        "meaning": "Where things are made and work in progress lives.",
+        "category": "structure"
+      },
+      {
+        "id": "mill",
+        "name": "Mill",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Operational systems: the running of the island, routines and upkeep.",
+        "category": "structure"
+      },
+      {
+        "id": "ruins",
+        "name": "Ruins",
+        "set": "symbols",
+        "status": "proposed",
+        "meaning": "Retired knowledge: kept for history, no longer maintained or relied upon.",
+        "category": "structure"
+      },
+      {
+        "id": "dock",
+        "name": "Dock",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "The port mode by sea: exchange with other islands, and material carried in.",
+        "category": "port-mode"
+      },
+      {
+        "id": "rail-depot",
+        "name": "Rail depot",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "The port mode for scheduled, high-volume flows along fixed lines.",
+        "category": "port-mode"
+      },
+      {
+        "id": "airport",
+        "name": "Airport",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "The port mode for fast, long-range connections to distant lands.",
+        "category": "port-mode"
+      },
+      {
+        "id": "customs-house",
+        "name": "Customs house",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "The border crossing: where what enters or leaves is inspected and declared.",
+        "category": "port-mode"
+      },
+      {
+        "id": "route",
+        "name": "Route",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Relationship: a charted way between two places.",
+        "category": "sea"
+      },
+      {
+        "id": "trade-route",
+        "name": "Trade route",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Collaboration / exchange: a regular route along which knowledge and work pass between islands.",
+        "category": "sea"
+      },
+      {
+        "id": "current",
+        "name": "Current",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Information flow: a prevailing flow that carries things along whether or not anyone steers.",
+        "category": "sea"
+      },
+      {
+        "id": "reef",
+        "name": "Reef",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Risk / ambiguity: a hidden hazard beneath the surface.",
+        "category": "sea"
+      },
+      {
+        "id": "celestial-guide",
+        "name": "Celestial guide",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Long-range orientation: a fixed point to navigate by, enduring values above the day-to-day.",
+        "category": "sea"
+      },
+      {
+        "id": "fog",
+        "name": "Fog",
+        "set": "symbols",
+        "status": "proposed",
+        "meaning": "Uncertainty: waters not yet charted or no longer clearly seen.",
+        "category": "sea"
+      },
+      {
+        "id": "incoming",
+        "name": "Incoming (+)",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Something has arrived and awaits attention.",
+        "category": "signal"
+      },
+      {
+        "id": "outbound",
+        "name": "Outbound (-)",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Something is leaving or has been sent on.",
+        "category": "signal"
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern",
+        "set": "symbols",
+        "status": "agreed",
+        "meaning": "Attention: a light left burning where someone should look.",
+        "category": "signal"
+      },
+      {
+        "id": "storm",
+        "name": "Storm",
+        "set": "symbols",
+        "status": "proposed",
+        "meaning": "A blocking risk: work cannot safely proceed until it passes.",
+        "category": "signal"
+      },
+      {
+        "id": "thriving",
+        "name": "Thriving",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Actively tended and in good health.",
+        "category": "condition"
+      },
+      {
+        "id": "quiet",
+        "name": "Quiet",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Sound but little visited lately.",
+        "category": "condition"
+      },
+      {
+        "id": "weathered",
+        "name": "Weathered",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Showing neglect: needs upkeep before it can be relied upon.",
+        "category": "condition"
+      },
+      {
+        "id": "ruined",
+        "name": "Ruined",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "No longer usable as it stands; retire or rebuild.",
+        "category": "condition"
+      },
+      {
+        "id": "steward",
+        "name": "Steward",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Tends an island and holds its boundaries, at the Council Hall; an AI agent in this hat tends but does not ratify.",
+        "category": "role"
+      },
+      {
+        "id": "archivist",
+        "name": "Archivist",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Curates the Library.",
+        "category": "role"
+      },
+      {
+        "id": "cartographer",
+        "name": "Cartographer",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Maps links and routes: the Connect stage of the cycle.",
+        "category": "role"
+      },
+      {
+        "id": "builder",
+        "name": "Builder",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Builds tools and harnesses.",
+        "category": "role"
+      },
+      {
+        "id": "navigator",
+        "name": "Navigator",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Works the trade routes, at the Port.",
+        "category": "role"
+      },
+      {
+        "id": "scout",
+        "name": "Scout",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Acquires and captures new material: the Capture stage of the cycle.",
+        "category": "role"
+      },
+      {
+        "id": "historian",
+        "name": "Historian",
+        "set": "symbols",
+        "status": "official",
+        "meaning": "Reflects on what has happened (retrospect); an AI agent prepares it and a person judges it.",
+        "category": "role"
+      }
+    ]
+  },
+  "howItWorks": {
+    "documents": [
+      {
+        "catalogue": "spec-meaning"
+      },
+      {
+        "catalogue": "spec-glossary"
+      }
+    ]
+  }
+}

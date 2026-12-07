@@ -76,7 +76,7 @@ The snapshot of the symbol library holds every symbol, proposed ones included, i
 Updating the design system is therefore two steps, syncing the layers and then rendering:
 
 ```bash
-bun run self:tessera-tokens:sync   # and tessera-icons, tessera-symbols, tessera-hexmap, tessera-assets; reads ../packages-tessera beside this repository
+bun run self:tessera-tokens:sync   # and tessera-icons, tessera-symbols, tessera-tiles, tessera-hexmap, tessera-assets; reads ../packages-tessera beside this repository
 bun run --cwd apps/site sync:design
 ```
 

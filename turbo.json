@@ -15,6 +15,7 @@
     "tessera-hexmap-lock.json",
     "tessera-icons-lock.json",
     "tessera-symbols-lock.json",
+    "tessera-tiles-lock.json",
     "tessera-tokens-lock.json"
   ],
   "tasks": {

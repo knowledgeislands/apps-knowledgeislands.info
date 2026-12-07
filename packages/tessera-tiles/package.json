@@ -1,0 +1,28 @@
+{
+  "name": "tessera-tiles",
+  "description": "The Knowledge Islands tile-set contract: manifest types, required inventory, geometry and a validator.",
+  "version": "0.4.0",
+  "dependencies": {
+    "tessera-tokens": "workspace:*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./sets/*": "./sets/*",
+    "./catalogue.json": "./catalogue.json"
+  },
+  "files": [
+    "src",
+    "sets",
+    "tooling",
+    "catalogue.json"
+  ],
+  "private": true,
+  "scripts": {
+    "contact-sheet": "bun scripts/contact-sheet.ts --png",
+    "generate:modern": "bun scripts/generate-modern.ts",
+    "render:iso": "bun scripts/render-iso.ts --png sets/modern/arcadia-iso.png",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "type": "module"
+}

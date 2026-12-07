@@ -1,0 +1,514 @@
+{
+  "$schema": "../../docs/design/catalogue.schema.json",
+  "ki-document-type": "toolkit-catalogue",
+  "catalogue": 1,
+  "package": {
+    "name": "tessera-icons",
+    "version": "0.4.0",
+    "repository": "knowledgeislands/packages-tessera",
+    "charter": "Knowledge Islands line glyphs: 24 × 24 SVG sources, string renderers and a symbol sprite.",
+    "siblings": ["tessera-tokens", "tessera-symbols", "tessera-tiles", "tessera-hexmap", "tessera-assets", "tessera"]
+  },
+  "glyphs": {
+    "sets": [
+      {
+        "id": "icons",
+        "name": "Line glyphs",
+        "kind": "icon",
+        "source": "svg",
+        "format": "svg-folder",
+        "viewBox": "0 0 24 24",
+        "size": 24,
+        "names": "src/icons.generated.ts",
+        "count": 78,
+        "prefix": "ki-"
+      }
+    ],
+    "items": [
+      {
+        "id": "airport",
+        "name": "Airport",
+        "set": "icons",
+        "source": "svg/airport.svg"
+      },
+      {
+        "id": "ancient-forest",
+        "name": "Ancient forest",
+        "set": "icons",
+        "source": "svg/ancient-forest.svg"
+      },
+      {
+        "id": "archipelago",
+        "name": "Archipelago",
+        "set": "icons",
+        "source": "svg/archipelago.svg"
+      },
+      {
+        "id": "arrow",
+        "name": "Arrow",
+        "set": "icons",
+        "source": "svg/arrow.svg"
+      },
+      {
+        "id": "beacon",
+        "name": "Beacon",
+        "set": "icons",
+        "source": "svg/beacon.svg"
+      },
+      {
+        "id": "bridge",
+        "name": "Bridge",
+        "set": "icons",
+        "source": "svg/bridge.svg"
+      },
+      {
+        "id": "calendar",
+        "name": "Calendar",
+        "set": "icons",
+        "source": "svg/calendar.svg"
+      },
+      {
+        "id": "capital",
+        "name": "Capital",
+        "set": "icons",
+        "source": "svg/capital.svg"
+      },
+      {
+        "id": "causeway",
+        "name": "Causeway",
+        "set": "icons",
+        "source": "svg/causeway.svg"
+      },
+      {
+        "id": "celestial-guide",
+        "name": "Celestial guide",
+        "set": "icons",
+        "source": "svg/celestial-guide.svg"
+      },
+      {
+        "id": "check",
+        "name": "Check",
+        "set": "icons",
+        "source": "svg/check.svg"
+      },
+      {
+        "id": "chevron",
+        "name": "Chevron",
+        "set": "icons",
+        "source": "svg/chevron.svg"
+      },
+      {
+        "id": "citadel",
+        "name": "Citadel",
+        "set": "icons",
+        "source": "svg/citadel.svg"
+      },
+      {
+        "id": "close",
+        "name": "Close",
+        "set": "icons",
+        "source": "svg/close.svg"
+      },
+      {
+        "id": "commons",
+        "name": "Commons",
+        "set": "icons",
+        "source": "svg/commons.svg"
+      },
+      {
+        "id": "compass",
+        "name": "Compass",
+        "set": "icons",
+        "source": "svg/compass.svg"
+      },
+      {
+        "id": "council-hall",
+        "name": "Council hall",
+        "set": "icons",
+        "source": "svg/council-hall.svg"
+      },
+      {
+        "id": "current",
+        "name": "Current",
+        "set": "icons",
+        "source": "svg/current.svg"
+      },
+      {
+        "id": "customs-house",
+        "name": "Customs house",
+        "set": "icons",
+        "source": "svg/customs-house.svg"
+      },
+      {
+        "id": "dock",
+        "name": "Dock",
+        "set": "icons",
+        "source": "svg/dock.svg"
+      },
+      {
+        "id": "external",
+        "name": "External",
+        "set": "icons",
+        "source": "svg/external.svg"
+      },
+      {
+        "id": "filter",
+        "name": "Filter",
+        "set": "icons",
+        "source": "svg/filter.svg"
+      },
+      {
+        "id": "fog",
+        "name": "Fog",
+        "set": "icons",
+        "source": "svg/fog.svg"
+      },
+      {
+        "id": "grid",
+        "name": "Grid",
+        "set": "icons",
+        "source": "svg/grid.svg"
+      },
+      {
+        "id": "hourglass",
+        "name": "Hourglass",
+        "set": "icons",
+        "source": "svg/hourglass.svg"
+      },
+      {
+        "id": "inbound",
+        "name": "Inbound",
+        "set": "icons",
+        "source": "svg/inbound.svg"
+      },
+      {
+        "id": "info",
+        "name": "Info",
+        "set": "icons",
+        "source": "svg/info.svg"
+      },
+      {
+        "id": "island",
+        "name": "Island",
+        "set": "icons",
+        "source": "svg/island.svg"
+      },
+      {
+        "id": "known-lands",
+        "name": "Known lands",
+        "set": "icons",
+        "source": "svg/known-lands.svg"
+      },
+      {
+        "id": "lantern-signal",
+        "name": "Lantern signal",
+        "set": "icons",
+        "source": "svg/lantern-signal.svg"
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern",
+        "set": "icons",
+        "source": "svg/lantern.svg"
+      },
+      {
+        "id": "library",
+        "name": "Library",
+        "set": "icons",
+        "source": "svg/library.svg"
+      },
+      {
+        "id": "lighthouse",
+        "name": "Lighthouse",
+        "set": "icons",
+        "source": "svg/lighthouse.svg"
+      },
+      {
+        "id": "machine",
+        "name": "Machine",
+        "set": "icons",
+        "source": "svg/machine.svg"
+      },
+      {
+        "id": "menu",
+        "name": "Menu",
+        "set": "icons",
+        "source": "svg/menu.svg"
+      },
+      {
+        "id": "mill",
+        "name": "Mill",
+        "set": "icons",
+        "source": "svg/mill.svg"
+      },
+      {
+        "id": "observatory",
+        "name": "Observatory",
+        "set": "icons",
+        "source": "svg/observatory.svg"
+      },
+      {
+        "id": "outbound",
+        "name": "Outbound",
+        "set": "icons",
+        "source": "svg/outbound.svg"
+      },
+      {
+        "id": "pillars",
+        "name": "Pillars",
+        "set": "icons",
+        "source": "svg/pillars.svg"
+      },
+      {
+        "id": "port",
+        "name": "Port",
+        "set": "icons",
+        "source": "svg/port.svg"
+      },
+      {
+        "id": "quiet",
+        "name": "Quiet",
+        "set": "icons",
+        "source": "svg/quiet.svg"
+      },
+      {
+        "id": "rail-depot",
+        "name": "Rail depot",
+        "set": "icons",
+        "source": "svg/rail-depot.svg"
+      },
+      {
+        "id": "realm",
+        "name": "Realm",
+        "set": "icons",
+        "source": "svg/realm.svg"
+      },
+      {
+        "id": "reef-signal",
+        "name": "Reef signal",
+        "set": "icons",
+        "source": "svg/reef-signal.svg"
+      },
+      {
+        "id": "reef",
+        "name": "Reef",
+        "set": "icons",
+        "source": "svg/reef.svg"
+      },
+      {
+        "id": "refresh",
+        "name": "Refresh",
+        "set": "icons",
+        "source": "svg/refresh.svg"
+      },
+      {
+        "id": "resources",
+        "name": "Resources",
+        "set": "icons",
+        "source": "svg/resources.svg"
+      },
+      {
+        "id": "role-archivist",
+        "name": "Role archivist",
+        "set": "icons",
+        "source": "svg/role-archivist.svg"
+      },
+      {
+        "id": "role-builder",
+        "name": "Role builder",
+        "set": "icons",
+        "source": "svg/role-builder.svg"
+      },
+      {
+        "id": "role-cartographer",
+        "name": "Role cartographer",
+        "set": "icons",
+        "source": "svg/role-cartographer.svg"
+      },
+      {
+        "id": "role-guardian",
+        "name": "Role guardian",
+        "set": "icons",
+        "source": "svg/role-guardian.svg"
+      },
+      {
+        "id": "role-historian",
+        "name": "Role historian",
+        "set": "icons",
+        "source": "svg/role-historian.svg"
+      },
+      {
+        "id": "role-navigator",
+        "name": "Role navigator",
+        "set": "icons",
+        "source": "svg/role-navigator.svg"
+      },
+      {
+        "id": "role-scout",
+        "name": "Role scout",
+        "set": "icons",
+        "source": "svg/role-scout.svg"
+      },
+      {
+        "id": "role-steward",
+        "name": "Role steward",
+        "set": "icons",
+        "source": "svg/role-steward.svg"
+      },
+      {
+        "id": "route",
+        "name": "Route",
+        "set": "icons",
+        "source": "svg/route.svg"
+      },
+      {
+        "id": "ruins",
+        "name": "Ruins",
+        "set": "icons",
+        "source": "svg/ruins.svg"
+      },
+      {
+        "id": "scroll",
+        "name": "Scroll",
+        "set": "icons",
+        "source": "svg/scroll.svg"
+      },
+      {
+        "id": "sea-lane",
+        "name": "Sea lane",
+        "set": "icons",
+        "source": "svg/sea-lane.svg"
+      },
+      {
+        "id": "search",
+        "name": "Search",
+        "set": "icons",
+        "source": "svg/search.svg"
+      },
+      {
+        "id": "streams",
+        "name": "Streams",
+        "set": "icons",
+        "source": "svg/streams.svg"
+      },
+      {
+        "id": "terrain",
+        "name": "Terrain",
+        "set": "icons",
+        "source": "svg/terrain.svg"
+      },
+      {
+        "id": "theme",
+        "name": "Theme",
+        "set": "icons",
+        "source": "svg/theme.svg"
+      },
+      {
+        "id": "thriving",
+        "name": "Thriving",
+        "set": "icons",
+        "source": "svg/thriving.svg"
+      },
+      {
+        "id": "tide-gauge",
+        "name": "Tide gauge",
+        "set": "icons",
+        "source": "svg/tide-gauge.svg"
+      },
+      {
+        "id": "tower",
+        "name": "Tower",
+        "set": "icons",
+        "source": "svg/tower.svg"
+      },
+      {
+        "id": "trade-route",
+        "name": "Trade route",
+        "set": "icons",
+        "source": "svg/trade-route.svg"
+      },
+      {
+        "id": "value-community",
+        "name": "Value community",
+        "set": "icons",
+        "source": "svg/value-community.svg"
+      },
+      {
+        "id": "value-creation",
+        "name": "Value creation",
+        "set": "icons",
+        "source": "svg/value-creation.svg"
+      },
+      {
+        "id": "value-exploration",
+        "name": "Value exploration",
+        "set": "icons",
+        "source": "svg/value-exploration.svg"
+      },
+      {
+        "id": "value-growth",
+        "name": "Value growth",
+        "set": "icons",
+        "source": "svg/value-growth.svg"
+      },
+      {
+        "id": "value-sustainability",
+        "name": "Value sustainability",
+        "set": "icons",
+        "source": "svg/value-sustainability.svg"
+      },
+      {
+        "id": "value-trust",
+        "name": "Value trust",
+        "set": "icons",
+        "source": "svg/value-trust.svg"
+      },
+      {
+        "id": "vessel",
+        "name": "Vessel",
+        "set": "icons",
+        "source": "svg/vessel.svg"
+      },
+      {
+        "id": "weathered",
+        "name": "Weathered",
+        "set": "icons",
+        "source": "svg/weathered.svg"
+      },
+      {
+        "id": "weave",
+        "name": "Weave",
+        "set": "icons",
+        "source": "svg/weave.svg"
+      },
+      {
+        "id": "workbench",
+        "name": "Workbench",
+        "set": "icons",
+        "source": "svg/workbench.svg"
+      },
+      {
+        "id": "workshop",
+        "name": "Workshop",
+        "set": "icons",
+        "source": "svg/workshop.svg"
+      }
+    ]
+  },
+  "howItWorks": {
+    "documents": [
+      {
+        "catalogue": "spec-iconography"
+      }
+    ]
+  },
+  "demos": {
+    "items": [
+      {
+        "id": "organisms-archipelago-arcadia-territory",
+        "title": "Archipelago: Arcadia territory",
+        "story": "organisms-archipelago--arcadia-territory"
+      }
+    ]
+  }
+}

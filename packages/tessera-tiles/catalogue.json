@@ -1,0 +1,106 @@
+{
+  "$schema": "../../docs/design/catalogue.schema.json",
+  "ki-document-type": "toolkit-catalogue",
+  "catalogue": 1,
+  "package": {
+    "name": "tessera-tiles",
+    "version": "0.4.0",
+    "repository": "knowledgeislands/packages-tessera",
+    "charter": "The Knowledge Islands tile-set contract: manifest types, required inventory, geometry and a validator.",
+    "siblings": ["tessera-tokens", "tessera-icons", "tessera-symbols", "tessera-hexmap", "tessera-assets", "tessera"]
+  },
+  "tiles": {
+    "contract": "tileset/v1",
+    "lattice": {
+      "width": 256,
+      "top": 148,
+      "canvas": [256, 196],
+      "anchor": [128, 74],
+      "rowStep": 111,
+      "oddRowOffset": 128,
+      "unit": "px",
+      "plinth": 48,
+      "maskOrder": ["E", "NE", "NW", "W", "SW", "SE"],
+      "shoulder": 37,
+      "shiftedRows": "odd",
+      "neighbours": [
+        {
+          "direction": "E",
+          "bit": 1,
+          "axial": [1, 0],
+          "offset": {
+            "even": [1, 0],
+            "odd": [1, 0]
+          }
+        },
+        {
+          "direction": "NE",
+          "bit": 2,
+          "axial": [1, -1],
+          "offset": {
+            "even": [0, -1],
+            "odd": [1, -1]
+          }
+        },
+        {
+          "direction": "NW",
+          "bit": 4,
+          "axial": [0, -1],
+          "offset": {
+            "even": [-1, -1],
+            "odd": [0, -1]
+          }
+        },
+        {
+          "direction": "W",
+          "bit": 8,
+          "axial": [-1, 0],
+          "offset": {
+            "even": [-1, 0],
+            "odd": [-1, 0]
+          }
+        },
+        {
+          "direction": "SW",
+          "bit": 16,
+          "axial": [-1, 1],
+          "offset": {
+            "even": [-1, 1],
+            "odd": [0, 1]
+          }
+        },
+        {
+          "direction": "SE",
+          "bit": 32,
+          "axial": [0, 1],
+          "offset": {
+            "even": [0, 1],
+            "odd": [1, 1]
+          }
+        }
+      ]
+    },
+    "sets": [
+      {
+        "id": "modern",
+        "name": "Modern",
+        "manifest": "sets/modern/manifest.json",
+        "kinds": ["terrain", "structure", "decal", "connector"],
+        "count": 36
+      }
+    ]
+  },
+  "howItWorks": {
+    "documents": [
+      {
+        "catalogue": "spec-tiles-and-buildings"
+      },
+      {
+        "catalogue": "spec-hex-terrain-composition"
+      },
+      {
+        "catalogue": "spec-hex-terrain-mathematics"
+      }
+    ]
+  }
+}

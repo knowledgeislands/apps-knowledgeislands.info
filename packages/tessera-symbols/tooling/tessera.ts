@@ -12,13 +12,17 @@
 // A deferral of the release on the checkout's `main` records that commit, so a
 // later snapshot under the same release label shows again.
 //
+// `sync` stages the new copy beside the old (`.<package>-sync/` at the consumer's root), swaps the
+// package folder in by rename and writes the lock last, so an interrupted sync leaves the old copy
+// and lock; the next `sync` settles what it left, and `verify` reports a leftover.
+//
 // `verify` is offline and reads only the copy and its lock. The others read a
 // local checkout of Tessera, `../packages-tessera` or TESSERA_CHECKOUT, through
 // Git, and never fetch: the session fetches the checkout first when it means to
 // compare against the remote.
 
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import {
@@ -33,6 +37,7 @@ import {
   packageDir,
   readLock,
   SOURCE,
+  stagingDir,
   type TesseraLock,
   writeLock
 } from './lock.ts'
@@ -66,8 +71,14 @@ export interface Result {
 /** Fails on any modified, missing or extra file in the copy. */
 export function verify(root: string, name: string): Result {
   const lock = readLock(root, name)
-  const c = compare(lock.files, digestTree(join(root, packageDir(name))))
-  if (isClean(c)) return { code: 0, lines: [`${name}: ${packageDir(name)} matches ${SOURCE} v${lock.release}`] }
+  const dir = join(root, packageDir(name))
+  const c = compare(lock.files, existsSync(dir) ? digestTree(dir) : {})
+  // A staging folder is an interrupted sync's, never part of the copy: it is reported, not counted.
+  const interrupted = existsSync(join(root, stagingDir(name)))
+    ? [`${name}: ${stagingDir(name)}/ is left by an interrupted sync; run sync to finish or roll it back`]
+    : []
+  if (isClean(c))
+    return { code: 0, lines: [`${name}: ${packageDir(name)} matches ${SOURCE} v${lock.release}`, ...interrupted] }
   return {
     code: 1,
     lines: [
@@ -75,7 +86,8 @@ export function verify(root: string, name: string): Result {
       ...c.modified.map((f) => `  modified ${f}`),
       ...c.missing.map((f) => `  missing  ${f}`),
       ...c.extra.map((f) => `  extra    ${f}`),
-      `  \`self:${name}:diff\` writes the change as a patch for a change request.`
+      `  \`self:${name}:diff\` writes the change as a patch for a change request.`,
+      ...interrupted
     ]
   }
 }
@@ -127,21 +139,65 @@ export interface SyncOptions {
   coAuthor?: string | undefined
 }
 
-/** Accepts a release: copies the package from the checkout, rewrites the lock, and commits both by path. */
+interface SyncPlan {
+  /** The release's commit. */
+  revision: string
+}
+
+/**
+ * Settles the staging folder an interrupted `sync` left. The lock is written last, so a lock at the
+ * plan's revision means the sync finished and only the clean-up was missed; otherwise the old copy is
+ * put back, whatever the swap had reached, and the old lock stands.
+ */
+export function recoverStaging(root: string, name: string): string[] {
+  const staging = join(root, stagingDir(name))
+  rmSync(join(root, `${lockFile(name)}.tmp`), { force: true })
+  if (!existsSync(staging)) return []
+  let plan: SyncPlan | undefined
+  try {
+    plan = JSON.parse(readFileSync(join(staging, 'plan.json'), 'utf8')) as SyncPlan
+  } catch {
+    plan = undefined
+  }
+  const finished =
+    plan !== undefined && existsSync(join(root, lockFile(name))) && readLock(root, name).revision === plan.revision
+  if (plan && !finished) {
+    const old = join(staging, 'old')
+    const target = join(root, packageDir(name))
+    if (existsSync(old)) {
+      rmSync(target, { recursive: true, force: true })
+      renameSync(old, target)
+    } else if (!existsSync(join(staging, 'had-copy'))) rmSync(target, { recursive: true, force: true })
+  }
+  rmSync(staging, { recursive: true, force: true })
+  return [
+    finished
+      ? `${name}: an interrupted sync had finished; cleared its staging folder`
+      : `${name}: an interrupted sync was rolled back to the lock's copy; cleared its staging folder`
+  ]
+}
+
+/** Accepts a release: stages the package from the checkout, swaps it in, writes the lock last, and commits both by path. */
 export function sync(root: string, checkout: string, name: string, options: SyncOptions = {}): Result {
   if (options.coAuthor && !/^[^<>\r\n]+ <[^<>\s]+@[^<>\s]+>$/.test(options.coAuthor))
     return { code: 2, lines: [`${name}: --co-author must be Name <email>`] }
   const dir = packageDir(name)
   const revision = gitText(checkout, ['rev-parse', options.to ? `v${options.to}^{commit}` : (options.branch ?? 'main')])
+  const recovered = recoverStaging(root, name)
   const tmp = extract(checkout, revision, name)
+  const staging = join(root, stagingDir(name))
+  const fresh = join(staging, 'new')
+  const target = join(root, dir)
+  let release: string
+  let files: Record<string, string>
   try {
-    const target = join(root, dir)
-    rmSync(target, { recursive: true, force: true })
-    cpSync(join(tmp, dir), target, { recursive: true })
+    mkdirSync(staging, { recursive: true })
+    cpSync(join(tmp, dir), fresh, { recursive: true })
+    release = (JSON.parse(readFileSync(join(fresh, 'package.json'), 'utf8')) as { version: string }).version
+    files = digestTree(fresh)
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }
-  const release = (JSON.parse(readFileSync(join(root, dir, 'package.json'), 'utf8')) as { version: string }).version
   const previous = existsSync(join(root, lockFile(name))) ? readLock(root, name) : undefined
   const lock: TesseraLock = {
     version: 1,
@@ -150,12 +206,21 @@ export function sync(root: string, checkout: string, name: string, options: Sync
     release,
     revision,
     vendored: today(),
-    files: digestTree(join(root, dir)),
+    files,
     // A deferral of this release or an older one is settled by taking it.
     deferred: (previous?.deferred ?? []).filter((d) => compareVersions(d.version, release) > 0)
   }
+  // The new copy sits beside the old and is swapped in by rename, and the lock goes last: an
+  // interruption leaves the old copy and lock, or a state the next run settles.
+  const hadCopy = existsSync(target)
+  writeFileSync(join(staging, 'plan.json'), JSON.stringify({ revision } satisfies SyncPlan))
+  if (hadCopy) writeFileSync(join(staging, 'had-copy'), '')
+  mkdirSync(join(root, 'packages'), { recursive: true })
+  if (hadCopy) renameSync(target, join(staging, 'old'))
+  renameSync(fresh, target)
   writeLock(root, lock)
-  const lines = [`${name}: vendored ${SOURCE} ${name} v${release} (${revision.slice(0, 7)})`]
+  rmSync(staging, { recursive: true, force: true })
+  const lines = [...recovered, `${name}: vendored ${SOURCE} ${name} v${release} (${revision.slice(0, 7)})`]
   if (options.commit === false) return { code: 0, lines }
   const paths = [dir, lockFile(name)]
   git(root, ['add', '-A', '--', ...paths])
