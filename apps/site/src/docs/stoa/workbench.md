@@ -20,7 +20,7 @@ sources:
 
 The workbench is Stoa's Storybook, where each unit is checked before a release: its stories are drawn from sample inputs that its Controls panel lets you edit, with the events the unit sends listed in the Actions panel. It runs entirely in your browser from static files, so the copy published here is the same one a developer builds locally.
 
-[Open the Stoa workbench](/stoa/workbench/index.html). This copy is Stoa {{ stoaWorkbench.version }}, built at commit `{{ stoaWorkbench.commit | truncate(12, true, "") }}`.
+<a href="/stoa/workbench/index.html" data-stoa-workbench>Open the Stoa workbench</a>. This copy is Stoa {{ stoaWorkbench.version }}, built at commit `{{ stoaWorkbench.commit | truncate(12, true, "") }}`.
 
 ## What it shows
 
