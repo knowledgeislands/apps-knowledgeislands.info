@@ -205,6 +205,40 @@ export function readLock(root) {
   return raw
 }
 
+/** Biome's line width, which a site's `biome.json` sets and every Stoa site keeps. */
+const LINE_WIDTH = 120
+
+/**
+ * JSON as Biome's formatter leaves it, so a site's pre-commit hook has nothing to change: two-space
+ * indent, objects one key to a line, and an array of plain values on one line where it fits the line
+ * width (as the `packages` array does), else one value to a line.
+ * @param {unknown} value
+ * @param {number} [depth]  Nesting level, for the indent.
+ * @param {number} [lead]  Characters already on the line before the value (indent, key, colon).
+ * @returns {string}
+ */
+export function formatJson(value, depth = 0, lead = 0) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value)
+  const pad = '  '.repeat(depth + 1)
+  const close = '  '.repeat(depth)
+  if (Array.isArray(value)) {
+    if (value.length === 0) return '[]'
+    if (value.every((v) => v === null || typeof v !== 'object')) {
+      const flat = `[${value.map((v) => JSON.stringify(v)).join(', ')}]`
+      // One more column for the comma that may follow it.
+      if (lead + flat.length + 1 <= LINE_WIDTH) return flat
+    }
+    return `[\n${value.map((v) => `${pad}${formatJson(v, depth + 1, pad.length)}`).join(',\n')}\n${close}]`
+  }
+  const entries = Object.entries(value).filter(([, v]) => v !== undefined)
+  if (entries.length === 0) return '{}'
+  const lines = entries.map(([k, v]) => {
+    const key = `${pad}${JSON.stringify(k)}: `
+    return `${key}${formatJson(v, depth + 1, key.length)}`
+  })
+  return `{\n${lines.join(',\n')}\n${close}}`
+}
+
 /**
  * Writes the lock as version 2, or as version 1 when it was read as one and
  * `sync` has not replaced it.
@@ -236,7 +270,7 @@ export function writeLock(root, lock) {
       }
   // Written beside and renamed in, so an interruption never leaves half a lock.
   const path = join(root, LOCK_FILE)
-  writeFileSync(`${path}.tmp`, `${JSON.stringify(file, null, 2)}\n`)
+  writeFileSync(`${path}.tmp`, `${formatJson(file)}\n`)
   renameSync(`${path}.tmp`, path)
 }
 

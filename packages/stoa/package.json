@@ -1,7 +1,7 @@
 {
   "name": "stoa",
   "description": "Stoa base, every site takes it: the styles and tokens, the Theme Engine and Theme Menu, the Shortcut Registry, Icons and the vendoring tools",
-  "version": "0.59.0",
+  "version": "0.59.1",
   "customElements": "custom-elements.json",
   "exports": {
     "./shortcuts": "./src/shortcuts/index.js",

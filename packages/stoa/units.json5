@@ -6,7 +6,7 @@
 // Knowledge Islands skill, and either needs the owner's say. Each entry file
 // repeats its marking as `@externalise`, so the marking travels with the code.
 {
-  version: '0.59.0',
+  version: '0.59.1',
   units: [
     {
       id: 'icons',
