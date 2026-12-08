@@ -1,0 +1,58 @@
+/* ─── Stoa table scroll ─────────────────────────────────────────────────────── */
+
+/* A box marked `data-stoa-table-scroll` scrolls its wide table sideways, with or without script, so the whole table
+   is readable. enhanceTableScroll then marks the box: `data-stoa-overflow` while the table is wider than the box,
+   `data-stoa-scrolled` once it has moved from the left edge and `data-stoa-more` while more lies to the right. While
+   it overflows the first column stays fixed, with a shadow once the table has moved under it, and the right edge
+   fades while more lies beyond. Every colour is a --stoa-* token. Tune with:
+     --stoa-table-scroll-bg        the fixed column's body cells, --stoa-background by default
+     --stoa-table-scroll-head-bg   the fixed column's header cell, --stoa-muted by default
+     --stoa-table-scroll-shadow    the edge shadow, a quiet tint of --stoa-foreground by default
+     --stoa-table-scroll-fade      the width of the right-hand fade, 28px by default */
+
+@layer stoa-components {
+  /* <stoa-table-scroll> is the same box as an element: it scrolls without script, and once upgraded it carries the
+     attribute, so every rule below applies to it. */
+  stoa-table-scroll {
+    display: block;
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  stoa-table-scroll table {
+    overflow: visible;
+  }
+
+  [data-stoa-table-scroll] {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* The base's table clips its corners with overflow: hidden, which would make the table, not the box, the
+     scroller its fixed column sticks to. */
+  [data-stoa-table-scroll] table {
+    overflow: visible;
+  }
+
+  [data-stoa-table-scroll][data-stoa-overflow] tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--stoa-table-scroll-bg, var(--stoa-background));
+  }
+
+  [data-stoa-table-scroll][data-stoa-scrolled] tr > :first-child {
+    box-shadow: 6px 0 8px -6px
+      var(--stoa-table-scroll-shadow, color-mix(in srgb, var(--stoa-foreground) 35%, transparent));
+  }
+
+  [data-stoa-table-scroll][data-stoa-overflow] thead tr > :first-child {
+    background: var(--stoa-table-scroll-head-bg, var(--stoa-muted));
+  }
+
+  [data-stoa-table-scroll][data-stoa-more] {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--stoa-table-scroll-fade, 28px)), transparent);
+  }
+}

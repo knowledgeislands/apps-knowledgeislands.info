@@ -18,6 +18,8 @@
       "!apps/site/src/assets/diagrams",
       "!apps/site/vendor",
       "!packages/tessera*",
+      "!packages/stoa*",
+      "!stoa-lock.json",
       "!tessera*-lock.json"
     ],
     "ignoreUnknown": true

@@ -1,0 +1,50 @@
+/* ─── Stoa modal frame ────────────────────────────────────────────────────── */
+
+/* One frame for every modal dialog on a Stoa site: the Command Bar, the
+   Shortcuts help, the Sources and Diagram dialogs, and a site's own modal
+   (give its <dialog> the class stoa-modal, as Agent tools does). Each sits in
+   the middle of the page over the same faded, blurred backdrop, set by
+   --stoa-modal-backdrop and --stoa-modal-blur. While any modal is open the
+   page behind it does not scroll, and a list scrolled to its end inside a
+   modal does not pass the scroll on. Popovers such as the Theme Menu and the
+   profile panel are not modal: they keep the page sharp and are not styled
+   here. The units that open a modal import this file, so a site that loads
+   any of them has it. */
+
+@layer stoa-base {
+  /* The page stays put while a modal is open; the gutter keeps its width. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+}
+
+@layer stoa-components {
+  .stoa-modal {
+    box-sizing: border-box;
+    width: min(56rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 1rem 1.25rem;
+    color: var(--stoa-popover-foreground);
+    background: var(--stoa-popover);
+    border: 1px solid var(--stoa-border);
+    border-radius: var(--stoa-radius-lg);
+    box-shadow: var(--stoa-shadow-lg);
+    overflow-y: auto;
+  }
+
+  :is(.stoa-modal, .command-bar)::backdrop,
+  stoa-page-foot .stoa-sources__dialog::backdrop {
+    background: var(--stoa-modal-backdrop, var(--stoa-overlay));
+    -webkit-backdrop-filter: blur(var(--stoa-modal-blur, 5px));
+    backdrop-filter: blur(var(--stoa-modal-blur, 5px));
+  }
+
+  /* Whatever scrolls inside a modal keeps its scroll to itself. */
+  dialog:modal,
+  dialog:modal :is(.command-bar__panel, .command-bar__list, .stoa-sources__body) {
+    overscroll-behavior: contain;
+  }
+}

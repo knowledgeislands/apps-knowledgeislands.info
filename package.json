@@ -56,6 +56,11 @@
     "ki:site:preview": "bun run --cwd apps/site preview",
     "ki:site:upload": "bun run --cwd apps/site upload",
     "prepare": "git config core.hooksPath .githooks && bun install --frozen-lockfile --cwd tooling/depcruise",
+    "self:stoa:defer": "bun packages/stoa/tooling/stoa.js defer",
+    "self:stoa:diff": "bun packages/stoa/tooling/stoa.js diff",
+    "self:stoa:drift": "bun packages/stoa/tooling/stoa.js drift",
+    "self:stoa:sync": "bun packages/stoa/tooling/stoa.js sync",
+    "self:stoa:verify": "bun packages/stoa/tooling/stoa.js verify",
     "self:tessera-assets:defer": "bun packages/tessera-assets/tooling/tessera.ts defer",
     "self:tessera-assets:drift": "bun packages/tessera-assets/tooling/tessera.ts drift",
     "self:tessera-assets:sync": "bun packages/tessera-assets/tooling/tessera.ts sync",
@@ -81,7 +86,7 @@
     "self:tessera-tokens:sync": "bun packages/tessera-tokens/tooling/tessera.ts sync",
     "self:tessera-tokens:verify": "bun packages/tessera-tokens/tooling/tessera.ts verify",
     "self:typecheck": "bunx tsc --noEmit && turbo run typecheck",
-    "test": "bun run self:tessera-assets:verify && bun run self:tessera-hexmap:verify && bun run self:tessera-icons:verify && bun run self:tessera-symbols:verify && bun run self:tessera-tiles:verify && bun run self:tessera-tokens:verify && turbo run test"
+    "test": "bun run self:tessera-assets:verify && bun run self:tessera-hexmap:verify && bun run self:tessera-icons:verify && bun run self:tessera-symbols:verify && bun run self:tessera-tiles:verify && bun run self:tessera-tokens:verify && bun run self:stoa:verify && turbo run test"
   },
   "type": "module",
   "workspaces": [

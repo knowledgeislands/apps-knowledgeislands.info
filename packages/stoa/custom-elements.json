@@ -1,0 +1,675 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/shortcuts/element.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The keyboard shortcuts dialog, drawn from the Shortcut Registry; opened with ? or / or any `[data-shortcuts-open]` button.",
+          "name": "StoaShortcutsHelp",
+          "members": [
+            {
+              "kind": "field",
+              "name": "dialog",
+              "description": "The native dialog the help renders into.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "parameters": [
+                {
+                  "name": "opener",
+                  "optional": true,
+                  "type": {
+                    "text": "Element | null"
+                  }
+                }
+              ],
+              "description": "Opens the dialog; focus returns to `opener` when it closes."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "description": "Closes the dialog; focus returns to its opener."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The dialog is opening. Target: the document; does not bubble, not composed, not cancelable.",
+              "name": "stoa-shortcuts-open"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The dialog's heading. Read on connection; not observed, and no property reflects it.",
+              "name": "title",
+              "default": "Keyboard shortcuts"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "A help page linked under the lists. Read on connection; not observed, and no property reflects it.",
+              "name": "help-url"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "That link's words. Read on connection; not observed, and no property reflects it.",
+              "name": "help-label",
+              "default": "Help"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "global:"
+          },
+          "tagName": "stoa-shortcuts-help",
+          "customElement": true
+        },
+        {
+          "kind": "function",
+          "name": "defineStoaShortcutsHelp",
+          "parameters": [
+            {
+              "name": "name",
+              "default": "'stoa-shortcuts-help'"
+            }
+          ],
+          "description": "Defines <stoa-shortcuts-help> once."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "StoaShortcutsHelp",
+          "declaration": {
+            "name": "StoaShortcutsHelp",
+            "module": "src/shortcuts/element.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "defineStoaShortcutsHelp",
+          "declaration": {
+            "name": "defineStoaShortcutsHelp",
+            "module": "src/shortcuts/element.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "stoa-shortcuts-help",
+          "declaration": {
+            "name": "StoaShortcutsHelp",
+            "module": "src/shortcuts/element.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/theme-engine/element.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The mode switch: a light-DOM toggle group for System, Light, Dark and Solar, as `renderModeSwitch` writes it. Shown from the first paint where scripts run, and hidden once connected unless a Theme Engine is active. Each button requests its choice through the engine, and the group marks the applied choice on `stoa-theme-applied`.",
+          "name": "StoaModeSwitch",
+          "superclass": {
+            "name": "ThemeSwitch",
+            "module": "src/theme-engine/element.js"
+          },
+          "tagName": "stoa-mode-switch",
+          "customElement": true,
+          "members": []
+        },
+        {
+          "kind": "class",
+          "description": "An axis switch: a light-DOM toggle group for one of the theme system's axes, such as density, as `renderAxisSwitch` writes it. Shown from the first paint where scripts run, and hidden once connected unless a Theme Engine is active. Each button requests its choice through the engine, and the group marks the applied choice on `stoa-theme-applied`.",
+          "name": "StoaAxisSwitch",
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The registry axis id. Set it before connection; not observed.",
+              "name": "axis"
+            }
+          ],
+          "superclass": {
+            "name": "ThemeSwitch",
+            "module": "src/theme-engine/element.js"
+          },
+          "tagName": "stoa-axis-switch",
+          "customElement": true,
+          "members": []
+        },
+        {
+          "kind": "function",
+          "name": "defineStoaModeSwitch",
+          "parameters": [
+            {
+              "name": "name",
+              "default": "'stoa-mode-switch'",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "defineStoaAxisSwitch",
+          "parameters": [
+            {
+              "name": "name",
+              "default": "'stoa-axis-switch'",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "`<stoa-solar-dial>`: drag across the day's phases to hold one; Follow the sun releases it. It selects Solar as it holds. It shows while the engine runs with Solar on, and redraws on `stoa-theme-applied` and `stoa-solar-phase`.",
+          "name": "StoaSolarDial",
+          "members": [],
+          "events": [
+            {
+              "name": "stoa-solar-preview",
+              "type": {
+                "text": "CustomEvent<{ position: number, phase: string | null, solar: object | null }>"
+              },
+              "description": "The phase under the dial while it is dragged; `phase` and `solar` null when it is let go. Target: the host; bubbles, not composed, not cancelable."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "global:"
+          },
+          "tagName": "stoa-solar-dial",
+          "customElement": true
+        },
+        {
+          "kind": "function",
+          "name": "defineStoaSolarDial",
+          "parameters": [
+            {
+              "name": "name",
+              "default": "'stoa-solar-dial'",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "solarScrub",
+          "declaration": {
+            "name": "solarScrub",
+            "module": "./solar-scrub.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "StoaModeSwitch",
+          "declaration": {
+            "name": "StoaModeSwitch",
+            "module": "src/theme-engine/element.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "StoaAxisSwitch",
+          "declaration": {
+            "name": "StoaAxisSwitch",
+            "module": "src/theme-engine/element.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "defineStoaModeSwitch",
+          "declaration": {
+            "name": "defineStoaModeSwitch",
+            "module": "src/theme-engine/element.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "stoa-mode-switch",
+          "declaration": {
+            "name": "StoaModeSwitch",
+            "module": "src/theme-engine/element.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "defineStoaAxisSwitch",
+          "declaration": {
+            "name": "defineStoaAxisSwitch",
+            "module": "src/theme-engine/element.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "stoa-axis-switch",
+          "declaration": {
+            "name": "StoaAxisSwitch",
+            "module": "src/theme-engine/element.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "StoaSolarDial",
+          "declaration": {
+            "name": "StoaSolarDial",
+            "module": "src/theme-engine/element.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "defineStoaSolarDial",
+          "declaration": {
+            "name": "defineStoaSolarDial",
+            "module": "src/theme-engine/element.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "stoa-solar-dial",
+          "declaration": {
+            "name": "StoaSolarDial",
+            "module": "src/theme-engine/element.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/theme-engine/sun-dial.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "moonAge",
+          "parameters": [
+            {
+              "name": "date"
+            }
+          ],
+          "description": "The moon's age in days at a date: days since a known new moon, modulo the synodic month."
+        },
+        {
+          "kind": "variable",
+          "name": "LUNAR_PHASES",
+          "default": "([ { code: 'new-moon', label: 'New moon' }, { code: 'waxing-crescent', label: 'Waxing crescent' }, { code: 'first-quarter', label: 'First quarter' }, { code: 'waxing-gibbous', label: 'Waxing gibbous' }, { code: 'full-moon', label: 'Full moon' }, { code: 'waning-gibbous', label: 'Waning gibbous' }, { code: 'last-quarter', label: 'Last quarter' }, { code: 'waning-crescent', label: 'Waning crescent' } ])",
+          "description": "The lunar phases, eight of them, named as people name them."
+        },
+        {
+          "kind": "function",
+          "name": "lunarState",
+          "parameters": [
+            {
+              "name": "age"
+            }
+          ],
+          "description": "The moon at an age in days: its phase, how much of it is lit and whether it is waxing. New moon, the quarters and full moon are moments; the crescents and gibbous moons are the periods between them, as the solar phases are moments and periods."
+        },
+        {
+          "kind": "variable",
+          "name": "LUNAR_STOPS",
+          "type": {
+            "text": "number"
+          },
+          "default": "16",
+          "description": "The lunar dial snaps to sixteenths: the four moments, the four periods' middles and a stop between each."
+        },
+        {
+          "kind": "function",
+          "name": "positionAt",
+          "parameters": [
+            {
+              "name": "angle"
+            }
+          ],
+          "description": "The scrub position (0 to the phase count) at an angle from solar midnight."
+        },
+        {
+          "kind": "function",
+          "name": "phaseAt",
+          "parameters": [
+            {
+              "name": "position"
+            },
+            {
+              "name": "elevation"
+            }
+          ],
+          "description": "The phase to name at a scrub position: a moment when close to it, otherwise the period the sky is in, with Night for the evening's dark after late twilight."
+        },
+        {
+          "kind": "function",
+          "name": "angleOf",
+          "parameters": [
+            {
+              "name": "index"
+            }
+          ],
+          "description": "The angle of a phase from solar midnight."
+        },
+        {
+          "kind": "class",
+          "description": "The Sun Dial: the time of day as a ring or a track, with the moon's month beside it. Turning it previews the moment; letting go in Solar holds the nearest phase through the Theme Engine. `defineStoaModeSwitch` defines it.",
+          "name": "StoaSunDial",
+          "members": [],
+          "events": [
+            {
+              "name": "stoa-solar-preview",
+              "type": {
+                "text": "CustomEvent<{ position: number, phase: string | null, solar: object | null }>"
+              },
+              "description": "The moment under the dial while it turns; `phase` null when it is let go. Target: the host; bubbles, not composed, not cancelable."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "'dial' | 'track'"
+              },
+              "description": "Starts as the ring or the track. Read on connection; not observed.",
+              "name": "view",
+              "default": "dial"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "global:"
+          },
+          "tagName": "stoa-sun-dial",
+          "customElement": true
+        },
+        {
+          "kind": "function",
+          "name": "defineStoaSunDial"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "moonAge",
+          "declaration": {
+            "name": "moonAge",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LUNAR_PHASES",
+          "declaration": {
+            "name": "LUNAR_PHASES",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "lunarState",
+          "declaration": {
+            "name": "lunarState",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LUNAR_STOPS",
+          "declaration": {
+            "name": "LUNAR_STOPS",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "positionAt",
+          "declaration": {
+            "name": "positionAt",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "phaseAt",
+          "declaration": {
+            "name": "phaseAt",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "angleOf",
+          "declaration": {
+            "name": "angleOf",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "StoaSunDial",
+          "declaration": {
+            "name": "StoaSunDial",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "defineStoaSunDial",
+          "declaration": {
+            "name": "defineStoaSunDial",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "stoa-sun-dial",
+          "declaration": {
+            "name": "StoaSunDial",
+            "module": "src/theme-engine/sun-dial.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/table-scroll/element.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A box for a wide table that scrolls it sideways, with the first column fixed and edge shadows where more lies out of view: the same behaviour `data-stoa-table-scroll` and `enhanceTableScroll` give a box a site marks itself. The element is the box. Its style scrolls the table without script; once connected it carries the attribute and follows its own scrolling and resizing, and disconnecting stops that and takes back an attribute it added. It measures the box, so a table added to it after connection shows its marks at the next resize or scroll. Has no observed attributes and sends no events.",
+          "name": "StoaTableScroll",
+          "members": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "global:"
+          },
+          "tagName": "stoa-table-scroll",
+          "customElement": true
+        },
+        {
+          "kind": "function",
+          "name": "defineStoaTableScroll",
+          "parameters": [
+            {
+              "name": "name",
+              "default": "'stoa-table-scroll'",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Defines the element once."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "StoaTableScroll",
+          "declaration": {
+            "name": "StoaTableScroll",
+            "module": "src/table-scroll/element.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "defineStoaTableScroll",
+          "declaration": {
+            "name": "defineStoaTableScroll",
+            "module": "src/table-scroll/element.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "stoa-table-scroll",
+          "declaration": {
+            "name": "StoaTableScroll",
+            "module": "src/table-scroll/element.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/theme-menu/element.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Chooses among the site's themes: a menu button over a panel of `menuitemradio` options. With an active Theme Engine it hands each choice to the engine; without one it sets the theme on `<html>` itself and keeps it under `storage-key`.",
+          "name": "StoaThemeMenu",
+          "members": [
+            {
+              "kind": "field",
+              "name": "themes",
+              "description": "The ids the menu offers, in its order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Chooses a theme, as a reader's click does."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "Opens the panel, with focus on the current theme."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "refocus",
+                  "default": "false",
+                  "description": "Return focus to the trigger.",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ theme?: string, modePreference?: string, axes?: Record<string, string>, previous: unknown }>"
+              },
+              "description": "A cancelable request for a theme. With an engine: target the document, `previous` the whole state. Standalone: target the host, bubbling, `previous` the theme id. Not composed.",
+              "name": "stoa-theme-change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The attribute set on `<html>`. Read on connection; not observed, and no property reflects it.",
+              "name": "attribute",
+              "default": "data-theme"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The theme when `<html>` names none; the first option by default. Read on connection; not observed, and no property reflects it.",
+              "name": "default"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The localStorage key the choice is kept under; none by default, so nothing is stored. Read on connection; not observed, and no property reflects it.",
+              "name": "storage-key"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "global:"
+          },
+          "tagName": "stoa-theme-menu",
+          "customElement": true
+        },
+        {
+          "kind": "function",
+          "name": "defineStoaThemeMenu",
+          "parameters": [
+            {
+              "name": "name",
+              "default": "'stoa-theme-menu'"
+            }
+          ],
+          "description": "Defines <stoa-theme-menu> once."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "StoaThemeMenu",
+          "declaration": {
+            "name": "StoaThemeMenu",
+            "module": "src/theme-menu/element.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "defineStoaThemeMenu",
+          "declaration": {
+            "name": "defineStoaThemeMenu",
+            "module": "src/theme-menu/element.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "stoa-theme-menu",
+          "declaration": {
+            "name": "StoaThemeMenu",
+            "module": "src/theme-menu/element.js"
+          }
+        }
+      ]
+    }
+  ]
+}

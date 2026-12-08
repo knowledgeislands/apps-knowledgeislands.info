@@ -16,7 +16,8 @@
     "tessera-icons-lock.json",
     "tessera-symbols-lock.json",
     "tessera-tiles-lock.json",
-    "tessera-tokens-lock.json"
+    "tessera-tokens-lock.json",
+    "stoa-lock.json"
   ],
   "tasks": {
     // The site is a deployable: its input set is large and implicit (content,

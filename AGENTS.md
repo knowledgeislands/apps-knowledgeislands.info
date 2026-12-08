@@ -24,6 +24,14 @@ The site vendors the Tessera layers it uses, `tessera-tokens`, `tessera-icons`, 
 
 > Each `packages/tessera*/` folder is a vendored copy of one package of `packages-tessera`, at the release in its `<package>-lock.json`. Never edit one here. Change it upstream first, in `packages-tessera` where your brief allows or by asking its owner, then re-vendor with `bun run self:<package>:sync`. `self:<package>:verify` fails the build on any local edit; `self:<package>:drift` shows what upstream has changed since, to accept with `sync` or reject with `defer`.
 
+## Vendored Stoa
+
+The site vendors the base `stoa` package of `packages-stoa` whole under `stoa-lock.json`, and Stoa's built Storybook beside it in `apps/site/vendor/stoa-storybook/`, served at `/stoa/workbench/`. Both are checked in `packages-stoa`, left out of this repository's lint, format, typecheck, unused-code and dependency checks and its workspaces, and only verified against the lock. The sync builds the Storybook from a Stoa checkout at the release tag, so run it on a machine whose `../packages-stoa` has its dependencies installed at that tag's `bun.lock`, not on a laptop that should stay light. The site's Stoa pages read the story index in the Storybook folder and `units.json5` in the vendored package.
+
+> `packages/stoa*/` are vendored copies of `packages-stoa` at the one release in `stoa-lock.json`, which lists the packages the site uses. Never edit it here. Change it upstream first, as a request to the Stoa keeper or in that repository where your brief allows, then re-vendor with `bun run self:stoa:sync`. `self:stoa:verify` fails the build on any local edit or unlisted Stoa folder; `self:stoa:drift` shows what upstream has changed since, to accept with `sync` or reject with `defer`.
+>
+> The folder `apps/site/vendor/stoa-storybook` is Stoa's built Storybook at the same release, built by `self:stoa:sync` and locked in `stoa-lock.json`; never edit it here, and change a story upstream, then re-sync.
+
 ## Toolchain
 
 [Bun](https://bun.sh) for install/dev.
