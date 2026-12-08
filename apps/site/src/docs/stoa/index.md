@@ -11,12 +11,12 @@ sources:
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
     path: packages/stoa/units.json5
-    ref: v0.59.0
+    ref: v0.59.1
     governs: 'The unit list and each unit''s one-line purpose'
     reviewed: '2026-12-08'
   - repository: knowledgeislands/packages-stoa
     path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
-    ref: v0.59.0
+    ref: v0.59.1
     governs: 'The Storybook frames on this page, vendored and locked at this release'
     reviewed: '2026-12-08'
 ---
