@@ -15,10 +15,15 @@ sources:
     governs: 'Keys from a prefix, previous keys, the pre-paint script, Reset to default and the CSS bridge'
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
-    path: apps/workbench/stories.js
-    ref: v0.27.2
-    governs: 'The live stories framed on this page and their sample inputs'
-    reviewed: '2026-10-28'
+    path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
+    ref: v0.59.0
+    governs: 'The Storybook frames on this page, vendored and locked at this release'
+    reviewed: '2026-12-08'
+  - repository: knowledgeislands/packages-stoa
+    path: apps/storybook/src/sample.js
+    ref: v0.59.0
+    governs: 'The three sample themes, their names and looks'
+    reviewed: '2026-12-08'
 ---
 
 # Themes and modes
@@ -45,15 +50,15 @@ A theme is mostly a few hue anchors. `styles/tokens.css` derives every `--stoa-*
 
 ## The sample themes, side by side
 
-The workbench carries three neutral themes so a unit can be seen in more than one. Each frame below fixes its theme for this page and follows this page's light or night.
+The Storybook carries three neutral themes so a unit can be seen in more than one. Each frame below fixes its theme for this page and follows this page's light or night.
 
-{% stoaThemes "page-foot" %}
+{% stoaThemes "organisms-page-foot--with-site-footer" %}
 
 {% for theme in stoaWorkbench.themes %}- **{{ theme.name }}**: {{ theme.detail }}
 {% endfor %}
 
 ## The engine and its controls
 
-The Theme Engine story shows the mode switch in its compact and labelled forms, the Theme Menu with its swatches, a second axis (density) and the Solar dial on its own.
+The Theme Engine story in the Storybook shows the mode switch in its compact and labelled forms, the Theme Menu with its swatches, a second axis (density) and the Solar dial on its own.
 
-{% stoaStory "theme-engine", "The Theme Engine's controls over the workbench's sample configuration." %}
+{% stoaStory "molecules-theme-engine--config", "The Theme Engine's controls over the Storybook's sample configuration." %}

@@ -1,0 +1,31 @@
+{
+  "name": "stoa",
+  "description": "Stoa base, every site takes it: the styles and tokens, the Theme Engine and Theme Menu, the Shortcut Registry, Icons and the vendoring tools",
+  "version": "0.59.0",
+  "customElements": "custom-elements.json",
+  "exports": {
+    "./shortcuts": "./src/shortcuts/index.js",
+    "./theme-menu": "./src/theme-menu/index.js",
+    "./styles/*": "./styles/*",
+    "./units.json5": "./units.json5",
+    "./custom-elements.json": "./custom-elements.json",
+    "./catalogue.json": "./catalogue.json",
+    "./theme-engine": "./src/theme-engine/index.js",
+    "./icons": "./src/icons/index.js",
+    "./table-scroll": "./src/table-scroll/index.js"
+  },
+  "files": [
+    "src",
+    "styles",
+    "tooling",
+    "custom-elements.json",
+    "units.json5",
+    "catalogue.json"
+  ],
+  "private": true,
+  "scripts": {
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tooling"
+  },
+  "type": "module"
+}

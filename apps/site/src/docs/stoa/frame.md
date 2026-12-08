@@ -10,10 +10,10 @@ sources:
     governs: 'The Header frame, its slots, collapse and identity area; the Page Foot, its data keys and the site strip; the build commit helper'
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
-    path: apps/workbench/stories.js
-    ref: v0.27.2
-    governs: 'The live stories framed on this page and their sample inputs'
-    reviewed: '2026-10-28'
+    path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
+    ref: v0.59.0
+    governs: 'The Storybook frames on this page, vendored and locked at this release'
+    reviewed: '2026-12-08'
 ---
 
 # Header and Page Foot
@@ -26,7 +26,7 @@ The Header and the Page Foot are the frame of a Stoa page: one row of brand, nav
 
 The Header folds by its own width, not the window's. Below the site's `collapseAt` width, 1100 pixels by default, the links move behind a burger and a compact search button stays beside it. On a phone the frame below shows it folded; in the workbench, the Phone and Tablet buttons narrow the stage to show it.
 
-{% stoaStory "header", "The Header with a brand, a link group, a separator, search and the mode switch in its preferences slot." %}
+{% stoaStory "organisms-header--top-bar", "The Header with a brand, a link group, a separator, search and the mode switch in its preferences slot." %}
 
 On a site behind Cloudflare Access, the Header also shows who is signed in: a round profile button with the person's initial, opening a panel with their email and a real Sign out link on the same origin. Nothing about the person is in the built page; the area asks the site's own Access once the page loads. A site with no Access in front of it, as here, turns the area off with `identity: false`.
 
@@ -36,6 +36,6 @@ The Header reads its colours from `--stoa-header-bg`, `--stoa-header-fg` and `--
 
 The Page Foot closes a page with up to three sections, notes, sources and pending updates, and then the site's footer strip with its name, links and build stamp. A page lists its sources by id in front matter; the site resolves each id against its own source register, and an unknown id fails the build. Empty sections disappear.
 
-{% stoaStory "page-foot", "A Page Foot with notes, one source and one pending update, above a site footer strip." %}
+{% stoaStory "organisms-page-foot--with-site-footer", "A Page Foot with notes, one source and one pending update, above a site footer strip." %}
 
 Notes are trusted HTML the site renders; source titles and update text are escaped. The strip's build stamp comes from the build commit helper, which reads the deployed commit and its date at build time, so a page says which revision built it.

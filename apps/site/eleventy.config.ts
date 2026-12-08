@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
 import type { UserConfig } from '@11ty/eleventy'
 import JSON5 from 'json5'
+import stoaWorkbench from './src/_data/stoaWorkbench.ts'
 
 // ─── Eleventy config ──────────────────────────────────────────────────────────
 
@@ -55,9 +56,10 @@ export default function (eleventyConfig: UserConfig) {
   eleventyConfig.addPassthroughCopy({ '../../docs/diagrams/*.html': 'diagrams/site' })
   eleventyConfig.addPassthroughCopy({ '../../docs/diagrams/*.svg': 'diagrams/site' })
   eleventyConfig.addWatchTarget('../../docs/diagrams')
-  // The Stoa workbench, vendored by sync:stoa. It lives outside src/ so Eleventy copies its pages rather than
-  // rendering them, and it refers to its own files relatively, so it runs from /stoa/workbench/ or a dist/ folder.
-  eleventyConfig.addPassthroughCopy({ 'vendor/stoa-workbench': 'stoa/workbench' })
+  // Stoa's built Storybook, vendored and locked by self:stoa:sync (ADR-STOA-070). It lives outside src/ so Eleventy
+  // copies its pages rather than rendering them, and it refers to its own files relatively, so it runs from
+  // /stoa/workbench/ or a dist/ folder.
+  eleventyConfig.addPassthroughCopy({ 'vendor/stoa-storybook': 'stoa/workbench' })
   const escapeHtml = (value: string): string =>
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -113,28 +115,24 @@ export default function (eleventyConfig: UserConfig) {
   eleventyConfig.addShortcode('figure', figure)
 
   // ── Live Stoa stories ────────────────────────────────────────────────────
-  // A story from the vendored workbench, live in a frame: the frame shows story.html#<id>, which draws the
-  // story's sample inputs with its own theme and mode controls. site.js sets the frame's light or dark to match
-  // this page and sizes it to the story. `stoaThemes` shows one story once per sample theme, side by side.
-  const stoaWorkbench = (): {
-    stories: { id: string; title: string }[]
-    themes: { id: string; name: string; description: string }[]
-  } => JSON5.parse(readFileSync('src/_data/stoaWorkbench.json5', 'utf8'))
+  // A story from the vendored Storybook, live in a frame: Storybook's own `iframe.html?id=<story id>`. site.js sets
+  // the frame's mode to match this page and sizes it to the story. `stoaThemes` shows one story once per sample
+  // theme, side by side, by Storybook's `globals=theme:<id>`.
   const stoaStoryFor = (id: string) => {
-    const story = stoaWorkbench().stories.find((entry) => entry.id === id)
+    const story = stoaWorkbench.stories.find((entry) => entry.id === id)
     if (!story) throw new Error(`Unknown Stoa story: ${id}`)
     return story
   }
   eleventyConfig.addShortcode('stoaStory', (id: string, caption: string) => {
     const story = stoaStoryFor(id)
-    return `<figure class="stoa-story"><iframe class="stoa-story__frame" src="/stoa/workbench/story.html#${id}" title="${escapeHtml(`${story.title}, live`)}" loading="lazy" data-stoa-story></iframe><figcaption>${escapeHtml(caption)} <a href="/stoa/workbench/index.html#${id}">Edit its inputs in the workbench</a></figcaption></figure>`
+    return `<figure class="stoa-story"><iframe class="stoa-story__frame" src="/stoa/workbench/iframe.html?id=${id}&amp;viewMode=story" title="${escapeHtml(`${story.title}, live`)}" loading="lazy" data-stoa-story></iframe><figcaption>${escapeHtml(caption)} <a href="/stoa/workbench/index.html?path=/story/${id}">Open it in the workbench</a></figcaption></figure>`
   })
   eleventyConfig.addShortcode('stoaThemes', (id: string) => {
     const story = stoaStoryFor(id)
-    const frames = stoaWorkbench()
-      .themes.map(
+    const frames = stoaWorkbench.themes
+      .map(
         (theme) =>
-          `<figure class="stoa-story"><iframe class="stoa-story__frame" src="/stoa/workbench/story.html?preview-theme=${theme.id}#${id}" title="${escapeHtml(`${story.title} in ${theme.name}`)}" loading="lazy" data-stoa-story></iframe><figcaption><strong>${escapeHtml(theme.name)}</strong>: ${escapeHtml(theme.description)}</figcaption></figure>`
+          `<figure class="stoa-story"><iframe class="stoa-story__frame" src="/stoa/workbench/iframe.html?id=${id}&amp;viewMode=story&amp;globals=theme:${theme.id}" title="${escapeHtml(`${story.title} in ${theme.name}`)}" loading="lazy" data-stoa-story></iframe><figcaption><strong>${escapeHtml(theme.name)}</strong>: ${escapeHtml(theme.description)}</figcaption></figure>`
       )
       .join('')
     return `<div class="stoa-themes">${frames}</div>`

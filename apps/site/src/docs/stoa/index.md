@@ -11,14 +11,14 @@ sources:
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
     path: packages/stoa/units.json5
-    ref: v0.27.2
+    ref: v0.59.0
     governs: 'The unit list and each unit''s one-line purpose'
-    reviewed: '2026-10-28'
+    reviewed: '2026-12-08'
   - repository: knowledgeislands/packages-stoa
-    path: apps/workbench/stories.js
-    ref: v0.27.2
-    governs: 'The live stories framed on this page and their sample inputs'
-    reviewed: '2026-10-28'
+    path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
+    ref: v0.59.0
+    governs: 'The Storybook frames on this page, vendored and locked at this release'
+    reviewed: '2026-12-08'
 ---
 
 # Stoa
@@ -49,4 +49,4 @@ Every unit reads only `--stoa-*` custom properties. A site maps its own colours 
 
 This is the Page Foot: the notes, sources and pending updates at the end of a page, then the site's footer strip. The bar above it switches the stage's theme and mode, and follows this page's light or night until you choose.
 
-{% stoaStory "page-foot", "The Page Foot and site footer with sample notes, sources and a pending update." %}
+{% stoaStory "organisms-page-foot--with-site-footer", "The Page Foot and site footer with sample notes, sources and a pending update." %}

@@ -1,0 +1,13 @@
+// The sample themes the Stoa pages show side by side, which are the Storybook's own: `apps/storybook/src/sample.js`
+// in packages-stoa, offered by its Theme toolbar and chosen in a frame by `globals=theme:<id>`. The vendored Stoa
+// holds no file of them (the Storybook is built output), so this small file keeps the part the site needs: their
+// names, one-line looks and a sentence each for the themes page. verify:provenance holds every id to the vendored
+// Storybook, so a theme Stoa renames or drops fails the build here.
+{
+  source: { repository: 'knowledgeislands/packages-stoa', path: 'apps/storybook/src/sample.js', ref: 'v0.59.0' },
+  themes: [
+    { id: 'harbour', name: 'Harbour', description: 'Slate and teal', detail: 'The default: cool blues over a quiet grey.' },
+    { id: 'meadow', name: 'Meadow', description: 'Moss and straw', detail: 'Greens with a warm accent.' },
+    { id: 'ember', name: 'Ember', description: 'Brick and gold', detail: 'Warm reds and a golden accent.' },
+  ]
+}

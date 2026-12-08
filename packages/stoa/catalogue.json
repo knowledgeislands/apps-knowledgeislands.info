@@ -1,0 +1,276 @@
+{
+  "ki-document-type": "toolkit-catalogue",
+  "catalogue": 1,
+  "package": {
+    "name": "stoa",
+    "version": "0.59.0",
+    "repository": "knowledgeislands/packages-stoa",
+    "charter": "Stoa base, every site takes it: the styles and tokens, the Theme Engine and Theme Menu, the Shortcut Registry, Icons and the vendoring tools",
+    "siblings": [
+      "stoa-site",
+      "stoa-calendar",
+      "stoa-plan",
+      "stoa-review"
+    ]
+  },
+  "components": [
+    {
+      "id": "icons",
+      "name": "Icons",
+      "kind": "render-function",
+      "summary": "Semantic icon names drawn as Phosphor Duotone SVG, with a filled state for pressed or selected controls and optional hydration of placeholders.",
+      "status": "stable",
+      "atomicLevel": "atom",
+      "entry": {
+        "specifier": "stoa/icons"
+      },
+      "story": "atoms-icon--layers",
+      "extensions": {
+        "info.knowledgeislands.stoa": {
+          "externalise": "candidate"
+        }
+      }
+    },
+    {
+      "id": "table-scroll",
+      "name": "Table Scroll",
+      "kind": "web-component",
+      "summary": "A box that scrolls a wide table sideways with its first column fixed and edge shadows where more lies out of view.",
+      "status": "stable",
+      "atomicLevel": "atom",
+      "entry": {
+        "specifier": "stoa/table-scroll",
+        "tag": "stoa-table-scroll"
+      },
+      "customElements": {
+        "manifest": "custom-elements.json",
+        "declaration": "StoaTableScroll"
+      },
+      "story": "atoms-table-scroll--wide-table",
+      "elements": [
+        "stoa-table-scroll"
+      ],
+      "extensions": {
+        "info.knowledgeislands.stoa": {
+          "externalise": "candidate"
+        }
+      }
+    },
+    {
+      "id": "styles",
+      "name": "Styles",
+      "kind": "style",
+      "summary": "Base styles, the --stoa-* colour and layout tokens and the layer order, with a bridge that maps a site's shadcn tokens onto them.",
+      "status": "stable",
+      "entry": {
+        "specifier": "stoa/styles/index.css"
+      },
+      "story": "tokens-colours--semantic",
+      "extensions": {
+        "info.knowledgeislands.stoa": {
+          "externalise": "later"
+        }
+      }
+    },
+    {
+      "id": "shortcuts",
+      "name": "Shortcuts",
+      "kind": "web-component",
+      "summary": "The Shortcut Registry, one keydown listener and one list of shortcuts, with the dialog that shows them.",
+      "status": "stable",
+      "atomicLevel": "molecule",
+      "entry": {
+        "specifier": "stoa/shortcuts",
+        "tag": "stoa-shortcuts-help"
+      },
+      "customElements": {
+        "manifest": "custom-elements.json",
+        "declaration": "StoaShortcutsHelp"
+      },
+      "story": "molecules-shortcuts-help--dialog",
+      "elements": [
+        "stoa-shortcuts-help"
+      ],
+      "extensions": {
+        "info.knowledgeislands.stoa": {
+          "externalise": "candidate"
+        }
+      }
+    },
+    {
+      "id": "theme-engine",
+      "name": "Theme Engine",
+      "kind": "web-component",
+      "summary": "Holds the theme, mode, Solar phase and axes on the page, stores the reader's choices and sets them before first paint, with the mode, axis, solar and sun dial controls.",
+      "status": "stable",
+      "atomicLevel": "molecule",
+      "entry": {
+        "specifier": "stoa/theme-engine"
+      },
+      "customElements": [
+        {
+          "manifest": "custom-elements.json",
+          "declaration": "StoaModeSwitch"
+        },
+        {
+          "manifest": "custom-elements.json",
+          "declaration": "StoaAxisSwitch"
+        },
+        {
+          "manifest": "custom-elements.json",
+          "declaration": "StoaSolarDial"
+        },
+        {
+          "manifest": "custom-elements.json",
+          "declaration": "StoaSunDial"
+        }
+      ],
+      "story": "molecules-theme-engine--config",
+      "elements": [
+        "stoa-mode-switch",
+        "stoa-axis-switch",
+        "stoa-solar-dial",
+        "stoa-sun-dial"
+      ],
+      "extensions": {
+        "info.knowledgeislands.stoa": {
+          "externalise": "later"
+        }
+      }
+    },
+    {
+      "id": "theme-menu",
+      "name": "Theme Menu",
+      "kind": "web-component",
+      "summary": "A menu button and panel that lets the reader choose among the site's themes, handing each choice to the Theme Engine.",
+      "status": "stable",
+      "atomicLevel": "molecule",
+      "entry": {
+        "specifier": "stoa/theme-menu",
+        "export": "renderThemeMenu",
+        "tag": "stoa-theme-menu"
+      },
+      "customElements": {
+        "manifest": "custom-elements.json",
+        "declaration": "StoaThemeMenu"
+      },
+      "story": "molecules-theme-menu--with-the-engine",
+      "elements": [
+        "stoa-theme-menu"
+      ],
+      "extensions": {
+        "info.knowledgeislands.stoa": {
+          "externalise": "later"
+        }
+      }
+    }
+  ],
+  "tokens": {
+    "files": [
+      {
+        "path": "styles/tokens.css",
+        "format": "css",
+        "prefix": "--stoa-"
+      }
+    ]
+  },
+  "glyphs": {
+    "sets": [
+      {
+        "id": "stoa-icons",
+        "name": "Stoa icons",
+        "kind": "icon",
+        "source": "src/icons/data.js",
+        "format": "js-module",
+        "viewBox": "0 0 256 256",
+        "size": 24,
+        "names": "src/icons/mapping.js",
+        "count": 140
+      }
+    ]
+  },
+  "demos": {
+    "items": [
+      {
+        "id": "icon",
+        "title": "Icon",
+        "components": [
+          "icons"
+        ],
+        "story": "atoms-icon--layers"
+      },
+      {
+        "id": "table-scroll",
+        "title": "Table Scroll",
+        "components": [
+          "table-scroll"
+        ],
+        "story": "atoms-table-scroll--wide-table"
+      },
+      {
+        "id": "tokens",
+        "title": "Colours",
+        "components": [
+          "styles"
+        ],
+        "story": "tokens-colours--semantic"
+      },
+      {
+        "id": "shortcuts-help",
+        "title": "Shortcuts Help",
+        "components": [
+          "shortcuts"
+        ],
+        "story": "molecules-shortcuts-help--dialog"
+      },
+      {
+        "id": "axis-switch",
+        "title": "Axis Switch",
+        "components": [
+          "theme-engine"
+        ],
+        "story": "atoms-axis-switch--density"
+      },
+      {
+        "id": "mode-switch",
+        "title": "Mode Switch",
+        "components": [
+          "theme-engine"
+        ],
+        "story": "atoms-mode-switch--icons"
+      },
+      {
+        "id": "solar-dial",
+        "title": "Solar Dial",
+        "components": [
+          "theme-engine"
+        ],
+        "story": "molecules-solar-dial--straight"
+      },
+      {
+        "id": "sun-dial",
+        "title": "Sun Dial",
+        "components": [
+          "theme-engine"
+        ],
+        "story": "organisms-sun-dial--dial-and-track"
+      },
+      {
+        "id": "theme-engine",
+        "title": "Theme Engine",
+        "components": [
+          "theme-engine"
+        ],
+        "story": "molecules-theme-engine--config"
+      },
+      {
+        "id": "theme-menu",
+        "title": "Theme Menu",
+        "components": [
+          "theme-menu"
+        ],
+        "story": "molecules-theme-menu--with-the-engine"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+// The units this package holds, each with its entry, its element and whether
+// it may leave Stoa later: `candidate` when it is generic and
+// carries no site's identity, `later` when it might once settled, `no` when it
+// carries a site family's identity or is to stay in Stoa, published only when
+// and as Stoa is. Externalising means a public package or a
+// Knowledge Islands skill, and either needs the owner's say. Each entry file
+// repeats its marking as `@externalise`, so the marking travels with the code.
+{
+  version: '0.59.0',
+  units: [
+    {
+      id: 'icons',
+      status: 'stable',
+      summary: 'Semantic icon names drawn as Phosphor Duotone SVG, with a filled state for pressed or selected controls and optional hydration of placeholders.',
+      entry: 'src/icons/index.js',
+      externalise: 'candidate',
+      note: 'Semantic Phosphor Duotone SVG renderer and optional placeholder hydration; currentColor secondary at a tunable opacity and explicit fill states.'
+    },
+    {
+      id: 'table-scroll',
+      status: 'stable',
+      summary: 'A box that scrolls a wide table sideways with its first column fixed and edge shadows where more lies out of view.',
+      entry: 'src/table-scroll/index.js',
+      element: 'stoa-table-scroll',
+      externalise: 'candidate',
+      note: 'Sideways-scrolling table box marked by data-stoa-table-scroll; the style works without script, and a small script marks the three states, and <stoa-table-scroll> is the same box as a thin element.'
+    },
+
+    {
+      id: 'styles',
+      status: 'stable',
+      summary: 'Base styles, the --stoa-* colour and layout tokens and the layer order, with a bridge that maps a site\'s shadcn tokens onto them.',
+      entry: 'styles/index.css',
+      externalise: 'later',
+      note: 'Base styles and --stoa-* tokens; a site maps its own tokens onto them, or uses bridge-shadcn.css.'
+    },
+    {
+      id: 'shortcuts',
+      status: 'stable',
+      summary: 'The Shortcut Registry, one keydown listener and one list of shortcuts, with the dialog that shows them.',
+      entry: 'src/shortcuts/index.js',
+      element: 'stoa-shortcuts-help',
+      externalise: 'candidate',
+      note: 'One keydown listener and the one list of shortcuts the help dialog shows.'
+    },
+    {
+      id: 'theme-engine',
+      status: 'stable',
+      summary: 'Holds the theme, mode, Solar phase and axes on the page, stores the reader\'s choices and sets them before first paint, with the mode, axis, solar and sun dial controls.',
+      entry: 'src/theme-engine/index.js',
+      elements: ['stoa-mode-switch', 'stoa-axis-switch', 'stoa-solar-dial', 'stoa-sun-dial'],
+      externalise: 'later',
+      note: 'Theme semantics, registry, pre-paint, persistence, controls and conformance; palettes stay in site adapters.'
+    },
+    {
+      id: 'theme-menu',
+      status: 'stable',
+      summary: 'A menu button and panel that lets the reader choose among the site\'s themes, handing each choice to the Theme Engine.',
+      entry: 'src/theme-menu/index.js',
+      element: 'stoa-theme-menu',
+      externalise: 'later',
+      note: 'Chooses among the site\'s themes from its registry; generic once the Theme Engine settles what it hands the menu.'
+    },
+  ],
+}

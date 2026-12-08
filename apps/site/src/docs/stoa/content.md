@@ -10,10 +10,10 @@ sources:
     governs: 'The Issues List, its data, statuses, columns and strict validation; the Diagram Viewer'
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
-    path: apps/workbench/stories.js
-    ref: v0.27.2
-    governs: 'The live stories framed on this page and their sample inputs'
-    reviewed: '2026-10-28'
+    path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
+    ref: v0.59.0
+    governs: 'The Storybook frames on this page, vendored and locked at this release'
+    reviewed: '2026-12-08'
 ---
 
 # Issues and diagrams
@@ -24,7 +24,7 @@ Two Stoa units present a site's own content: the Issues List turns an issue regi
 
 The Issues List is build-only: a renderer and an Eleventy shortcode, with no script in the browser. It validates the register before writing anything, groups issues by status, counts each group and names the next issue due for a call. The site owns the statuses, the area vocabulary, the owners and the wording; columns such as Owner and For call appear only when some issue fills them.
 
-{% stoaStory "issues-list", "A sample register grouped by status, with its summary and next call." %}
+{% stoaStory "organisms-issues-list--by-status", "A sample register grouped by status, with its summary and next call." %}
 
 Strict validation rejects any field it does not recognise, with an error naming it. Each row can carry the Filter Bar's attributes, so a register can be filtered on the page.
 
@@ -32,4 +32,4 @@ Strict validation rejects any field it does not recognise, with an error naming 
 
 The Diagram Viewer writes a complete static figure, image or inline SVG, with its caption. With script, clicking the diagram or its Explore button opens it in a native dialog with zoom, pan, Fit and Reset; Escape closes it and returns focus. Without script the figure simply stays on the page.
 
-{% stoaStory "diagram-viewer", "A sample diagram; click it or Explore, then zoom and pan." %}
+{% stoaStory "organisms-diagram-viewer--inline-svg", "A sample diagram; click it or Explore, then zoom and pan." %}

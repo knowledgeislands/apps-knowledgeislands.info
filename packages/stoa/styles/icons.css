@@ -1,0 +1,48 @@
+@layer stoa-components {
+  .stoa-icon {
+    flex: none;
+    vertical-align: middle;
+  }
+  :is(
+      [aria-current="page"],
+      [aria-selected="true"],
+      [aria-checked="true"],
+      [aria-pressed="true"],
+      [data-icon-active="true"]
+    ):not(:disabled):not([aria-disabled="true"])
+    > .stoa-icon[data-icon-state]
+    > .stoa-icon__duotone,
+  :is(
+      [aria-current="page"],
+      [aria-selected="true"],
+      [aria-checked="true"],
+      [aria-pressed="true"],
+      [data-icon-active="true"]
+    ):not(:disabled):not([aria-disabled="true"])
+    > *
+    > .stoa-icon[data-icon-state]
+    > .stoa-icon__duotone {
+    display: none;
+  }
+  :is(
+      [aria-current="page"],
+      [aria-selected="true"],
+      [aria-checked="true"],
+      [aria-pressed="true"],
+      [data-icon-active="true"]
+    ):not(:disabled):not([aria-disabled="true"])
+    > .stoa-icon[data-icon-state]
+    > .stoa-icon__fill,
+  :is(
+      [aria-current="page"],
+      [aria-selected="true"],
+      [aria-checked="true"],
+      [aria-pressed="true"],
+      [data-icon-active="true"]
+    ):not(:disabled):not([aria-disabled="true"])
+    > *
+    > .stoa-icon[data-icon-state]
+    > .stoa-icon__fill {
+    display: inline;
+  }
+}

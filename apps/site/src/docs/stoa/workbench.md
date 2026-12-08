@@ -1,41 +1,38 @@
 ---
 title: The workbench
 order: 7
-description: Try every Stoa unit with its inputs open to edit, watch the events it sends and the state it leaves, in phone, tablet and full widths.
+description: Try every Stoa unit in its Storybook, with its inputs open to edit and the events it sends shown, in phone, tablet and full widths.
 permalink: /docs/stoa/workbench/
 sources:
   - repository: knowledgeislands/packages-stoa
-    path: apps/workbench/stories.js
-    ref: v0.27.2
-    governs: 'The live stories framed on this page and their sample inputs'
-    reviewed: '2026-10-28'
+    path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
+    ref: v0.59.0
+    governs: 'The Storybook this page links to, vendored and locked at this release'
+    reviewed: '2026-12-08'
   - repository: knowledgeislands/packages-stoa
-    path: docs/decisions/ADR-STOA-053-preview-overrides-and-isolated-workbench.md
-    ref: v0.27.2
-    governs: 'The isolated stage frame and its separate keys'
-    reviewed: '2026-10-28'
-  - repository: knowledgeislands/packages-stoa
-    path: README.md
-    ref: v0.27.2
-    governs: 'The workbench, its story view and its export'
-    reviewed: '2026-10-28'
+    path: docs/decisions/ADR-STOA-058-storybook-replaces-the-workbench-and-the-manifest-is-generated.md
+    ref: v0.59.0
+    governs: 'The Storybook as the replacement for the workbench, and how a story is framed'
+    reviewed: '2026-12-08'
 ---
 
 # The workbench
 
-The workbench is where each Stoa unit is checked before a release: one story per unit, drawn from sample inputs you can edit as JSON, with the events the unit sends and the state it leaves shown beside it. It runs entirely in your browser from static files, so the copy published here is the same one a developer runs locally.
+The workbench is Stoa's Storybook, where each unit is checked before a release: its stories are drawn from sample inputs that its Controls panel lets you edit, with the events the unit sends listed in the Actions panel. It runs entirely in your browser from static files, so the copy published here is the same one a developer builds locally.
 
-[Open the Stoa workbench](/stoa/workbench/index.html). This copy is Stoa {{ stoaWorkbench.version }}, exported at commit `{{ stoaWorkbench.commit | truncate(12, true, "") }}`.
+<a href="/stoa/workbench/index.html" data-stoa-workbench>Open the Stoa workbench</a>. This copy is Stoa {{ stoaWorkbench.version }}, built at commit `{{ stoaWorkbench.commit | truncate(12, true, "") }}`.
 
 ## What it shows
 
-The workbench has {{ stoaWorkbench.stories | length }} stories, in groups:
+The workbench has {{ stoaWorkbench.stories | length }} stories, grouped as Tokens, Atoms, Molecules, Organisms, Templates and Pages:
 
-{% for story in stoaWorkbench.stories %}- **{{ story.title }}** ({{ story.group }}): {{ story.note }}
+{% for item in stoaWorkbench.components %}- **{{ item.component }}** ({{ item.group }}): {{ item.stories | join(", ") }}
 {% endfor %}
 
-## How it keeps out of the way
+## How it is kept
 
-Each story runs in a stage frame of its own, so a story's theme, mode or media queries never change the workbench around it. The workbench's own bar has its own theme menu and mode switch, under its own keys, and the stage keeps its choices under others: neither can overwrite the other, or a real site's choices on the same origin. The Phone and Tablet buttons narrow the stage, so each unit's breakpoints and container queries apply as they would on a phone.
+The Storybook is built output, so Stoa commits none of it. This site takes it whole at a release, under a lock that records a hash of every file, and `self:stoa:verify` fails the build on any edit here. A change to a story goes to Stoa first, and a re-sync brings it back.
 
-The live frames on these pages are the workbench's single-story view: one story with only its theme and mode, and a link back here to edit it. Stoa exports the workbench as static files that run from any folder, and this site publishes that export as it is.
+The toolbar has a Theme and a Mode menu, so a story can be seen in each sample theme in light, dark or solar, and a Phone and a Tablet viewport narrow it so each unit's breakpoints and container queries apply as they would on a phone.
+
+The live frames on these pages are single stories, each framed by its Storybook id, with a link back here to open it with its controls.
