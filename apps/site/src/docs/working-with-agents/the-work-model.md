@@ -1,5 +1,5 @@
 ---
-title: The work model
+title: The Work Model
 description: Work is the unit, not the conversation. Who holds a piece of work, how it passes between people and agents, and the states it can be in.
 order: 1
 permalink: /docs/working-with-agents/the-work-model/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-31'
 ---
 
-# The work model
+# The Work Model
 
 After reading this page you can look at any piece of work and say who holds it, whose move it is next and what state it is in, without opening a chat transcript or remembering a conversation.
 

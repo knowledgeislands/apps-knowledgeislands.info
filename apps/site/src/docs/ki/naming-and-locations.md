@@ -1,5 +1,5 @@
 ---
-title: Naming, locations and refusals
+title: Naming, Locations and Refusals
 description: Where ki sits in a working day, how capabilities are named, where it keeps its files, and what its refusals mean.
 permalink: /docs/ki/naming-and-locations/
 order: 3
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Naming, locations and refusals
+# Naming, Locations and Refusals
 
 You can identify a capability by its bare name, find the machine-local state that supplies it and follow a refusal back to the declaration or managed link that needs attention. These conventions apply across setup, repository maintenance and the work, agent and knowledge commands in `v0.13.0`.
 

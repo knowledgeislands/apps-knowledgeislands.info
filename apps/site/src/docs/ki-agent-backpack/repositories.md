@@ -1,5 +1,5 @@
 ---
-title: Govern a repository
+title: Govern a Repository
 description: Declare repository coverage in .ki.toml and use educate, audit and conform to inspect and maintain it.
 order: 3
 permalink: /docs/ki-agent-backpack/repositories/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Govern a repository
+# Govern a Repository
 
 A repository's declarations make its standards visible and repeatable. You can see what governs it, explain the rules, check the evidence and preview safe repairs without relying on whichever guidance an agent happens to remember.
 

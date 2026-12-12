@@ -1,5 +1,5 @@
 ---
-title: Repository standards
+title: Repository Standards
 description: Choose a repository shape, declare the standards it follows and close the gaps through a bounded review.
 permalink: /docs/standards/repository-standards/
 order: 1
@@ -91,7 +91,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Repository standards
+# Repository Standards
 
 You can tell what a repository is, which standards govern it and how to bring it into line by reading its declarations, choosing the appropriate shape and checking each layer against its own contract.
 

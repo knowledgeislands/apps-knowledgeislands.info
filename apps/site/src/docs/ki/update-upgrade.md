@@ -1,5 +1,5 @@
 ---
-title: Update and upgrade
+title: Update and Upgrade
 description: Which of the two refresh commands you want, what each one verifies before changing anything, and why some installations are deliberately excluded from self-update.
 permalink: /docs/ki/update-upgrade/
 order: 6
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Update and upgrade
+# Update and Upgrade
 
 Two commands refresh things, and the names are not interchangeable.
 

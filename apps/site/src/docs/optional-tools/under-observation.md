@@ -1,11 +1,11 @@
 ---
-title: Under observation
+title: Under Observation
 order: 6
 description: Research leads in model routing, MCP gateways, context compression and rival harnesses — recorded as places an evaluation could start, not as recommendations.
 sources: original
 ---
 
-# Under observation
+# Under Observation
 
 Nothing on this page is adopted here, and a link on it is not a recommendation. These are the areas where something better than the current arrangement might appear — routing requests between models, consolidating MCP servers, compressing context, and other people's answers to the problem Knowledge Islands exists to solve. Each entry is a place an evaluation could start; the five questions on [Optional tools](/docs/optional-tools/) are how one would finish.
 

@@ -1,5 +1,5 @@
 ---
-title: Tune an agent session
+title: Tune an Agent Session
 description: Separate standing context from growing conversation, inspect repository evidence and keep runtime claims bounded.
 order: 6
 permalink: /docs/ki-agent-backpack/tuning/
@@ -26,7 +26,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Tune an agent session
+# Tune an Agent Session
 
 Tuning starts by separating the context an agent carries throughout a session from the material it gathers while working. That distinction helps you reduce avoidable cost while keeping the instructions, tools and judgement the task actually needs.
 

@@ -1,5 +1,5 @@
 ---
-title: Prompting Ministral 3 (Mistral edge models)
+title: Prompting Ministral 3 (Mistral Edge Models)
 description: Model-specific prompting guidance for the Ministral 3 family.
 order: 14
 sources:
@@ -17,7 +17,7 @@ sources:
     reviewed: '2026-07-09'
 ---
 
-# Prompting Ministral 3 (Mistral edge models)
+# Prompting Ministral 3 (Mistral Edge Models)
 
 How to prompt Mistral's Ministral 3 (2512) family — the 3B/8B/14B edge models, in base, instruct, and reasoning variants, under Apache 2.0. Read the shared [Prompting guides](/docs/prompting/) principles first; this guide carries only what is distinctive to them. This is reference for when you run Ministral locally, target it, or evaluate it. (The larger Mistral Small sits above this line; the 14B Instruct is roughly comparable to it.)
 

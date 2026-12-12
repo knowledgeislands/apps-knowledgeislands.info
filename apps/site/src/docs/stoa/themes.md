@@ -1,5 +1,5 @@
 ---
-title: Themes and modes
+title: Themes and Modes
 order: 2
 description: How the Theme Engine resolves a reader's theme and light or dark mode, what a site supplies, and the sample themes side by side.
 permalink: /docs/stoa/themes/
@@ -26,7 +26,7 @@ sources:
     reviewed: '2026-12-08'
 ---
 
-# Themes and modes
+# Themes and Modes
 
 The Theme Engine decides how a Stoa page looks for its reader and tells the rest of the page. A site offers one or more themes and a choice of System, Light, Dark or Solar; the engine resolves what the reader picked into exactly two things on the page, a theme and a light or dark mode, and every unit follows them.
 

@@ -1,5 +1,5 @@
 ---
-title: Work packages
+title: Work Packages
 description: The work folder and its five files, what else may sit beside them, who may write there and how the folder is tidied and closed.
 order: 2
 permalink: /docs/ways-of-working/work-packages/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Work packages
+# Work Packages
 
 Every piece of work above a single record keeps its definition, state, queries, messages and decisions in one flat folder, so you can pick the work up from Git alone, without a transcript or a vendor session.
 

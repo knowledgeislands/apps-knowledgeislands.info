@@ -1,5 +1,5 @@
 ---
-title: Install and get started
+title: Install and Get Started
 description: A first-run walkthrough from installing the CLI to a repository that audits clean, with a check to run and a recovery route at each step.
 permalink: /docs/ki/getting-started/
 order: 1
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Install and get started
+# Install and Get Started
 
 Five steps, about ten minutes, ending with one repository that audits clean. Each step has a command that proves it worked, so you find out immediately rather than three steps later.
 

@@ -1,5 +1,5 @@
 ---
-title: Trades and acquisition
+title: Trades and Acquisition
 description: Inspect repository exchanges, preserve source material and search one Knowledge Base with ki v0.13.0.
 permalink: /docs/ki/trades-and-acquisition/
 order: 12
@@ -51,7 +51,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Trades and acquisition
+# Trades and Acquisition
 
 You can inspect an exchange between islands, preserve an authorised source capture and retrieve evidence from one Knowledge Base. Each route keeps the receiver's authority explicit, so receiving information never silently becomes approval to act on it.
 

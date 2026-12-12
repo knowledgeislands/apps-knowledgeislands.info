@@ -1,5 +1,5 @@
 ---
-title: Operator guides
+title: Operator Guides
 description: The six workflows tools-ki documents at release length - what each one settles, what it refuses to do, and when you need it.
 permalink: /docs/ki/operator-guides/
 order: 8
@@ -46,7 +46,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Operator guides
+# Operator Guides
 
 Six workflows need more than a `--help` page, because each one crosses a boundary where getting it wrong is expensive: another tool's source of truth, another repository's authority, or an external account's credentials.
 

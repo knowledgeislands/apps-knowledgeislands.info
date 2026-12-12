@@ -1,5 +1,5 @@
 ---
-title: ChatGPT local-capture format
+title: ChatGPT Local-Capture Format
 description: Prepare the bounded local capture accepted by the KI ChatGPT import adapter.
 permalink: /docs/ki/chatgpt-local-capture/
 order: 9
@@ -11,7 +11,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# ChatGPT local-capture format
+# ChatGPT Local-Capture Format
 
 `ki acquire import --adapter chatgpt` accepts only a user-prepared local capture directory. It never signs in to ChatGPT, controls a browser, contacts a network service, reads a browser profile or credentials, discovers a repository, or extracts knowledge.
 

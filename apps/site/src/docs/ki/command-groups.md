@@ -1,5 +1,5 @@
 ---
-title: How command groups divide
+title: How Command Groups Divide
 description: The eighteen command groups in ki v0.13.0, what each operates on and when to use it.
 order: 2
 permalink: /docs/ki/command-groups/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# How command groups divide
+# How Command Groups Divide
 
 You can choose a command by the thing you want to inspect or change: your installation, a repository, a territory, a work package or a source of knowledge. The eighteen groups below follow the manual shipped with `ki` at `v0.13.0`.
 

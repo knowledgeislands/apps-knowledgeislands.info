@@ -1,5 +1,5 @@
 ---
-title: Recurring work
+title: Recurring Work
 description: Adopt a repeatable obligation, admit one occurrence and retain evidence of successful review.
 permalink: /docs/ways-of-working/recurring-work/
 order: 8
@@ -26,7 +26,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Recurring work
+# Recurring Work
 
 You can adopt work that repeats without keeping a second backlog: one repository-owned definition says when an occurrence is due, one ordinary record holds the run, and reviewed evidence establishes the next starting point.
 

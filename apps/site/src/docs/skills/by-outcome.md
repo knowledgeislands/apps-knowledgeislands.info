@@ -1,5 +1,5 @@
 ---
-title: Choose a skill by outcome
+title: Choose a Skill by Outcome
 description: Which Knowledge Islands skill to reach for by what you want to achieve, and which Ways of working, Knowledge or Standards page explains the practice behind it.
 permalink: /docs/skills/by-outcome/
 order: 4
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-11-14'
 ---
 
-# Choose a skill by outcome
+# Choose a Skill by Outcome
 
 After this page you can start from a plain-language result you want, name the one skill that serves it, and know which section of this site explains the practice the skill carries, so that you reach for the narrowest skill and read no more than you need.
 

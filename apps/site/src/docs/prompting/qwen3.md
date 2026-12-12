@@ -1,5 +1,5 @@
 ---
-title: Prompting Qwen3 (small / coder)
+title: Prompting Qwen3 (Small / Coder)
 description: Model-specific prompting guidance for small and coder Qwen3 models.
 order: 13
 sources:
@@ -13,7 +13,7 @@ sources:
     reviewed: '2026-07-09'
 ---
 
-# Prompting Qwen3 (small / coder)
+# Prompting Qwen3 (Small / Coder)
 
 How to prompt Alibaba's smaller Qwen3 models — the dense 4B/8B/14B/32B variants and the coder builds — sized for local and single-GPU use under Apache 2.0. Read the shared [Prompting guides](/docs/prompting/) principles first; this guide carries only what is distinctive to Qwen3. This is reference for when you run Qwen3 locally, target it, or evaluate it.
 

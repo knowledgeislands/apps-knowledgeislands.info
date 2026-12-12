@@ -1,5 +1,5 @@
 ---
-title: Every ki command
+title: Every ki Command
 description: The complete ki command reference, grouped by operational scope, vendored from the tool's own manual at a pinned release.
 permalink: /docs/ki/commands/
 order: 4

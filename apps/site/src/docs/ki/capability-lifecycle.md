@@ -1,5 +1,5 @@
 ---
-title: Capability lifecycle
+title: Capability Lifecycle
 description: Why installing a harness and activating a skill are separate steps, the commands for each, and the refusals that protect the boundary between them.
 permalink: /docs/ki/capability-lifecycle/
 order: 5
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Capability lifecycle
+# Capability Lifecycle
 
 Two things happen when a capability starts working for you, and `ki` keeps them apart on purpose.
 

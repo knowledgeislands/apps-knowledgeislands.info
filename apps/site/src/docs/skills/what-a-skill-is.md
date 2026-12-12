@@ -1,5 +1,5 @@
 ---
-title: What a skill is
+title: What a Skill Is
 description: What a Knowledge Islands skill is, the three kinds, the modes governance skills share, which skills apply to a repository, where a skill lives and how Claude Code and Codex load it.
 permalink: /docs/skills/what-a-skill-is/
 order: 1
@@ -26,7 +26,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# What a skill is
+# What a Skill Is
 
 After this page you can tell a governance skill from a process or knowledge skill, say which skills a repository gets without asking, run a skill's Educate, Audit and Conform modes from the command line, and find where a skill lives on disk so that Claude Code or Codex loads it in the next session.
 

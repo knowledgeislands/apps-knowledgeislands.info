@@ -1,5 +1,5 @@
 ---
-title: Acquiring knowledge
+title: Acquiring Knowledge
 description: Preserve selected sessions, conversations, meetings and public signals with honest coverage.
 permalink: /docs/knowledge/acquiring-knowledge/
 order: 3
@@ -41,7 +41,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Acquiring knowledge
+# Acquiring Knowledge
 
 You can preserve a selected conversation, meeting or public signal with its source and limits visible, then let the receiving island decide what to retain, harvest or turn into work.
 

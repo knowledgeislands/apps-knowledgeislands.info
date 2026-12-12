@@ -1,11 +1,11 @@
 ---
-title: MCP access
+title: MCP Access
 order: 4
 description: Consolidate the MCP servers an agent can reach, weigh the managed alternative, and evaluate a command-execution server before installing it.
 sources: original
 ---
 
-# MCP access
+# MCP Access
 
 Every MCP server added to a runtime is another process to keep alive, another entry in a configuration file, and another thing holding credentials. This page covers the three ways that surface is managed here: a proxy daemon that consolidates servers behind one endpoint, the managed connectors that do the same thing without a local process, and the class of server that runs commands on your machine — which is worth evaluating carefully rather than installing because it is convenient.
 

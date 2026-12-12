@@ -1,5 +1,5 @@
 ---
-title: Work and agents
+title: Work and Agents
 description: Read work packages, launch and follow detached agents, and record a bounded batch with ki v0.13.0.
 permalink: /docs/ki/work-and-agents/
 order: 10
@@ -36,7 +36,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Work and agents
+# Work and Agents
 
 You can see who holds a piece of work, delegate a bounded task without keeping its launching session open, and follow its result back to a reviewable report. Work packages, detached runs and batch records each preserve a different part of that account.
 

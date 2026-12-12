@@ -1,5 +1,5 @@
 ---
-title: How the skills fit together
+title: How the Skills Fit Together
 description: The ten functional areas of the Knowledge Islands skill set, which skills each gathers and how they rely on one another, with the skill map and the ten area diagrams.
 permalink: /docs/skills/how-the-skills-fit-together/
 order: 2
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-11-14'
 ---
 
-# How the skills fit together
+# How the Skills Fit Together
 
 After this page you can place any of the sixty-five skills in one of ten functional areas, read an area diagram to see which skills it rests on and which rest on it, and tell a formal dependency from an optional one before declaring either in a repository.
 

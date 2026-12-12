@@ -1,5 +1,5 @@
 ---
-title: How the backpack works
+title: How the Backpack Works
 description: The reusable skills, tools and guardrails around an agent, and how mechanical checks and judgement work together.
 order: 1
 permalink: /docs/ki-agent-backpack/how-the-backpack-works/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# How the backpack works
+# How the Backpack Works
 
 A backpack gives people and AI agents a shared way to work: reusable knowledge, tools to act with and checks that keep a repository consistent. Understanding its parts lets you choose what to activate and what evidence a passing audit actually provides.
 

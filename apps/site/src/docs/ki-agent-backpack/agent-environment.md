@@ -1,5 +1,5 @@
 ---
-title: Agent environment
+title: Agent Environment
 description: How portable MCP declarations, runtime bindings, context policy, local housekeeping and the two radars fit together.
 order: 7
 permalink: /docs/ki-agent-backpack/agent-environment/
@@ -61,7 +61,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Agent environment
+# Agent Environment
 
 Your agent environment connects the capabilities you intend to use with the runtime that can reach them. You can keep that setup understandable by separating its portable inventory, runtime bindings, context policy and local state, and reviewing evidence before adopting a new tool or model.
 

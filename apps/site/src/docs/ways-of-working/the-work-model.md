@@ -1,5 +1,5 @@
 ---
-title: The work model
+title: The Work Model
 description: The unit is work, not conversation. Supervisor and worker, the seven states, the two moves and the mark.
 order: 1
 permalink: /docs/ways-of-working/the-work-model/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# The work model
+# The Work Model
 
 Knowledge Islands treats a piece of work, not a chat session, as the thing that moves, so you can tell at any moment who holds each piece of work, what move it is waiting for and where its state is written down.
 

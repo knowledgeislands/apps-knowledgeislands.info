@@ -1,5 +1,5 @@
 ---
-title: Skill catalogue
+title: Skill Catalogue
 description: Every skill in the canonical Knowledge Islands backpack at one pinned commit, with what each governs, when to reach for it, and the functional area it serves.
 permalink: /docs/skills/catalogue/
 order: 3
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-11-14'
 ---
 
-# Skill catalogue
+# Skill Catalogue
 
 After this page you can look up any of the {{ skillCatalogue.counts.total }} skills by name, read what it governs and when to reach for it in the backpack's own words, and find the same skill in your runtime so that you can invoke it or declare it for a repository.
 

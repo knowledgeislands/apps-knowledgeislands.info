@@ -1,5 +1,5 @@
 ---
-title: Running agents under Orca
+title: Running Agents Under Orca
 description: How Orca, an app for running and watching many agents at once, fits beside the work model, what is settled about using it, and what is still being designed.
 order: 7
 permalink: /docs/working-with-agents/running-agents-under-orca/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-31'
 ---
 
-# Running agents under Orca
+# Running Agents Under Orca
 
 After reading this page you can use Orca to watch and steer your agents while the work itself stays written down in your repositories, and you know which parts of that arrangement are settled and which are still being worked out.
 

@@ -1,5 +1,5 @@
 ---
-title: Calendars and dates
+title: Calendars and Dates
 order: 5
 description: Show a site's dated entries as calendar views, a month-by-month timeline and today's board, all from one calendar set with subscribable feeds.
 permalink: /docs/stoa/dates/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-12-08'
 ---
 
-# Calendars and dates
+# Calendars and Dates
 
 Stoa's three date units read one shared description of a site's dates, a calendar set: its calendars, each with a code and colour, and their entries, from a single event to a weekly series. The Calendar shows the set as views and writes an ICS feed per calendar; the Timeline and the Today board show the same entries another way.
 

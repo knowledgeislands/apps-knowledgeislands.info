@@ -1,5 +1,5 @@
 ---
-title: The work package
+title: The Work Package
 description: One folder per piece of work, with five files that say what the work is, where it stands, what it is asking, what has arrived for it and what has been decided.
 order: 2
 permalink: /docs/working-with-agents/the-work-package/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-31'
 ---
 
-# The work package
+# The Work Package
 
 After reading this page you can open any piece of work in a repository, read five short files and carry on where the last session stopped, on any machine and with any AI tool.
 

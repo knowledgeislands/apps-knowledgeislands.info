@@ -1,5 +1,5 @@
 ---
-title: Background runs
+title: Background Runs
 description: Detached runs, the run packet, status and report files, authority tiers, grants and the deny list, unattended windows and the run queue.
 order: 4
 permalink: /docs/ways-of-working/background-runs/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Background runs
+# Background Runs
 
 A background run is a detached agent that does one bounded unit of work from a written brief and returns a written report, so you can hand work off, close the session and still find the result in Git.
 

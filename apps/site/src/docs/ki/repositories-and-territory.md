@@ -1,5 +1,5 @@
 ---
-title: Repositories and territory
+title: Repositories and Territory
 description: Register and select islands, apply their declared governance, manage harnesses and preview estate changes with ki v0.13.0.
 permalink: /docs/ki/repositories-and-territory/
 order: 11
@@ -31,7 +31,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Repositories and territory
+# Repositories and Territory
 
 You can register an island once, select the checkouts you intend to maintain, and run the governance each declares. Territory commands make that selection visible across a Capital's membership, while estate convergence previews deliberate changes to the local layout.
 

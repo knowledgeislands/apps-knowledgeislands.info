@@ -1,5 +1,5 @@
 ---
-title: Prompting guides
+title: Prompting Guides
 description: Model-specific prompting guidance for leading frontier and open-weight models.
 order: 1
 sources:
@@ -10,7 +10,7 @@ sources:
     reviewed: '2026-09-21'
 ---
 
-# Prompting guides
+# Prompting Guides
 
 How to prompt the leading models — one guide per model, distilled from that vendor's own model-specific prompting page and refreshed when the guidance changes. The guides support cross-model work: building on, targeting, self-hosting, or evaluating another model. Each guide carries only the deltas that are distinctive to its model — the cross-cutting principles are below, stated once.
 

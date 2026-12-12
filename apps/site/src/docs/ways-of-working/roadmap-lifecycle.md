@@ -1,5 +1,5 @@
 ---
-title: Roadmap lifecycle
+title: Roadmap Lifecycle
 description: How a work record moves from triage through draft, ready, in progress and awaiting review to done, which `ki-work` subcommand owns each move, and how horizons, holds and unattended waves fit around it.
 permalink: /docs/ways-of-working/roadmap-lifecycle/
 order: 5
@@ -41,7 +41,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Roadmap lifecycle
+# Roadmap Lifecycle
 
 Every work record moves through the same seven statuses under four subcommands of one skill, so you can read any record's status and horizon and know what has happened to it, what may happen next and who is allowed to make that move.
 

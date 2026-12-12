@@ -1,5 +1,5 @@
 ---
-title: Onboard a repository
+title: Onboard a Repository
 description: Connect an existing repository to declared KI governance and verify the runtime links and checks.
 order: 5
 permalink: /docs/ki-agent-backpack/onboarding/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Onboard a repository
+# Onboard a Repository
 
 Onboarding connects an existing repository to the standards it actually needs. You establish the machine environment, record the repository's identity and coverage, then check both the managed skill links and the declared governance before relying on them.
 

@@ -1,5 +1,5 @@
 ---
-title: Work design
+title: Work Design
 description: Shape an undecided Project or model through independent reviews, owner decisions and a pilot.
 permalink: /docs/ways-of-working/work-design/
 order: 6
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Work design
+# Work Design
 
 When a new Project or shared model still has an undecided shape, you can test the proposal against independent reviews, record the owner's choices and try one pilot before committing to a wider rollout.
 

@@ -1,5 +1,5 @@
 ---
-title: Query, save and update
+title: Query, Save and Update
 description: Use the knowledge loop to answer questions, preserve evidence and enrich existing notes.
 permalink: /docs/knowledge/query-save-update/
 order: 2
@@ -31,7 +31,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Query, save and update
+# Query, Save and Update
 
 You can answer a question from the island's existing evidence, save what is missing and enrich what is already there, while keeping sources, links and the island's approval boundary intact.
 

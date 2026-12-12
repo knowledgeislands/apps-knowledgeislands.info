@@ -1,5 +1,5 @@
 ---
-title: Local utility commands
+title: Local Utility Commands
 description: Inspect the local installation, reconcile managed links and editor views, and find the right maintenance command.
 permalink: /docs/ki/local-commands/
 order: 7
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Local utility commands
+# Local Utility Commands
 
 You can inspect what is installed, diagnose a broken user-skill link and preview its repair without changing a repository's governance. The local management commands at `v0.13.0` also cover completion, documentation locations and deliberate maintenance of machine-local projections.
 

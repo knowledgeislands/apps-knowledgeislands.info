@@ -26,12 +26,12 @@
   },
   {
     slug: 'working-with-agents',
-    title: 'Working with agents',
+    title: 'Working with Agents',
     description: 'A plain-English course in how work is held, handed to agents, reviewed and kept safe, one feature at a time.'
   },
   {
     slug: 'ways-of-working',
-    title: 'Ways of working',
+    title: 'Ways of Working',
     description: 'How work is defined, held, moved, delegated, traded, tended and finished.'
   },
   {

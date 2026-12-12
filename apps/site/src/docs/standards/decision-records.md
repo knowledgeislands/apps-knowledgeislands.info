@@ -1,5 +1,5 @@
 ---
-title: Decision records
+title: Decision Records
 description: Keep significant choices as typed, self-contained records of current rationale and consequences.
 permalink: /docs/standards/decision-records/
 order: 2
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Decision records
+# Decision Records
 
 You can preserve a significant choice so another reader understands the current decision, the forces behind it and its consequences without reconstructing a conversation or following a chain of historical records.
 

@@ -1,11 +1,11 @@
 ---
-title: Codex skill discovery
+title: Codex Skill Discovery
 order: 5
 description: Work around the absence of automatic skill discovery in Codex, and understand what the experiments in that space are actually offering.
 sources: original
 ---
 
-# Codex skill discovery
+# Codex Skill Discovery
 
 Skills are activated explicitly in some runtimes and discovered automatically in others, and Codex is in the first group. That is a real gap when a repository carries dozens of skills and an agent has to be told which one applies. This page covers what closes the gap today and what is being tried, so the difference between a working arrangement and an experiment stays visible.
 

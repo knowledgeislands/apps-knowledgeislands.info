@@ -1,5 +1,5 @@
 ---
-title: Knowledge bases
+title: Knowledge Bases
 description: Find the right home for knowledge, work and operational views inside an island.
 permalink: /docs/knowledge/knowledge-bases/
 order: 1
@@ -31,7 +31,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Knowledge bases
+# Knowledge Bases
 
 You can keep records, settled knowledge, references and work in one island without losing their different purposes, and find each again through notes that explain how its contents fit together.
 

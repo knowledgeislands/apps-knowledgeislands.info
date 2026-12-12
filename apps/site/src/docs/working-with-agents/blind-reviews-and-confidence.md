@@ -1,5 +1,5 @@
 ---
-title: Blind reviews and confidence
+title: Blind Reviews and Confidence
 description: Every recommendation carries a confidence level, and an uncertain or risky one is checked by an independent agent that cannot see the answer it is meant to check.
 order: 4
 permalink: /docs/working-with-agents/blind-reviews-and-confidence/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-31'
 ---
 
-# Blind reviews and confidence
+# Blind Reviews and Confidence
 
 After reading this page you can tell how much weight to give each recommendation an agent puts in front of you, and why an uncertain one has already been checked by a second, independent agent before you see it.
 

@@ -1,5 +1,5 @@
 ---
-title: The workbench
+title: The Workbench
 order: 7
 description: Try every Stoa unit in its Storybook, with its inputs open to edit and the events it sends shown, in phone, tablet and full widths.
 permalink: /docs/stoa/workbench/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-12-08'
 ---
 
-# The workbench
+# The Workbench
 
 The workbench is Stoa's Storybook, where each unit is checked before a release: its stories are drawn from sample inputs that its Controls panel lets you edit, with the events the unit sends listed in the Actions panel. It runs entirely in your browser from static files, so the copy published here is the same one a developer builds locally.
 

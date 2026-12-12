@@ -1,5 +1,5 @@
 ---
-title: Use skills
+title: Use Skills
 description: Ask for an outcome, invoke a named skill and distinguish availability from activation and loading.
 order: 4
 permalink: /docs/ki-agent-backpack/using-skills/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Use skills
+# Use Skills
 
 A skill loads reusable guidance when a task needs it. You can ask for an outcome in plain language or name the skill explicitly, then check availability and activation if the agent does not select the capability you expected.
 

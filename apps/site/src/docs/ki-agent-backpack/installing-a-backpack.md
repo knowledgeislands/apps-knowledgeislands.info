@@ -1,5 +1,5 @@
 ---
-title: Installing a backpack
+title: Installing a Backpack
 description: Install verified backpack capabilities, inspect what is available and keep installation separate from activation.
 order: 2
 permalink: /docs/ki-agent-backpack/installing-a-backpack/
@@ -26,7 +26,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Installing a backpack
+# Installing a Backpack
 
 Installing a backpack puts a verified collection of capabilities on your machine. You can inspect what it contains, activate only what you need and distinguish an installation problem from a skill that has not been enabled in the right scope.
 

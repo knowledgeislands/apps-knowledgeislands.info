@@ -1,5 +1,5 @@
 ---
-title: Coordinating background agents
+title: Coordinating Background Agents
 description: Why the agent you talk to hands every real task to background agents, how those agents run and report, and how you stay in charge without waiting.
 order: 3
 permalink: /docs/working-with-agents/coordinating-background-agents/
@@ -21,7 +21,7 @@ sources:
     reviewed: '2026-10-31'
 ---
 
-# Coordinating background agents
+# Coordinating Background Agents
 
 After reading this page you can run a conversation with an AI coordinator that keeps several pieces of work moving in the background and still answers you within one short turn, whenever you speak.
 

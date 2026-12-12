@@ -1,5 +1,5 @@
 ---
-title: Search and filters
+title: Search and Filters
 order: 4
 description: Search a Stoa site from the keyboard with the Command Bar, list its shortcuts, and filter the items a page already shows.
 permalink: /docs/stoa/finding/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-12-08'
 ---
 
-# Search and filters
+# Search and Filters
 
 Stoa gives a static site two ways to find things without a server: the Command Bar searches the whole site from an index written at build time, and the Filter Bar narrows the items already on a page. Both work from the keyboard and keep what you typed where you can share it.
 

@@ -1,5 +1,5 @@
 ---
-title: Reading secrets safely
+title: Reading Secrets Safely
 description: How background agents read a password or key from 1Password through a cached reader, at most once a day per item, and stop rather than prompt you when they cannot.
 order: 6
 permalink: /docs/working-with-agents/reading-secrets-safely/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-31'
 ---
 
-# Reading secrets safely
+# Reading Secrets Safely
 
 After reading this page you can give a background agent a task that needs a password or key from 1Password without it flooding you with approval prompts, reading the same secret over and over, or leaving it in a log.
 

@@ -1,12 +1,12 @@
 ---
-title: Optional tools
+title: Optional Tools
 order: 1
 description: Evaluate optional machine-level tools for configuration, context management, skill discovery, and MCP access.
 permalink: /docs/optional-tools/
 sources: original
 ---
 
-# Optional tools
+# Optional Tools
 
 Optional user- and system-level tools that affect a person's machine rather than a governed repository. Skills, MCP servers, and day-to-day sessions can benefit from them, but none is required merely to read or audit the backpack. [Install and get started](/docs/ki/getting-started/) explains `ki bootstrap`, explicit skill activation, and when optional user-environment setup is appropriate.
 

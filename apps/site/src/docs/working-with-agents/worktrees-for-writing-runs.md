@@ -1,5 +1,5 @@
 ---
-title: Worktrees for writing runs
+title: Worktrees for Writing Runs
 description: Each background agent that changes files works in its own copy of the repository and folds its work back in only when its checks pass, so parallel agents never trip over each other.
 order: 5
 permalink: /docs/working-with-agents/worktrees-for-writing-runs/
@@ -26,7 +26,7 @@ sources:
     reviewed: '2026-10-31'
 ---
 
-# Worktrees for writing runs
+# Worktrees for Writing Runs
 
 After reading this page you can let several background agents change the same repository at once, confident that none of them will overwrite another's half-finished work or leave the main copy broken.
 

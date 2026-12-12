@@ -1,5 +1,5 @@
 ---
-title: Recap and handover
+title: Recap and Handover
 description: Ground a live session recap in current evidence and carry forward only what remains relevant.
 permalink: /docs/knowledge/recap-and-handover/
 order: 4
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Recap and handover
+# Recap and Handover
 
 You can finish a live session with a grounded account of its changes and decisions, identify what is still unfinished and route useful learning before another work cycle begins.
 

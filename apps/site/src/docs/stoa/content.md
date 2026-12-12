@@ -1,5 +1,5 @@
 ---
-title: Issues and diagrams
+title: Issues and Diagrams
 order: 6
 description: Publish a validated issue register as static tables grouped by status, and let readers zoom and pan a diagram without leaving the page.
 permalink: /docs/stoa/content/
@@ -16,7 +16,7 @@ sources:
     reviewed: '2026-12-08'
 ---
 
-# Issues and diagrams
+# Issues and Diagrams
 
 Two Stoa units present a site's own content: the Issues List turns an issue register into static tables at build time, and the Diagram Viewer opens a diagram in a dialog to zoom and pan. Both leave the content to the site and fail the build on data they cannot trust.
 
