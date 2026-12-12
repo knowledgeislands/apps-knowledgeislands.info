@@ -60,6 +60,13 @@ export default function (eleventyConfig: UserConfig) {
   // copies its pages rather than rendering them, and it refers to its own files relatively, so it runs from
   // /stoa/workbench/ or a dist/ folder.
   eleventyConfig.addPassthroughCopy({ 'vendor/stoa-storybook': 'stoa/workbench' })
+  // The vendored Stoa's Theme Engine and the icons and helpers it imports, served as the browser modules that start the
+  // header's Appearance Switch (assets/js/appearance.js). Copied from the vendored package, never edited here.
+  eleventyConfig.addPassthroughCopy({
+    '../../packages/stoa/src/theme-engine': 'assets/stoa/theme-engine',
+    '../../packages/stoa/src/icons': 'assets/stoa/icons',
+    '../../packages/stoa/src/internal': 'assets/stoa/internal'
+  })
   const escapeHtml = (value: string): string =>
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

@@ -15,42 +15,8 @@
     })
   }
 
-  // Dark toggle (GDR-KI-DESIGN-025). The page follows the OS until a visitor presses the toggle; a choice
-  // is stored in this browser only, and the inline script in the head applies it before paint. Choosing the
-  // scheme the OS already shows clears the choice, so the page goes back to following the system.
-  const toggle = document.querySelector('.theme-toggle')
-  if (toggle instanceof HTMLButtonElement) {
-    const root = document.documentElement
-    const osDark = window.matchMedia('(prefers-color-scheme: dark)')
-    const remember = (theme) => {
-      try {
-        if (theme) localStorage.setItem('ki-theme', theme)
-        else localStorage.removeItem('ki-theme')
-      } catch {
-        // Storage refused (private mode, blocked site data): the choice lasts for this page only.
-      }
-    }
-    const showsDark = () => {
-      const forced = root.getAttribute('data-appearance')
-      return forced === 'dark' || (forced !== 'light' && osDark.matches)
-    }
-    const render = () => toggle.setAttribute('aria-pressed', String(showsDark()))
-    toggle.addEventListener('click', () => {
-      const dark = !showsDark()
-      if (dark === osDark.matches) {
-        root.removeAttribute('data-appearance')
-        remember(null)
-      } else {
-        const theme = dark ? 'dark' : 'light'
-        root.setAttribute('data-appearance', theme)
-        remember(theme)
-      }
-      render()
-    })
-    osDark.addEventListener('change', render)
-    render()
-    toggle.hidden = false
-  }
+  // The header's Appearance Switch is Stoa's, started by assets/js/appearance.js; this file only follows the
+  // data-appearance attribute it sets on <html>.
 
   // Live Stoa stories (the stoaStory and stoaThemes shortcodes), frames of the vendored Storybook. Each frame starts
   // in this page's light or dark, following the toggle and the system, by Storybook's `globals=appearance:<appearance>`; a
