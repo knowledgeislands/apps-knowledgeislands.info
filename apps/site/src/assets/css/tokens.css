@@ -18,18 +18,7 @@
 }
 
 /* The site's card ground. The design system has no white cards: a card is a faint paper wash with a
-   hairline, so it reads as a printed panel in light and as a lifted one in dark. */
+   hairline, so it reads as a printed panel. */
 :root {
   --color-surface: rgb(255 255 255 / 40%);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-appearance="light"]) {
-    --color-surface: rgb(245 239 224 / 5%);
-  }
-}
-
-/* Forced dark (data-appearance="dark" on the root; the site has no selector now, THEME-BRANDED a); the vendored tokens handle their own roles. */
-:root[data-appearance="dark"] {
-  --color-surface: rgb(245 239 224 / 5%);
 }

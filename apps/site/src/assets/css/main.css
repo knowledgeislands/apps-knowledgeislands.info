@@ -11,25 +11,9 @@
    muted = #a9b4c4, accent = #9fbbd8) apply inside them in either colour scheme. A printed plate
    carries data-appearance="light" for the same reason the other way round.
 
-   The page itself follows the operating system's scheme; the site is branded and has no theme selector
-   (THEME-BRANDED a), so nothing sets data-appearance on <html> (GDR-KI-DESIGN-025). The `dark` variant below is the one
-   place that rule is written: a page-level dark rule applies when the OS prefers dark and the root is not
-   forced light, or when the root is forced dark. It keys on the root alone, so a navy section's own
-   data-appearance="dark" never switches the page around it. The other way round, a rule for content inside a
-   navy surface is written [data-appearance="dark"]:where(:not(:root)), so a forced-dark root is not read as one
-   big navy section. */
-
-@custom-variant dark {
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-appearance="light"]), :root:not([data-appearance="light"]) *) {
-      @slot;
-    }
-  }
-
-  &:where(:root[data-appearance="dark"], :root[data-appearance="dark"] *) {
-    @slot;
-  }
-}
+   The site is branded: one hard-coded light appearance (BRANDED-APPEARANCE a, GDR-KI-DESIGN-025), set on <html> in the
+   base layout. It does not follow the operating system's scheme and offers no selector, so the stylesheet holds no
+   dark page rules. A rule for content inside a navy surface is written [data-appearance="dark"]:where(:not(:root)). */
 
 @layer base {
   :root {
@@ -42,7 +26,7 @@
 
     /* Page roles. A page's CSS names a role, never a palette colour, so a scheme change is made here once
        rather than chased through each page. Each light value is the palette colour the role replaced on
-       Model and Philosophy; the dark values are set in the dark-mode block. */
+       Model and Philosophy; the site has no dark page. */
     --color-dark: var(--color-navy);
     --color-inset: var(--color-mist);
     --color-on-fill: #fff;
@@ -2941,119 +2925,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-}
-
-/* ─── Dark mode ─────────────────────────────────────────────────────
-   The vendored tokens already switch the theme-aware roles (ink, muted, accent, teal, rule…) to their
-   dark values, by the OS scheme or by data-appearance on the root. What remains is the site's static palette
-   names used as surfaces and secondary text, each under the `dark` variant defined at the top. */
-:root {
-  @variant dark {
-    --color-dark: var(--sea-deep-dark);
-    --color-on-fill: var(--paper);
-    --color-mist: #132b4a;
-    --color-ink-light: var(--muted);
-    --color-border: var(--rule);
-    --color-border-light: #1b385c;
-    --color-text-gold: #c8963c;
-  }
-}
-
-/* A printed plate stays printed: restore the light values of the static names inside it. */
-[data-appearance="light"] {
-  @variant dark {
-    --color-mist: #eef1f5;
-    --color-ink-light: #4a5568;
-    --color-border: #d4c9b4;
-    --color-border-light: #e8e0d0;
-    --color-text-gold: #8a5a12;
-  }
-}
-
-html {
-  @variant dark {
-    background-color: var(--color-paper);
-  }
-}
-
-.section-parchment,
-.on-parchment,
-.guide-filters {
-  @variant dark {
-    background-color: var(--color-paper);
-  }
-}
-
-.section-navy,
-.hero,
-.arcadia-band,
-.painting-hero,
-.chart-section,
-.on-navy {
-  @variant dark {
-    background-color: var(--sea-deep-dark);
-  }
-}
-
-.card-ki,
-.zone,
-.sym {
-  @variant dark {
-    background-color: rgb(245 239 224 / 4%);
-  }
-}
-
-/* The translucent surface would let the rule colour behind the grid show through and dim the
-   captions, so the cells sit on the section's own mist. */
-.model-index-cell {
-  @variant dark {
-    background: linear-gradient(rgb(245 239 224 / 5%), rgb(245 239 224 / 5%)), var(--color-mist);
-  }
-}
-
-.model-index-cell:hover {
-  @variant dark {
-    background: linear-gradient(rgb(245 239 224 / 10%), rgb(245 239 224 / 10%)), var(--color-mist);
-  }
-}
-
-.prose-ki a {
-  @variant dark {
-    text-decoration-color: rgb(159 187 216 / 40%);
-  }
-}
-
-.prose-ki :where(:not(pre)) > code {
-  @variant dark {
-    background: rgb(245 239 224 / 6%);
-  }
-}
-
-/* The light scheme sets a navy block against parchment. Against the dark page
-   that ground all but disappears, so it goes darker still and takes an edge. */
-.prose-ki pre {
-  @variant dark {
-    background: var(--sea-deep-dark);
-    border: 1px solid var(--color-border);
-  }
-}
-
-.philosophy-diagram {
-  @variant dark {
-    --diagram-surface: #17345a;
-    --diagram-subtle-surface: #132b4a;
-    --diagram-ring: #5f7896;
-    --diagram-muted: #bac6d8;
-    --diagram-soft: #9eafc4;
-    --diagram-faint: #4a6283;
-    --diagram-gold: #e0bd8c;
-    --diagram-ocean: #9fbbd8;
-    --diagram-teal: var(--color-teal);
-    --diagram-forest: #8fc4a0;
-    /* The dark node fills are light tints, so the numerals inside them turn to the deep sea rather than
-       staying parchment: SVG text is invisible to axe, and parchment on these fills measured 1.7:1. */
-    --diagram-node-ink: var(--sea-deep-dark);
   }
 }
 

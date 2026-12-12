@@ -15,22 +15,16 @@
     })
   }
 
-  // The site is branded and has no theme selector (THEME-BRANDED a): the root carries no data-appearance and follows
-  // the operating system's light or dark.
+  // The site is branded: one light appearance, no theme selector (BRANDED-APPEARANCE a).
 
   // Live Stoa stories (the stoaStory and stoaThemes shortcodes), frames of the vendored Storybook. Each frame starts
-  // in this page's light or dark, following the toggle and the system, by Storybook's `globals=appearance:<appearance>`; a
+  // in light, the site's one appearance, by Storybook's `globals=appearance:<appearance>`; a
   // choice the reader makes inside a frame still wins there. The frame is the same origin, so its height is read
   // from its own content and followed as the story changes, and the story is never cut off or framed in empty space.
   const stories = [...document.querySelectorAll('iframe[data-stoa-story]')]
   const workbenchLinks = [...document.querySelectorAll('a[data-stoa-workbench]')]
   if (stories.length || workbenchLinks.length) {
-    const root = document.documentElement
-    const osDark = window.matchMedia('(prefers-color-scheme: dark)')
-    const scheme = () => {
-      const forced = root.getAttribute('data-appearance')
-      return forced === 'dark' || (forced !== 'light' && osDark.matches) ? 'dark' : 'light'
-    }
+    const scheme = () => 'light'
     // Storybook reads `globals=theme:<id>;appearance:<appearance>` from the URL of a frame and of the workbench alike, so a frame
     // is re-pointed, and a link to the workbench carries the same choice, by rewriting that one parameter.
     const withGlobals = (href, choice) => {
@@ -121,8 +115,6 @@
           point(frame)
         })
     }
-    new MutationObserver(pointAll).observe(root, { attributes: true, attributeFilter: ['data-appearance'] })
-    osDark.addEventListener('change', pointAll)
     pointAll()
   }
 

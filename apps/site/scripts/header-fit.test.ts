@@ -1,6 +1,6 @@
 /**
  * The header's geometry, measured in a real browser: at every width that matters the page has no horizontal overflow
- * and nothing in the header sits outside the viewport, in light and dark. The site is branded and carries no theme
+ * and nothing in the header sits outside the viewport, in light, its one appearance. The site is branded and carries no theme
  * selector (THEME-BRANDED a), so the header holds no Appearance Switch choice.
  *
  * It drives headless Chrome over the DevTools protocol with no extra dependency, so it needs a built `dist/` and a
@@ -24,7 +24,7 @@ const WIDTHS = [
   320, 340, 360, 361, 370, 384, 385, 390, 399, 414, 768, 1000, 1001, 1010, 1020, 1030, 1040, 1060, 1100, 1136, 1150,
   1280
 ]
-const MODES = ['light', 'dark'] as const
+const MODES = ['light'] as const
 
 type Fit = { overflow: number; outside: string[]; options: number }
 
