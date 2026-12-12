@@ -213,8 +213,15 @@ export class StoaThemeMenu extends Base {
     panel.hidden = false
     this.#trigger?.setAttribute('aria-expanded', 'true')
     this.#fit()
-    const options = this.#options
-    ;(options.find((o) => o.getAttribute('aria-checked') === 'true') ?? options[0])?.focus()
+    // Focus the current palette, or, while Solar's controls have taken its place, the first control that shows.
+    const shows = (/** @type {Element} */ el) => el.getClientRects().length > 0
+    const options = this.#options.filter(shows)
+    const target =
+      options.find((o) => o.getAttribute('aria-checked') === 'true') ??
+      options[0] ??
+      [...panel.querySelectorAll('button:not(:disabled), input:not(:disabled)')].find(shows)
+    /** @type {HTMLElement | undefined} */
+    target?.focus()
   }
 
   /** @param {boolean} [refocus]  Return focus to the trigger. */

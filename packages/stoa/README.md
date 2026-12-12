@@ -175,7 +175,7 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
 {
   "version": 2,
   "source": "packages-stoa",
-  "release": "0.63.0",
+  "release": "0.64.0",
   "revision": "<Stoa commit>",
   "vendored": "2026-12-06",
   "packages": ["stoa", "stoa-site"],
@@ -185,13 +185,13 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
   },
   "storybook": {
     "path": "public/stoa/storybook",
-    "release": "0.63.0",
+    "release": "0.64.0",
     "revision": "<Stoa commit>",
     "vendored": "2026-12-06",
     "hash": "<sha-256 over every path and digest>",
     "files": { "index.html": "<sha-256>", "iframe.html": "<sha-256>" }
   },
-  "deferred": [{ "version": "0.63.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
+  "deferred": [{ "version": "0.64.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
 }
 ```
 
@@ -249,7 +249,7 @@ The default palette attribute is `data-theme`; a system can choose another `data
 
 Requests and application are separate events on `document`. `stoa-theme-change` is cancellable, bubbles, and has `{ theme?, appearancePreference?, axes?, previous }`, where `previous` is the full state. External controls may dispatch it directly; external dispatch is applied after propagation in a microtask so all listeners can cancel. `set()` and built-in controls dispatch the request synchronously. `stoa-theme-applied` is non-cancellable, does not bubble, and has `{ theme, appearance, appearancePreference, axes, cause }`. Causes are `choice`, `system`, `storage`, `load`; attributes and optional theme-color metadata are updated before notification. These are light-DOM events, not composed. Charts should observe application. A temporary site shim can re-fire its old theme event from this notification.
 
-The Theme Menu keeps its standalone behaviour when no engine is active, including its existing host-targeted request and string `previous`. With an engine it delegates to `stoaTheme.set()` and uses the engine's keys; legacy menu `storageKey` is ignored. Use `renderThemeEngineMenu()` to derive the menu from the offer. Its foot ends with Reset to default, which calls `stoaTheme.reset()`: the reader's theme, appearance, held phase and axis choices are forgotten and the site's defaults apply (a shared place stays). Pass `reset: false` to leave it out. The menu trigger (disabled) and the appearance/axis groups render `data-needs-script`: shown from the first paint where scripts run, not shown without them, and hidden by their script when not functional. Switches use labelled groups, named buttons with tooltips and `aria-pressed`; their generated style follows root attributes before upgrade. Their configuration attributes are not observed: configure before connection, or reconnect after a change.
+The Theme Menu keeps its standalone behaviour when no engine is active, including its existing host-targeted request and string `previous`. With an engine it delegates to `stoaTheme.set()` and uses the engine's keys; legacy menu `storageKey` is ignored. Use `renderThemeEngineMenu()` to derive the menu from the offer. Its foot ends with Reset to default, which calls `stoaTheme.reset()`: the reader's theme, appearance, held phase and axis choices are forgotten and the site's defaults apply (a shared place stays). Pass `reset: false` to leave it out. Appearance and Palette in one panel: `renderThemeEngineMenu(config, { appearance: true })` puts the Appearance picker (System, Light, Dark and, where Solar is offered, Solar) at the head of the panel, above the Palette control, for a site with no Appearance Switch of its own. Where `solar` is configured and offered, the panel also holds Solar's own controls (Follow the sun, or hold a period, with today's sunrise and sunset), hidden until Solar is selected; while it is, they replace the Palette control (the list, its heading and swatch tags), and choosing System, Light or Dark brings the Palette control back. Solar chooses the appearance and supplies the solar phase; it never sets the palette. Each choice (appearance, held period, palette) is stored apart, so switching back restores it. The keyboard opens the panel on the current palette, or on the first Solar control while those show; Tab moves between the Appearance picker, the controls and Reset to default, and Escape closes it. The menu trigger (disabled) and the appearance/axis groups render `data-needs-script`: shown from the first paint where scripts run, not shown without them, and hidden by their script when not functional. Switches use labelled groups, named buttons with tooltips and `aria-pressed`; their generated style follows root attributes before upgrade. Their configuration attributes are not observed: configure before connection, or reconnect after a change.
 
 Your CSS adapter maps required fields in both appearances to `--stoa-*` properties in `stoa-bridge`, or uses `styles/bridge-shadcn.css` for shadcn-style fields. The full required list is exported as `REQUIRED_THEME_FIELDS`. Brand and brand foreground default to primary; brand backdrop defaults to background. Shape, fonts, depth, status and calendar defaults come from `tokens.css`. Every system must paint its default on bare `:root`, and follow `prefers-color-scheme` under `:root:not([data-appearance])`, for no-script readers. Status and calendar colours can vary by mode only, never theme or axis.
 
@@ -271,10 +271,11 @@ The foreground uses `currentColor`. The secondary geometry follows the same `cur
 
 ## Shared small parts
 
-Small parts that larger units share, in `styles/parts.css`, built to the look of Atrium's parts of the same name (Canon's shared small parts rule); a unit adds its own class beside them for where the part sits, never for how it looks.
+Small parts that larger units share, in `styles/parts.css` (imported by `styles/index.css`; a site that lists Stoa's CSS files individually must add it, after `switch.css`), built to the look of Atrium's parts of the same name (Canon's shared small parts rule); a unit adds its own class beside them for where the part sits, never for how it looks.
 
 - The field (`.stoa-field`) is one framed box `--stoa-control-size` (26px) high, with an optional icon (`__icon`), a name inside the frame (`__label`) and the bare native input (`__input`). Hover and focus change an edge or an outline, never the box. The Filter Bar's search box and the Site Map's filter are fields.
 - The chip (`.stoa-chip`) is a small labelled value: an optional field name (`__field`, drawn with a colon), its text (`__text`) and an optional remove button (`__remove`). `.stoa-chip--choice` is a chip that toggles a value: a button with `aria-pressed`, so the chosen one is never shown by colour alone, and kept visible in forced colours. The Filter Bar's filters are chips and its quick filters are choice chips.
+- The tooltip (`.stoa-tip`, with `__bubble`) is the visible name of an icon-only control, in place of the browser's native `title`: `<span class="stoa-tip"><button aria-label="Name" aria-describedby="id">…</button><span class="stoa-tip__bubble" role="tooltip" id="id">Name</span></span>`. The control keeps its accessible name and the bubble describes it. It shows on hover and on keyboard focus (`:focus-visible`), stays while the pointer is over it, and Escape dismisses it until the reader leaves and comes back. The bubble is fixed, so a scrolling box never clips it, and `initTooltips()` (from `stoa/tooltip`, idempotent) places it inside the viewport; `renderTipBubble(id, text)` writes the bubble and `tipFor(control, text, id)` wraps a control built in the DOM. The Filter Bar's Clear all filters, Quick filters, Filter help and Close help buttons and each pill's remove button use it. It needs script; the Filter Bar is hidden without it.
 - `--stoa-control-size` (26px) is the one height of a control and a field. The Header's own 36px controls are its approved exception and do not read it.
 - Cards in one row share one height (the Site Map's sister sites, the Status Dashboard's cards): the tallest sets it and the others fill it.
 

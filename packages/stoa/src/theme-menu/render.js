@@ -43,6 +43,10 @@ import { esc } from '../internal/html.js'
  * @property {string} [note]  A line in the panel's foot.
  * @property {string} [foot]  Trusted markup for the foot, such as a site's own palette switch.
  * @property {boolean} [single]  The site offers one theme: the menu shows no theme list, only its foot.
+ * @property {string} [lead]  Trusted markup for a section above the palettes, such as the Appearance picker the Theme
+ *   Engine's menu writes with `appearance: true`.
+ * @property {string} [solar]  Trusted markup for Solar's own controls. While Solar is the selection they take the
+ *   palettes' place in the panel: the palette list is hidden and these show. Solar off, they stay hidden.
  */
 
 export const THEME_DEFAULTS = /** @type {const} */ ({
@@ -140,6 +144,13 @@ export function renderThemeMenu(config) {
       <span class="theme-menu__appearance-tag theme-menu__appearance-tag--dark">Dark swatches</span>`
     : ''
   const note = config.note ? `\n      <p class="theme-menu__note">${esc(config.note)}</p>` : ''
+  const section = (/** @type {string} */ name, /** @type {string} */ heading, /** @type {string} */ body) =>
+    `\n    <div class="theme-menu__section theme-menu__section--${name}" role="group" aria-labelledby="${id}-${name}-heading"${name === 'solar' ? ' data-theme-solar' : ''}>
+      <div class="theme-menu__head"><span class="theme-menu__heading" id="${id}-${name}-heading">${heading}</span></div>
+      ${body}
+    </div>`
+  const lead = config.lead ? section('appearance', 'Appearance', config.lead) : ''
+  const solar = config.solar ? section('solar', 'Solar', config.solar) : ''
   const foot = note || config.foot ? `\n    <div class="theme-menu__foot">${note}${config.foot ?? ''}\n    </div>` : ''
 
   return `<stoa-theme-menu${attributes}>
@@ -153,11 +164,11 @@ export function renderThemeMenu(config) {
     <span class="theme-menu__current">${current}</span>
     ${CHEVRON}
   </button>
-  <div class="theme-menu__panel" id="${id}-panel" hidden>
-    <div class="theme-menu__head"${config.single ? ' hidden' : ''}>
+  <div class="theme-menu__panel" id="${id}-panel"${config.solar ? ' data-has-solar' : ''} hidden>${lead}${solar}
+    <div class="theme-menu__head"${config.single ? ' hidden' : ''} data-theme-palette>
       <span class="theme-menu__heading" id="${id}-heading">${esc(config.heading ?? THEME_DEFAULTS.heading)}</span>${tags}
     </div>
-    <div class="theme-menu__list" role="menu" aria-labelledby="${id}-heading"${config.single ? ' hidden' : ''}>
+    <div class="theme-menu__list" role="menu" aria-labelledby="${id}-heading"${config.single ? ' hidden' : ''} data-theme-palette>
         ${options}
     </div>${foot}
   </div>

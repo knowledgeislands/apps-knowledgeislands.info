@@ -223,7 +223,7 @@ export class StoaSolarDial extends Base {
       range.setAttribute('aria-valuetext', phase.label)
     }
     const label = this.querySelector('[data-solar-label]')
-    if (label) label.textContent = live && phase ? phase.label : 'Drag to choose a time of day'
+    if (label) label.textContent = live && phase ? phase.label : 'Drag to hold a period'
     const held = this.querySelector('[data-solar-held]')
     if (held instanceof HTMLElement) held.hidden = !(live && state?.held)
     const follow = this.querySelector('[data-solar-follow]')

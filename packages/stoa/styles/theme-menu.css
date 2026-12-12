@@ -158,8 +158,7 @@
     color: var(--stoa-muted-foreground);
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   /* The tag names the appearance the swatches are showing. */
@@ -374,5 +373,36 @@
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+  }
+
+  /* Appearance and Solar sections of the panel (the Theme Engine's menu with `appearance`, or Solar offered). */
+  .theme-menu__section {
+    padding: 0 12px 10px;
+  }
+  .theme-menu__section > .theme-menu__head {
+    padding: 8px 0 8px;
+  }
+  .theme-menu__section--appearance {
+    margin-block-end: 6px;
+    border-block-end: 1px solid var(--stoa-border);
+  }
+  .theme-menu__section stoa-appearance-switch {
+    display: block;
+  }
+  /* Solar's own controls take the Palette control's place while Solar is the selection. */
+  .theme-menu__section--solar {
+    display: none;
+  }
+  :root[data-appearance-preference="solar"] .theme-menu__panel[data-has-solar] .theme-menu__section--solar {
+    display: block;
+  }
+  :root[data-appearance-preference="solar"] .theme-menu__panel[data-has-solar] [data-theme-palette] {
+    display: none;
+  }
+  :root[data-appearance-preference="solar"]
+    .theme-menu__panel[data-has-solar]
+    .theme-menu__section--solar
+    + .theme-menu__foot {
+    margin-top: 0;
   }
 }

@@ -159,4 +159,48 @@
       border-color: Highlight;
     }
   }
+
+  /* ── Tooltip ── */
+  /* The visible name of an icon-only control, in place of the native title. The bubble is fixed, placed by
+     `initTooltips()` beside the control, so a scrolling box never clips it. It shows on hover and on keyboard
+     focus, stays while the pointer is over it, and Escape sets data-dismissed until the reader leaves and returns. */
+  .stoa-tip {
+    display: inline-flex;
+  }
+
+  .stoa-tip:has(> [hidden]) {
+    display: none;
+  }
+
+  .stoa-tip__bubble {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 400;
+    display: none;
+    max-width: min(20rem, calc(100vw - 16px));
+    padding: 4px 8px;
+    color: var(--stoa-popover-foreground);
+    font-family: var(--stoa-font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: normal;
+    background: var(--stoa-popover);
+    border: 1px solid var(--stoa-border);
+    border-radius: var(--stoa-radius-sm);
+    box-shadow: var(--stoa-shadow-sm);
+    pointer-events: auto;
+    transition: none;
+  }
+
+  .stoa-tip:is(:hover, :has(:focus-visible)):not([data-dismissed]) > .stoa-tip__bubble {
+    display: block;
+  }
+
+  @media (forced-colors: active) {
+    .stoa-tip__bubble {
+      border-color: CanvasText;
+    }
+  }
 }

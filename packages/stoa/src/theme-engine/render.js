@@ -38,8 +38,12 @@ export async function renderThemePrepaint(config) {
 
 /** Pure engine-backed menu renderer, with only the stoa's offered themes.
  * @param {import('./core.js').ThemeConfig} config
- * @param {Omit<import('../theme-menu/render.js').ThemeMenuConfig, 'themes' | 'attribute' | 'defaultTheme' | 'storageKey'> & {reset?: boolean}} [menu]
- *   `reset: false` leaves out the Reset to default button.
+ * @param {Omit<import('../theme-menu/render.js').ThemeMenuConfig, 'themes' | 'attribute' | 'defaultTheme' | 'storageKey' | 'lead' | 'solar'> & {reset?: boolean, appearance?: boolean}} [menu]
+ *   `reset: false` leaves out the Reset to default button. `appearance: true` puts the Appearance picker (System,
+ *   Light, Dark and, where Solar is offered, Solar) at the head of the panel, above the Palette control, for a site
+ *   with no Appearance Switch of its own. Where Solar is offered, the panel also holds Solar's own controls (Follow
+ *   the sun, or hold a period), and while Solar is selected they take the Palette control's place; choosing another
+ *   appearance brings the Palette control back.
  */
 export function renderThemeEngineMenu(config, menu = {}) {
   validateThemeConfig(config)
@@ -50,8 +54,12 @@ export function renderThemeEngineMenu(config, menu = {}) {
     menu.reset === false
       ? ''
       : '<button type="button" class="theme-menu__reset" data-theme-reset>Reset to default</button>'
+  const { appearance, reset: _reset, ...rest } = menu
+  const solarOffered = solarEnabled(system) && appearancePreferences(system).includes('solar')
   return renderThemeMenu({
-    ...menu,
+    ...rest,
+    ...(appearance ? { lead: renderAppearanceSwitch(config, { panel: false }) } : {}),
+    ...(solarOffered ? { solar: renderSolarDial(config) } : {}),
     foot: `${menu.foot ?? ''}${reset}`,
     single: ids.length === 1,
     themes: ids.map(
@@ -123,7 +131,7 @@ export function renderSolarDial(config, options = {}) {
   const dial =
     solar.hold === false
       ? ''
-      : `<div class="solar-dial__head"><p class="solar-dial__now"><span data-solar-label>Solar</span><span class="solar-dial__held" data-solar-held hidden>Held</span></p><label class="solar-dial__follow"><span>Follow the sun</span><input type="checkbox" role="switch" data-solar-follow checked></label></div><div class="solar-dial__track"><input type="range" class="solar-dial__range" min="0" max="${last}" step="any" value="0" aria-label="Time of day to hold" data-solar-range><div class="solar-dial__ticks" aria-hidden="true">${SOLAR_PHASES.map((p, i) => `<span class="solar-dial__tick${p.kind === 'moment' ? ' solar-dial__tick--moment' : ''}" style="left:${at(i)}"></span>`).join('')}<span class="solar-dial__tick solar-dial__tick--moment" style="left:${at(last)}"></span></div><div class="solar-dial__scale" aria-hidden="true">${DIAL_SCALE.map(([code, text]) => `<span style="left:${at(SOLAR_PHASES.findIndex((p) => p.code === code))}">${text}</span>`).join('')}<span style="left:${at(last)}">Midnight</span></div></div>`
+      : `<div class="solar-dial__head"><p class="solar-dial__now"><span data-solar-label>Solar</span><span class="solar-dial__held" data-solar-held hidden>Held</span></p><label class="solar-dial__follow"><span>Follow the sun</span><input type="checkbox" role="switch" data-solar-follow checked></label></div><div class="solar-dial__track"><input type="range" class="solar-dial__range" min="0" max="${last}" step="any" value="0" aria-label="Period to hold" data-solar-range><div class="solar-dial__ticks" aria-hidden="true">${SOLAR_PHASES.map((p, i) => `<span class="solar-dial__tick${p.kind === 'moment' ? ' solar-dial__tick--moment' : ''}" style="left:${at(i)}"></span>`).join('')}<span class="solar-dial__tick solar-dial__tick--moment" style="left:${at(last)}"></span></div><div class="solar-dial__scale" aria-hidden="true">${DIAL_SCALE.map(([code, text]) => `<span style="left:${at(SOLAR_PHASES.findIndex((p) => p.code === code))}">${text}</span>`).join('')}<span style="left:${at(last)}">Midnight</span></div></div>`
   const locate =
     solar.location === 'ask'
       ? '<button type="button" class="solar-dial__locate" data-solar-locate>Use my location</button>'
