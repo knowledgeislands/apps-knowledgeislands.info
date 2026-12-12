@@ -1,7 +1,7 @@
 {
   "name": "tessera-assets",
   "description": "Tessera's own brand art: the Arcadia painting, the logo roundel and favicon, and the site preview's hero and plate.",
-  "version": "0.4.0",
+  "version": "0.6.1",
   "exports": {
     ".": "./src/index.ts",
     "./catalogue.json": "./catalogue.json"
