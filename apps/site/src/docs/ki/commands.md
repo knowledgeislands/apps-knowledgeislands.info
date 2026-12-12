@@ -11,7 +11,7 @@ sources:
     reviewed: '2026-10-25'
 ---
 
-# Every `ki` command
+# Every `ki` Command
 
 All {{ cliCommands.counts.commands }} commands, in the {{ cliCommands.counts.groups }} groups the CLI itself divides them into. The groups are ordered by scope: what affects your machine, then what affects one repository, then what affects the estate.
 
