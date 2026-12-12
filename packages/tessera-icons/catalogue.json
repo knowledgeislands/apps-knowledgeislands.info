@@ -4,7 +4,7 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-icons",
-    "version": "0.4.0",
+    "version": "0.6.1",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Knowledge Islands line glyphs: 24 × 24 SVG sources, string renderers and a symbol sprite.",
     "siblings": ["tessera-tokens", "tessera-symbols", "tessera-tiles", "tessera-hexmap", "tessera-assets", "tessera"]
