@@ -27,13 +27,13 @@ export type Appearance = 'light' | 'dark'
 export type AppearancePreference = Appearance | 'system'
 
 /**
- * The appearances a colour theme supports, as the colour theme declares them (tokens.json,
- * `uk.knowledgeislands.appearances`). A colour theme is the palette only; this palette supports both. A colour theme
+ * The appearances a palette supports, as the palette declares them (tokens.json,
+ * `uk.knowledgeislands.appearances`). A palette is the colours only; this palette supports both. A palette
  * that supports one appearance fixes the appearance setting to it (`fixedAppearance`).
  */
 export const appearances: readonly Appearance[] = doc['$extensions']['uk.knowledgeislands.appearances'] as Appearance[]
 
-/** The one appearance a colour theme supports, or `undefined` when it supports both and the setting stays free. */
+/** The one appearance a palette supports, or `undefined` when it supports both and the setting stays free. */
 export function fixedAppearance(supported: readonly Appearance[] = appearances): Appearance | undefined {
   return supported.length === 1 ? supported[0] : undefined
 }

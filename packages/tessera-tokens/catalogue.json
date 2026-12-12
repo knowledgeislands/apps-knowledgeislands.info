@@ -4,7 +4,7 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-tokens",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Knowledge Islands design tokens: DTCG source, CSS variables, Tailwind v4 theme and WCAG contrast checks.",
     "siblings": ["tessera-icons", "tessera-symbols", "tessera-tiles", "tessera-hexmap", "tessera-assets", "tessera"]
@@ -612,7 +612,7 @@
     "items": [
       {
         "id": "tokens-foundations-colour-roles",
-        "title": "Foundations: Colour roles",
+        "title": "Foundations: Colour Roles",
         "story": "tokens-foundations--colour-roles"
       },
       {
@@ -622,7 +622,7 @@
       },
       {
         "id": "tokens-foundations-terrain-and-sea",
-        "title": "Foundations: Terrain and sea",
+        "title": "Foundations: Terrain and Sea",
         "story": "tokens-foundations--terrain-and-sea"
       },
       {
@@ -632,7 +632,7 @@
       },
       {
         "id": "tokens-foundations-space-and-radius",
-        "title": "Foundations: Space and radius",
+        "title": "Foundations: Space and Radius",
         "story": "tokens-foundations--space-and-radius"
       },
       {
