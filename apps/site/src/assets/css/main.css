@@ -11,8 +11,8 @@
    muted = #a9b4c4, accent = #9fbbd8) apply inside them in either colour scheme. A printed plate
    carries data-appearance="light" for the same reason the other way round.
 
-   The page itself follows the operating system's scheme until a visitor chooses one with the header's
-   Appearance Switch, which sets data-appearance on <html> (GDR-KI-DESIGN-025). The `dark` variant below is the one
+   The page itself follows the operating system's scheme; the site is branded and has no theme selector
+   (THEME-BRANDED a), so nothing sets data-appearance on <html> (GDR-KI-DESIGN-025). The `dark` variant below is the one
    place that rule is written: a page-level dark rule applies when the OS prefers dark and the root is not
    forced light, or when the root is forced dark. It keys on the root alone, so a navy section's own
    data-appearance="dark" never switches the page around it. The other way round, a rule for content inside a
@@ -615,38 +615,6 @@
     flex: none;
     min-height: 2.75rem;
     padding: 0.625rem 1.125rem;
-  }
-
-  /* The Appearance Switch: Stoa's segmented control (System, Light, Dark) with the raised chip, in the always-dark
-     header. The chip sits an even inset inside its track on every side and its corner is concentric with the track's
-     (CHOICE-APPEARANCE a, SWITCH-LOOK a); that geometry is Stoa's, from --stoa-segmented-inset, -border and the
-     icon size. Only its colours are set here, as the header's own: a faint parchment track, a lighter raised chip. */
-  .appearance-slot {
-    flex: none;
-    display: flex;
-    --stoa-muted: rgb(245 239 224 / 8%);
-    --stoa-border: var(--color-boundary);
-    --stoa-card: rgb(245 239 224 / 20%);
-    --stoa-foreground: var(--color-parchment);
-    --stoa-muted-foreground: rgb(245 239 224 / 72%);
-    --stoa-ring: var(--color-gold);
-    --stoa-shadow-sm: 0 1px 2px rgb(0 0 0 / 35%);
-    --stoa-segmented-inset: 3px;
-    --stoa-segmented-border: 1px;
-  }
-
-  .appearance-slot stoa-appearance-switch {
-    display: block;
-  }
-
-  .appearance-slot stoa-appearance-switch[hidden] {
-    display: none;
-  }
-
-  @media (scripting: none) {
-    .appearance-slot {
-      display: none;
-    }
   }
 
   .nav-menu {
@@ -3141,9 +3109,9 @@ html {
 }
 
 /* ─── Breakpoints ─────────────────────────────────────────────────── */
-/* The full header (brand, both nav groups, the call to action and the Appearance Switch) needs 1137 px with the
-   24 px gutter (measured with the four-choice switch: it fits at 1137), so the compact Menu holds until 1150 px; a lower breakpoint cut the switch's track off at 1101 px. */
-@media (max-width: 1150px) {
+/* The full header (brand, both nav groups and the call to action) fits from 1001 px with the 24 px gutter (measured
+   headless at 1001, 1010 to 1136 and 1280 px, with no theme selector), so the compact Menu holds up to 1000 px. */
+@media (max-width: 1000px) {
   .site-nav,
   .header-cta {
     display: none;
@@ -3403,14 +3371,9 @@ html {
     height: 2.375rem;
   }
 
-  /* The Appearance Switch joins the brand and the Menu at phone width, so the three sit a little closer. */
   .header-wrap {
     gap: 0.5rem;
     min-height: 4rem;
-  }
-
-  .appearance-slot .stoa-segmented--icons {
-    --stoa-segmented-icon: 1.75rem;
   }
 
   .btn-row .btn {
@@ -3463,7 +3426,7 @@ html {
 
 /* Narrowest phones: the Menu keeps its name for assistive technology but shows only its glyph, so the
    wordmark, the dark toggle and the Menu still fit one row. */
-/* From 460 px down the Menu keeps its icon alone and the wordmark steps down, so the brand, the Appearance Switch and
+/* From 460 px down the Menu keeps its icon alone and the wordmark steps down, so the brand and
    the Menu sit inside the gutters at every phone width. */
 @media (max-width: 460px) {
   .nav-menu summary {
@@ -3484,9 +3447,9 @@ html {
   }
 }
 
-/* Up to 399 px the header row never overflows (with Solar offered, the Appearance Switch's fourth choice needs the tighter row until 400 px; measured: the roomy row overflowed by 9 px at 390): the wordmark steps down a size, and the roundel, the Appearance Switch and
-   the Menu take a little less room each. The switch keeps its four choices and its even inset (CHOICE-APPEARANCE a). */
-@media (max-width: 399.98px) {
+/* Below 360 px the header row never overflows (measured at 320 and 340 px; the roomy row fits from 360 px): the wordmark
+   steps down a size, and the roundel and the Menu take a little less room each. */
+@media (max-width: 359.98px) {
   .header-wrap {
     gap: 0.25rem;
     padding-inline: 0.75rem;
@@ -3504,16 +3467,6 @@ html {
   .brand span {
     font-size: 1.0625rem;
     white-space: nowrap;
-  }
-
-  .appearance-slot .stoa-segmented--icons {
-    --stoa-segmented-icon: 1.5rem;
-    --stoa-segmented-inset: 2px;
-  }
-
-  .appearance-slot .stoa-segmented__option svg {
-    width: 15px;
-    height: 15px;
   }
 
   .nav-menu summary {

@@ -3,10 +3,8 @@
   one brass call to action. Below 1151 px the groups fold into a Menu disclosure, a <details>, so it
   opens without JavaScript; assets/js/site.js only adds Escape-to-close.
 
-  The Appearance Switch (CHOICE-APPEARANCE a, SWITCH-LOOK a) is Stoa's: a segmented control of System, Light and Dark
-  with the raised chip, rendered at build time from the vendored Stoa (src/_data/appearance.ts). Its element is shown
-  only where script runs and a Theme Engine is active (assets/js/appearance.js), so without JavaScript there is no
-  inert control and the page simply follows the operating system.
+  The header carries no theme selector (THEME-BRANDED a): the site is branded, so it shows its own look and offers no
+  Appearance, Palette or Solar control.
 #}
 {% from "macros/icons.njk" import kiGlyph %}
 <header class="site-header" data-appearance="dark">
@@ -29,7 +27,6 @@
       {%- endfor %}
     </nav>
     <a class="btn btn-brass header-cta" href="{{ site.nav.cta.href }}">{{ site.nav.cta.label }}</a>
-    <div class="appearance-slot">{{ appearance.switchHtml | safe }}</div>
 
     <details class="nav-menu">
       <summary>{{ kiGlyph("menu", 20) }}<span class="menu-label">Menu</span></summary>

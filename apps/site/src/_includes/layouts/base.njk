@@ -10,15 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-    {#- Before any paint: apply the appearance the visitor chose with the header's Appearance Switch (Stoa's Theme
-        Engine), so a chosen light or dark never flashes the OS one first. A choice stored by the earlier toggle, under
-        `ki-theme`, is read as it was (night meant dark) and moved across by the engine. No stored choice, or no
-        storage, leaves the root to follow the OS. #}
-    <script>try{if(localStorage.getItem("ki-theme")==="night")localStorage.setItem("ki-theme","dark")}catch(e){}</script>
-    {{ appearance.prepaint | safe }}
     <link rel="stylesheet" href="/assets/css/main.css" />
     <script src="/assets/js/site.js" defer></script>
-    <script type="module" src="/assets/js/appearance.js"></script>
   </head>
   <body>
     {% include "ki-design/glyphs.svg" %}

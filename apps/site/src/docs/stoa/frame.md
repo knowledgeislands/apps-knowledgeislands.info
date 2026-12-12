@@ -11,7 +11,7 @@ sources:
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
     path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
-    ref: v0.64.1
+    ref: v0.64.2
     governs: 'The Storybook frames on this page, vendored and locked at this release'
     reviewed: '2026-12-12'
 ---
@@ -26,7 +26,7 @@ The Header and the Page Foot are the frame of a Stoa page: one row of brand, nav
 
 The Header folds by its own width, not the window's. Below the site's `collapseAt` width, 1100 pixels by default, the links move behind a burger and a compact search button stays beside it. On a phone the frame below shows it folded; in the workbench, the Phone and Tablet buttons narrow the stage to show it.
 
-{% stoaStory "organisms-header--top-bar", "The Header with a brand, a link group, a separator, search and the appearance switch in its preferences slot." %}
+{% stoaStory "organisms-header--top-bar", "The Header with a brand, a link group, a separator and search." %}
 
 On a site behind Cloudflare Access, the Header also shows who is signed in: a round profile button with the person's initial, opening a panel with their email and a real Sign out link on the same origin. Nothing about the person is in the built page; the area asks the site's own Access once the page loads. A site with no Access in front of it, as here, turns the area off with `identity: false`.
 

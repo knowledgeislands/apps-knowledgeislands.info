@@ -1,7 +1,7 @@
 /**
  * The header's geometry, measured in a real browser: at every width that matters the page has no horizontal overflow
- * and nothing in the header sits outside the viewport, in light and dark, with the Appearance Switch showing every
- * choice the site offers (System, Light, Dark and Solar).
+ * and nothing in the header sits outside the viewport, in light and dark. The site is branded and carries no theme
+ * selector (THEME-BRANDED a), so the header holds no Appearance Switch choice.
  *
  * It drives headless Chrome over the DevTools protocol with no extra dependency, so it needs a built `dist/` and a
  * Chrome binary. It is opt-in, because it starts a browser: run it with
@@ -19,8 +19,11 @@ const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/M
 const enabled = process.env.HEADER_FIT === '1'
 const DIST = new URL('../dist/', import.meta.url).pathname
 
-// Either side of every breakpoint the header has: the compact Menu below 1151, the tight row up to 399.
-const WIDTHS = [360, 384, 385, 386, 390, 391, 399, 400, 414, 768, 1136, 1137, 1150, 1151, 1152, 1280]
+// Either side of every breakpoint the header has: the compact Menu up to 1000, the tight row below 360.
+const WIDTHS = [
+  320, 340, 360, 361, 370, 384, 385, 390, 399, 414, 768, 1000, 1001, 1010, 1020, 1030, 1040, 1060, 1100, 1136, 1150,
+  1280
+]
 const MODES = ['light', 'dark'] as const
 
 type Fit = { overflow: number; outside: string[]; options: number }
@@ -107,7 +110,7 @@ describe.skipIf(!enabled)('the header fits', () => {
         }
         const fit = JSON.parse(reply.result.result.value) as Fit
 
-        expect(fit.options).toBe(4)
+        expect(fit.options).toBe(0)
         expect(fit.overflow).toBeLessThanOrEqual(0)
         expect(fit.outside).toEqual([])
       }, 30_000)

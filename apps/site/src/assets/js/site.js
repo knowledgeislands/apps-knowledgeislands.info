@@ -15,8 +15,8 @@
     })
   }
 
-  // The header's Appearance Switch is Stoa's, started by assets/js/appearance.js; this file only follows the
-  // data-appearance attribute it sets on <html>.
+  // The site is branded and has no theme selector (THEME-BRANDED a): the root carries no data-appearance and follows
+  // the operating system's light or dark.
 
   // Live Stoa stories (the stoaStory and stoaThemes shortcodes), frames of the vendored Storybook. Each frame starts
   // in this page's light or dark, following the toggle and the system, by Storybook's `globals=appearance:<appearance>`; a

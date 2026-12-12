@@ -16,12 +16,12 @@ sources:
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
     path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
-    ref: v0.64.1
+    ref: v0.64.2
     governs: 'The Storybook frames on this page, vendored and locked at this release'
     reviewed: '2026-12-12'
   - repository: knowledgeislands/packages-stoa
     path: apps/storybook/src/sample.js
-    ref: v0.64.1
+    ref: v0.64.2
     governs: 'The three sample themes, their names and looks'
     reviewed: '2026-12-12'
 ---
