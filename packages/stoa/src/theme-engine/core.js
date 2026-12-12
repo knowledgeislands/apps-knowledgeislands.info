@@ -1,16 +1,18 @@
 // @ts-check
-/** The reader's mode selection. `time` is the 0.19 name for `solar`, read as `solar`.
- * @typedef {'system' | 'light' | 'dark' | 'solar'} ModePreference */
+/** A resolved appearance: what the page is drawn as.
+ * @typedef {'light' | 'dark'} Appearance */
+/** The reader's appearance selection. `time` is the 0.19 name for `solar`, read as `solar`.
+ * @typedef {Appearance | 'system' | 'solar'} AppearancePreference */
 /** @typedef {{sky?: 'simulated' | 'accurate', hold?: boolean, location?: 'timezone' | 'ask'}} SolarConfig */
 /** @typedef {{id: string, attribute: string, values: {id: string, label: string, title?: string}[], default: string, label: string}} ThemeAxis */
-/** @typedef {{id: string, attribute?: string, themes: import('../theme-menu/render.js').ThemeOption[], keyPrefix: string, mode?: {default?: ModePreference | 'time', offer?: ModePreference[], time?: boolean}, solar?: SolarConfig, axes?: ThemeAxis[], previousKeys?: Record<string, string>, retiredKeys?: string[], themeColor?: boolean}} ThemeSystem */
-/* Every key the engine keeps is the system's keyPrefix plus a fixed name: theme, mode, mode-phase, mode-place and
+/** @typedef {{id: string, attribute?: string, themes: import('../theme-menu/render.js').ThemeOption[], keyPrefix: string, appearance?: {default?: AppearancePreference | 'time', offer?: AppearancePreference[], time?: boolean}, solar?: SolarConfig, axes?: ThemeAxis[], previousKeys?: Record<string, string>, retiredKeys?: string[], themeColor?: boolean}} ThemeSystem */
+/* Every key the engine keeps is the system's keyPrefix plus a fixed name: theme, appearance, appearance-phase, appearance-place and
  * each axis id. previousKeys maps those names to keys a site used before; the engine moves a reader's choice across
  * once. */
 /** @typedef {{themes?: string[], default?: string, axes?: Record<string, {show: boolean, default?: string}>}} ThemeOffer */
 /** @typedef {{system: ThemeSystem, offer?: ThemeOffer}} ThemeConfig */
-/** @typedef {{theme: string, mode: 'light' | 'dark', modePreference: ModePreference, axes: Record<string, string>, held?: string | null, solar?: import('./solar.js').SolarState}} ThemeState */
-/** @typedef {{theme?: string, modePreference?: ModePreference, axes?: Record<string, string>, held?: string | null}} ThemeChoice */
+/** @typedef {{theme: string, appearance: Appearance, appearanceFixed?: Appearance, appearancePreference: AppearancePreference, axes: Record<string, string>, held?: string | null, solar?: import('./solar.js').SolarState}} ThemeState */
+/** @typedef {{theme?: string, appearancePreference?: AppearancePreference, axes?: Record<string, string>, held?: string | null}} ThemeChoice */
 
 /** Validate once at build/initialisation; no site identity enters the engine.
  * @param {ThemeConfig} config
@@ -23,10 +25,14 @@ export function validateThemeConfig(config) {
       throw new Error(`Invalid or duplicate ${label}`)
   }
   if (!system.id || !system.themes.length) throw new Error('A theme system needs an id and themes')
+  if ('mode' in system)
+    throw new Error('system.mode is now system.appearance: the setting is called appearance, with the same fields')
   const ids = system.themes.map((t) => t.id)
   unique(ids, 'theme ids')
   if (ids.some((id) => !identifier.test(id)) || system.themes.some((t) => !t.name))
     throw new Error('Invalid theme descriptor')
+  if (system.themes.some((t) => 'appearances' in t && !validAppearances(t.appearances)))
+    throw new Error('A theme\u2019s appearances must be a non-empty list of light and dark, each at most once')
   const themes = offer.themes ?? ids
   unique(themes, 'offered themes')
   if (!themes.length || themes.some((id) => !ids.includes(id)) || !themes.includes(offer.default ?? themes[0]))
@@ -38,8 +44,8 @@ export function validateThemeConfig(config) {
   )
   const attributes = [
     system.attribute ?? 'data-theme',
-    'data-mode',
-    'data-mode-preference',
+    'data-appearance',
+    'data-appearance-preference',
     ...axes.map((a) => a.attribute)
   ]
   unique(attributes, 'attributes')
@@ -47,32 +53,45 @@ export function validateThemeConfig(config) {
     throw new Error('Theme attributes must be data-* names')
   if (typeof system.keyPrefix !== 'string' || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-$/.test(system.keyPrefix))
     throw new Error('A theme system needs a keyPrefix such as "site-": lower case, ending in a hyphen')
-  if ('storageKey' in system || (system.mode && 'storageKey' in system.mode) || axes.some((a) => 'storageKey' in a))
+  if (
+    'storageKey' in system ||
+    (system.appearance && 'storageKey' in system.appearance) ||
+    axes.some((a) => 'storageKey' in a)
+  )
     throw new Error('storageKey is gone: the engine names its keys from system.keyPrefix')
-  if (axes.some((a) => ['theme', 'mode', 'mode-phase', 'mode-place'].includes(a.id)))
-    throw new Error('An axis id cannot be theme, mode, mode-phase or mode-place: its key would clash')
+  if (axes.some((a) => ['theme', 'appearance', 'appearance-phase', 'appearance-place'].includes(a.id)))
+    throw new Error('An axis id cannot be theme, appearance, appearance-phase or appearance-place: its key would clash')
   const named = storageKeys(system)
   const keys = Object.values(named)
   unique(keys, 'storage keys')
+  const renamed = { mode: 'appearance', 'mode-phase': 'appearance-phase', 'mode-place': 'appearance-place' }
+  for (const name of Object.keys(system.previousKeys ?? {}))
+    if (name in renamed)
+      throw new Error(
+        `previousKeys.${name} is now previousKeys.${renamed[/** @type {keyof typeof renamed} */ (name)]}: the setting is called appearance`
+      )
   const previous = Object.entries(system.previousKeys ?? {})
   if (previous.some(([name, key]) => !(name in named) || !key || keys.includes(key)))
     throw new Error('previousKeys maps a name the engine keeps to a key no longer in use')
   unique(system.retiredKeys ?? [], 'retired keys')
   if (system.retiredKeys?.some((key) => keys.includes(key))) throw new Error('A live key cannot be retired')
-  const offered = modePreferences(system)
+  const offered = appearancePreferences(system)
   if (
     !offered.length ||
     new Set(offered).size !== offered.length ||
     offered.some((m) => !['system', 'light', 'dark', 'solar'].includes(m))
   )
-    throw new Error('Invalid mode offer')
-  if (system.mode?.default && !offered.includes(system.mode.default === 'time' ? 'solar' : system.mode.default))
-    throw new Error('Invalid mode default')
+    throw new Error('Invalid appearance offer')
+  if (
+    system.appearance?.default &&
+    !offered.includes(system.appearance.default === 'time' ? 'solar' : system.appearance.default)
+  )
+    throw new Error('Invalid appearance default')
   if (system.solar) {
     const { sky = 'simulated', location = 'timezone' } = system.solar
     if (!['simulated', 'accurate'].includes(sky) || !['timezone', 'ask'].includes(location))
       throw new Error('Invalid solar configuration')
-    if (!offered.includes('solar')) throw new Error('Solar configuration needs solar in the mode offer')
+    if (!offered.includes('solar')) throw new Error('Solar configuration needs solar in the appearance offer')
   }
   for (const axis of axes) {
     unique(
@@ -96,28 +115,64 @@ export function validateThemeConfig(config) {
   return config
 }
 
-/** Whether a system turns Solar on: by a `solar` block, by offering it, or by the 0.19 `mode.time` flag.
+/** The appearance a theme fixes: its one supported appearance, or `undefined` where it supports both (or declares none).
+ * @param {{appearances?: readonly Appearance[]} | null | undefined} theme
+ * @returns {Appearance | undefined}
+ */
+export function fixedAppearance(theme) {
+  const supported = theme?.appearances
+  return supported && supported.length === 1 ? supported[0] : undefined
+}
+
+/** Whether a theme's `appearances` is a usable declaration: light, dark or both, each at most once.
+ * @param {unknown} value
+ */
+function validAppearances(value) {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    new Set(value).size === value.length &&
+    value.every((a) => a === 'light' || a === 'dark')
+  )
+}
+
+/** The keys the engine used before the setting was called appearance, by their present names: the reader's
+ * choice moves across once, under the same prefix. Only for a system that keeps an appearance.
+ * @param {ThemeSystem} system
+ * @returns {Record<string, string>}
+ */
+export function legacyKeys(system) {
+  if (!system.appearance) return {}
+  return Object.fromEntries(
+    ['appearance', 'appearance-phase', 'appearance-place'].map((name) => [
+      `${system.keyPrefix}${name}`,
+      `${system.keyPrefix}${name.replace('appearance', 'mode')}`
+    ])
+  )
+}
+
+/** Whether a system turns Solar on: by a `solar` block, by offering it, or by the 0.19 `appearance.time` flag.
  * @param {ThemeSystem} system
  */
 export function solarEnabled(system) {
-  return Boolean(system.solar || system.mode?.time || system.mode?.offer?.includes('solar'))
+  return Boolean(system.solar || system.appearance?.time || system.appearance?.offer?.includes('solar'))
 }
 
-/** The mode selections a system offers, in order: its own `mode.offer`, or System, Light and Dark, with Solar
+/** The appearance selections a system offers, in order: its own `appearance.offer`, or System, Light and Dark, with Solar
  * when Solar is on.
- * @param {ThemeSystem} system @returns {ModePreference[]}
+ * @param {ThemeSystem} system @returns {AppearancePreference[]}
  */
-export function modePreferences(system) {
-  if (system.mode?.offer) return [...system.mode.offer]
+export function appearancePreferences(system) {
+  if (system.appearance?.offer) return [...system.appearance.offer]
   return solarEnabled(system) ? ['system', 'light', 'dark', 'solar'] : ['system', 'light', 'dark']
 }
 
 /** The selection a reader starts with: the configured default, or System when offered, or the first offered.
- * @param {ThemeSystem} system @returns {ModePreference}
+ * @param {ThemeSystem} system @returns {AppearancePreference}
  */
-export function defaultModePreference(system) {
-  const offered = modePreferences(system)
-  const wanted = system.mode?.default === 'time' ? 'solar' : system.mode?.default
+export function defaultAppearancePreference(system) {
+  const offered = appearancePreferences(system)
+  const wanted = system.appearance?.default === 'time' ? 'solar' : system.appearance?.default
   return wanted && offered.includes(wanted) ? wanted : offered.includes('system') ? 'system' : offered[0]
 }
 
@@ -192,19 +247,22 @@ export function resolveTheme(config, read, dark, choice = {}, sun = true) {
   const themes = offer.themes ?? system.themes.map((t) => t.id)
   const wanted = choice.theme ?? read(`${system.keyPrefix}theme`)
   const theme = wanted && themes.includes(wanted) ? wanted : (offer.default ?? themes[0])
-  const solarOn = Boolean(system.solar || system.mode?.time || system.mode?.offer?.includes('solar'))
+  const solarOn = Boolean(system.solar || system.appearance?.time || system.appearance?.offer?.includes('solar'))
   /** @type {string[]} */
-  const offered = system.mode?.offer ?? (solarOn ? ['system', 'light', 'dark', 'solar'] : ['system', 'light', 'dark'])
+  const offered =
+    system.appearance?.offer ?? (solarOn ? ['system', 'light', 'dark', 'solar'] : ['system', 'light', 'dark'])
   const named = (/** @type {string | null | undefined} */ value) => (value === 'time' ? 'solar' : value)
-  const fallbackWanted = named(system.mode?.default)
+  const fallbackWanted = named(system.appearance?.default)
   const fallback =
     fallbackWanted && offered.includes(fallbackWanted)
       ? fallbackWanted
       : offered.includes('system')
         ? 'system'
         : offered[0]
-  const preference = named(choice.modePreference ?? (system.mode ? read(`${system.keyPrefix}mode`) : null))
-  const modePreference = /** @type {ModePreference} */ (
+  const preference = named(
+    choice.appearancePreference ?? (system.appearance ? read(`${system.keyPrefix}appearance`) : null)
+  )
+  const appearancePreference = /** @type {AppearancePreference} */ (
     preference && offered.includes(preference) ? preference : fallback
   )
   const axes = Object.fromEntries(
@@ -217,26 +275,35 @@ export function resolveTheme(config, read, dark, choice = {}, sun = true) {
     })
   )
   /** @type {ThemeState} */
-  const state = { theme, mode: 'light', modePreference, axes }
-  if (modePreference === 'system') state.mode = dark ? 'dark' : 'light'
-  else if (modePreference === 'light' || modePreference === 'dark') state.mode = modePreference
-  if (solarOn && system.mode) {
+  const state = { theme, appearance: 'light', appearancePreference, axes }
+  if (appearancePreference === 'system') state.appearance = dark ? 'dark' : 'light'
+  else if (appearancePreference === 'light' || appearancePreference === 'dark') state.appearance = appearancePreference
+  if (solarOn && system.appearance) {
     // A held phase only counts where the site lets readers hold one.
-    const stored = 'held' in choice ? choice.held : read(`${system.keyPrefix}mode-phase`)
+    const stored = 'held' in choice ? choice.held : read(`${system.keyPrefix}appearance-phase`)
     state.held = system.solar?.hold === false ? null : stored || null
-    if (modePreference === 'solar') {
+    if (appearancePreference === 'solar') {
       let place = null
       try {
-        const saved = JSON.parse(read(`${system.keyPrefix}mode-place`) || 'null')
+        const saved = JSON.parse(read(`${system.keyPrefix}appearance-place`) || 'null')
         if (saved && Number.isFinite(saved.latitude) && Number.isFinite(saved.longitude)) place = saved
       } catch {}
       const solar = typeof sun === 'function' ? sun(state.held ?? null, place) : null
       if (solar) {
         state.solar = solar
         state.held = solar.held
-        state.mode = solar.daylight ? 'light' : 'dark'
-      } else state.mode = sun ? 'light' : 'dark'
+        state.appearance = solar.daylight ? 'light' : 'dark'
+      } else state.appearance = sun ? 'light' : 'dark'
     }
+  }
+  // A theme that supports one appearance fixes it, whatever the selection or the sun says.
+  // (Inline, not `fixedAppearance`: this function also runs verbatim in the pre-paint script.)
+  const supported = system.themes.find((t) => t.id === theme)?.appearances
+  const fixed = supported && supported.length === 1 ? supported[0] : null
+  if (fixed) {
+    state.appearance = fixed
+    state.appearanceFixed = fixed
+    delete state.solar
   }
   return state
 }
@@ -250,8 +317,12 @@ export function resolveTheme(config, read, dark, choice = {}, sun = true) {
  */
 export function applyTheme(config, state, root) {
   root.setAttribute(config.system.attribute ?? 'data-theme', state.theme)
-  root.setAttribute('data-mode', state.mode)
-  root.setAttribute('data-mode-preference', state.modePreference)
+  root.setAttribute('data-appearance', state.appearance)
+  // A fixed appearance shows as the control's value, and `data-appearance-fixed` tells styles and controls it
+  // cannot change while this theme is chosen. The reader's own selection is kept in the state and the store.
+  root.setAttribute('data-appearance-preference', state.appearanceFixed ?? state.appearancePreference)
+  if (state.appearanceFixed) root.setAttribute('data-appearance-fixed', state.appearanceFixed)
+  else root.removeAttribute('data-appearance-fixed')
   for (const axis of config.system.axes ?? []) root.setAttribute(axis.attribute, state.axes[axis.id])
   const solar = state.solar
   if (solar) {
@@ -260,7 +331,11 @@ export function applyTheme(config, state, root) {
     else root.removeAttribute('data-solar-held')
     root.style.setProperty('--sun-elevation', solar.elevation.toFixed(2))
     root.style.setProperty('--sun-fraction', solar.fraction.toFixed(4))
-  } else if (config.system.solar || config.system.mode?.time || config.system.mode?.offer?.includes('solar')) {
+  } else if (
+    config.system.solar ||
+    config.system.appearance?.time ||
+    config.system.appearance?.offer?.includes('solar')
+  ) {
     root.removeAttribute('data-solar-phase')
     root.removeAttribute('data-solar-held')
     root.style.removeProperty('--sun-elevation')
@@ -269,8 +344,8 @@ export function applyTheme(config, state, root) {
 }
 
 /**
- * A preview of the site in a given theme, mode or held phase, from the page's address: `?preview-theme=dusk`,
- * `&preview-mode=dark` (system, light, dark or solar) and `&preview-phase=sunset`. When any is present the page
+ * A preview of the site in a given theme, appearance or held phase, from the page's address: `?preview-theme=dusk`,
+ * `&preview-appearance=dark` (system, light, dark or solar) and `&preview-phase=sunset`. When any is present the page
  * is a preview: it reads only these values, never the reader's stored choices, and keeps any change it makes in
  * memory, so a review page or workbench can show many combinations side by side without touching each other or
  * the reader's settings. Returns the values by storage key, or null when the page is not a preview. Self-contained,
@@ -280,25 +355,25 @@ export function applyTheme(config, state, root) {
  * @returns {Record<string, string> | null}
  */
 export function previewValues(search, system) {
-  if (!search || !/preview-(theme|mode|phase)=/.test(search)) return null
+  if (!search || !/preview-(theme|appearance|phase)=/.test(search)) return null
   const params = new URLSearchParams(search)
   const theme = params.get('preview-theme')
-  const mode = params.get('preview-mode')
+  const appearance = params.get('preview-appearance')
   const phase = params.get('preview-phase')
-  if (theme === null && mode === null && phase === null) return null
+  if (theme === null && appearance === null && phase === null) return null
   /** @type {Record<string, string>} */
   const values = {}
   const key = (/** @type {string} */ name) => `${system.keyPrefix}${name}`
   if (theme) values[key('theme')] = theme
-  if (system.mode && mode) values[key('mode')] = mode
-  if (system.mode && phase) {
-    values[key('mode')] = values[key('mode')] || 'solar'
-    values[key('mode-phase')] = phase
+  if (system.appearance && appearance) values[key('appearance')] = appearance
+  if (system.appearance && phase) {
+    values[key('appearance')] = values[key('appearance')] || 'solar'
+    values[key('appearance-phase')] = phase
   }
   return values
 }
 
-/** The keys a theme system keeps, by name: theme, and with a mode, mode, mode-phase and mode-place, then each axis
+/** The keys a theme system keeps, by name: theme, and with an appearance, appearance, appearance-phase and appearance-place, then each axis
  * id. Each is the system's keyPrefix plus the name.
  * @param {ThemeSystem} system
  * @returns {Record<string, string>}
@@ -306,7 +381,7 @@ export function previewValues(search, system) {
 export function storageKeys(system) {
   const names = [
     'theme',
-    ...(system.mode ? ['mode', 'mode-phase', 'mode-place'] : []),
+    ...(system.appearance ? ['appearance', 'appearance-phase', 'appearance-place'] : []),
     ...(system.axes ?? []).map((a) => a.id)
   ]
   return Object.fromEntries(names.map((name) => [name, `${system.keyPrefix}${name}`]))

@@ -26,14 +26,17 @@ import { esc } from '../internal/html.js'
  * @property {string} [detail]  A line beneath.
  * @property {string} [icon]  The theme's icon as trusted markup from the site's build.
  * @property {{ light?: ThemeSwatch[], dark?: ThemeSwatch[] }} [swatches]
+ * @property {('light' | 'dark')[]} [appearances]  The appearances the theme supports: `['light', 'dark']` (the
+ *   default) or one of them. A theme that supports one appearance fixes it: the appearance control shows that
+ *   value, disabled, while the theme is chosen.
  */
 
 /**
  * @typedef {object} ThemeMenuConfig
  * @property {ThemeOption[]} themes  In the order the menu lists them.
  * @property {string} [id]  Names the panel; `theme-menu` by default.
- * @property {string} [label]  The trigger's accessible name; "Theme" by default.
- * @property {string} [heading]  The panel's heading; "Themes" by default.
+ * @property {string} [label]  The trigger's accessible name; "Colour theme" by default.
+ * @property {string} [heading]  The panel's heading; "Colour themes" by default.
  * @property {string} [defaultTheme]  The theme when `<html>` names none; the first by default.
  * @property {string} [attribute]  The attribute set on `<html>`; `data-theme` by default.
  * @property {string} [storageKey]  The localStorage key the choice is kept under; none by default.
@@ -44,8 +47,8 @@ import { esc } from '../internal/html.js'
 
 export const THEME_DEFAULTS = /** @type {const} */ ({
   id: 'theme-menu',
-  label: 'Theme',
-  heading: 'Themes',
+  label: 'Colour theme',
+  heading: 'Colour themes',
   attribute: 'data-theme'
 })
 
@@ -74,11 +77,11 @@ export function themeCurrentRule(ids, fallback, attribute) {
 
 /**
  * @param {ThemeSwatch[] | undefined} swatches
- * @param {'light' | 'dark'} mode
+ * @param {'light' | 'dark'} appearance
  */
-const swatchRow = (swatches, mode) =>
+const swatchRow = (swatches, appearance) =>
   swatches?.length
-    ? `<span class="theme-menu__swatches theme-menu__swatches--${mode}" aria-hidden="true">${swatches
+    ? `<span class="theme-menu__swatches theme-menu__swatches--${appearance}" aria-hidden="true">${swatches
         .map(
           (s) =>
             `<span class="theme-menu__swatch" title="${esc(s.label)}" style="background: ${esc(s.colour.replace(/[;{}]/g, ''))}"></span>`
@@ -133,8 +136,8 @@ export function renderThemeMenu(config) {
 
   const tags = hasSwatches
     ? `
-      <span class="theme-menu__mode-tag theme-menu__mode-tag--light">Light swatches</span>
-      <span class="theme-menu__mode-tag theme-menu__mode-tag--dark">Dark swatches</span>`
+      <span class="theme-menu__appearance-tag theme-menu__appearance-tag--light">Light swatches</span>
+      <span class="theme-menu__appearance-tag theme-menu__appearance-tag--dark">Dark swatches</span>`
     : ''
   const note = config.note ? `\n      <p class="theme-menu__note">${esc(config.note)}</p>` : ''
   const foot = note || config.foot ? `\n    <div class="theme-menu__foot">${note}${config.foot ?? ''}\n    </div>` : ''

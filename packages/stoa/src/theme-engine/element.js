@@ -21,12 +21,13 @@ class ThemeSwitch extends Base {
     this.addEventListener(
       'click',
       (event) => {
-        const button = /** @type {Element | null} */ (event.target)?.closest('button[data-theme-choice]')
-        const value = button?.getAttribute('data-theme-choice')
-        if (!value || !stoaTheme.active) return
         const axis = this.getAttribute('axis')
+        const choice = axis ? 'data-theme-choice' : 'data-appearance-choice'
+        const button = /** @type {Element | null} */ (event.target)?.closest(`button[${choice}]`)
+        const value = button?.getAttribute(choice)
+        if (!value || !stoaTheme.active) return
         if (axis) stoaTheme.set({ axes: { [axis]: value } })
-        else stoaTheme.set({ modePreference: /** @type {import('./core.js').ModePreference} */ (value) })
+        else stoaTheme.set({ appearancePreference: /** @type {import('./core.js').AppearancePreference} */ (value) })
       },
       listen
     )
@@ -43,17 +44,25 @@ class ThemeSwitch extends Base {
     this.hidden =
       !stoaTheme.active ||
       (!!axis && (!stoaTheme.system?.axes?.some((a) => a.id === axis) || stoaTheme.offer?.axes?.[axis]?.show === false))
-    const value = axis ? state?.axes[axis] : state?.modePreference
-    for (const button of this.querySelectorAll('[data-theme-choice]'))
-      button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-choice') === value))
+    // A theme that supports one appearance fixes it: the control shows that value, disabled, while the theme is chosen.
+    const fixed = axis ? undefined : state?.appearanceFixed
+    const value = axis ? state?.axes[axis] : (fixed ?? state?.appearancePreference)
+    const choice = axis ? 'data-theme-choice' : 'data-appearance-choice'
+    for (const element of this.querySelectorAll(`button[${choice}]`)) {
+      const button = /** @type {HTMLButtonElement} */ (element)
+      button.setAttribute('aria-pressed', String(button.getAttribute(choice) === value))
+      button.disabled = !!fixed
+    }
+    if (fixed) this.setAttribute('data-appearance-fixed', fixed)
+    else this.removeAttribute('data-appearance-fixed')
   }
 }
 /**
- * The mode switch: a light-DOM toggle group for System, Light, Dark and Solar, as `renderModeSwitch` writes it.
- * Shown from the first paint where scripts run, and hidden once connected unless a Theme Engine is active. Each button requests its choice through the engine, and the group marks the applied choice on `stoa-theme-applied`.
- * @tagname stoa-mode-switch
+ * The appearance switch: a light-DOM toggle group for System, Light, Dark and Solar, as `renderAppearanceSwitch` writes it.
+ * Shown from the first paint where scripts run, and hidden once connected unless a Theme Engine is active. Each button requests its choice through the engine, and the group marks the applied choice on `stoa-theme-applied`. While the chosen theme supports only one appearance the buttons are disabled and the group shows that appearance as its value, with `data-appearance-fixed` set to it.
+ * @tagname stoa-appearance-switch
  */
-export class StoaModeSwitch extends ThemeSwitch {}
+export class StoaAppearanceSwitch extends ThemeSwitch {}
 /**
  * An axis switch: a light-DOM toggle group for one of the theme system's axes, such as density, as
  * `renderAxisSwitch` writes it. Shown from the first paint where scripts run, and hidden once connected unless a Theme Engine is active. Each button requests its choice through the engine, and the group marks the applied choice on `stoa-theme-applied`.
@@ -62,8 +71,8 @@ export class StoaModeSwitch extends ThemeSwitch {}
  */
 export class StoaAxisSwitch extends ThemeSwitch {}
 /** @param {string} [name] */
-export function defineStoaModeSwitch(name = 'stoa-mode-switch') {
-  if (!customElements.get(name)) customElements.define(name, StoaModeSwitch)
+export function defineStoaAppearanceSwitch(name = 'stoa-appearance-switch') {
+  if (!customElements.get(name)) customElements.define(name, StoaAppearanceSwitch)
   defineStoaSolarDial()
   defineStoaSunDial()
 }
@@ -142,7 +151,7 @@ export class StoaSolarDial extends Base {
             detail: { position, phase: null, solar: null }
           })
         )
-        stoaTheme.set({ modePreference: 'solar', held: SOLAR_PHASES[index]?.code ?? null })
+        stoaTheme.set({ appearancePreference: 'solar', held: SOLAR_PHASES[index]?.code ?? null })
       },
       listen
     )
@@ -177,7 +186,7 @@ export class StoaSolarDial extends Base {
         const follow = /** @type {Element | null} */ (event.target)?.closest?.('[data-solar-follow]')
         if (!(follow instanceof HTMLInputElement) || !stoaTheme.active) return
         const phase = stoaTheme.state?.solar?.phase ?? null
-        stoaTheme.set({ modePreference: 'solar', held: follow.checked ? null : phase })
+        stoaTheme.set({ appearancePreference: 'solar', held: follow.checked ? null : phase })
       },
       listen
     )
@@ -203,7 +212,7 @@ export class StoaSolarDial extends Base {
     this.hidden = !stoaTheme.active || !system || !solarEnabled(system)
     const state = stoaTheme.state
     const solar = state?.solar
-    const live = state?.modePreference === 'solar'
+    const live = state?.appearancePreference === 'solar'
     const index = SOLAR_PHASES.findIndex((p) => p.code === (state?.held ?? solar?.phase))
     const phase = SOLAR_PHASES[index]
     const range = this.querySelector('[data-solar-range]')

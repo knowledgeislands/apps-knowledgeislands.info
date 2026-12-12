@@ -3,7 +3,7 @@
 /* Styles for <stoa-theme-menu>: a menu button, not a native select. The
    trigger names the setting and shows the current theme; the panel carries
    the choice, each theme with its name, its lines and its swatches for the
-   mode that is showing. The current theme carries a tick and aria-checked,
+   appearance that is showing. The current theme carries a tick and aria-checked,
    so it is never shown by colour alone. Where the menu sits in a header is
    the site's layout. Motion is only for readers who have not asked for less. */
 
@@ -162,8 +162,8 @@
     text-transform: uppercase;
   }
 
-  /* The tag names the mode the swatches are showing. */
-  .theme-menu__mode-tag {
+  /* The tag names the appearance the swatches are showing. */
+  .theme-menu__appearance-tag {
     flex-shrink: 0;
     padding: 3px 10px;
     color: var(--stoa-muted-foreground);
@@ -265,7 +265,7 @@
     display: block;
   }
 
-  /* The swatches for the mode that is showing. */
+  /* The swatches for the appearance that is showing. */
   .theme-menu__swatches {
     display: flex;
     overflow: hidden;
@@ -278,32 +278,32 @@
     height: 32px;
   }
 
-  .theme-menu__mode-tag--dark,
+  .theme-menu__appearance-tag--dark,
   .theme-menu__swatches--dark,
-  :root[data-mode="dark"] .theme-menu__mode-tag--light,
-  :root[data-mode="dark"] .theme-menu__swatches--light {
+  :root[data-appearance="dark"] .theme-menu__appearance-tag--light,
+  :root[data-appearance="dark"] .theme-menu__swatches--light {
     display: none;
   }
 
-  :root[data-mode="dark"] .theme-menu__mode-tag--dark {
+  :root[data-appearance="dark"] .theme-menu__appearance-tag--dark {
     display: inline;
   }
 
-  :root[data-mode="dark"] .theme-menu__swatches--dark {
+  :root[data-appearance="dark"] .theme-menu__swatches--dark {
     display: flex;
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-mode]) .theme-menu__mode-tag--light,
-    :root:not([data-mode]) .theme-menu__swatches--light {
+    :root:not([data-appearance]) .theme-menu__appearance-tag--light,
+    :root:not([data-appearance]) .theme-menu__swatches--light {
       display: none;
     }
 
-    :root:not([data-mode]) .theme-menu__mode-tag--dark {
+    :root:not([data-appearance]) .theme-menu__appearance-tag--dark {
       display: inline;
     }
 
-    :root:not([data-mode]) .theme-menu__swatches--dark {
+    :root:not([data-appearance]) .theme-menu__swatches--dark {
       display: flex;
     }
   }

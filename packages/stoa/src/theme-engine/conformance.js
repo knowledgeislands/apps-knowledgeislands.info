@@ -47,15 +47,15 @@ export function themeContrast(a, b) {
 }
 
 import { validateThemeConfig } from './core.js'
-/** Checks every system theme, both modes and the Cartesian product of axes.
+/** Checks every system theme, in each appearance it supports (both unless it declares fewer), and the Cartesian product of axes.
  * Optional meaning fields inherit Stoa defaults; resolve those defaults too.
- * @param {import('./core.js').ThemeConfig & {resolve: (state: {theme: string, mode: 'light' | 'dark', axes: Record<string, string>}) => Record<string, ThemeColour | undefined>, hueTolerance: number}} config
+ * @param {import('./core.js').ThemeConfig & {resolve: (state: {theme: string, appearance: 'light' | 'dark', axes: Record<string, string>}) => Record<string, ThemeColour | undefined>, hueTolerance: number}} config
  */
 export function checkThemeSystem(config) {
   validateThemeConfig(config)
   if (!Number.isFinite(config.hueTolerance) || config.hueTolerance < 0 || config.hueTolerance > 180)
     throw new Error('Set a hue tolerance in degrees, from 0 to 180')
-  /** @type {{theme: string, mode: string, axes: Record<string, string>, field: string, issue: string, ratio?: number}[]} */
+  /** @type {{theme: string, appearance: string, axes: Record<string, string>, field: string, issue: string, ratio?: number}[]} */
   const issues = []
   let combinations = /** @type {Record<string, string>[]} */ ([{}])
   for (const axis of config.system.axes ?? [])
@@ -66,9 +66,10 @@ export function checkThemeSystem(config) {
     for (const theme of config.system.themes) {
       /** @type {Record<string, ThemeColour | undefined> | undefined} */
       let light
-      for (const mode of /** @type {const} */ (['light', 'dark'])) {
-        const fields = config.resolve({ theme: theme.id, mode, axes })
-        const context = { theme: theme.id, mode, axes }
+      // A theme is checked in the appearances it declares, both by default.
+      for (const appearance of theme.appearances ?? /** @type {const} */ (['light', 'dark'])) {
+        const fields = config.resolve({ theme: theme.id, appearance, axes })
+        const context = { theme: theme.id, appearance, axes }
         const invalid = new Set()
         for (const [field, colour] of Object.entries(fields)) {
           if (
@@ -95,7 +96,7 @@ export function checkThemeSystem(config) {
         for (const field of MEANING_THEME_FIELDS) {
           const colour = fields[field]
           if (!colour || invalid.has(field)) continue
-          const key = `${mode}/${field}`
+          const key = `${appearance}/${field}`
           const baseline = meanings.get(key)
           if (
             baseline &&
@@ -113,7 +114,7 @@ export function checkThemeSystem(config) {
             if (Math.min(delta, 360 - delta) > config.hueTolerance)
               issues.push({ ...context, field, issue: 'hue-drift' })
           }
-        if (mode === 'light') light = fields
+        if (appearance === 'light') light = fields
       }
     }
   }

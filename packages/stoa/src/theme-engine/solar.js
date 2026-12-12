@@ -16,7 +16,7 @@
  * @property {SolarPhase | null} held  The phase the reader holds, or null when following the sun.
  * @property {number} elevation  The sun's elevation in degrees, as used for the phase (simulated or accurate).
  * @property {boolean} rising  True between solar midnight and solar noon.
- * @property {boolean} daylight  True from sunrise to sunset: the mode is light.
+ * @property {boolean} daylight  True from sunrise to sunset: the appearance is light.
  * @property {number} fraction  0 to 1 through the current daylight (sunrise to sunset) or darkness (sunset to sunrise).
  * @property {{sunrise: number | null, sunset: number | null, solarNoon: number, solarMidnight: number}} times
  *   Local minutes after midnight; sunrise and sunset are null when the sun does not rise or set that day.

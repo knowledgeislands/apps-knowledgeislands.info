@@ -1,5 +1,13 @@
 // @ts-check
-import { applyTheme, previewValues, resolveTheme, solarEnabled, storageKeys, validateThemeConfig } from './core.js'
+import {
+  applyTheme,
+  legacyKeys,
+  previewValues,
+  resolveTheme,
+  solarEnabled,
+  storageKeys,
+  validateThemeConfig
+} from './core.js'
 import { solarState } from './solar.js'
 
 /** One active theme system per document. */
@@ -30,7 +38,7 @@ export class StoaThemeEngine {
   /** Values from the address when the page is a preview (see `previewValues`), kept in memory, never stored.
    * @type {Record<string, string> | null} */
   #preview = null
-  /** Whether the page is a preview: its theme, mode or phase come from the address and nothing is stored. */
+  /** Whether the page is a preview: its theme, appearance or phase come from the address and nothing is stored. */
   get previewing() {
     return this.#preview !== null
   }
@@ -75,13 +83,21 @@ export class StoaThemeEngine {
         if (value !== null && this.#read(key) === null) this.#write(key, value)
         this.#write(old, null)
       }
+      // The setting was called mode before it was called appearance: move the reader's choice across once.
+      for (const [key, old] of Object.entries(legacyKeys(config.system))) {
+        const value = this.#read(old)
+        if (value === null) continue
+        if (this.#read(key) === null) this.#write(key, value)
+        // Remove the old key only once the new one reads back: a write can fail, on quota.
+        if (this.#read(key) !== null) this.#write(old, null)
+      }
       for (const key of config.system.retiredKeys ?? []) this.#write(key, null)
     }
     this.#apply(this.#resolve(), 'load')
     document.addEventListener(
       'visibilitychange',
       () => {
-        if (document.visibilityState === 'visible' && this.#state?.modePreference === 'solar')
+        if (document.visibilityState === 'visible' && this.#state?.appearancePreference === 'solar')
           this.#apply(this.#resolve(this.#state), 'solar')
       },
       listen
@@ -89,7 +105,7 @@ export class StoaThemeEngine {
     this.#media.addEventListener(
       'change',
       () => {
-        if (this.#state?.modePreference === 'system') this.#apply(this.#resolve(this.#state), 'system')
+        if (this.#state?.appearancePreference === 'system') this.#apply(this.#resolve(this.#state), 'system')
       },
       listen
     )
@@ -109,12 +125,18 @@ export class StoaThemeEngine {
       (event) => {
         const solar = /** @type {CustomEvent} */ (event).detail?.solar
         const state = this.#state
-        if (!state || !this.#config) return
+        if (!state || !this.#config || state.appearanceFixed) return
         const root = document.documentElement
         if (solar) {
           applyTheme(
             this.#config,
-            { ...state, modePreference: 'solar', mode: solar.daylight ? 'light' : 'dark', held: null, solar },
+            {
+              ...state,
+              appearancePreference: 'solar',
+              appearance: solar.daylight ? 'light' : 'dark',
+              held: null,
+              solar
+            },
             root
           )
           root.setAttribute('data-solar-preview', '')
@@ -164,7 +186,7 @@ export class StoaThemeEngine {
     return accepted
   }
 
-  /** Returns to the site's defaults: forgets the reader's theme, mode, held phase and axis choices (a place they
+  /** Returns to the site's defaults: forgets the reader's theme, appearance, held phase and axis choices (a place they
    * shared for Solar stays). A cancellable `stoa-theme-change` with `{ reset: true }` asks first, as `set` does.
    * @returns {boolean} whether the reset happened
    */
@@ -188,7 +210,7 @@ export class StoaThemeEngine {
   #reset() {
     const system = /** @type {import('./core.js').ThemeSystem} */ (this.#config?.system)
     const keys = storageKeys(system)
-    for (const [name, key] of Object.entries(keys)) if (name !== 'mode-place') this.#write(key, null)
+    for (const [name, key] of Object.entries(keys)) if (name !== 'appearance-place') this.#write(key, null)
     this.#apply(this.#resolve(), 'reset')
   }
 
@@ -222,15 +244,23 @@ export class StoaThemeEngine {
   #choose(choice) {
     if (!choice || typeof choice !== 'object') return
     const previous = /** @type {import('./core.js').ThemeState} */ (this.#state)
+    // While the chosen theme fixes the appearance, the appearance and its held phase cannot be changed.
+    if (previous.appearanceFixed && choice.theme === undefined) {
+      const { appearancePreference: _a, held: _h, ...rest } = choice
+      if (_a !== undefined || _h !== undefined) {
+        if (!Object.keys(rest).length) return
+        choice = rest
+      }
+    }
     const state = this.#resolve({ ...previous, ...choice, axes: { ...previous.axes, ...choice.axes } })
     const system = /** @type {import('./core.js').ThemeSystem} */ (this.#config?.system)
     const writes = [
       ...(choice.theme !== undefined ? [[`${system.keyPrefix}theme`, state.theme]] : []),
-      ...(choice.modePreference !== undefined && system.mode
-        ? [[`${system.keyPrefix}mode`, state.modePreference]]
+      ...(choice.appearancePreference !== undefined && system.appearance
+        ? [[`${system.keyPrefix}appearance`, state.appearancePreference]]
         : []),
-      ...(choice.held !== undefined && system.mode && solarEnabled(system)
-        ? [[`${system.keyPrefix}mode-phase`, state.held ?? null]]
+      ...(choice.held !== undefined && system.appearance && solarEnabled(system)
+        ? [[`${system.keyPrefix}appearance-phase`, state.held ?? null]]
         : []),
       ...(system.axes ?? [])
         .filter((a) => choice.axes?.[a.id] !== undefined)
@@ -249,8 +279,8 @@ export class StoaThemeEngine {
    */
   locate() {
     const system = this.#config?.system
-    if (!this.active || !system?.mode || !navigator.geolocation) return Promise.resolve(false)
-    const key = `${system.keyPrefix}mode-place`
+    if (!this.active || !system?.appearance || !navigator.geolocation) return Promise.resolve(false)
+    const key = `${system.keyPrefix}appearance-place`
     return new Promise((resolve) =>
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -272,7 +302,7 @@ export class StoaThemeEngine {
   #schedule() {
     clearTimeout(this.#timer)
     const solar = this.#state?.solar
-    if (this.#state?.modePreference !== 'solar' || !solar || solar.held || !this.active) return
+    if (this.#state?.appearancePreference !== 'solar' || !solar || solar.held || !this.active) return
     this.#timer = setTimeout(() => {
       if (document.visibilityState !== 'hidden' && this.#state) this.#apply(this.#resolve(this.#state), 'solar')
       else this.#schedule()

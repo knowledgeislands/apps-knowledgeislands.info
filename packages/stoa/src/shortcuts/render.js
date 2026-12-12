@@ -14,7 +14,7 @@ export const ANY_PLATFORM = /** @type {KeyLabels} */ ({
   key: 'Ctrl',
   keyName: 'Control',
   shortcut: 'Ctrl K',
-  also: 'Windows or Super',
+  also: 'Command or Super',
   title: 'Search',
   aria: 'Control+K Meta+K'
 })

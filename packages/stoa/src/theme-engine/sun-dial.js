@@ -142,7 +142,7 @@ const Base = /** @type {typeof HTMLElement} */ (globalThis.HTMLElement ?? class 
 
 /**
  * The Sun Dial: the time of day as a ring or a track, with the moon's month beside it. Turning it previews the moment;
- * letting go in Solar holds the nearest phase through the Theme Engine. `defineStoaModeSwitch` defines it.
+ * letting go in Solar holds the nearest phase through the Theme Engine. `defineStoaAppearanceSwitch` defines it.
  * @tagname stoa-sun-dial
  * @attr {'dial' | 'track'} [view=dial] - Starts as the ring or the track. Read on connection; not observed.
  * @fires {CustomEvent<{ position: number, phase: string | null, solar: object | null }>} stoa-solar-preview - The
@@ -257,7 +257,7 @@ export class StoaSunDial extends Base {
         this.dispatchEvent(
           new CustomEvent('stoa-solar-preview', { bubbles: true, detail: { position: 0, phase: null, solar: null } })
         )
-        if (stoaTheme.active) stoaTheme.set({ modePreference: 'solar', held: null })
+        if (stoaTheme.active) stoaTheme.set({ appearancePreference: 'solar', held: null })
         const solar = stoaTheme.state?.solar
         this.#total = solar ? wrap(turnOf(solar) - 1.5 * Math.PI) : 0
         this.#update(false)
@@ -354,7 +354,7 @@ export class StoaSunDial extends Base {
       this.dispatchEvent(
         new CustomEvent('stoa-solar-preview', { bubbles: true, detail: { position: index, phase: null, solar: null } })
       )
-      if (stoaTheme.active) stoaTheme.set({ modePreference: 'solar', held: SOLAR_PHASES[index].code })
+      if (stoaTheme.active) stoaTheme.set({ appearancePreference: 'solar', held: SOLAR_PHASES[index].code })
       this.#update(false)
     } else {
       const stop = TAU / LUNAR_STOPS
@@ -657,8 +657,8 @@ export class StoaSunDial extends Base {
     const knob = (/** @type {number} */ cx, /** @type {number} */ cy, /** @type {number} */ r) =>
       `<g data-knob tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="1440" class="stoa-sun-dial__knob"><circle cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.3}" class="stoa-sun-dial__knob-dot"/></g>`
     return `<div class="stoa-sun-dial__bar">
-  <div class="stoa-sun-dial__modes" role="group" aria-label="Turn through"><button type="button" data-mode="solar" aria-pressed="true" aria-label="Solar: the day" title="Solar: the day">${renderIcon('sun', { state: true })}</button><button type="button" data-mode="lunar" aria-pressed="false" aria-label="Lunar: the month" title="Lunar: the month">${renderIcon('moon', { state: true })}</button></div>
-  <div class="stoa-sun-dial__modes" role="group" aria-label="Show as"><button type="button" data-view="dial" aria-pressed="true" aria-label="Dial" title="Dial">${renderIcon('gauge', { state: true })}</button><button type="button" data-view="track" aria-pressed="false" aria-label="Track" title="Track">${TRACK_ICON}</button></div>
+  <div class="stoa-segmented stoa-sun-dial__modes" role="group" aria-label="Turn through"><button type="button" class="stoa-segmented__option" data-mode="solar" aria-pressed="true" aria-label="Solar: the day" title="Solar: the day">${renderIcon('sun', { state: true })}</button><button type="button" class="stoa-segmented__option" data-mode="lunar" aria-pressed="false" aria-label="Lunar: the month" title="Lunar: the month">${renderIcon('moon', { state: true })}</button></div>
+  <div class="stoa-segmented stoa-sun-dial__modes" role="group" aria-label="Show as"><button type="button" class="stoa-segmented__option" data-view="dial" aria-pressed="true" aria-label="Dial" title="Dial">${renderIcon('gauge', { state: true })}</button><button type="button" class="stoa-segmented__option" data-view="track" aria-pressed="false" aria-label="Track" title="Track">${TRACK_ICON}</button></div>
   <button type="button" class="stoa-sun-dial__now" data-now aria-label="Now: follow the sun again" title="Now: follow the sun again">${renderIcon('clock')}</button>
 </div>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="${this.#uid}-sky"><circle cx="${C}" cy="${C}" r="78"/></clipPath><linearGradient id="${this.#uid}-track" data-track-gradient></linearGradient></defs></svg>

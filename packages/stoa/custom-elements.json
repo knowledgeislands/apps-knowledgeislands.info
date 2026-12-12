@@ -123,13 +123,13 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The mode switch: a light-DOM toggle group for System, Light, Dark and Solar, as `renderModeSwitch` writes it. Shown from the first paint where scripts run, and hidden once connected unless a Theme Engine is active. Each button requests its choice through the engine, and the group marks the applied choice on `stoa-theme-applied`.",
-          "name": "StoaModeSwitch",
+          "description": "The appearance switch: a light-DOM toggle group for System, Light, Dark and Solar, as `renderAppearanceSwitch` writes it. Shown from the first paint where scripts run, and hidden once connected unless a Theme Engine is active. Each button requests its choice through the engine, and the group marks the applied choice on `stoa-theme-applied`. While the chosen theme supports only one appearance the buttons are disabled and the group shows that appearance as its value, with `data-appearance-fixed` set to it.",
+          "name": "StoaAppearanceSwitch",
           "superclass": {
             "name": "ThemeSwitch",
             "module": "src/theme-engine/element.js"
           },
-          "tagName": "stoa-mode-switch",
+          "tagName": "stoa-appearance-switch",
           "customElement": true,
           "members": []
         },
@@ -156,11 +156,11 @@
         },
         {
           "kind": "function",
-          "name": "defineStoaModeSwitch",
+          "name": "defineStoaAppearanceSwitch",
           "parameters": [
             {
               "name": "name",
-              "default": "'stoa-mode-switch'",
+              "default": "'stoa-appearance-switch'",
               "optional": true,
               "type": {
                 "text": "string"
@@ -229,9 +229,9 @@
         },
         {
           "kind": "js",
-          "name": "StoaModeSwitch",
+          "name": "StoaAppearanceSwitch",
           "declaration": {
-            "name": "StoaModeSwitch",
+            "name": "StoaAppearanceSwitch",
             "module": "src/theme-engine/element.js"
           }
         },
@@ -245,17 +245,17 @@
         },
         {
           "kind": "js",
-          "name": "defineStoaModeSwitch",
+          "name": "defineStoaAppearanceSwitch",
           "declaration": {
-            "name": "defineStoaModeSwitch",
+            "name": "defineStoaAppearanceSwitch",
             "module": "src/theme-engine/element.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "stoa-mode-switch",
+          "name": "stoa-appearance-switch",
           "declaration": {
-            "name": "StoaModeSwitch",
+            "name": "StoaAppearanceSwitch",
             "module": "src/theme-engine/element.js"
           }
         },
@@ -375,7 +375,7 @@
         },
         {
           "kind": "class",
-          "description": "The Sun Dial: the time of day as a ring or a track, with the moon's month beside it. Turning it previews the moment; letting go in Solar holds the nearest phase through the Theme Engine. `defineStoaModeSwitch` defines it.",
+          "description": "The Sun Dial: the time of day as a ring or a track, with the moon's month beside it. Turning it previews the moment; letting go in Solar holds the nearest phase through the Theme Engine. `defineStoaAppearanceSwitch` defines it.",
           "name": "StoaSunDial",
           "members": [],
           "events": [
@@ -595,7 +595,7 @@
           "events": [
             {
               "type": {
-                "text": "CustomEvent<{ theme?: string, modePreference?: string, axes?: Record<string, string>, previous: unknown }>"
+                "text": "CustomEvent<{ theme?: string, appearancePreference?: string, axes?: Record<string, string>, previous: unknown }>"
               },
               "description": "A cancelable request for a theme. With an engine: target the document, `previous` the whole state. Standalone: target the host, bubbling, `previous` the theme id. Not composed.",
               "name": "stoa-theme-change"

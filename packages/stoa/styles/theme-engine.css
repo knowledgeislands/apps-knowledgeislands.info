@@ -1,64 +1,39 @@
 @layer stoa-components {
-  stoa-mode-switch[hidden],
+  stoa-appearance-switch[hidden],
   stoa-axis-switch[hidden] {
     display: none;
   }
   /* A switch is shown from the first paint where scripts run, so the row it sits in does not redraw when the
      script arrives; without scripts it cannot switch, so it is not shown. The script hides it when the engine is off. */
   @media (scripting: none) {
-    :is(stoa-mode-switch, stoa-axis-switch)[data-needs-script] {
+    :is(stoa-appearance-switch, stoa-axis-switch)[data-needs-script] {
       /* biome-ignore lint/complexity/noImportantStyles: it must win over any later layer that shows the control. */
       display: none !important;
     }
   }
-  stoa-mode-switch,
+  stoa-appearance-switch,
   stoa-axis-switch {
     display: inline-block;
   }
-  .mode-group {
-    display: inline-flex;
-    gap: 0.25rem;
-  }
-  .mode-group button {
-    font: inherit;
-    cursor: pointer;
-    border: 1px solid var(--stoa-border);
-    border-radius: var(--stoa-radius);
-    padding: 0.35rem 0.6rem;
-    background: var(--stoa-background);
-    color: var(--stoa-foreground);
-  }
-  .mode-group button:focus-visible {
+  /* Both forms of the switch are Stoa segmented controls (.stoa-segmented): text options, or the icon form
+     (.stoa-segmented--icons) whose options are square. */
+  .appearance-group button:focus-visible {
     outline: 2px solid var(--stoa-ring);
     outline-offset: 2px;
   }
-  /* A compact switch of icons: one joined row. */
-  .mode-group--icons {
-    gap: 0.125rem;
-    padding: 0.125rem;
-    border: 1px solid var(--stoa-border);
-    border-radius: 999px;
+  /* While the chosen theme supports one appearance, the control shows it fixed: its buttons are disabled. */
+  .appearance-group button:disabled {
+    cursor: not-allowed;
   }
-  .mode-group--icons button {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: inherit;
+  .appearance-group button:disabled[aria-pressed="false"] {
+    opacity: 0.5;
   }
-  .mode-group--icons button:hover {
-    background: color-mix(in srgb, currentColor 12%, transparent);
-  }
-  /* The Mode Switch's own Solar panel: shown only while Solar is the selection. */
-  .mode-solar {
+  /* The Appearance Switch's own Solar panel: shown only while Solar is the selection. */
+  .appearance-solar {
     display: none;
     margin-block-start: 0.5rem;
   }
-  :root[data-mode-preference="solar"] .mode-solar {
+  :root[data-appearance-preference="solar"] .appearance-solar {
     display: block;
   }
   stoa-solar-dial {
@@ -270,16 +245,11 @@
     justify-content: center;
     gap: 0.5rem 0.75rem;
   }
-  .stoa-sun-dial__modes {
-    display: flex;
-    gap: 0.15rem;
-    padding: 0.15rem;
-    border: 1px solid var(--stoa-border);
-    border-radius: 999px;
-  }
-  .stoa-sun-dial__modes button,
-  .stoa-sun-dial__now {
-    border-color: transparent;
+  /* The two mode pairs are Stoa segmented controls of icons: square options on the raised chip. */
+  .stoa-sun-dial__modes .stoa-segmented__option {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
   }
   .stoa-sun-dial__now {
     border: 1px solid var(--stoa-border);
@@ -320,23 +290,6 @@
     overflow: visible;
     touch-action: none;
     user-select: none;
-  }
-  .stoa-sun-dial__modes button {
-    display: inline-grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-  }
-  .stoa-sun-dial__modes button[aria-pressed="true"] {
-    background: var(--stoa-accent);
-    color: var(--stoa-accent-foreground);
   }
   .stoa-sun-dial__svg {
     width: 100%;

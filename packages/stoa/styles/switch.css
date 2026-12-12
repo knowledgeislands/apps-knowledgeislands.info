@@ -1,0 +1,165 @@
+/* ─── Stoa switches: segmented control and folder tabs ───────────────────────── */
+
+/* Two controls switch what a page shows, and they differ in what they switch.
+   A segmented control (.stoa-segmented) redraws the same view: a calendar's months or list, a dashboard's
+   current or over-time figures, the Appearance Switch. It is a group of buttons (role="group") with the chosen
+   one aria-pressed="true", raised as a chip on a muted track. Folder tabs (.stoa-tabs) switch between separate
+   panels: the chosen tab is joined to its panel (.stoa-tabs__panel) with no rule between them. They are a
+   tablist, each tab aria-selected and aria-controls its panel. Every colour, radius and shadow is a --stoa-* token.
+   A unit adds its own class beside these (such as .cal-tabs) for where it sits, never for how it looks. */
+
+@layer stoa-components {
+  /* ── Segmented control ── */
+  .stoa-segmented {
+    display: inline-flex;
+    gap: var(--stoa-segmented-inset);
+    padding: var(--stoa-segmented-inset);
+    background: var(--stoa-muted);
+    border: var(--stoa-segmented-border) solid var(--stoa-border);
+    border-radius: var(--stoa-segmented-radius);
+  }
+
+  .stoa-segmented[hidden] {
+    display: none;
+  }
+
+  .stoa-segmented__option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--stoa-muted-foreground);
+    background: transparent;
+    border: 0;
+    border-radius: max(
+      0px,
+      calc(var(--stoa-segmented-radius) - var(--stoa-segmented-border) - var(--stoa-segmented-inset))
+    );
+    cursor: pointer;
+  }
+
+  .stoa-segmented__option:hover {
+    color: var(--stoa-foreground);
+  }
+
+  .stoa-segmented__option[aria-pressed="true"] {
+    background: var(--stoa-card);
+    color: var(--stoa-foreground);
+    box-shadow: var(--stoa-shadow-sm);
+  }
+
+  .stoa-segmented__option:focus-visible {
+    outline: 2px solid var(--stoa-ring);
+    outline-offset: 1px;
+  }
+
+  .stoa-segmented__option:disabled {
+    cursor: not-allowed;
+  }
+
+  .stoa-segmented__option:disabled[aria-pressed="false"] {
+    opacity: 0.5;
+  }
+
+  .stoa-segmented__option svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* The icon form: square options, the track a pill whose radius follows from the chip's size, so a chip is a circle
+     and the geometry stays concentric whatever --stoa-segmented-icon is. */
+  .stoa-segmented--icons {
+    --stoa-segmented-icon: 1.875rem;
+    --stoa-segmented-radius: calc(
+      var(--stoa-segmented-icon) /
+      2 +
+      var(--stoa-segmented-border) +
+      var(--stoa-segmented-inset)
+    );
+    align-items: center;
+  }
+
+  .stoa-segmented--icons .stoa-segmented__option {
+    width: var(--stoa-segmented-icon);
+    height: var(--stoa-segmented-icon);
+    padding: 0;
+  }
+
+  /* ── Folder tabs ── */
+  .stoa-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 2px;
+    margin: 0;
+    padding: 0 var(--stoa-radius-lg);
+  }
+
+  .stoa-tabs[hidden] {
+    display: none;
+  }
+
+  /* An unchosen tab sits back, muted; the chosen one rises to the panel's face and takes its place on the panel's
+     top rule (the 1px of overlap), so the two read as one folder. */
+  .stoa-tabs__tab {
+    position: relative;
+    margin-block-end: -1px;
+    padding: 0.5rem 1.1rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--stoa-muted-foreground);
+    background: var(--stoa-muted);
+    border: 1px solid var(--stoa-border);
+    border-radius: var(--stoa-radius) var(--stoa-radius) 0 0;
+    cursor: pointer;
+  }
+
+  .stoa-tabs__tab:hover {
+    color: var(--stoa-foreground);
+  }
+
+  .stoa-tabs__tab[aria-selected="true"] {
+    z-index: 1;
+    padding-block-end: calc(0.5rem + 1px);
+    color: var(--stoa-foreground);
+    background: var(--stoa-card);
+    border-block-end-color: var(--stoa-card);
+  }
+
+  .stoa-tabs__tab:focus-visible {
+    outline: 2px solid var(--stoa-ring);
+    outline-offset: -2px;
+  }
+
+  .stoa-tabs__panel {
+    padding: 1rem;
+    color: var(--stoa-card-foreground);
+    background: var(--stoa-card);
+    border: 1px solid var(--stoa-border);
+    border-radius: var(--stoa-radius-lg);
+    box-shadow: var(--stoa-shadow-sm);
+  }
+
+  .stoa-tabs__panel[hidden] {
+    display: none;
+  }
+
+  /* The panel's top-left corner is square under the first tab, so the folder's edge is unbroken. */
+  .stoa-tabs ~ .stoa-tabs__panel {
+    border-start-start-radius: 0;
+  }
+
+  @media (forced-colors: active) {
+    .stoa-segmented__option[aria-pressed="true"],
+    .stoa-tabs__tab[aria-selected="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

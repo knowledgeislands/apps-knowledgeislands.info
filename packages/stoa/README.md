@@ -37,11 +37,11 @@ Use one Command Bar, one Shortcut Help and one Calendar per document: they share
 
 Opening the Command Bar or Help dispatches `stoa-command-bar-open` or `stoa-shortcuts-open` on `document` for dialog handover; these events do not bubble and are not cancelable. Opening an already open dialog does nothing. Closing does not dispatch a public change event. Setting `FilterBar.query` while connected applies the filter and fires bubbling `stoa-filter-change`, even for an unchanged query; initial connection and `refresh()` apply silently. Setting `ThemeMenu.value` requests a cancelable, bubbling `stoa-theme-change` before changing the root attribute and storage; unknown values do nothing, while setting the current value still requests the event. Canceling it leaves the choice unchanged. External root theme changes update the checked option silently. A disconnected property assignment is held until connection. Opening Calendar entries fires bubbling, non-cancelable `stoa-calendar-select` on the host with `{ entries }`; changing views does not fire a public setter-change event. Listeners that manage theme themselves should cancel the menu event and apply their own choice.
 
-The Theme Menu trigger is disabled until connection, and not shown without script. The site still owns its pre-paint theme script, theme registry and persistence policy.
+The Theme Menu trigger is disabled until connection, and not shown without script. The site still owns its pre-paint theme script, colour theme registry and persistence policy.
 
 ## Styles
 
-Each package has its own `styles/index.css`, which imports only that package's stylesheets in the three cascade layers `stoa-base`, `stoa-bridge` and `stoa-components`, and repeats the `@layer stoa-base, stoa-bridge, stoa-components;` line so the order holds whichever file loads first. A site loads the base first, then `stoa-site`, `stoa-calendar`, `stoa-plan` and `stoa-review` as it uses them; that order keeps the cascade exactly as when Stoa was one package. The units read only `--stoa-*` custom properties, which `styles/tokens.css` defines from a small set of hue and lightness anchors, with light and dark modes. A site that already has its own tokens maps them in its own `stoa-bridge` layer; `styles/bridge-shadcn.css` is that mapping for shadcn-style tokens, and is not imported by default.
+Each package has its own `styles/index.css`, which imports only that package's stylesheets in the three cascade layers `stoa-base`, `stoa-bridge` and `stoa-components`, and repeats the `@layer stoa-base, stoa-bridge, stoa-components;` line so the order holds whichever file loads first. A site loads the base first, then `stoa-site`, `stoa-calendar`, `stoa-plan` and `stoa-review` as it uses them; that order keeps the cascade exactly as when Stoa was one package. The units read only `--stoa-*` custom properties, which `styles/tokens.css` defines from a small set of hue and lightness anchors, with light and dark appearances. A site that already has its own tokens maps them in its own `stoa-bridge` layer; `styles/bridge-shadcn.css` is that mapping for shadcn-style tokens, and is not imported by default.
 
 ## Using it in an Eleventy site
 
@@ -82,10 +82,10 @@ For another renderer or plugin, include its own transitive helpers too, or inclu
 
 A consuming site shapes Stoa only through these, whichever packages it vendors,, and never by editing the vendored copy. Anything else it needs goes upstream as a record on Stoa's roadmap.
 
-- **Tokens.** Every unit reads only `--stoa-*` custom properties. `styles/tokens.css` defines them from hue and chroma anchors (`--stoa-h-*`, `--stoa-c-*`) with light and dark modes, and the Header has its own (`--stoa-header-bg`, `-fg`, `-border`, `-gap`, `-pad`, `-height`, and the control size, edge, fill, hover and pressed tokens). A site sets them in `:root`.
+- **Tokens.** Every unit reads only `--stoa-*` custom properties. `styles/tokens.css` defines them from hue and chroma anchors (`--stoa-h-*`, `--stoa-c-*`) with light and dark appearances, and the Header has its own (`--stoa-header-bg`, `-fg`, `-border`, `-gap`, `-pad`, `-height`, and the control size, edge, fill, hover and pressed tokens). A site sets them in `:root`.
 - **The `stoa-bridge` layer.** Each package's `styles/index.css` imports its stylesheets in the layers `stoa-base`, `stoa-bridge` and `stoa-components`. A site that has its own tokens maps them to `--stoa-*` in `stoa-bridge`; `styles/bridge-shadcn.css` is that mapping for shadcn-style tokens and is not imported by default.
 - **Render configuration.** The build-time `render*()` functions and Eleventy plugins take a configuration object: the Header's brand, nav, `collapseAt`, `current`, `identity` and `identityLinks`; the Command Bar's placeholder, `emptyKinds`, `base` and `sites`; the Search Index's `kinds`, `entries` and `badges`; the Page Foot's `resolveSource`, `canonicalNote` and `headings`; the Calendar plugin's `feeds` and calendar selection; the Filter Bar's `valueSeparator` and `hideDone`; and the Theme Engine's `system` and `offer`.
-- **Slots.** The Header takes trusted build HTML in named slots: `search` (`compact` and `full`), `tools`, `theme`, `mode`, `prefs` and `end`. The Header draws `tools`, `theme` and `mode` in a fixed order in the row, and `prefs` and `end` in the folding panel.
+- **Slots.** The Header takes trusted build HTML in named slots: `search` (`compact` and `full`), `tools`, `theme`, `appearance`, `prefs` and `end`. The Header draws `tools`, `theme` and `appearance` in a fixed order in the row, and `prefs` and `end` in the folding panel.
 - **Site adapters.** The Filter Bar's `parseQuery` and `matches` leave hiding, counting and URL updates to the site, and the Theme Engine leaves its identities, CSS, icons and persistence policy to it.
 - **Attributes and events.** Elements take their documented attributes (the Side Menu's `mode`, `side` and `storage-key`, the Filter Bar's `value-separator`) and fire the events set out under Lifecycle and events, such as `stoa-filter-change`, `stoa-theme-change` and `stoa-calendar-select`.
 - **The Header's layout.** The Header's `layout` configuration and its `--stoa-header-*` tokens set how it is laid out, so a site never edits the vendored Header. `layout.panel` is `stack` (the default: the folded links stack in the page's flow) or `beneath` (one line, the panel opening under the row over the page, `fullWidthBelow` wide at the full row); `layout.groups` is `menu` (default) or `inline`, with `groupNames` `visible` or `assistive`; `layout.burger` is `text` or `icon`; and `layout.bands` lists `{ from, below, tokens }` container-width ranges in which tokens take other values, so a site has as many breakpoints as it needs beyond `collapseAt`. `brand.lockup` draws the logo, the site's own name (a child marked `data-header-brand-name`) and the tag as a grid. The tokens (frame, row, gaps, links, current link, group toggle and menu, brand, logo, tag, lockup, burger, separator, search and panel) each default to the Header's own rendering, so a site sets only what differs. A rule of a site's own in a later layer beats the component-layer tokens, so a global rule such as `.site a` or `.site button` must exclude the Header (for example `:where(:not(.stoa-header__links a))`), or it overrides the tokens. Details are in the stoa-site README's Header frame section.
@@ -175,7 +175,7 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
 {
   "version": 2,
   "source": "packages-stoa",
-  "release": "0.59.1",
+  "release": "0.62.0",
   "revision": "<Stoa commit>",
   "vendored": "2026-12-06",
   "packages": ["stoa", "stoa-site"],
@@ -185,13 +185,13 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
   },
   "storybook": {
     "path": "public/stoa/storybook",
-    "release": "0.59.1",
+    "release": "0.62.0",
     "revision": "<Stoa commit>",
     "vendored": "2026-12-06",
     "hash": "<sha-256 over every path and digest>",
     "files": { "index.html": "<sha-256>", "iframe.html": "<sha-256>" }
   },
-  "deferred": [{ "version": "0.59.1", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
+  "deferred": [{ "version": "0.62.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
 }
 ```
 
@@ -201,7 +201,7 @@ Each package keeps its tests in its own `test/` folder, run by `bun test test` t
 
 ## Theme Engine
 
-The engine owns theme semantics, resolution and controls. Your site owns its identities, CSS, icons and offer. One system is active per document. Import `src/theme-engine/index.js` in a build; in the browser use the runtime entry `src/theme-engine/engine.js` and the controls in `src/theme-engine/element.js`.
+The engine owns theme semantics, resolution and controls; a theme may change any design token, a colour theme changes colour only, and the bundled themes are colour themes. Your site owns its identities, CSS, icons and offer. One system is active per document. Import `src/theme-engine/index.js` in a build; in the browser use the runtime entry `src/theme-engine/engine.js` and the controls in `src/theme-engine/element.js`.
 
 ```js
 const config = {
@@ -209,7 +209,7 @@ const config = {
     id: 'my-scheme',
     themes: [{ id: 'calm', name: 'Calm' }, { id: 'bright', name: 'Bright' }],
     keyPrefix: 'my-scheme-',
-    mode: { default: 'system' },
+    appearance: { default: 'system' },
     axes: [{
       id: 'palette', attribute: 'data-palette', label: 'Palette',
       default: 'exact',
@@ -221,39 +221,39 @@ const config = {
   },
   offer: { themes: ['calm', 'bright'], default: 'calm', axes: { palette: { show: true } } }
 }
-// Every key is the keyPrefix plus a name: my-scheme-theme, my-scheme-mode, my-scheme-mode-phase,
-// my-scheme-mode-place and my-scheme-palette. previousKeys moves a reader's choice from an older key once.
+// Every key is the keyPrefix plus a name: my-scheme-theme, my-scheme-appearance, my-scheme-appearance-phase,
+// my-scheme-appearance-place and my-scheme-palette. previousKeys moves a reader's choice from an older key once.
 const prepaint = await renderThemePrepaint(config)
 // Put prepaint.html first in head, before any stylesheet.
 // A CSP script-src hash source is `'${prepaint.hash}'` (including quotes).
 const menu = renderThemeEngineMenu(config, { foot: renderAxisSwitch(config, 'palette') })
-const mode = renderModeSwitch(config)
+const appearance = renderAppearanceSwitch(config)
 ```
 
 The generator returns `{ script, hash, html }`. The hash covers the exact inline script bytes, without its tags. HTML also includes one `application/json` block with id `stoa-theme-config`. Include it once. The generated script and runtime use the same resolution and attribute functions. Keep inline output unchanged if using its CSP hash. The generated menu/control styles also need your site's normal CSP style policy; script hashing alone does not authorise inline styles.
 
 ```js
 import { initStoaTheme, stoaTheme } from './stoa/src/theme-engine/engine.js'
-import { defineStoaModeSwitch, defineStoaAxisSwitch } from './stoa/src/theme-engine/element.js'
+import { defineStoaAppearanceSwitch, defineStoaAxisSwitch } from './stoa/src/theme-engine/element.js'
 import { defineStoaThemeMenu } from './stoa/src/theme-menu/element.js'
 initStoaTheme() // read the generated JSON after head/styles exist (a deferred module)
 defineStoaThemeMenu()
-defineStoaModeSwitch()
+defineStoaAppearanceSwitch()
 defineStoaAxisSwitch()
-stoaTheme.set({ modePreference: 'system' })
+stoaTheme.set({ appearancePreference: 'system' })
 ```
 
-`state` is a snapshot of `{ theme, mode, modePreference, axes }`; `offer` and `system` are snapshots too. `set(partial)` returns whether its cancellable request was accepted. `destroy()` removes engine listeners before intentional replacement; a second active system is rejected. Configuration is fixed at initialisation. Controls use the singleton. `StoaThemeEngine` is exported for isolated hosts/tests; do not create multiple active engines on one document.
+`state` is a snapshot of `{ theme, appearance, appearancePreference, axes }`; `offer` and `system` are snapshots too. `set(partial)` returns whether its cancellable request was accepted. `destroy()` removes engine listeners before intentional replacement; a second active system is rejected. Configuration is fixed at initialisation. Controls use the singleton. `StoaThemeEngine` is exported for isolated hosts/tests; do not create multiple active engines on one document.
 
-The default theme attribute is `data-theme`; a system can choose another `data-*` name. `data-mode` is resolved light/dark; `data-mode-preference` is system/light/dark. Axis attributes are registry-defined. Keys and attributes must be unique; retired keys cannot overlap live keys. Invalid stored identities, preferences or axes fall back to the offered default. Hidden axes stay at their offered default (or the system default), ignoring stored/requested values. Storage access is guarded; disabled storage leaves controls usable. Other tabs' relevant storage changes, including clears, reload the stored choices. OS changes affect the resolved mode only while preference is system.
+The default colour theme attribute is `data-theme`; a system can choose another `data-*` name. `data-appearance` is resolved light/dark; `data-appearance-preference` is system/light/dark. Axis attributes are registry-defined. Keys and attributes must be unique; retired keys cannot overlap live keys. Invalid stored identities, preferences or axes fall back to the offered default. Hidden axes stay at their offered default (or the system default), ignoring stored/requested values. Storage access is guarded; disabled storage leaves controls usable. Other tabs' relevant storage changes, including clears, reload the stored choices. OS changes affect the resolved mode only while preference is system.
 
-Requests and application are separate events on `document`. `stoa-theme-change` is cancellable, bubbles, and has `{ theme?, modePreference?, axes?, previous }`, where `previous` is the full state. External controls may dispatch it directly; external dispatch is applied after propagation in a microtask so all listeners can cancel. `set()` and built-in controls dispatch the request synchronously. `stoa-theme-applied` is non-cancellable, does not bubble, and has `{ theme, mode, modePreference, axes, cause }`. Causes are `choice`, `system`, `storage`, `load`; attributes and optional theme-color metadata are updated before notification. These are light-DOM events, not composed. Charts should observe application. A temporary site shim can re-fire its old theme event from this notification.
+Requests and application are separate events on `document`. `stoa-theme-change` is cancellable, bubbles, and has `{ theme?, appearancePreference?, axes?, previous }`, where `previous` is the full state. External controls may dispatch it directly; external dispatch is applied after propagation in a microtask so all listeners can cancel. `set()` and built-in controls dispatch the request synchronously. `stoa-theme-applied` is non-cancellable, does not bubble, and has `{ theme, appearance, appearancePreference, axes, cause }`. Causes are `choice`, `system`, `storage`, `load`; attributes and optional theme-color metadata are updated before notification. These are light-DOM events, not composed. Charts should observe application. A temporary site shim can re-fire its old theme event from this notification.
 
-The Theme Menu keeps its standalone behaviour when no engine is active, including its existing host-targeted request and string `previous`. With an engine it delegates to `stoaTheme.set()` and uses the engine's keys; legacy menu `storageKey` is ignored. Use `renderThemeEngineMenu()` to derive the menu from the offer. Its foot ends with Reset to default, which calls `stoaTheme.reset()`: the reader's theme, mode, held phase and axis choices are forgotten and the site's defaults apply (a shared place stays). Pass `reset: false` to leave it out. The menu trigger (disabled) and the mode/axis groups render `data-needs-script`: shown from the first paint where scripts run, not shown without them, and hidden by their script when not functional. Switches use labelled groups, named buttons with tooltips and `aria-pressed`; their generated style follows root attributes before upgrade. Their configuration attributes are not observed: configure before connection, or reconnect after a change.
+The Theme Menu keeps its standalone behaviour when no engine is active, including its existing host-targeted request and string `previous`. With an engine it delegates to `stoaTheme.set()` and uses the engine's keys; legacy menu `storageKey` is ignored. Use `renderThemeEngineMenu()` to derive the menu from the offer. Its foot ends with Reset to default, which calls `stoaTheme.reset()`: the reader's theme, appearance, held phase and axis choices are forgotten and the site's defaults apply (a shared place stays). Pass `reset: false` to leave it out. The menu trigger (disabled) and the appearance/axis groups render `data-needs-script`: shown from the first paint where scripts run, not shown without them, and hidden by their script when not functional. Switches use labelled groups, named buttons with tooltips and `aria-pressed`; their generated style follows root attributes before upgrade. Their configuration attributes are not observed: configure before connection, or reconnect after a change.
 
-Your CSS adapter maps required fields in both modes to `--stoa-*` properties in `stoa-bridge`, or uses `styles/bridge-shadcn.css` for shadcn-style fields. The full required list is exported as `REQUIRED_THEME_FIELDS`. Brand and brand foreground default to primary; brand backdrop defaults to background. Shape, fonts, depth, status and calendar defaults come from `tokens.css`. Every system must paint its default on bare `:root`, and follow `prefers-color-scheme` under `:root:not([data-mode])`, for no-script readers. Status and calendar colours can vary by mode only, never theme or axis.
+Your CSS adapter maps required fields in both appearances to `--stoa-*` properties in `stoa-bridge`, or uses `styles/bridge-shadcn.css` for shadcn-style fields. The full required list is exported as `REQUIRED_THEME_FIELDS`. Brand and brand foreground default to primary; brand backdrop defaults to background. Shape, fonts, depth, status and calendar defaults come from `tokens.css`. Every system must paint its default on bare `:root`, and follow `prefers-color-scheme` under `:root:not([data-appearance])`, for no-script readers. Status and calendar colours can vary by mode only, never theme or axis.
 
-Call `checkThemeSystem({ system, offer, resolve, hueTolerance })` in site tests. It returns `{ valid, issues }`, with theme, mode, axes, field, issue and optional contrast ratio for each failure. The resolver accepts `{ theme, mode, axes }` and returns a record keyed by full property name, each value `{ rgb: [r, g, b], hue }`: opaque sRGB channels in 0..1 and perceptual hue in degrees, or null for achromatic colours. Resolve inherited Stoa meaning fields too. CSS parsing, alpha compositing and conversion to these values belong in the adapter. The explicit hue tolerance is in degrees (0..180). The checker visits all system identities (even unoffered ones), both modes and every axis combination, measures foreground/surface pairs, muted on background/card, primary on background, ring, status and calendar text/soft pairs, checks hue wraparound and meaning invariance. Text uses 4.5:1, ring 3:1; site-specific large-text pairs can use `themeContrast()` with 3:1 in the site's additional checks.
+Call `checkThemeSystem({ system, offer, resolve, hueTolerance })` in site tests. It returns `{ valid, issues }`, with theme, appearance, axes, field, issue and optional contrast ratio for each failure. The resolver accepts `{ theme, appearance, axes }` and returns a record keyed by full property name, each value `{ rgb: [r, g, b], hue }`: opaque sRGB channels in 0..1 and perceptual hue in degrees, or null for achromatic colours. Resolve inherited Stoa meaning fields too. CSS parsing, alpha compositing and conversion to these values belong in the adapter. The explicit hue tolerance is in degrees (0..180). The checker visits all system identities (even unoffered ones), both appearances and every axis combination, measures foreground/surface pairs, muted on background/card, primary on background, ring, status and calendar text/soft pairs, checks hue wraparound and meaning invariance. Text uses 4.5:1, ring 3:1; site-specific large-text pairs can use `themeContrast()` with 3:1 in the site's additional checks.
 
 ## Table scroll
 
@@ -265,6 +265,19 @@ Mark the box around a wide table with `data-stoa-table-scroll`, and load `styles
 
 Import `renderIcon`, `inlineIcons`, `hydrateIcons` and `ICON_NAMES` from `stoa/icons` (or the vendored `src/icons/index.js`). `renderIcon('search', {className: 'my-icon', size: 20})` emits a complete decorative Phosphor Duotone SVG. The containing control owns its accessible name. Unknown names fail rather than disappear; add semantic mappings centrally in `src/icons/mapping.js` before using a new name. Caller-supplied trusted artwork remains possible in Header slots.
 
-The foreground uses `currentColor`. The secondary geometry follows the same `currentColor` at `--stoa-icon-secondary-opacity`, which defaults to the upstream 0.2, so it stays visible and quiet in every theme and mode; tune the opacity per surface (a header, a page, a dark page) rather than per theme. Set `--stoa-icon-secondary` to give the secondary layer a colour of its own where an icon should carry a hue, such as a theme's row in a menu. Load `styles/index.css` or `styles/icons.css`. `{state: true}` opts into filled active navigation, selected/checked or pressed controls through their ARIA state. Disabled, hover and expanded alone do not fill. `{weight: 'fill'}` is a deliberate fixed-state exception. `inlineIcons` and `hydrateIcons` handle site-owned `i[data-stoa-icon]` placeholders; Stoa units already emit SVG and need no hydration library. Keep any local classes when migrating legacy adapters.
+The foreground uses `currentColor`. The secondary geometry follows the same `currentColor` at `--stoa-icon-secondary-opacity`, which defaults to the upstream 0.2, so it stays visible and quiet in every colour theme and appearance; tune the opacity per surface (a header, a page, a dark page) rather than per colour theme. Set `--stoa-icon-secondary` to give the secondary layer a colour of its own where an icon should carry a hue, such as a theme's row in a menu. Load `styles/index.css` or `styles/icons.css`. `{state: true}` opts into filled active navigation, selected/checked or pressed controls through their ARIA state. Disabled, hover and expanded alone do not fill. `{weight: 'fill'}` is a deliberate fixed-state exception. `inlineIcons` and `hydrateIcons` handle site-owned `i[data-stoa-icon]` placeholders; Stoa units already emit SVG and need no hydration library. Keep any local classes when migrating legacy adapters.
 
 `bun packages/stoa/tooling/icons.js` regenerates the vendored subset and MIT licence from the locked build-only `@phosphor-icons/core` dependency. Sites neither install nor fetch the icon family. Add a semantic alias, regenerate, and verify the renderers and the Storybook before releasing. A future family switch changes this shared module and mapping rather than site templates.
+
+## Spacing and switches
+
+`--stoa-bar-gap` (1.5rem, the page padding's step) is the space between a bar and the section heading or content beneath it. A bar is a filter bar, a search bar or any toolbar-like card; each leaves `--stoa-bar-gap` below itself (the Filter Bar, the Site map's filter), and a site's own bar takes `margin-block-end: var(--stoa-bar-gap)`. A site changes the space by setting the token once.
+
+A control that switches what a page shows is one of two shared forms, in `styles/switch.css`:
+
+- A segmented control (`.stoa-segmented` with `.stoa-segmented__option` buttons) redraws the same view: the Calendar's Months, Runway, List and Gantt, the Status Dashboard's Current and Over time, the Gantt's zoom and trace, the Appearance Switch and axis switch, the Sun Dial's modes. It is `role="group"` with a label, and the chosen option is `aria-pressed="true"`, raised as a chip on a muted track. The chip sits an even inset inside the track on every side and its corner is concentric with the track's: `--stoa-segmented-inset` (3px), `--stoa-segmented-border` (1px) and `--stoa-segmented-radius` set the geometry, and the chip's radius is the track's less the border and the inset. The icon form (`.stoa-segmented--icons`, as the Header's Appearance Switch) has square options of `--stoa-segmented-icon`, the track's radius following from it so each chip is a circle. Every option is a tab stop; Space and Enter choose.
+- Folder tabs (`.stoa-tabs` with `.stoa-tabs__tab` buttons and `.stoa-tabs__panel` panels) switch between separate panels: the Plan's Overview and Gantt. It is `role="tablist"`, each tab `role="tab"` with `aria-selected` and `aria-controls`, and the chosen tab is joined to its panel with no rule between them. One tab is a tab stop; the arrow keys, Home and End move between tabs.
+
+The Calendar, Plan and Review units rely on the base `stoa` sheet for their switch look: a site that loads a unit's CSS without `stoa/styles` loses the segmented and folder-tab looks, so it must load the base sheet. A bar inside a flex or grid container that has its own `gap` adds the two, so such a container should set `gap: 0` on that axis or leave the spacing to the bar.
+
+A unit adds its own class beside these for where the control sits (such as `.cal-tabs`), never for how it looks. The Appearance Switch's icon form and the toggles that open or close one thing (Critical path, Full view, the Filter Bar's quick filters) are not switches and keep their own looks.

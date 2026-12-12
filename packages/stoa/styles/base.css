@@ -81,7 +81,7 @@
 
   a:hover {
     /* Towards the foreground, not black: black moves the hover towards the
-       page in dark mode and can take it below AA contrast. */
+       page in the dark appearance and can take it below AA contrast. */
     color: color-mix(in srgb, var(--stoa-primary) 75%, var(--stoa-foreground));
     text-decoration: underline;
   }

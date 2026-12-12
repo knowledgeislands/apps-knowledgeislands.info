@@ -48,7 +48,7 @@ const Base = /** @type {typeof HTMLElement} */ (globalThis.HTMLElement ?? class 
  * @attr {string} default - The theme when `<html>` names none; the first option by default. Read on connection; not observed, and no property reflects it.
  * @attr {string} storage-key - The localStorage key the choice is kept under; none by default, so nothing is
  * stored. Read on connection; not observed, and no property reflects it.
- * @fires {CustomEvent<{ theme?: string, modePreference?: string, axes?: Record<string, string>, previous: unknown }>} stoa-theme-change -
+ * @fires {CustomEvent<{ theme?: string, appearancePreference?: string, axes?: Record<string, string>, previous: unknown }>} stoa-theme-change -
  * A cancelable request for a theme. With an engine: target the document, `previous` the whole state. Standalone:
  * target the host, bubbling, `previous` the theme id. Not composed.
  */

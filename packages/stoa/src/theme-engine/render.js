@@ -3,9 +3,9 @@ import { renderIcon } from '../icons/index.js'
 import { esc } from '../internal/html.js'
 import { renderThemeMenu } from '../theme-menu/render.js'
 import {
+  appearancePreferences,
   applyTheme,
-  defaultModePreference,
-  modePreferences,
+  defaultAppearancePreference,
   previewValues,
   resolveTheme,
   solarEnabled,
@@ -26,7 +26,7 @@ const json = (value) =>
 export async function renderThemePrepaint(config) {
   validateThemeConfig(config)
   const data = json(config)
-  const script = `(()=>{const c=${data};const pv=(${previewValues.toString()})(typeof location<'u'?location.search:'',c.system);const old={};for(const[n,o]of Object.entries(c.system.previousKeys||{}))old[c.system.keyPrefix+n]=o;const read=k=>{if(pv)return k in pv?pv[k]:null;try{const v=localStorage.getItem(k);return v===null&&old[k]?localStorage.getItem(old[k]):v}catch{return null}};const solar=(${solarState.toString()});const sky=(c.system.solar&&c.system.solar.sky)||'simulated';const sun=(held,place)=>solar(new Date(),{sky,held,place});const state=(${resolveTheme.toString()})(c,read,matchMedia('(prefers-color-scheme: dark)').matches,{},sun);(${applyTheme.toString()})(c,state,document.documentElement)})();`
+  const script = `(()=>{const c=${data};const pv=(${previewValues.toString()})(typeof location<'u'?location.search:'',c.system);const old={};if(c.system.appearance)for(const n of['appearance','appearance-phase','appearance-place'])old[c.system.keyPrefix+n]=c.system.keyPrefix+n.replace('appearance','mode');for(const[n,o]of Object.entries(c.system.previousKeys||{}))old[c.system.keyPrefix+n]=o;const read=k=>{if(pv)return k in pv?pv[k]:null;try{const v=localStorage.getItem(k);return v===null&&old[k]?localStorage.getItem(old[k]):v}catch{return null}};const solar=(${solarState.toString()});const sky=(c.system.solar&&c.system.solar.sky)||'simulated';const sun=(held,place)=>solar(new Date(),{sky,held,place});const state=(${resolveTheme.toString()})(c,read,matchMedia('(prefers-color-scheme: dark)').matches,{},sun);(${applyTheme.toString()})(c,state,document.documentElement)})();`
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(script))
   const hash = `sha256-${btoa(String.fromCharCode(...new Uint8Array(digest)))}`
   return {
@@ -64,14 +64,19 @@ export function renderThemeEngineMenu(config, menu = {}) {
 
 /** @param {string} tag @param {string} label @param {{id: string, label: string, title?: string, icon?: string}[]} values @param {string} fallback @param {string} attribute @param {string} [extra] @param {string} [after] */
 function renderSwitch(tag, label, values, fallback, attribute, extra = '', after = '') {
+  // The Appearance Switch's buttons are `data-appearance-choice`; an Axis Switch's stay `data-theme-choice`.
+  const choice = extra ? 'data-theme-choice' : 'data-appearance-choice'
   const rules = values
-    .map((v) => `:root[${attribute}="${v.id}"] ${tag}${extra ? `[axis="${extra}"]` : ''} [data-theme-choice="${v.id}"]`)
+    .map((v) => `:root[${attribute}="${v.id}"] ${tag}${extra ? `[axis="${extra}"]` : ''} [${choice}="${v.id}"]`)
     .join(',')
-  const fallbackRule = `:root:not([${attribute}]) ${tag}${extra ? `[axis="${extra}"]` : ''} [data-theme-choice="${fallback}"]`
-  return `<${tag}${extra ? ` axis="${esc(extra)}"` : ''} data-needs-script><style>@layer stoa-components { ${rules},${fallbackRule} { background: var(--stoa-accent); color: var(--stoa-accent-foreground); } }</style><div class="mode-group${values.some((v) => v.icon) ? ' mode-group--icons' : ''}" role="group" aria-label="${esc(label)}">${values.map((v) => `<button type="button" data-theme-choice="${esc(v.id)}" aria-label="${esc(v.label)}" title="${esc(v.title ?? v.label)}" aria-pressed="${v.id === fallback}">${v.icon ?? esc(v.label)}</button>`).join('')}</div>${after}</${tag}>`
+  const icons = values.some((v) => v.icon)
+  // The chosen choice shows before the script runs, as the raised chip of a segmented control.
+  const chosen = 'background: var(--stoa-card); color: var(--stoa-foreground); box-shadow: var(--stoa-shadow-sm);'
+  const fallbackRule = `:root:not([${attribute}]) ${tag}${extra ? `[axis="${extra}"]` : ''} [${choice}="${fallback}"]`
+  return `<${tag}${extra ? ` axis="${esc(extra)}"` : ''} data-needs-script><style>@layer stoa-components { ${rules},${fallbackRule} { ${chosen} } }</style><div class="appearance-group stoa-segmented${icons ? ' appearance-group--icons stoa-segmented--icons' : ''}" role="group" aria-label="${esc(label)}">${values.map((v) => `<button type="button" class="stoa-segmented__option" ${choice}="${esc(v.id)}" aria-label="${esc(v.label)}" title="${esc(v.title ?? v.label)}" aria-pressed="${v.id === fallback}">${v.icon ?? esc(v.label)}</button>`).join('')}</div>${after}</${tag}>`
 }
 
-const MODE_LABELS = /** @type {const} */ ({
+const APPEARANCE_LABELS = /** @type {const} */ ({
   system: { label: 'System', title: 'Follow your computer’s light or dark setting' },
   light: { label: 'Light', title: 'Always light' },
   dark: { label: 'Dark', title: 'Always dark' },
@@ -79,7 +84,7 @@ const MODE_LABELS = /** @type {const} */ ({
 })
 
 /** Shared icons for the mode choices; selected modes explicitly opt into fill. */
-export const MODE_ICONS = /** @type {const} */ ({
+export const APPEARANCE_ICONS = /** @type {const} */ ({
   system: renderIcon('monitor', { size: 18, state: true }),
   light: renderIcon('sun', { size: 18, state: true }),
   dark: renderIcon('moon', { size: 18, state: true }),
@@ -98,7 +103,7 @@ const DIAL_SCALE = /** @type {const} */ ([
  * The Solar dial: a slider across the day's phases, in order from solar midnight, to hold the look of the one you
  * like, with Follow the sun to release it; today's sunrise and sunset and where they are for; and, with
  * `solar.location: 'ask'`, Use my location. Without `solar.hold` it shows only the times. The element fills it in;
- * without script it stays hidden. Place it where it suits: in the Mode Switch's panel, or a menu's foot.
+ * without script it stays hidden. Place it where it suits: in the Appearance Switch's panel, or a menu's foot.
  * With `view` it is the Sun Dial instead (0.28.0): the day as a ring (`dial`) or a track (`track`), turning on past
  * midnight, with a lunar mode and the cycle chart. Both need `solar.hold`.
  * @param {import('./core.js').ThemeConfig} config
@@ -126,27 +131,27 @@ export function renderSolarDial(config, options = {}) {
   return `<stoa-solar-dial hidden><div class="solar-dial">${dial}<p class="solar-dial__times" data-solar-times></p>${locate}</div></stoa-solar-dial>`
 }
 
-/** The mode selection: the site's offered choices of System, Light, Dark and Solar. With `icons` each choice is a
+/** The appearance selection: the site's offered choices of System, Light, Dark and Solar. With `icons` each choice is a
  * line icon, named for assistive technology and in its tooltip. Unless `panel` is false, Solar brings its dial,
  * shown while Solar is selected; a site that places the dial elsewhere (`renderSolarDial`) passes `panel: false`.
  * @param {import('./core.js').ThemeConfig} config
  * @param {{icons?: boolean, panel?: boolean}} [options]
  */
-export function renderModeSwitch(config, options = {}) {
+export function renderAppearanceSwitch(config, options = {}) {
   validateThemeConfig(config)
   return renderSwitch(
-    'stoa-mode-switch',
-    'Colour mode',
-    modePreferences(config.system).map((id) => ({
+    'stoa-appearance-switch',
+    'Appearance',
+    appearancePreferences(config.system).map((id) => ({
       id,
-      ...MODE_LABELS[id],
-      ...(options.icons ? { icon: MODE_ICONS[id] } : {})
+      ...APPEARANCE_LABELS[id],
+      ...(options.icons ? { icon: APPEARANCE_ICONS[id] } : {})
     })),
-    defaultModePreference(config.system),
-    'data-mode-preference',
+    defaultAppearancePreference(config.system),
+    'data-appearance-preference',
     '',
     solarEnabled(config.system) && options.panel !== false
-      ? `<div class="mode-solar" data-mode-solar>${renderSolarDial(config)}</div>`
+      ? `<div class="appearance-solar" data-appearance-solar>${renderSolarDial(config)}</div>`
       : ''
   )
 }

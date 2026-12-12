@@ -5,9 +5,9 @@
 /*                                                                              */
 /*   IDENTITY  hue and chroma anchors (--stoa-h-*, --stoa-c-*)              */
 /*   MEANING   status and calendar-slot hues, the same in every identity        */
-/*   MODE      data-mode on <html>, light | dark — owns lightness only          */
+/*  APPEARANCE data-appearance on <html>, light | dark — owns lightness only          */
 /*                                                                              */
-/* A mode supplies brightness and never hue. The identity here is one neutral   */
+/* An appearance supplies brightness and never hue. The identity here is one neutral   */
 /* default; a site sets its own anchors, or maps the composed colours from its  */
 /* own tokens (see ./bridge-shadcn.css). Choosing among identities is the Theme */
 /* Engine's work.                         */
@@ -34,6 +34,17 @@
        whose header differs sets its own, or maps --nav-h through the bridge. */
     --stoa-header-height: calc(3.75rem + 1px);
     --stoa-page-pad: 24px;
+    /* The space between a bar (a filter bar, a search bar, a toolbar-like card) and the section heading or content
+       beneath it: 1.5rem, the page padding's step. A bar leaves it below itself; a site sets its own. */
+    --stoa-bar-gap: 1.5rem;
+    /* A segmented control's chip sits an even inset inside the track on every side, with a corner radius concentric
+       with the track's inner edge: chip radius = track radius - border - inset. */
+    --stoa-segmented-inset: 3px;
+    --stoa-segmented-border: 1px;
+    --stoa-segmented-radius: calc(var(--stoa-radius) + 2px);
+    /* How the Header's brand tag stands against the mark: stretch to the mark's height, or center (its own height,
+       on the same centre line). */
+    --stoa-header-brand-align: stretch;
   }
 
   /* A page with a Stoa Header keeps what sticks clear of it from first paint;
@@ -75,7 +86,7 @@
     --stoa-cal-h-8: 350;
   }
 
-  /* ─── Mode: lightness steps ──────────────────────────────────────────────── */
+  /* ─── Appearance: lightness steps ──────────────────────────────────────────────── */
   :root {
     color-scheme: light;
     --stoa-l-background: 0.975;
@@ -107,7 +118,7 @@
     --stoa-overlay-a: 45%;
   }
 
-  :root[data-mode="dark"] {
+  :root[data-appearance="dark"] {
     color-scheme: dark;
     --stoa-l-background: 0.185;
     --stoa-l-foreground: 0.935;
@@ -138,9 +149,9 @@
     --stoa-overlay-a: 70%;
   }
 
-  /* With no data-mode, the reader's own preference decides. */
+  /* With no data-appearance, the reader's own preference decides. */
   @media (prefers-color-scheme: dark) {
-    :root:not([data-mode]) {
+    :root:not([data-appearance]) {
       color-scheme: dark;
       --stoa-l-background: 0.185;
       --stoa-l-foreground: 0.935;
@@ -172,7 +183,7 @@
     }
   }
 
-  /* ─── Composition: written once, resolved per identity and per mode ─────── */
+  /* ─── Composition: written once, resolved per identity and per appearance ─────── */
   :root {
     --stoa-background: oklch(var(--stoa-l-background) 0.006 var(--stoa-h-neutral));
     --stoa-foreground: oklch(var(--stoa-l-foreground) 0.02 var(--stoa-h-neutral));
@@ -243,7 +254,7 @@
 
     /* The plan views' trace and critical path (styles/plan.css): the rows a
        chosen row waits for, the rows that wait for it, and the rows with no
-       slack. Composed from the meaning colours, so they follow the mode; a
+       slack. Composed from the meaning colours, so they follow the appearance; a
        theme or a site sets them as it sets any other token. */
     --stoa-plan-pred: var(--stoa-cal-2-text);
     --stoa-plan-succ: var(--stoa-cal-5-text);

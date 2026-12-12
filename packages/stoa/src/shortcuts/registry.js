@@ -4,8 +4,8 @@
 // help never drift apart.
 //
 // Keys are written as the reader presses them: `Super+K`, `Super+Shift+B`, `/`, `?`, `Enter`.
-// Super is Command on macOS and the Windows or Super key elsewhere, where
-// Ctrl stands in for it too, since a system may keep the Super key for itself.
+// Super is Command on macOS (metaKey) and the Super key on Linux (metaKey), where Ctrl stands in for it too, since a
+// system may keep the Super key for itself; on Windows it is Ctrl, the Windows key being the system's.
 // A bare key never takes a key from a field the reader is typing in.
 //
 // The global set is fixed: Super+K and `/` open the Command Bar, and `?`
@@ -24,10 +24,11 @@
 
 /**
  * @typedef {object} KeyLabels
- * @property {string} key  The Super key's label: ⌘ or Ctrl.
+ * @property {string} key  The Super key's name as this platform writes it: Command on macOS, Super on Linux, Ctrl on Windows.
  * @property {string} keyName  Its name for assistive technology.
- * @property {string} shortcut  Super+K, as the platform writes it.
- * @property {string} also  The Windows or Super key, named beside Ctrl off macOS; empty on macOS.
+ * @property {string} shortcut  Super+K, as the platform writes it: Command K, Super K or Ctrl K.
+ * @property {string} also  The second key that also works, named beside the first: Ctrl on Linux, where a system may keep
+ *   the Super key for itself; empty on macOS and Windows.
  * @property {string} title  The Command Bar button's tooltip.
  * @property {string} aria  The Command Bar button's aria-keyshortcuts.
  */
@@ -43,25 +44,47 @@ export function isMac(platform) {
   return /mac|iphone|ipad|ipod/i.test(String(platform || ''))
 }
 
+/** @param {string | undefined | null} platform */
+export function isWindows(platform) {
+  return /win/i.test(String(platform || ''))
+}
+
 /**
- * The platform's names for the Super shortcut, the one source for the
- * button's hint, tooltip and ARIA and the shortcuts list. Off macOS the Ctrl
- * key leads and the Windows or Super key is named beside it.
+ * The platform's own words for the Super shortcut, the one source for the
+ * button's hint, tooltip and ARIA and the shortcuts list: Command K on macOS,
+ * Ctrl K on Windows (the Windows key is the system's) and Super K on Linux,
+ * where Ctrl K works as well, since a system may keep the Super key for itself.
  * @param {string | undefined | null} platform
  * @returns {KeyLabels}
  */
 export function keyLabels(platform) {
   if (isMac(platform)) {
-    return { key: '⌘', keyName: 'Command', shortcut: '⌘K', also: '', title: 'Search (⌘K)', aria: 'Meta+K' }
+    return {
+      key: 'Command',
+      keyName: 'Command',
+      shortcut: 'Command K',
+      also: '',
+      title: 'Search (Command K)',
+      aria: 'Meta+K'
+    }
   }
-  const also = /win/i.test(String(platform || '')) ? 'Windows' : 'Super'
+  if (isWindows(platform)) {
+    return {
+      key: 'Ctrl',
+      keyName: 'Control',
+      shortcut: 'Ctrl K',
+      also: '',
+      title: 'Search (Ctrl K)',
+      aria: 'Control+K'
+    }
+  }
   return {
-    key: 'Ctrl',
-    keyName: 'Control',
-    shortcut: 'Ctrl K',
-    also,
-    title: `Search (Ctrl K or ${also} K)`,
-    aria: 'Control+K Meta+K'
+    key: 'Super',
+    keyName: 'Super',
+    shortcut: 'Super K',
+    also: 'Ctrl',
+    title: 'Search (Super K or Ctrl K)',
+    aria: 'Meta+K Control+K'
   }
 }
 
