@@ -1,7 +1,7 @@
 ---
 title: Palettes and Appearance
 order: 2
-description: How the Theme Engine resolves a reader's theme and light or dark appearance, what a site supplies, and the sample themes side by side.
+description: How the Theme Engine resolves a reader's palette and light or dark appearance, what a site supplies, and the sample themes side by side.
 permalink: /docs/stoa/themes/
 sources:
   - repository: knowledgeislands/packages-stoa
@@ -28,14 +28,14 @@ sources:
 
 # Palettes and Appearance
 
-The Theme Engine decides how a Stoa page looks for its reader and tells the rest of the page. A site offers one or more themes and a choice of System, Light, Dark or Solar; the engine resolves what the reader picked into exactly two things on the page, a theme and a light or dark appearance, and every unit follows them.
+The Theme Engine decides how a Stoa page looks for its reader and tells the rest of the page. A site offers one or more palettes and a choice of System, Light, Dark or Solar; the engine resolves what the reader picked into exactly two things on the page, a palette and a light or dark appearance, and every unit follows them.
 
 ## What the reader picks, and what the page gets
 
 | Part | The reader picks | The page gets |
 | --- | --- | --- |
 | Appearance | System, Light, Dark or Solar, as the site offers | `data-appearance="light"` or `"dark"` on `<html>`: the only two appearances |
-| Theme | One of the site's themes, when it offers more than one | `data-theme="<id>"`; every theme has a light and a dark palette |
+| Palette | One of the site's palettes, when it offers more than one | `data-theme="<id>"`; every palette has a light and a dark set of colours |
 | Solar | Follow the sun, or hold a phase of the day | `data-solar-phase`, `--sun-elevation` and events for a page that paints by time of day |
 
 Solar works out the sun's phase from the reader's time zone, or a place they share, and turns the page light at sunrise and dark at sunset. Most themes only change between light and dark; a home page may also paint its sky by phase.
