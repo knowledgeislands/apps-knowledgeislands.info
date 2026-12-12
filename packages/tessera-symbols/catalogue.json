@@ -4,7 +4,7 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-symbols",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "The Knowledge Islands symbol library as typed data.",
     "siblings": ["tessera-tokens", "tessera-icons", "tessera-tiles", "tessera-hexmap", "tessera-assets", "tessera"]

@@ -1,7 +1,7 @@
 {
   "name": "tessera-symbols",
   "description": "The Knowledge Islands symbol library as typed data.",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "dependencies": {
     "tessera-icons": "workspace:*"
   },
