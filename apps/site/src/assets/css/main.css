@@ -3484,9 +3484,9 @@ html {
   }
 }
 
-/* At 380 px and below the header row never overflows: the wordmark steps down a size, and the roundel, the Appearance Switch and
+/* Up to 384 px the header row never overflows (the Menu needs the tighter row until 385 px): the wordmark steps down a size, and the roundel, the Appearance Switch and
    the Menu take a little less room each. The switch keeps its three choices and its even inset (CHOICE-APPEARANCE a). */
-@media (max-width: 380px) {
+@media (max-width: 384.98px) {
   .header-wrap {
     gap: 0.25rem;
     padding-inline: 0.75rem;
