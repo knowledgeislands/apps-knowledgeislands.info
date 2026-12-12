@@ -221,6 +221,19 @@ describe('the cruise of the site workspace', () => {
     expect(helper?.resolved).toBe('apps/site/scripts/lib/github.ts')
   })
 
+  test('leaves only the browser scripts\' served /assets/ URLs unresolved', () => {
+    // A browser script imports the vendored Stoa theme engine by the URL the built site serves it at, which no file path
+    // on disk matches. The exemption is limited to that: every other import in the site workspace must resolve.
+    const unresolved = graph.modules.flatMap((module) =>
+      module.dependencies
+        .filter((dependency) => dependency.couldNotResolve)
+        .map((dependency) => `${module.source} -> ${dependency.module}`)
+    )
+
+    expect(unresolved.filter((edge) => !/ -> \/assets\//u.test(edge))).toEqual([])
+    expect(unresolved.filter((edge) => !edge.startsWith('apps/site/src/assets/js/'))).toEqual([])
+  })
+
   test('finds no violation', () => {
     expect(
       graph.summary.violations.map((violation) => `${violation.rule.name}: ${violation.from} -> ${violation.to}`)

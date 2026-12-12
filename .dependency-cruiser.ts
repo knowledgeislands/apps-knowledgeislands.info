@@ -50,10 +50,10 @@ const config: IConfiguration = {
     {
       name: 'no-unresolvable',
       comment:
-        'An import that does not resolve is an unchecked import: every rule below matches on resolved paths, so an unresolvable dependency would cross a boundary silently.',
+        'An import that does not resolve is an unchecked import: every rule below matches on resolved paths, so an unresolvable dependency would cross a boundary silently. The one exception is a root-absolute URL under /assets/ in a browser script (src/assets/js): the browser fetches it from the built site, where Eleventy copies the vendored Stoa theme engine to that path, so it is not a file path the cruise can resolve.',
       severity: 'error',
       from: {},
-      to: { couldNotResolve: true }
+      to: { couldNotResolve: true, pathNot: '^/assets/' }
     },
 
     {
