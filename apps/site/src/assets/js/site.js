@@ -53,7 +53,7 @@
   }
 
   // Live Stoa stories (the stoaStory and stoaThemes shortcodes), frames of the vendored Storybook. Each frame starts
-  // in this page's light or dark, following the toggle and the system, by Storybook's `globals=mode:<mode>`; a
+  // in this page's light or dark, following the toggle and the system, by Storybook's `globals=appearance:<appearance>`; a
   // choice the reader makes inside a frame still wins there. The frame is the same origin, so its height is read
   // from its own content and followed as the story changes, and the story is never cut off or framed in empty space.
   const stories = [...document.querySelectorAll('iframe[data-stoa-story]')]
@@ -65,15 +65,15 @@
       const forced = root.getAttribute('data-appearance')
       return forced === 'dark' || (forced !== 'light' && osDark.matches) ? 'dark' : 'light'
     }
-    // Storybook reads `globals=theme:<id>;mode:<mode>` from the URL of a frame and of the workbench alike, so a frame
+    // Storybook reads `globals=theme:<id>;appearance:<appearance>` from the URL of a frame and of the workbench alike, so a frame
     // is re-pointed, and a link to the workbench carries the same choice, by rewriting that one parameter.
     const withGlobals = (href, choice) => {
       const url = new URL(href, location.href)
       const globals = (url.searchParams.get('globals') ?? '')
         .split(';')
-        .filter((pair) => pair && !pair.startsWith('theme:') && !pair.startsWith('mode:'))
+        .filter((pair) => pair && !pair.startsWith('theme:') && !pair.startsWith('appearance:'))
       if (choice.theme) globals.push(`theme:${choice.theme}`)
-      globals.push(`mode:${choice.mode}`)
+      globals.push(`appearance:${choice.mode}`)
       url.searchParams.set('globals', globals.join(';'))
       return url.href
     }

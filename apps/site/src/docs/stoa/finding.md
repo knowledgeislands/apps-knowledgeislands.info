@@ -11,9 +11,9 @@ sources:
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
     path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
-    ref: v0.59.1
+    ref: v0.62.0
     governs: 'The Storybook frames on this page, vendored and locked at this release'
-    reviewed: '2026-12-08'
+    reviewed: '2026-12-12'
 ---
 
 # Search and Filters
@@ -22,9 +22,9 @@ Stoa gives a static site two ways to find things without a server: the Command B
 
 ## Command Bar and shortcuts
 
-The Command Bar opens with Ctrl+K or ⌘K, or with / when you are not typing, and searches an index the build writes beside the pages. Results are grouped by kind, each with its badge, and an empty query offers the kinds the site chooses. Press ? for the shortcuts: one registry holds every shortcut the page has, and the help dialog lists exactly those.
+The Command Bar opens with Command K on macOS, Super K on Linux or Ctrl K on Windows and Linux, or with / when you are not typing, and searches an index the build writes beside the pages. Results are grouped by kind, each with its badge, and an empty query offers the kinds the site chooses. Press ? for the shortcuts: one registry holds every shortcut the page has, and the help dialog lists exactly those.
 
-{% stoaStory "organisms-command-bar--palette", "The Command Bar over a small sample index; try lamp or survey, then press ? for the shortcuts." %}
+{% stoaStory "organisms-command-bar--sister-sites", "The Command Bar over a small sample index; try lamp or survey, then press ? for the shortcuts." %}
 
 The index is built and checked at build time by the Search Index Contract, from entries the site supplies. A site served from a folder rather than a host's root, like the workbench here, gives the Command Bar that folder as its `base`, and the index and every result resolve against it.
 
