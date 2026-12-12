@@ -1,6 +1,6 @@
 # Site interface
 
-The interface of the Knowledge Islands website: how the site is structured, and the patterns its pages are built from. It was part of Tessera, the rendering kit in [`packages-tessera`](https://github.com/knowledgeislands/packages-tessera), until Kris decided on 12 December 2026 (TESSERA-EXTRACT a) that Tessera is a rendering kit only: the hex map, tiles, symbols, icons and art, and in time ready-made renderings. How a website is laid out and what its buttons and panels look like is the site's own business, so it is held here. The patterns are built from Tessera's tokens (`--paper`, `--rule`, `--boundary`, `--accent` and the type and space scales) and never restate their values.
+The interface of the Knowledge Islands website: how the site is structured, and the patterns its pages are built from. The site owns its interface; Tessera is a rendering kit and supplies the tokens (`--paper`, `--rule`, `--boundary`, `--accent` and the type and space scales) the patterns are built from, which this guide never restates.
 
 Tessera's [colour](https://github.com/knowledgeislands/packages-tessera/blob/main/docs/spec/colour.md), [typography](https://github.com/knowledgeislands/packages-tessera/blob/main/docs/spec/typography.md) and [accessibility](https://github.com/knowledgeislands/packages-tessera/blob/main/docs/spec/accessibility.md) specifications still hold the values and floors these patterns meet.
 
@@ -28,7 +28,7 @@ Every Voyage page links to the Atlas entries it mentions; every Atlas entry link
 
 ## Site patterns
 
-The Chart dialect: atmospheric, illustrated, narrative. The cartouche, which labels a place on a map, stays with Tessera's [maps specification](https://github.com/knowledgeislands/packages-tessera/blob/main/docs/spec/maps.md).
+The Chart dialect: atmospheric, illustrated, narrative. The cartouche, which labels a place on a map, stays with Tessera's [component library](https://github.com/knowledgeislands/packages-tessera/blob/main/docs/spec/components.md#site-patterns-chart).
 
 | Pattern | Anatomy | Rules |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ At phone width the gutter is 16 px, the hero map crops to the Capital and Port, 
 
 ## Shell patterns from the local app
 
-These two patterns were specified for the Observatory, the local app's shell, and moved here with the rest of the interface specification. The Observatory's own build owns its implementation.
+These two patterns are specified here for the Observatory's shell. The Observatory's own build owns its implementation.
 
 | Pattern | Anatomy | Rules |
 | --- | --- | --- |

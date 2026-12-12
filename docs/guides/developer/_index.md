@@ -14,7 +14,7 @@ For the developer maintaining the Knowledge Islands website: how it deploys, how
 ## Presentation
 
 - [Prose styling](prose-styling.md) — where the rules for Markdown elements live, which elements must be covered, and why an inline style on a prose element is a bug.
-- [Site interface](site-interface.md) — how the site is structured, the Voyage and the Atlas, and the patterns its pages are built from, which were Tessera's until it became a rendering kit only.
+- [Site interface](site-interface.md) — how the site is structured, the Voyage and the Atlas, and the patterns its pages are built from.
 
 ## Published pages
 
