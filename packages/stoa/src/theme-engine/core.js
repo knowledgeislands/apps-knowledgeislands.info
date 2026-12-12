@@ -66,10 +66,10 @@ export function validateThemeConfig(config) {
   unique(keys, 'storage keys')
   const renamed = { mode: 'appearance', 'mode-phase': 'appearance-phase', 'mode-place': 'appearance-place' }
   for (const name of Object.keys(system.previousKeys ?? {}))
-    if (name in renamed)
-      throw new Error(
-        `previousKeys.${name} is now previousKeys.${renamed[/** @type {keyof typeof renamed} */ (name)]}: the setting is called appearance`
-      )
+    if (name in renamed) {
+      const now = renamed[/** @type {keyof typeof renamed} */ (name)]
+      throw new Error(`previousKeys.${name} is now previousKeys.${now}: the setting is called appearance`)
+    }
   const previous = Object.entries(system.previousKeys ?? {})
   if (previous.some(([name, key]) => !(name in named) || !key || keys.includes(key)))
     throw new Error('previousKeys maps a name the engine keeps to a key no longer in use')

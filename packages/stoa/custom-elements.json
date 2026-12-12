@@ -53,7 +53,7 @@
               },
               "description": "The dialog's heading. Read on connection; not observed, and no property reflects it.",
               "name": "title",
-              "default": "Keyboard shortcuts"
+              "default": "Keyboard Shortcuts"
             },
             {
               "type": {

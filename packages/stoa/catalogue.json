@@ -3,7 +3,7 @@
   "catalogue": 1,
   "package": {
     "name": "stoa",
-    "version": "0.62.0",
+    "version": "0.63.0",
     "repository": "knowledgeislands/packages-stoa",
     "charter": "Stoa base, every site takes it: the styles and tokens, the Theme Engine and Theme Menu, the Shortcut Registry, Icons and the vendoring tools",
     "siblings": [
@@ -101,7 +101,7 @@
       "id": "theme-engine",
       "name": "Theme Engine",
       "kind": "web-component",
-      "summary": "Holds the colour theme, appearance, Solar phase and axes on the page, stores the reader's choices and sets them before first paint, with the appearance, axis, solar and sun dial controls.",
+      "summary": "Holds the palette, appearance, Solar phase and axes on the page, stores the reader's choices and sets them before first paint, with the appearance, axis, solar and sun dial controls.",
       "status": "stable",
       "atomicLevel": "molecule",
       "entry": {
@@ -142,7 +142,7 @@
       "id": "theme-menu",
       "name": "Theme Menu",
       "kind": "web-component",
-      "summary": "A menu button and panel that lets the reader choose among the site's colour themes, handing each choice to the Theme Engine.",
+      "summary": "A menu button and panel that lets the reader choose among the site's palettes, handing each choice to the Theme Engine.",
       "status": "stable",
       "atomicLevel": "molecule",
       "entry": {

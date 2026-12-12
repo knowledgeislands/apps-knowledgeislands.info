@@ -42,6 +42,9 @@
     --stoa-segmented-inset: 3px;
     --stoa-segmented-border: 1px;
     --stoa-segmented-radius: calc(var(--stoa-radius) + 2px);
+    /* The height of a control and of a field: Canon's one control size. The Header's own 36px controls are its approved
+       exception and do not read it. */
+    --stoa-control-size: 26px;
     /* How the Header's brand tag stands against the mark: stretch to the mark's height, or center (its own height,
        on the same centre line). */
     --stoa-header-brand-align: stretch;

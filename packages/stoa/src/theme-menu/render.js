@@ -35,8 +35,8 @@ import { esc } from '../internal/html.js'
  * @typedef {object} ThemeMenuConfig
  * @property {ThemeOption[]} themes  In the order the menu lists them.
  * @property {string} [id]  Names the panel; `theme-menu` by default.
- * @property {string} [label]  The trigger's accessible name; "Colour theme" by default.
- * @property {string} [heading]  The panel's heading; "Colour themes" by default.
+ * @property {string} [label]  The trigger's accessible name; "Palette" by default.
+ * @property {string} [heading]  The panel's heading; "Palettes" by default.
  * @property {string} [defaultTheme]  The theme when `<html>` names none; the first by default.
  * @property {string} [attribute]  The attribute set on `<html>`; `data-theme` by default.
  * @property {string} [storageKey]  The localStorage key the choice is kept under; none by default.
@@ -47,8 +47,8 @@ import { esc } from '../internal/html.js'
 
 export const THEME_DEFAULTS = /** @type {const} */ ({
   id: 'theme-menu',
-  label: 'Colour theme',
-  heading: 'Colour themes',
+  label: 'Palette',
+  heading: 'Palettes',
   attribute: 'data-theme'
 })
 

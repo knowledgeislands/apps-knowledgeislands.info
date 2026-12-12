@@ -6,7 +6,7 @@
 // Knowledge Islands skill, and either needs the owner's say. Each entry file
 // repeats its marking as `@externalise`, so the marking travels with the code.
 {
-  version: '0.62.0',
+  version: '0.63.0',
   units: [
     {
       id: 'icons',
@@ -46,20 +46,20 @@
     {
       id: 'theme-engine',
       status: 'stable',
-      summary: 'Holds the colour theme, appearance, Solar phase and axes on the page, stores the reader\'s choices and sets them before first paint, with the appearance, axis, solar and sun dial controls.',
+      summary: 'Holds the palette, appearance, Solar phase and axes on the page, stores the reader\'s choices and sets them before first paint, with the appearance, axis, solar and sun dial controls.',
       entry: 'src/theme-engine/index.js',
       elements: ['stoa-appearance-switch', 'stoa-axis-switch', 'stoa-solar-dial', 'stoa-sun-dial'],
       externalise: 'later',
-      note: 'Colour theme semantics, registry, pre-paint, persistence, controls and conformance; palettes stay in site adapters.'
+      note: 'Palette semantics, registry, pre-paint, persistence, controls and conformance; palettes stay in site adapters.'
     },
     {
       id: 'theme-menu',
       status: 'stable',
-      summary: 'A menu button and panel that lets the reader choose among the site\'s colour themes, handing each choice to the Theme Engine.',
+      summary: 'A menu button and panel that lets the reader choose among the site\'s palettes, handing each choice to the Theme Engine.',
       entry: 'src/theme-menu/index.js',
       element: 'stoa-theme-menu',
       externalise: 'later',
-      note: 'Chooses among the site\'s colour themes from its registry; generic once the Theme Engine settles what it hands the menu.'
+      note: 'Chooses among the site\'s palettes from its registry; generic once the Theme Engine settles what it hands the menu.'
     },
   ],
 }

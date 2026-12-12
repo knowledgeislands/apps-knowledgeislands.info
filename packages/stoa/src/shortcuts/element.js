@@ -18,7 +18,7 @@ const Base = /** @type {typeof HTMLElement} */ (globalThis.HTMLElement ?? class 
  * The keyboard shortcuts dialog, drawn from the Shortcut Registry; opened with ? or / or any `[data-shortcuts-open]`
  * button.
  * @tagname stoa-shortcuts-help
- * @attr {string} [title=Keyboard shortcuts] - The dialog's heading. Read on connection; not observed, and no property reflects it.
+ * @attr {string} [title=Keyboard Shortcuts] - The dialog's heading. Read on connection; not observed, and no property reflects it.
  * @attr {string} help-url - A help page linked under the lists. Read on connection; not observed, and no property reflects it.
  * @attr {string} [help-label=Help] - That link's words. Read on connection; not observed, and no property reflects it.
  * @fires {CustomEvent} stoa-shortcuts-open - The dialog is opening. Target: the document; does not bubble, not

@@ -69,7 +69,7 @@ export function renderShortcutLists(groups, labels = ANY_PLATFORM) {
 
 /**
  * @typedef {object} ShortcutsHelpOptions
- * @property {string} [title]  The dialog's heading; "Keyboard shortcuts" by default.
+ * @property {string} [title]  The dialog's heading; "Keyboard Shortcuts" by default.
  * @property {string} [helpUrl]  A help page to link under the lists.
  * @property {string} [helpLabel]  That link's words.
  */
@@ -81,7 +81,7 @@ export function renderShortcutLists(groups, labels = ANY_PLATFORM) {
  * @param {KeyLabels} [labels]
  */
 export function renderShortcutsHelp(groups, options = {}, labels = ANY_PLATFORM) {
-  const title = options.title ?? 'Keyboard shortcuts'
+  const title = options.title ?? 'Keyboard Shortcuts'
   const note = options.helpUrl
     ? `\n    <p class="shortcuts__note"><a href="${esc(options.helpUrl)}">${esc(options.helpLabel ?? 'Help')}</a></p>`
     : ''
