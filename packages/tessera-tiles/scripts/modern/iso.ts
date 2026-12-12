@@ -25,7 +25,7 @@ export const n = (value: number): string => {
 export const pts = (list: readonly Pt[]): string => list.map(([x, y]) => `${n(x)},${n(y)}`).join(' ')
 
 // ---------------------------------------------------------------------------------------------------------------
-// Palette: CSS custom properties with token fallbacks, so colour themes and island palettes can override.
+// Palette: CSS custom properties with token fallbacks, so palettes and island palettes can override.
 
 export const ink = 'var(--tile-ink, #1a2030)'
 export const paper = 'var(--tile-paper, #f5efe0)'

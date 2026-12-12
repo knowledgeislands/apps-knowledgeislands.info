@@ -4,7 +4,7 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-tiles",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "The Knowledge Islands tile-set contract: manifest types, required inventory, geometry and a validator.",
     "siblings": ["tessera-tokens", "tessera-icons", "tessera-symbols", "tessera-hexmap", "tessera-assets", "tessera"]
