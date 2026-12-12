@@ -1,4 +1,4 @@
-<!-- Vendored from knowledgeislands/packages-tessera at d5b358b25969a67ad3dcae8bd3361eb6652b9b74: packages/tessera-assets/preview/arcadia-plate.svg, unchanged below this comment. Do not edit here; refresh with `bun run --cwd apps/site sync:design` (GDR-KI-WEBSITE-002, ADR-KI-WEBSITE-001). -->
+<!-- Vendored from knowledgeislands/packages-tessera at 64aa12021e441cd18a3193275760dcbddc6a8924: packages/tessera-assets/preview/arcadia-plate.svg, unchanged below this comment. Do not edit here; refresh with `bun run --cwd apps/site sync:design` (GDR-KI-WEBSITE-002, ADR-KI-WEBSITE-001). -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -198.77 770 390.64" role="img" aria-labelledby="plate-t plate-d" class="iso-map">
 <title id="plate-t">Arcadia by daylight, in the Modern tile set</title>
 <desc id="plate-d">An isometric hex map of Arcadia: the Capital on the central hills above the river, the Port on the south coast, the Observatory and Lighthouse on the eastern heights, the ancient forest in the west, ruins on the north-west ridge.</desc>
