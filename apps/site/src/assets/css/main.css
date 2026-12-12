@@ -702,6 +702,15 @@
     border-bottom: 1px solid rgb(245 239 224 / 10%);
   }
 
+  /* The page you are on is shown by underlining its link, as the wide menu does (NAV-LOOK a): no chip, no bold-only mark.
+     The underline is the text's own, in the gold the wide menu's rule takes. */
+  .menu-panel a[aria-current="page"]:where(:not(.btn)) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+
   .menu-panel .btn {
     width: 100%;
   }
