@@ -3142,7 +3142,7 @@ html {
 
 /* ─── Breakpoints ─────────────────────────────────────────────────── */
 /* The full header (brand, both nav groups, the call to action and the Appearance Switch) needs 1137 px with the
-   24 px gutter, so the compact Menu holds until 1150 px; a lower breakpoint cut the switch's track off at 1101 px. */
+   24 px gutter (measured with the four-choice switch: it fits at 1137), so the compact Menu holds until 1150 px; a lower breakpoint cut the switch's track off at 1101 px. */
 @media (max-width: 1150px) {
   .site-nav,
   .header-cta {
@@ -3484,9 +3484,9 @@ html {
   }
 }
 
-/* Up to 384 px the header row never overflows (the Menu needs the tighter row until 385 px): the wordmark steps down a size, and the roundel, the Appearance Switch and
-   the Menu take a little less room each. The switch keeps its three choices and its even inset (CHOICE-APPEARANCE a). */
-@media (max-width: 384.98px) {
+/* Up to 399 px the header row never overflows (with Solar offered, the Appearance Switch's fourth choice needs the tighter row until 400 px; measured: the roomy row overflowed by 9 px at 390): the wordmark steps down a size, and the roundel, the Appearance Switch and
+   the Menu take a little less room each. The switch keeps its four choices and its even inset (CHOICE-APPEARANCE a). */
+@media (max-width: 399.98px) {
   .header-wrap {
     gap: 0.25rem;
     padding-inline: 0.75rem;

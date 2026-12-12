@@ -6,12 +6,12 @@ permalink: /docs/stoa/workbench/
 sources:
   - repository: knowledgeislands/packages-stoa
     path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
-    ref: v0.64.0
+    ref: v0.64.1
     governs: 'The Storybook this page links to, vendored and locked at this release'
     reviewed: '2026-12-12'
   - repository: knowledgeislands/packages-stoa
     path: docs/decisions/ADR-STOA-058-storybook-replaces-the-workbench-and-the-manifest-is-generated.md
-    ref: v0.64.0
+    ref: v0.64.1
     governs: 'The Storybook as the replacement for the workbench, and how a story is framed'
     reviewed: '2026-12-12'
 ---
