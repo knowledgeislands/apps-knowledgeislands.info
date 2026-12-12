@@ -4,7 +4,7 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-tokens",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Knowledge Islands design tokens: DTCG source, CSS variables, Tailwind v4 theme and WCAG contrast checks.",
     "siblings": ["tessera-icons", "tessera-symbols", "tessera-tiles", "tessera-hexmap", "tessera-assets", "tessera"]
@@ -14,12 +14,12 @@
       {
         "path": "tokens.json",
         "format": "dtcg",
-        "themes": ["light", "night"]
+        "themes": ["light", "dark"]
       },
       {
         "path": "dist/tokens.css",
         "format": "css",
-        "themes": ["light", "night"]
+        "themes": ["light", "dark"]
       },
       {
         "path": "dist/theme.css",
@@ -35,7 +35,7 @@
         "name": "color.core.navy",
         "group": "color",
         "$type": "color",
-        "$description": "Deep sea; night paper.",
+        "$description": "Deep sea; dark paper.",
         "$value": "#0f2440"
       },
       {
@@ -84,7 +84,7 @@
         "name": "color.core.gold",
         "group": "color",
         "$type": "color",
-        "$description": "Lantern light; decorative gold, the night warn role.",
+        "$description": "Lantern light; decorative gold, the dark warn role.",
         "$value": "#c8963c"
       },
       {
@@ -143,7 +143,7 @@
         "$description": "Page background (navy).",
         "$value": "#f5efe0",
         "themes": {
-          "night": "#0f2440"
+          "dark": "#0f2440"
         }
       },
       {
@@ -153,7 +153,7 @@
         "$description": "Body text.",
         "$value": "#1a2030",
         "themes": {
-          "night": "#f5efe0"
+          "dark": "#f5efe0"
         }
       },
       {
@@ -163,7 +163,7 @@
         "$description": "Secondary text.",
         "$value": "#4a5568",
         "themes": {
-          "night": "#a9b4c4"
+          "dark": "#a9b4c4"
         }
       },
       {
@@ -173,7 +173,7 @@
         "$description": "Links and primary actions.",
         "$value": "#1b3a5c",
         "themes": {
-          "night": "#9fbbd8"
+          "dark": "#9fbbd8"
         }
       },
       {
@@ -183,7 +183,7 @@
         "$description": "Healthy state.",
         "$value": "#2d5a3d",
         "themes": {
-          "night": "#8fc4a0"
+          "dark": "#8fc4a0"
         }
       },
       {
@@ -193,7 +193,7 @@
         "$description": "Informational highlight.",
         "$value": "#317070",
         "themes": {
-          "night": "#7fc2c0"
+          "dark": "#7fc2c0"
         }
       },
       {
@@ -203,7 +203,7 @@
         "$description": "Attention state (gold).",
         "$value": "#8a5a12",
         "themes": {
-          "night": "#c8963c"
+          "dark": "#c8963c"
         }
       },
       {
@@ -213,7 +213,7 @@
         "$description": "Blocking or failed state.",
         "$value": "#9b2c1c",
         "themes": {
-          "night": "#f0947a"
+          "dark": "#f0947a"
         }
       },
       {
@@ -223,7 +223,7 @@
         "$description": "Decorative hairline; not a control boundary.",
         "$value": "#d4c9b4",
         "themes": {
-          "night": "#24476e"
+          "dark": "#24476e"
         }
       },
       {
@@ -233,37 +233,37 @@
         "$description": "Control boundary; must hold 3:1 on paper.",
         "$value": "#9a8358",
         "themes": {
-          "night": "#5f7896"
+          "dark": "#5f7896"
         }
       },
       {
         "name": "color.wash.ok",
         "group": "color",
         "$type": "color",
-        "$description": "Night ok 12 % into night paper (derived by the same rule as light).",
+        "$description": "Dark ok 12 % into dark paper (derived by the same rule as light).",
         "$value": "#ddddcc",
         "themes": {
-          "night": "#1e374c"
+          "dark": "#1e374c"
         }
       },
       {
         "name": "color.wash.warn",
         "group": "color",
         "$type": "color",
-        "$description": "Gold 8 % into night paper (derived by the same rule as light).",
+        "$description": "Gold 8 % into dark paper (derived by the same rule as light).",
         "$value": "#f1e8d3",
         "themes": {
-          "night": "#1e2d40"
+          "dark": "#1e2d40"
         }
       },
       {
         "name": "color.wash.bad",
         "group": "color",
         "$type": "color",
-        "$description": "Night bad 12 % into night paper (derived by the same rule as light).",
+        "$description": "Dark bad 12 % into dark paper (derived by the same rule as light).",
         "$value": "#ead8c8",
         "themes": {
-          "night": "#2a3147"
+          "dark": "#2a3147"
         }
       },
       {
@@ -361,10 +361,10 @@
         "name": "color.fog",
         "group": "color",
         "$type": "color",
-        "$description": "The fog hatch by lantern-light (parchment on it 4.22:1; labels sit on a halo).",
+        "$description": "The fog hatch in the dark appearance (parchment on it 4.22:1; labels sit on a halo).",
         "$value": "#cfd3d6",
         "themes": {
-          "night": "#657384"
+          "dark": "#657384"
         }
       },
       {
@@ -374,17 +374,17 @@
         "$description": "Open ocean far from land.",
         "$value": "#b9cfd2",
         "themes": {
-          "night": "#0b1b31"
+          "dark": "#0b1b31"
         }
       },
       {
         "name": "color.sea.sea",
         "group": "color",
         "$type": "color",
-        "$description": "Default water by lantern-light (the night paper).",
+        "$description": "Default water in the dark appearance (the dark paper).",
         "$value": "#d6e3e1",
         "themes": {
-          "night": "#0f2440"
+          "dark": "#0f2440"
         }
       },
       {
@@ -394,7 +394,7 @@
         "$description": "Water within one hex of land.",
         "$value": "#e4ece4",
         "themes": {
-          "night": "#17345a"
+          "dark": "#17345a"
         }
       },
       {
@@ -404,7 +404,7 @@
         "$description": "Current lines.",
         "$value": "#317070",
         "themes": {
-          "night": "#7fc2c0"
+          "dark": "#7fc2c0"
         }
       },
       {
@@ -414,7 +414,7 @@
         "$description": "Trade-route lanes.",
         "$value": "#8a5a12",
         "themes": {
-          "night": "#c8963c"
+          "dark": "#c8963c"
         }
       },
       {

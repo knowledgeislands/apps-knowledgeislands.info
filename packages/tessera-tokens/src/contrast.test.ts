@@ -2,12 +2,12 @@ import { describe, expect, test } from 'bun:test'
 import { mix, parseHex, toHex } from './colour.ts'
 import { contrastFloor, contrastRatio, relativeLuminance } from './contrast.ts'
 import {
-  nightTerrain,
+  appearances,
+  darkTerrain,
   resolveValue,
   roleNames,
   terrainNames,
   textRoles,
-  themes,
   tokenDocument,
   tokens,
   washAmount,
@@ -48,13 +48,13 @@ describe('role coverage', () => {
     expect(roleNames.filter((role) => !covered.has(role))).toEqual([])
   })
 
-  test.each(themes)('the %s source declares exactly the named roles', (theme) => {
-    expect(Object.keys(tokenDocument.color.role[theme]).sort()).toEqual([...roleNames].sort())
+  test.each(appearances)('the %s source declares exactly the named roles', (appearance) => {
+    expect(Object.keys(tokenDocument.color.role[appearance]).sort()).toEqual([...roleNames].sort())
   })
 })
 
-describe.each(themes)('%s theme contrast floors', (theme) => {
-  const roles = tokens.roles[theme]
+describe.each(appearances)('%s appearance contrast floors', (appearance) => {
+  const roles = tokens.roles[appearance]
 
   test.each(textRoles)(`%s holds ${contrastFloor.text}:1 on paper`, (role) => {
     expect(contrastRatio(roles[role], roles.paper)).toBeGreaterThanOrEqual(contrastFloor.text)
@@ -65,48 +65,52 @@ describe.each(themes)('%s theme contrast floors', (theme) => {
   })
 
   test.each(washNames)('%s wash is its source mixed into paper', (wash) => {
-    expect(tokens.washes[theme][wash]).toBe(mix(roles.paper, washSource(theme, wash), washAmount[wash]))
+    expect(tokens.washes[appearance][wash]).toBe(mix(roles.paper, washSource(appearance, wash), washAmount[wash]))
   })
 
   test.each(washNames)(`%s role text holds ${contrastFloor.text}:1 on its wash`, (wash) => {
-    expect(contrastRatio(roles[wash], tokens.washes[theme][wash])).toBeGreaterThanOrEqual(contrastFloor.text)
+    expect(contrastRatio(roles[wash], tokens.washes[appearance][wash])).toBeGreaterThanOrEqual(contrastFloor.text)
   })
 
   test.each(washNames)(`ink holds ${contrastFloor.text}:1 on the %s wash`, (wash) => {
-    expect(contrastRatio(roles.ink, tokens.washes[theme][wash])).toBeGreaterThanOrEqual(contrastFloor.text)
+    expect(contrastRatio(roles.ink, tokens.washes[appearance][wash])).toBeGreaterThanOrEqual(contrastFloor.text)
   })
 })
 
-describe('night terrain', () => {
-  test('mixes every day fill 45 % into navy', () => {
-    const night = nightTerrain()
-    expect(Object.keys(night)).toEqual([...terrainNames])
-    for (const name of terrainNames) expect(night[name]).toBe(mix(tokens.core.navy, tokens.terrain[name], 0.45))
+describe('dark terrain', () => {
+  test('mixes every light fill 45 % into navy', () => {
+    const dark = darkTerrain()
+    expect(Object.keys(dark)).toEqual([...terrainNames])
+    for (const name of terrainNames) expect(dark[name]).toBe(mix(tokens.core.navy, tokens.terrain[name], 0.45))
   })
 
-  // Patterns are drawn in parchment at night; labels sit on a halo, so the pattern floor is 3:1, not the text floor.
-  test('is darker than day and keeps parchment patterns legible', () => {
+  // Patterns are drawn in parchment in the dark appearance; labels sit on a halo, so the pattern floor is 3:1, not the text floor.
+  test('is darker than light and keeps parchment patterns legible', () => {
     for (const name of terrainNames) {
-      const night = nightTerrain()[name]
-      expect(relativeLuminance(night)).toBeLessThan(relativeLuminance(tokens.terrain[name]))
-      expect(contrastRatio(tokens.core.parchment, night)).toBeGreaterThanOrEqual(contrastFloor.boundary)
+      const dark = darkTerrain()[name]
+      expect(relativeLuminance(dark)).toBeLessThan(relativeLuminance(tokens.terrain[name]))
+      expect(contrastRatio(tokens.core.parchment, dark)).toBeGreaterThanOrEqual(contrastFloor.boundary)
     }
   })
 })
 
 describe('sea', () => {
-  test('night water is the night paper; shallows sit between sea and land', () => {
-    expect(tokens.sea.night.sea).toBe(tokens.roles.night.paper)
-    for (const theme of themes) {
-      expect(relativeLuminance(tokens.sea[theme].shallow)).toBeGreaterThan(relativeLuminance(tokens.sea[theme].sea))
+  test('dark water is the dark paper; shallows sit between sea and land', () => {
+    expect(tokens.sea.dark.sea).toBe(tokens.roles.dark.paper)
+    for (const appearance of appearances) {
+      expect(relativeLuminance(tokens.sea[appearance].shallow)).toBeGreaterThan(
+        relativeLuminance(tokens.sea[appearance].sea)
+      )
     }
   })
 })
 
 describe('fog and tile water', () => {
   // The fog hatch carries hex patterns and halo labels, so its floor is the 3:1 boundary floor, not the text floor.
-  test.each(themes)('the %s ink holds 3:1 on the fog hatch', (theme) => {
-    expect(contrastRatio(tokens.roles[theme].ink, tokens.fog[theme])).toBeGreaterThanOrEqual(contrastFloor.boundary)
+  test.each(appearances)('the %s ink holds 3:1 on the fog hatch', (appearance) => {
+    expect(contrastRatio(tokens.roles[appearance].ink, tokens.fog[appearance])).toBeGreaterThanOrEqual(
+      contrastFloor.boundary
+    )
   })
 
   test('the terrain ocean token is a deprecated alias of tile water', () => {

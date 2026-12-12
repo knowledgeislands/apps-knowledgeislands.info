@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import {
+  type Appearance,
   coreNames,
   tokens as defaultTokens,
   durationNames,
@@ -7,7 +8,6 @@ import {
   radiusNames,
   roleNames,
   spaceSteps,
-  type Theme,
   type Tokens,
   terrainNames,
   washNames
@@ -26,20 +26,20 @@ export interface CssBlock {
 const fontStack = (families: readonly string[]): string =>
   families.map((f) => (/^[a-z-]+$/i.test(f) && !f.includes(' ') ? f : `'${f}'`)).join(', ')
 
-/** Bare role variables (`--paper`, `--ink`, `--wash-ok`, …) for one theme, plus `color-scheme`. */
-function themeDeclarations(t: Tokens, theme: Theme): Declaration[] {
+/** Bare role variables (`--paper`, `--ink`, `--wash-ok`, …) for one appearance, plus `color-scheme`. */
+function appearanceDeclarations(t: Tokens, appearance: Appearance): Declaration[] {
   return [
-    ['color-scheme', theme === 'night' ? 'dark' : 'light'],
-    ...roleNames.map((role): Declaration => [`--${role}`, t.roles[theme][role]]),
-    ...washNames.map((wash): Declaration => [`--wash-${wash}`, t.washes[theme][wash]]),
-    ['--fog', t.fog[theme]]
+    ['color-scheme', appearance === 'dark' ? 'dark' : 'light'],
+    ...roleNames.map((role): Declaration => [`--${role}`, t.roles[appearance][role]]),
+    ...washNames.map((wash): Declaration => [`--wash-${wash}`, t.washes[appearance][wash]]),
+    ['--fog', t.fog[appearance]]
   ]
 }
 
-/** Theme-independent variables in the Tailwind v4 namespaces, plus spacing, radii and motion. */
+/** Appearance-independent variables in the Tailwind v4 namespaces, plus spacing, radii and motion. */
 function staticDeclarations(t: Tokens): Declaration[] {
   return [
-    // Core names that are also role names (ink, teal) take the theme-aware role alias instead.
+    // Core names that are also role names (ink, teal) take the appearance-aware role alias instead.
     ...coreNames
       .filter((name) => !(roleNames as readonly string[]).includes(name))
       .map((name): Declaration => [`--color-${name}`, t.core[name]]),
@@ -63,19 +63,19 @@ function staticDeclarations(t: Tokens): Declaration[] {
 }
 
 /**
- * The stylesheet as blocks: light on `:root`, night under `prefers-color-scheme: dark` (unless the page pins
- * `data-theme="light"`) and under `[data-theme="night"]`.
+ * The stylesheet as blocks: light on `:root`, dark under `prefers-color-scheme: dark` (unless the page pins
+ * `data-appearance="light"`) and under `[data-appearance="dark"]`.
  */
 export function cssBlocks(t: Tokens = defaultTokens): CssBlock[] {
   return [
-    { selector: ':root', declarations: [...themeDeclarations(t, 'light'), ...staticDeclarations(t)] },
+    { selector: ':root', declarations: [...appearanceDeclarations(t, 'light'), ...staticDeclarations(t)] },
     {
       atRule: '@media (prefers-color-scheme: dark)',
-      selector: ':root:not([data-theme="light"])',
-      declarations: themeDeclarations(t, 'night')
+      selector: ':root:not([data-appearance="light"])',
+      declarations: appearanceDeclarations(t, 'dark')
     },
-    { selector: '[data-theme="night"]', declarations: themeDeclarations(t, 'night') },
-    { selector: '[data-theme="light"]', declarations: themeDeclarations(t, 'light') }
+    { selector: '[data-appearance="dark"]', declarations: appearanceDeclarations(t, 'dark') },
+    { selector: '[data-appearance="light"]', declarations: appearanceDeclarations(t, 'light') }
   ]
 }
 
@@ -94,8 +94,8 @@ export function renderCss(blocks: readonly CssBlock[] = cssBlocks()): string {
 }
 
 /**
- * Renders `dist/theme.css` for Tailwind v4: literal values in `@theme`, and the theme-aware role aliases in
- * `@theme inline` so utilities such as `bg-paper` follow light and night.
+ * Renders `dist/theme.css` for Tailwind v4: literal values in `@theme`, and the appearance-aware role aliases in
+ * `@theme inline` so utilities such as `bg-paper` follow light and dark appearances.
  */
 export function renderTailwindTheme(t: Tokens = defaultTokens): string {
   const themed = (p: string) => p.startsWith('--color-') || p.startsWith('--font-') || p.startsWith('--radius-')

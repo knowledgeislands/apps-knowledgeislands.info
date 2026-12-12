@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { cssBlocks, cssDigest, renderCss, renderTailwindTheme, renderTokensModule } from './css.ts'
-import { roleNames, tokens } from './tokens.ts'
+import { fixedAppearance, roleNames, supportedAppearances, tokens } from './tokens.ts'
 
 describe('tokens.css', () => {
   const css = renderCss()
@@ -9,10 +9,10 @@ describe('tokens.css', () => {
     for (const role of roleNames) expect(css).toContain(`--${role}: ${tokens.roles.light[role]};`)
   })
 
-  test('declares night under the media query and the data-theme attribute', () => {
-    expect(css).toContain('@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {')
-    expect(css).toContain('[data-theme="night"] {')
-    expect(css).toContain(`--paper: ${tokens.roles.night.paper};`)
+  test('declares dark under the media query and the data-appearance attribute', () => {
+    expect(css).toContain('@media (prefers-color-scheme: dark) {\n  :root:not([data-appearance="light"]) {')
+    expect(css).toContain('[data-appearance="dark"] {')
+    expect(css).toContain(`--paper: ${tokens.roles.dark.paper};`)
   })
 
   test('declares Tailwind v4 namespaced variables', () => {
@@ -26,7 +26,7 @@ describe('tokens.css', () => {
 
   test('declares the 0.2.0 additions: fog, tile water, space-96, radius-round and UI motion', () => {
     expect(css).toContain(`--fog: ${tokens.fog.light};`)
-    expect(css).toContain(`--fog: ${tokens.fog.night};`)
+    expect(css).toContain(`--fog: ${tokens.fog.dark};`)
     expect(css).toContain('--color-fog: var(--fog);')
     expect(css).toContain('--color-tile-water: #2f5878;')
     expect(css).toContain('--color-terrain-ocean: var(--color-tile-water);')
@@ -72,4 +72,23 @@ describe('digest', () => {
 test('tokens module is a typed constant', () => {
   expect(renderTokensModule()).toContain('export const tokens = {')
   expect(renderTokensModule()).toContain('} as const')
+})
+
+describe('appearance declaration', () => {
+  const css = renderCss()
+
+  test('the old night attribute and selector are gone', () => {
+    expect(css).not.toContain('data-theme')
+    expect(css).not.toContain('night')
+  })
+
+  test('the palette declares the appearances it supports, and two leave the setting free', () => {
+    expect(supportedAppearances).toEqual(['light', 'dark'])
+    expect(fixedAppearance()).toBeUndefined()
+  })
+
+  test('a theme supporting one appearance fixes the setting to it', () => {
+    expect(fixedAppearance(['dark'])).toBe('dark')
+    expect(fixedAppearance(['light'])).toBe('light')
+  })
 })

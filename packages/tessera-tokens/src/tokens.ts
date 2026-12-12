@@ -20,8 +20,22 @@ export const coreNames = [
 ] as const
 export type CoreName = (typeof coreNames)[number]
 
-export const themes = ['light', 'night'] as const
-export type Theme = (typeof themes)[number]
+export const appearances = ['light', 'dark'] as const
+export type Appearance = (typeof appearances)[number]
+
+/**
+ * The appearances a theme supports, as the theme declares them (tokens.json, `uk.knowledgeislands.appearances`). A
+ * theme is the palette only; this palette supports both. A theme that supports one appearance fixes the appearance
+ * setting to it (`fixedAppearance`).
+ */
+export const supportedAppearances: readonly Appearance[] = doc['$extensions'][
+  'uk.knowledgeislands.appearances'
+] as Appearance[]
+
+/** The one appearance a theme supports, or `undefined` when it supports both and the setting stays free. */
+export function fixedAppearance(supported: readonly Appearance[] = supportedAppearances): Appearance | undefined {
+  return supported.length === 1 ? supported[0] : undefined
+}
 
 export const roleNames = ['paper', 'ink', 'muted', 'accent', 'ok', 'teal', 'warn', 'bad', 'rule', 'boundary'] as const
 export type RoleName = (typeof roleNames)[number]
@@ -105,22 +119,22 @@ export const tokens = {
   core: values<CoreName, string>(doc.color.core, coreNames),
   roles: {
     light: values<RoleName, string>(doc.color.role.light, roleNames),
-    night: values<RoleName, string>(doc.color.role.night, roleNames)
+    dark: values<RoleName, string>(doc.color.role.dark, roleNames)
   },
   washes: {
     light: values<WashName, string>(doc.color.wash.light, washNames),
-    night: values<WashName, string>(doc.color.wash.night, washNames)
+    dark: values<WashName, string>(doc.color.wash.dark, washNames)
   },
   /** Flat terrain fills. `ocean` is a deprecated alias of `tile.water`; the flat chart paints water in `sea`. */
   terrain: values<TerrainName, string>(doc.color.terrain, terrainNames),
   /** Isometric tile colours: `water` is the Modern tiles' water, never the flat chart's sea. */
   tile: { water: doc.color.tile.water.$value },
   /** The fog hatch, a map state over any terrain (docs/spec/colour.md). */
-  fog: { light: doc.color.fog.light.$value, night: doc.color.fog.night.$value } satisfies Record<Theme, string>,
-  /** Map water by theme (docs/spec/colour.md). */
+  fog: { light: doc.color.fog.light.$value, dark: doc.color.fog.dark.$value } satisfies Record<Appearance, string>,
+  /** Map water by appearance (docs/spec/colour.md). */
   sea: {
     light: values<SeaName, string>(doc.color.sea.light, seaNames),
-    night: values<SeaName, string>(doc.color.sea.night, seaNames)
+    dark: values<SeaName, string>(doc.color.sea.dark, seaNames)
   },
   fonts: {
     display: doc.font.site.display.$value,
@@ -147,22 +161,22 @@ export type Tokens = typeof tokens
  * The colour mixed into paper to make a wash: the ok and bad roles themselves, and decorative gold for warn (the
  * light warn role is text gold, which would muddy the wash).
  */
-export function washSource(theme: Theme, wash: WashName, t: Tokens = tokens): string {
-  return wash === 'warn' ? t.core.gold : t.roles[theme][wash]
+export function washSource(appearance: Appearance, wash: WashName, t: Tokens = tokens): string {
+  return wash === 'warn' ? t.core.gold : t.roles[appearance][wash]
 }
 
-/** How far each day terrain fill is mixed into navy for the night chart (docs/spec/colour.md). */
-export const nightTerrainAmount = 0.45
+/** How far each light terrain fill is mixed into navy for the dark chart (docs/spec/colour.md). */
+export const darkTerrainAmount = 0.45
 
 /**
- * Night terrain fills: each day fill mixed 45 % into navy, so the chart keeps its hues by lantern-light. Pass a
- * partial palette to derive night values for overridden fills too.
+ * Dark terrain fills: each light fill mixed 45 % into navy, so the chart keeps its hues in the dark appearance. Pass a
+ * partial palette to derive dark values for overridden fills too.
  */
-export function nightTerrain(
+export function darkTerrain(
   fills: Readonly<Record<TerrainName, string>> = tokens.terrain,
   t: Tokens = tokens
 ): Record<TerrainName, string> {
   const out = {} as Record<TerrainName, string>
-  for (const name of terrainNames) out[name] = mix(t.core.navy, fills[name], nightTerrainAmount)
+  for (const name of terrainNames) out[name] = mix(t.core.navy, fills[name], darkTerrainAmount)
   return out
 }
