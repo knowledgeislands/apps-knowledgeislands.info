@@ -1,12 +1,16 @@
-import { contrastRatio, darkTerrain, mix, type TerrainName, terrainNames, tokens } from 'tessera-tokens'
+import {
+  type Appearance,
+  contrastRatio,
+  darkTerrain,
+  mix,
+  type TerrainName,
+  terrainNames,
+  tokens
+} from 'tessera-tokens'
 import { type Axial, hexKey, neighbour } from './coords.ts'
 import { hexCorners, type Point, toPixel } from './geometry.ts'
 import { type IslandMap, type MapHex, type MapLabel, type MapRoute, resolveStructure } from './model.ts'
 import { patternMarkup, terrainPatterns } from './patterns.ts'
-
-/** Light is the printed chart; dark is the same chart by lantern-light (docs/spec/colour.md). */
-export const flatAppearances = ['light', 'dark'] as const
-export type FlatAppearance = (typeof flatAppearances)[number]
 
 /**
  * Resolves a structure id to the inner markup of a 24 × 24 line glyph (no root `<svg>`), or `undefined` when there is
@@ -20,7 +24,7 @@ export interface FlatOptions {
   /** Space around the outermost hexes. Defaults to half a hex. */
   readonly padding?: number
   /** `light` (parchment) or `dark` (navy). Defaults to `light`. */
-  readonly appearance?: FlatAppearance
+  readonly appearance?: Appearance
   /** Light terrain fills; missing entries fall back to the token palette. Dark mixes them into navy. */
   readonly palette?: Partial<Record<TerrainName, string>>
   /** Draw the terrain patterns. Defaults to true; turn off only where another carrier marks terrain. */
@@ -93,7 +97,7 @@ export interface FlatLayout {
   readonly width: number
   readonly height: number
   readonly size: number
-  readonly appearance: FlatAppearance
+  readonly appearance: Appearance
   readonly title: string
   /** Prefix for ids inside the drawing, unique per map so several maps can share a page. */
   readonly idPrefix: string

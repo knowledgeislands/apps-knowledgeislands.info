@@ -3,18 +3,19 @@
  * any `GlyphResolver`, and the icons package is injected here as consumers would inject it.
  */
 import { iconBodies, isIconName } from 'tessera-icons'
+import type { Appearance } from 'tessera-tokens'
 import type { ArchipelagoOptions } from './archipelago.ts'
-import type { FlatAppearance, FlatOptions, GlyphResolver } from './render.ts'
+import type { FlatOptions, GlyphResolver } from './render.ts'
 
 export const iconGlyph: GlyphResolver = (id) => (isIconName(id) ? iconBodies[id] : undefined)
 
-export const exampleOptions = (appearance: FlatAppearance): FlatOptions => ({
+export const exampleOptions = (appearance: Appearance): FlatOptions => ({
   appearance,
   glyph: iconGlyph,
   selected: { q: 0, r: 0 }
 })
 
-export const archipelagoExampleOptions = (appearance: FlatAppearance): ArchipelagoOptions => ({
+export const archipelagoExampleOptions = (appearance: Appearance): ArchipelagoOptions => ({
   appearance,
   glyph: iconGlyph
 })

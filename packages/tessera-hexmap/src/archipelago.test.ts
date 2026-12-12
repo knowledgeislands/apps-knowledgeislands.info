@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { contrastRatio, darkTerrain, tokens } from 'tessera-tokens'
+import { appearances, contrastRatio, darkTerrain, tokens } from 'tessera-tokens'
 import {
   type Archipelago,
   archipelagoClearance,
@@ -12,7 +12,6 @@ import {
 } from './archipelago.ts'
 import { distance, hex, hexKey } from './coords.ts'
 import { archipelagoExampleOptions, iconGlyph } from './example-options.ts'
-import { flatAppearances } from './render.ts'
 
 const example = (): Archipelago =>
   JSON.parse(
@@ -204,7 +203,7 @@ describe('renderArchipelagoSvg', () => {
   })
 
   test('the committed example SVGs are current', () => {
-    for (const appearance of flatAppearances) {
+    for (const appearance of appearances) {
       const name = `arcadia-territory${appearance === 'light' ? '' : `-${appearance}`}.svg`
       const committed = readFileSync(new URL(`../examples/${name}`, import.meta.url), 'utf8')
       expect(committed).toBe(renderArchipelagoSvg(example(), archipelagoExampleOptions(appearance)))

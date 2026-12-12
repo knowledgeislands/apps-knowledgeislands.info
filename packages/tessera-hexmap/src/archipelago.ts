@@ -1,4 +1,11 @@
-import { type Appearance, contrastRatio, cssBlocks, darkTerrain, tokens } from 'tessera-tokens'
+import {
+  type Appearance,
+  type AppearancePreference,
+  contrastRatio,
+  cssBlocks,
+  darkTerrain,
+  tokens
+} from 'tessera-tokens'
 import { type Axial, distance, hex, hexAdd, hexKey, neighbour, spiral } from './coords.ts'
 import { hexCorners, type Point, toPixel } from './geometry.ts'
 import { patternMarkup, terrainPatterns } from './patterns.ts'
@@ -38,9 +45,6 @@ export interface Archipelago {
  * are custom properties set per scheme with the token stylesheet's own selectors (`prefers-color-scheme`, and
  * `data-appearance` on any ancestor), so the nearest surface with an appearance decides, with no script.
  */
-export const archipelagoAppearances = ['light', 'dark', 'system'] as const
-export type ArchipelagoAppearance = (typeof archipelagoAppearances)[number]
-
 export interface ArchipelagoOptions {
   /** Hex circumradius in user units. Defaults to 32. */
   readonly size?: number
@@ -51,7 +55,7 @@ export interface ArchipelagoOptions {
   /** Hexes of sea kept around every island inside the region's border. Defaults to 2. */
   readonly margin?: number
   /** Defaults to `light`. */
-  readonly appearance?: ArchipelagoAppearance
+  readonly appearance?: AppearancePreference
   /** Glyph markup for each island's roundel. Without one, or for an unknown id, a small neutral marker. */
   readonly glyph?: GlyphResolver
   /** Label font stack, as a CSS `font-family` value. Defaults to the Cormorant SC token stack. */
@@ -125,7 +129,7 @@ export interface ArchipelagoLayout {
   readonly idPrefix: string
   readonly title: string
   readonly description?: string
-  readonly appearance: ArchipelagoAppearance
+  readonly appearance: AppearancePreference
   readonly frame: boolean
   readonly labelFont: string
   readonly labelSize: number
