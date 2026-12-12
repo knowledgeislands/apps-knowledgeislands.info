@@ -1,5 +1,5 @@
 // The header's appearance setting: Stoa's Theme Engine and its Appearance Switch (CHOICE-APPEARANCE a, SWITCH-LOOK a).
-// The site offers one colour theme and the appearances System, Light and Dark; it does not enable Solar (DS-SOLAR c),
+// The site offers one palette and the appearances System, Light and Dark; it does not enable Solar (DS-SOLAR c),
 // so the switch shows three choices. The pre-paint script and the switch are rendered here, at build time, from the
 // vendored Stoa; assets/js/appearance.js starts the engine in the browser.
 //

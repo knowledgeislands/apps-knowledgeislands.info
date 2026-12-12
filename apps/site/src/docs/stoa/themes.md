@@ -1,5 +1,5 @@
 ---
-title: Colour Themes and Appearance
+title: Palettes and Appearance
 order: 2
 description: How the Theme Engine resolves a reader's theme and light or dark appearance, what a site supplies, and the sample themes side by side.
 permalink: /docs/stoa/themes/
@@ -16,17 +16,17 @@ sources:
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
     path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
-    ref: v0.62.0
+    ref: v0.63.0
     governs: 'The Storybook frames on this page, vendored and locked at this release'
     reviewed: '2026-12-12'
   - repository: knowledgeislands/packages-stoa
     path: apps/storybook/src/sample.js
-    ref: v0.62.0
+    ref: v0.63.0
     governs: 'The three sample themes, their names and looks'
     reviewed: '2026-12-12'
 ---
 
-# Colour Themes and Appearance
+# Palettes and Appearance
 
 The Theme Engine decides how a Stoa page looks for its reader and tells the rest of the page. A site offers one or more themes and a choice of System, Light, Dark or Solar; the engine resolves what the reader picked into exactly two things on the page, a theme and a light or dark appearance, and every unit follows them.
 

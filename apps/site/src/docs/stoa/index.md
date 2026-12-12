@@ -11,12 +11,12 @@ sources:
     reviewed: '2026-10-28'
   - repository: knowledgeislands/packages-stoa
     path: packages/stoa/units.json5
-    ref: v0.62.0
+    ref: v0.63.0
     governs: 'The unit list and each unit''s one-line purpose'
     reviewed: '2026-12-12'
   - repository: knowledgeislands/packages-stoa
     path: docs/decisions/ADR-STOA-070-a-site-vendors-and-locks-stoa-s-built-storybook-and-the-sync-builds-it.md
-    ref: v0.62.0
+    ref: v0.63.0
     governs: 'The Storybook frames on this page, vendored and locked at this release'
     reviewed: '2026-12-12'
 ---
@@ -33,7 +33,7 @@ Stoa {{ stoaWorkbench.version }} holds {{ stoaWorkbench.units | length }} units.
 
 | Units | What they give a page | Shown in |
 | --- | --- | --- |
-| Styles and tokens, Theme Engine, Theme Menu | Base styles, `--stoa-*` tokens, themes, and light, dark or solar appearance | [Colour themes and appearance](/docs/stoa/themes/) |
+| Styles and tokens, Theme Engine, Theme Menu | Base styles, `--stoa-*` tokens, themes, and light, dark or solar appearance | [Palettes and appearance](/docs/stoa/themes/) |
 | Header, Page Foot, build commit | The frame: a responsive header and the notes, sources and footer strip at the end of a page | [Header and Page Foot](/docs/stoa/frame/) |
 | Command Bar, Shortcuts, Search Index, Filter Bar | Searching a site from the keyboard, its shortcuts, and filtering the items on a page | [Search and filters](/docs/stoa/finding/) |
 | Calendar, Timeline, Today board | Dated entries as calendar views, a chronology and today's entries, with subscribable feeds | [Calendars and dates](/docs/stoa/dates/) |
@@ -43,7 +43,7 @@ Stoa {{ stoaWorkbench.version }} holds {{ stoaWorkbench.units | length }} units.
 
 A site does not install Stoa from a registry. It copies the whole `packages/stoa` folder into its own repository at a chosen release, with a lock file recording a SHA-256 digest for every file, and never edits that copy. Its build reads only the copy, so nothing is fetched while a site builds, and an offline check fails the build if any file differs from the lock. [Adopting Stoa](/docs/stoa/adopting/) walks through it.
 
-Every unit reads only `--stoa-*` custom properties. A site maps its own colours and type onto them in one bridge layer, and the units take on its look. [Colour themes and appearance](/docs/stoa/themes/) shows the same unit in three sample themes.
+Every unit reads only `--stoa-*` custom properties. A site maps its own colours and type onto them in one bridge layer, and the units take on its look. [Palettes and appearance](/docs/stoa/themes/) shows the same unit in three sample themes.
 
 ## A first look
 
