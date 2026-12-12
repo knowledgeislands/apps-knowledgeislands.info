@@ -7,10 +7,10 @@ The Knowledge Islands design tokens. `tokens.json` is the source, in [DTCG](http
 | Group | Contents |
 | --- | --- |
 | `color.core` | The palette: navy, ocean, teal, forest, moss, sandstone, parchment, gold, text gold, rust, mist, ink, ink light, border, border light |
-| `color.role.light` / `color.role.dark` | Semantic roles: paper, ink, muted, accent, ok, teal, warn, bad, rule, boundary (PDR-002) |
+| `color.role.light` / `color.role.dark` | Semantic roles: paper, ink, muted, accent, ok, teal, warn, bad, rule, boundary |
 | `color.wash.light` / `color.wash.dark` | Tinted backgrounds for ok, warn and bad, mixed into paper |
 | `color.terrain` | Flat fills for the 12 terrains. `ocean` is a deprecated alias of `color.tile.water`: the flat chart paints water in `color.sea` |
-| `color.tile` | `water`: the water of the isometric tiles only, never the flat chart's sea (GDR-KI-DESIGN-023) |
+| `color.tile` | `water`: the water of the isometric tiles only, never the flat chart's sea |
 | `color.fog.light` / `color.fog.dark` | The fog hatch, a map state over any terrain |
 | `color.sea.light` / `color.sea.dark` | Map water: deep, sea, shallow, current and lane |
 | `font` | Site families (Cormorant Garamond, Cormorant SC, Inter), app system stacks and a mono stack. These stacks are authoritative; prose quotes them, never the other way round |
@@ -41,8 +41,8 @@ contrastRatio(tokens.roles.light.warn, tokens.roles.light.paper) // 5.15
 ```
 
 - `tokens`: every value, resolved and typed; `tokenDocument` is the raw DTCG tree.
-- Name lists and unions: `coreNames`, `roleNames`, `textRoles`, `appearances`, `washNames`, `terrainNames`, `seaNames`, `fontNames`, `spaceSteps`, `radiusNames`, `loopLengths`, `durationNames`.
-- `supportedAppearances`, `fixedAppearance(supported?)`: the appearances the palette declares it supports (`light` and `dark`), and the one appearance a palette that supports only one fixes the setting to, if any. A theme is the palette only; the appearance is `light`, `dark` or `system`, set with `data-appearance`.
+- Name lists and unions: `coreNames`, `roleNames`, `textRoles`, `washNames`, `terrainNames`, `seaNames`, `fontNames`, `spaceSteps`, `radiusNames`, `loopLengths`, `durationNames`.
+- `appearances`, `fixedAppearance(appearances?)`: the appearances the palette declares it supports (`light` and `dark`), and, from the appearances list it is given (it defaults to the palette's, because Tessera has no colour theme object), the one appearance, `'light'`, `'dark'` or `undefined`, that a palette supporting only one fixes the setting to. A surface that is fixed carries `data-appearance-fixed="light|dark"` on its root. The types are `Appearance` (`'light' | 'dark'`) and `AppearancePreference` (`Appearance | 'system'`). A colour theme is the palette only; the appearance is `light`, `dark` or `system`, set with `data-appearance`.
 - `resolveValue(value)`: follows a DTCG alias to its value.
 - Colour: `parseHex`, `toHex`, `mix(a, b, t)` (sRGB, as CSS `color-mix(in srgb, …)`).
 - `darkTerrain(fills?)`: the dark chart's terrain fills, each light fill mixed 45 % into navy (`darkTerrainAmount`).
@@ -51,14 +51,14 @@ contrastRatio(tokens.roles.light.warn, tokens.roles.light.paper) // 5.15
 
 ## Releases
 
-- **0.2.0** (2026-10-19, GDR-KI-DESIGN-023): adds `color.fog`, `color.tile.water`, `space.96`, `radius.round`, `motion.easing.standard` and `motion.duration`; `color.terrain.ocean` becomes a deprecated alias of `color.tile.water`. Additive, so minor; the digest changes.
+- **0.2.0** (2026-10-19): adds `color.fog`, `color.tile.water`, `space.96`, `radius.round`, `motion.easing.standard` and `motion.duration`; `color.terrain.ocean` becomes a deprecated alias of `color.tile.water`. Additive, so minor; the digest changes.
 - **0.1.0** (2026-10-18): the first token set.
 
 ## Contrast floors
 
 The tests hold every text role at 4.5:1 on paper, the boundary at 3:1, and each role's text (and ink) at 4.5:1 on its own wash, in both appearances. Current values:
 
-| Theme | ink | muted | accent | ok | teal | warn | bad | boundary | ok wash | warn wash | bad wash |
+| Appearance | ink | muted | accent | ok | teal | warn | bad | boundary | ok wash | warn wash | bad wash |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | light | 14.16 | 6.56 | 10.13 | 6.93 | 4.97 | 5.15 | 6.61 | 3.18 | 5.79 | 4.85 | 5.47 |
 | dark | 13.59 | 7.43 | 7.85 | 7.85 | 7.71 | 5.85 | 6.85 | 3.43 | 6.20 | 5.24 | 5.66 |

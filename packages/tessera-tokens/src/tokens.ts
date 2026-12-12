@@ -20,20 +20,21 @@ export const coreNames = [
 ] as const
 export type CoreName = (typeof coreNames)[number]
 
-export const appearances = ['light', 'dark'] as const
-export type Appearance = (typeof appearances)[number]
+/** The appearance a surface is drawn in: light or dark. */
+export type Appearance = 'light' | 'dark'
+
+/** An appearance setting: a fixed `Appearance`, or `system`, which follows the operating system. */
+export type AppearancePreference = Appearance | 'system'
 
 /**
- * The appearances a theme supports, as the theme declares them (tokens.json, `uk.knowledgeislands.appearances`). A
- * theme is the palette only; this palette supports both. A theme that supports one appearance fixes the appearance
- * setting to it (`fixedAppearance`).
+ * The appearances a colour theme supports, as the colour theme declares them (tokens.json,
+ * `uk.knowledgeislands.appearances`). A colour theme is the palette only; this palette supports both. A colour theme
+ * that supports one appearance fixes the appearance setting to it (`fixedAppearance`).
  */
-export const supportedAppearances: readonly Appearance[] = doc['$extensions'][
-  'uk.knowledgeislands.appearances'
-] as Appearance[]
+export const appearances: readonly Appearance[] = doc['$extensions']['uk.knowledgeislands.appearances'] as Appearance[]
 
-/** The one appearance a theme supports, or `undefined` when it supports both and the setting stays free. */
-export function fixedAppearance(supported: readonly Appearance[] = supportedAppearances): Appearance | undefined {
+/** The one appearance a colour theme supports, or `undefined` when it supports both and the setting stays free. */
+export function fixedAppearance(supported: readonly Appearance[] = appearances): Appearance | undefined {
   return supported.length === 1 ? supported[0] : undefined
 }
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { cssBlocks, cssDigest, renderCss, renderTailwindTheme, renderTokensModule } from './css.ts'
-import { fixedAppearance, roleNames, supportedAppearances, tokens } from './tokens.ts'
+import { appearances, fixedAppearance, roleNames, tokens } from './tokens.ts'
 
 describe('tokens.css', () => {
   const css = renderCss()
@@ -83,11 +83,11 @@ describe('appearance declaration', () => {
   })
 
   test('the palette declares the appearances it supports, and two leave the setting free', () => {
-    expect(supportedAppearances).toEqual(['light', 'dark'])
+    expect(appearances).toEqual(['light', 'dark'])
     expect(fixedAppearance()).toBeUndefined()
   })
 
-  test('a theme supporting one appearance fixes the setting to it', () => {
+  test('a colour theme supporting one appearance fixes the setting to it', () => {
     expect(fixedAppearance(['dark'])).toBe('dark')
     expect(fixedAppearance(['light'])).toBe('light')
   })
