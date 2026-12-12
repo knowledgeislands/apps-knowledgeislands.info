@@ -4,14 +4,17 @@
  */
 import { iconBodies, isIconName } from 'tessera-icons'
 import type { ArchipelagoOptions } from './archipelago.ts'
-import type { FlatOptions, FlatTheme, GlyphResolver } from './render.ts'
+import type { FlatAppearance, FlatOptions, GlyphResolver } from './render.ts'
 
 export const iconGlyph: GlyphResolver = (id) => (isIconName(id) ? iconBodies[id] : undefined)
 
-export const exampleOptions = (theme: FlatTheme): FlatOptions => ({
-  theme,
+export const exampleOptions = (appearance: FlatAppearance): FlatOptions => ({
+  appearance,
   glyph: iconGlyph,
   selected: { q: 0, r: 0 }
 })
 
-export const archipelagoExampleOptions = (theme: FlatTheme): ArchipelagoOptions => ({ theme, glyph: iconGlyph })
+export const archipelagoExampleOptions = (appearance: FlatAppearance): ArchipelagoOptions => ({
+  appearance,
+  glyph: iconGlyph
+})

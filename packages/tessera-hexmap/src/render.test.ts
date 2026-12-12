@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { nightTerrain, tokens } from 'tessera-tokens'
+import { darkTerrain, tokens } from 'tessera-tokens'
 import { hex, neighbours, ring } from './coords.ts'
 import { exampleOptions, iconGlyph } from './example-options.ts'
 import { assertIslandMap, type IslandMap, validateIslandMap } from './model.ts'
@@ -104,11 +104,11 @@ describe('Arcadia', () => {
   })
 
   test.each([
-    ['day', 'arcadia.svg'],
-    ['night', 'arcadia-night.svg']
-  ] as const)('matches the committed %s example', (theme, file) => {
+    ['light', 'arcadia.svg'],
+    ['dark', 'arcadia-dark.svg']
+  ] as const)('matches the committed %s example', (appearance, file) => {
     const committed = readFileSync(new URL(`../examples/${file}`, import.meta.url), 'utf8')
-    expect(renderFlatSvg(arcadia, exampleOptions(theme))).toBe(committed)
+    expect(renderFlatSvg(arcadia, exampleOptions(appearance))).toBe(committed)
   })
 
   test('draws the selected ring only for hexes on the map', () => {
@@ -127,13 +127,13 @@ describe('Arcadia', () => {
     expect(svg).toContain('Fish &amp; &lt;Chips&gt;')
   })
 
-  test('derives night fills from the day palette, with the night sea and parchment ink', () => {
-    const layout = layoutFlat(arcadia, { theme: 'night', palette: { forest: '#336644' } })
+  test('derives dark fills from the light palette, with the dark sea and parchment ink', () => {
+    const layout = layoutFlat(arcadia, { appearance: 'dark', palette: { forest: '#336644' } })
     const fill = (terrain: string) => layout.hexes.find((h) => h.hex.terrain === terrain)?.fill
-    expect(fill('sand')).toBe(nightTerrain().sand)
-    expect(fill('forest')).toBe(nightTerrain({ ...tokens.terrain, forest: '#336644' }).forest)
-    expect(fill('ocean')).toBe(tokens.sea.night.sea)
-    expect(layout.colours.paper).toBe(tokens.roles.night.paper)
+    expect(fill('sand')).toBe(darkTerrain().sand)
+    expect(fill('forest')).toBe(darkTerrain({ ...tokens.terrain, forest: '#336644' }).forest)
+    expect(fill('ocean')).toBe(tokens.sea.dark.sea)
+    expect(layout.colours.paper).toBe(tokens.roles.dark.paper)
     expect(layout.colours.ink).toBe(tokens.core.parchment)
   })
 })

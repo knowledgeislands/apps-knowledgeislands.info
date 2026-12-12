@@ -1,12 +1,12 @@
-import { contrastRatio, mix, nightTerrain, type TerrainName, terrainNames, tokens } from 'tessera-tokens'
+import { contrastRatio, darkTerrain, mix, type TerrainName, terrainNames, tokens } from 'tessera-tokens'
 import { type Axial, hexKey, neighbour } from './coords.ts'
 import { hexCorners, type Point, toPixel } from './geometry.ts'
 import { type IslandMap, type MapHex, type MapLabel, type MapRoute, resolveStructure } from './model.ts'
 import { patternMarkup, terrainPatterns } from './patterns.ts'
 
-/** Day is the printed chart; night is the same chart by lantern-light (docs/spec/colour.md). */
-export const flatThemes = ['day', 'night'] as const
-export type FlatTheme = (typeof flatThemes)[number]
+/** Light is the printed chart; dark is the same chart by lantern-light (docs/spec/colour.md). */
+export const flatAppearances = ['light', 'dark'] as const
+export type FlatAppearance = (typeof flatAppearances)[number]
 
 /**
  * Resolves a structure id to the inner markup of a 24 × 24 line glyph (no root `<svg>`), or `undefined` when there is
@@ -19,9 +19,9 @@ export interface FlatOptions {
   readonly size?: number
   /** Space around the outermost hexes. Defaults to half a hex. */
   readonly padding?: number
-  /** `day` (parchment) or `night` (navy). Defaults to `day`. */
-  readonly theme?: FlatTheme
-  /** Day terrain fills; missing entries fall back to the token palette. Night mixes them into navy. */
+  /** `light` (parchment) or `dark` (navy). Defaults to `light`. */
+  readonly appearance?: FlatAppearance
+  /** Light terrain fills; missing entries fall back to the token palette. Dark mixes them into navy. */
   readonly palette?: Partial<Record<TerrainName, string>>
   /** Draw the terrain patterns. Defaults to true; turn off only where another carrier marks terrain. */
   readonly patterns?: boolean
@@ -31,7 +31,7 @@ export interface FlatOptions {
   readonly glyph?: GlyphResolver
   /** Label font stack, as a CSS `font-family` value. Defaults to the Cormorant SC token stack. */
   readonly labelFont?: string
-  /** Hex outline colour. Defaults to the theme's ink. */
+  /** Hex outline colour. Defaults to the appearance's ink. */
   readonly outline?: string
   readonly ink?: string
   readonly paper?: string
@@ -93,7 +93,7 @@ export interface FlatLayout {
   readonly width: number
   readonly height: number
   readonly size: number
-  readonly theme: FlatTheme
+  readonly appearance: FlatAppearance
   readonly title: string
   /** Prefix for ids inside the drawing, unique per map so several maps can share a page. */
   readonly idPrefix: string
@@ -104,7 +104,7 @@ export interface FlatLayout {
     readonly ink: string
     readonly paper: string
     readonly highlight: string
-    /** The coastline: deep ink on day paper, parchment at night. */
+    /** The coastline: deep ink on light paper, parchment in the dark appearance. */
     readonly coast: string
     /** The pale band of shallows just outside the coast. */
     readonly shallows: string
@@ -236,11 +236,11 @@ const coastPath = (hexes: readonly LaidOutHex[], byKey: ReadonlyMap<string, MapH
 export function layoutFlat(map: IslandMap, options: FlatOptions = {}): FlatLayout {
   const size = options.size ?? 32
   const padding = options.padding ?? size / 2
-  const theme = options.theme ?? 'day'
-  const tone = theme === 'day' ? 'light' : 'night'
+  const appearance = options.appearance ?? 'light'
+  const tone = appearance === 'light' ? 'light' : 'dark'
   const day = { ...tokens.terrain, ...options.palette }
-  // Water is the theme's sea (docs/spec/colour.md) unless the caller paints it; land at night is its day fill mixed into navy.
-  const palette = { ...(theme === 'day' ? day : nightTerrain(day)) }
+  // Water is the appearance's sea (docs/spec/colour.md) unless the caller paints it; land in the dark appearance is its light fill mixed into navy.
+  const palette = { ...(appearance === 'light' ? day : darkTerrain(day)) }
   if (options.palette?.ocean === undefined) palette.ocean = tokens.sea[tone].sea
   const roles = tokens.roles[tone]
   const name = options.structureName ?? sentenceCase
@@ -340,7 +340,7 @@ export function layoutFlat(map: IslandMap, options: FlatOptions = {}): FlatLayou
     width,
     height,
     size,
-    theme,
+    appearance,
     title: options.title ?? map.name,
     idPrefix,
     labelFont: options.labelFont ?? fontStack(tokens.fonts.smallcaps),
@@ -402,7 +402,7 @@ export function renderFlatLayers(layout: FlatLayout): string {
   const hexGroup = (land: boolean): void => {
     const group = layout.hexes.filter((h) => h.land === land)
     if (group.length === 0) return
-    const opacity = land ? (layout.theme === 'day' ? 0.16 : 0.2) : 0.07
+    const opacity = land ? (layout.appearance === 'light' ? 0.16 : 0.2) : 0.07
     out.push(
       `<g class="ki-hexes ki-${land ? 'land' : 'sea'}" stroke="${colours.outline}" stroke-opacity="${opacity}" stroke-width="${hairline}" stroke-linejoin="round">`
     )
@@ -440,7 +440,7 @@ export function renderFlatLayers(layout: FlatLayout): string {
 
   if (layout.coast) {
     out.push(
-      `<path class="ki-coast" d="${layout.coast}" fill="none" stroke="${colours.coast}" stroke-opacity="${layout.theme === 'day' ? 0.8 : 0.62}" stroke-width="${fmt(size / 18)}" stroke-linecap="round" stroke-linejoin="round"/>`
+      `<path class="ki-coast" d="${layout.coast}" fill="none" stroke="${colours.coast}" stroke-opacity="${layout.appearance === 'light' ? 0.8 : 0.62}" stroke-width="${fmt(size / 18)}" stroke-linecap="round" stroke-linejoin="round"/>`
     )
   }
 

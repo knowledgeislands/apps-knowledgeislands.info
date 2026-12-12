@@ -41,7 +41,7 @@ import { iconBodies, isIconName } from 'tessera-icons'
 import arcadia from 'tessera-hexmap/examples/arcadia.islandmap.json' with { type: 'json' }
 
 const svg = renderFlatSvg(assertIslandMap(arcadia), {
-  theme: 'night',
+  appearance: 'dark',
   glyph: (id) => (isIconName(id) ? iconBodies[id] : undefined),
   selected: { q: 0, r: 0 }
 })
@@ -49,8 +49,8 @@ const svg = renderFlatSvg(assertIslandMap(arcadia), {
 
 `renderFlatSvg` draws a naturalist's chart, layer by layer (`renderFlatLayers` returns the same drawing without the root `<svg>`):
 
-- **Paper and neat line**: the theme's paper with a hairline frame (`frame: false` leaves them out).
-- **Sea**: the theme's sea token, a pale band of shallows along the coast edged by a hairline water line.
+- **Paper and neat line**: the appearance's paper with a hairline frame (`frame: false` leaves them out).
+- **Sea**: the appearance's sea token, a pale band of shallows along the coast edged by a hairline water line.
 - **Terrain**: token fills with a low-contrast `<pattern>` per terrain, so terrain is never colour alone: grass tufts, pine ticks, contour arcs, peaks, shore dashes, cliff hatching, sand stipple, river flow lines, marsh reeds, snow dots, volcanic fissures (gold) and sea waves. Each pattern's pen is ink or parchment, whichever reads better on its fill. `patterns: false` turns them off.
 - **Coastline**: a deep-ink stroke along every land edge that meets the ocean, joined into runs.
 - **Routes**: brass (`#c8963c`) quadratic curves with round caps on a faint paper casing; pending ones are dashed.
@@ -58,11 +58,11 @@ const svg = renderFlatSvg(assertIslandMap(arcadia), {
 - **Labels**: small capitals (`font-variant: small-caps`, Cormorant SC by default, `labelFont` to change) on a paper halo (`paint-order: stroke`), so they read on any terrain.
 - **Selected**: a brass ring inside the hex.
 
-`theme: 'night'` is the same chart by lantern-light: navy paper, parchment ink, the night sea, and terrain fills mixed 45 % into navy (`nightTerrain` from the tokens). Output is byte-stable: hexes are drawn north to south, numbers are rounded to two decimals, ids are prefixed per map (`ki-map-<id>-…`). `layoutFlat` returns the same geometry as data, which `<tessera-hexmap>` renders.
+`appearance: 'dark'` is the same chart by lantern-light: navy paper, parchment ink, the dark sea, and terrain fills mixed 45 % into navy (`darkTerrain` from the tokens). Output is byte-stable: hexes are drawn north to south, numbers are rounded to two decimals, ids are prefixed per map (`ki-map-<id>-…`). `layoutFlat` returns the same geometry as data, which `<tessera-hexmap>` renders.
 
 ## Example
 
-`examples/arcadia.islandmap.json` is Arcadia, hand-made on 61 hexes: a sea ring, a ragged coast, the Old Wood around an ancient-forest heart, a mountain core with a snowfield, the Capital on the central high ground, the Observatory on a hill, a Lighthouse on the eastern headland, a river with a Mill running to a marshy mouth, a Workshop quarter, a Library, ruins on the north-west ridge and the Port on the south coast. `bun run build` re-renders `examples/arcadia.svg` (day) and `examples/arcadia-night.svg` with the icons package as the glyph resolver (a development dependency only); a test checks the committed SVGs match. `arcadia.png` and `arcadia-night.png` are Chromium renders of them for review.
+`examples/arcadia.islandmap.json` is Arcadia, hand-made on 61 hexes: a sea ring, a ragged coast, the Old Wood around an ancient-forest heart, a mountain core with a snowfield, the Capital on the central high ground, the Observatory on a hill, a Lighthouse on the eastern headland, a river with a Mill running to a marshy mouth, a Workshop quarter, a Library, ruins on the north-west ridge and the Port on the south coast. `bun run build` re-renders `examples/arcadia.svg` (light) and `examples/arcadia-dark.svg` with the icons package as the glyph resolver (a development dependency only); a test checks the committed SVGs match. `arcadia.png` and `arcadia-dark.png` are Chromium renders of them for review.
 
 ## Archipelago charts
 
@@ -81,7 +81,7 @@ const svg = renderArchipelagoSvg(
       { id: 'tools-ki', role: 'Tool', href: 'https://github.com/knowledgeislands/tools-ki', glyph: 'workshop' }
     ]
   },
-  { theme: 'auto', glyph: (id) => (isIconName(id) ? iconBodies[id] : undefined), frame: false }
+  { appearance: 'system', glyph: (id) => (isIconName(id) ? iconBodies[id] : undefined), frame: false }
 )
 ```
 
@@ -89,9 +89,9 @@ const svg = renderArchipelagoSvg(
 - **Islands** are small isles of two or three hexes whose shape follows the island's id, never its place in the list, with nothing south of the centre so the label below stays on open sea. Each has its glyph on a parchment roundel and its name in small capitals on a paper halo, broken after hyphens (`labelWrap`, default 18 characters).
 - **The sea region** is every hex within `margin` (default 2) of an island, any enclosed lake filled, edged by one tinted border.
 - **Links.** An island with an `href` is an `<a>` with a `<title>` and `aria-label` (its `title`, or `name — role`); a hover or keyboard focus rings it in gold. The root is `role="group"` with a `<title>` (and `<desc>` from `description`), not `role="img"`, so the links stay reachable. There is no script. A page still lists the islands in text beside it ([GDR-KI-DESIGN-032](../../docs/decisions/GDR-KI-DESIGN-032-the-living-map-without-javascript.md)).
-- **Theme.** `day` and `night` pin the token colours, as the flat chart does. `auto` follows the page: the chart's colours (`archipelagoColours`) are custom properties `--ki-chart-*` set with the token stylesheet's own selectors, so the nearest `data-theme` surface or the OS scheme decides. `frame: false` leaves the paper out so the page shows through; `variant` keeps ids apart when one archipelago is drawn twice, a wide and a tall layout say.
+- **Appearance.** `light` and `dark` pin the token colours, as the flat chart does. `system` follows the page: the chart's colours (`archipelagoColours`) are custom properties `--ki-chart-*` set with the token stylesheet's own selectors, so the nearest `data-appearance` surface or the OS scheme decides. `frame: false` leaves the paper out so the page shows through; `variant` keeps ids apart when one archipelago is drawn twice, a wide and a tall layout say.
 
-`layoutArchipelago` returns the same geometry as data. `examples/arcadia-territory.archipelago.json` is Arcadia's public islands as the website charted them on 19 October 2026, with the glyphs [maps.md](../../docs/spec/maps.md#how-islands-are-typed-app) gives single-purpose islands; `bun run build` renders `examples/arcadia-territory.svg` and `-night.svg`, a test checks they are current, and the PNGs are Chromium renders for review.
+`layoutArchipelago` returns the same geometry as data. `examples/arcadia-territory.archipelago.json` is Arcadia's public islands as the website charted them on 19 October 2026, with the glyphs [maps.md](../../docs/spec/maps.md#how-islands-are-typed-app) gives single-purpose islands; `bun run build` renders `examples/arcadia-territory.svg` and `-dark.svg`, a test checks they are current, and the PNGs are Chromium renders for review.
 
 ## Vendoring
 

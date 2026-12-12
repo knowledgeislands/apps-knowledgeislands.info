@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { contrastRatio, nightTerrain, tokens } from 'tessera-tokens'
+import { contrastRatio, darkTerrain, tokens } from 'tessera-tokens'
 import {
   type Archipelago,
   archipelagoClearance,
@@ -12,7 +12,7 @@ import {
 } from './archipelago.ts'
 import { distance, hex, hexKey } from './coords.ts'
 import { archipelagoExampleOptions, iconGlyph } from './example-options.ts'
-import { flatThemes } from './render.ts'
+import { flatAppearances } from './render.ts'
 
 const example = (): Archipelago =>
   JSON.parse(
@@ -168,22 +168,22 @@ describe('renderArchipelagoSvg', () => {
     expect(svg).toContain('a&lt;b')
   })
 
-  test('pins one theme in day and night, from the tokens', () => {
-    const day = renderArchipelagoSvg(example(), { theme: 'day' })
-    const night = renderArchipelagoSvg(example(), { theme: 'night' })
-    expect(day).toContain(`--ki-chart-sea:${tokens.sea.light.sea}`)
-    expect(night).toContain(`--ki-chart-sea:${tokens.sea.night.sea}`)
-    expect(night).toContain(`--ki-chart-land:${nightTerrain().grassland}`)
-    expect(day).not.toContain('prefers-color-scheme')
+  test('pins one appearance, light or dark, from the tokens', () => {
+    const light = renderArchipelagoSvg(example(), { appearance: 'light' })
+    const dark = renderArchipelagoSvg(example(), { appearance: 'dark' })
+    expect(light).toContain(`--ki-chart-sea:${tokens.sea.light.sea}`)
+    expect(dark).toContain(`--ki-chart-sea:${tokens.sea.dark.sea}`)
+    expect(dark).toContain(`--ki-chart-land:${darkTerrain().grassland}`)
+    expect(light).not.toContain('prefers-color-scheme')
   })
 
-  test('in auto, follows the page by the token stylesheet’s own selectors', () => {
-    const svg = renderArchipelagoSvg(example(), { theme: 'auto' })
+  test('in system, follows the page by the token stylesheet’s own selectors', () => {
+    const svg = renderArchipelagoSvg(example(), { appearance: 'system' })
     expect(svg).toContain(
-      `@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ki-chart-paper:${tokens.roles.night.paper}`
+      `@media (prefers-color-scheme: dark){:root:not([data-appearance="light"]){--ki-chart-paper:${tokens.roles.dark.paper}`
     )
-    expect(svg).toContain(`[data-theme="night"]{--ki-chart-paper:${tokens.roles.night.paper}`)
-    expect(svg).toContain(`[data-theme="light"]{--ki-chart-paper:${tokens.roles.light.paper}`)
+    expect(svg).toContain(`[data-appearance="dark"]{--ki-chart-paper:${tokens.roles.dark.paper}`)
+    expect(svg).toContain(`[data-appearance="light"]{--ki-chart-paper:${tokens.roles.light.paper}`)
   })
 
   test('leaves the paper out when the frame is off, so the page shows through', () => {
@@ -204,19 +204,19 @@ describe('renderArchipelagoSvg', () => {
   })
 
   test('the committed example SVGs are current', () => {
-    for (const theme of flatThemes) {
-      const name = `arcadia-territory${theme === 'day' ? '' : `-${theme}`}.svg`
+    for (const appearance of flatAppearances) {
+      const name = `arcadia-territory${appearance === 'light' ? '' : `-${appearance}`}.svg`
       const committed = readFileSync(new URL(`../examples/${name}`, import.meta.url), 'utf8')
-      expect(committed).toBe(renderArchipelagoSvg(example(), archipelagoExampleOptions(theme)))
+      expect(committed).toBe(renderArchipelagoSvg(example(), archipelagoExampleOptions(appearance)))
     }
   })
 })
 
 describe('archipelagoColours', () => {
   // Labels sit on a paper halo; the floor is between label ink and both the halo and the open sea.
-  test('labels meet the text floor on the paper halo and on the sea in both themes', () => {
-    for (const theme of ['light', 'night'] as const) {
-      const c = archipelagoColours(theme)
+  test('labels meet the text floor on the paper halo and on the sea in both appearances', () => {
+    for (const appearance of ['light', 'dark'] as const) {
+      const c = archipelagoColours(appearance)
       expect(contrastRatio(c.ink, c.paper)).toBeGreaterThanOrEqual(4.5)
       expect(contrastRatio(c.ink, c.sea)).toBeGreaterThanOrEqual(4.5)
       // Glyphs on the roundel, which is paper.

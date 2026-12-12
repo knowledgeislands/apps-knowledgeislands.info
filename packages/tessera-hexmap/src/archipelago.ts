@@ -1,4 +1,4 @@
-import { contrastRatio, cssBlocks, nightTerrain, type Theme, tokens } from 'tessera-tokens'
+import { type Appearance, contrastRatio, cssBlocks, darkTerrain, tokens } from 'tessera-tokens'
 import { type Axial, distance, hex, hexAdd, hexKey, neighbour, spiral } from './coords.ts'
 import { hexCorners, type Point, toPixel } from './geometry.ts'
 import { patternMarkup, terrainPatterns } from './patterns.ts'
@@ -34,12 +34,12 @@ export interface Archipelago {
 }
 
 /**
- * `day` and `night` bake the token colours in, as `renderFlatSvg` does. `auto` follows the page: the chart's colours
+ * `light` and `dark` bake the token colours in, as `renderFlatSvg` does. `system` follows the page: the chart's colours
  * are custom properties set per scheme with the token stylesheet's own selectors (`prefers-color-scheme`, and
- * `data-theme` on any ancestor), so the nearest themed surface decides, with no script.
+ * `data-appearance` on any ancestor), so the nearest surface with an appearance decides, with no script.
  */
-export const archipelagoThemes = ['day', 'night', 'auto'] as const
-export type ArchipelagoTheme = (typeof archipelagoThemes)[number]
+export const archipelagoAppearances = ['light', 'dark', 'system'] as const
+export type ArchipelagoAppearance = (typeof archipelagoAppearances)[number]
 
 export interface ArchipelagoOptions {
   /** Hex circumradius in user units. Defaults to 32. */
@@ -50,8 +50,8 @@ export interface ArchipelagoOptions {
   readonly aspect?: number
   /** Hexes of sea kept around every island inside the region's border. Defaults to 2. */
   readonly margin?: number
-  /** Defaults to `day`. */
-  readonly theme?: ArchipelagoTheme
+  /** Defaults to `light`. */
+  readonly appearance?: ArchipelagoAppearance
   /** Glyph markup for each island's roundel. Without one, or for an unknown id, a small neutral marker. */
   readonly glyph?: GlyphResolver
   /** Label font stack, as a CSS `font-family` value. Defaults to the Cormorant SC token stack. */
@@ -70,7 +70,7 @@ export interface ArchipelagoOptions {
   readonly variant?: string
 }
 
-/** The colour roles the chart is drawn in. In `auto`, each is the custom property `--ki-chart-<role>`. */
+/** The colour roles the chart is drawn in. In `system`, each is the custom property `--ki-chart-<role>`. */
 export const archipelagoColourRoles = [
   'paper',
   'rule',
@@ -84,16 +84,16 @@ export const archipelagoColourRoles = [
 ] as const
 export type ArchipelagoColourRole = (typeof archipelagoColourRoles)[number]
 
-/** The chart's colours for one theme, all from the tokens. */
-export function archipelagoColours(theme: Theme): Record<ArchipelagoColourRole, string> {
-  const roles = tokens.roles[theme]
-  const land = theme === 'light' ? tokens.terrain.grassland : nightTerrain().grassland
+/** The chart's colours for one appearance, all from the tokens. */
+export function archipelagoColours(appearance: Appearance): Record<ArchipelagoColourRole, string> {
+  const roles = tokens.roles[appearance]
+  const land = appearance === 'light' ? tokens.terrain.grassland : darkTerrain().grassland
   return {
     paper: roles.paper,
     rule: roles.boundary,
     ink: roles.ink,
-    sea: tokens.sea[theme].sea,
-    shallow: tokens.sea[theme].shallow,
+    sea: tokens.sea[appearance].sea,
+    shallow: tokens.sea[appearance].shallow,
     tint: roles.accent,
     land,
     // The grassland tufts: ink or parchment, whichever reads better on the land (as on the flat chart).
@@ -125,7 +125,7 @@ export interface ArchipelagoLayout {
   readonly idPrefix: string
   readonly title: string
   readonly description?: string
-  readonly theme: ArchipelagoTheme
+  readonly appearance: ArchipelagoAppearance
   readonly frame: boolean
   readonly labelFont: string
   readonly labelSize: number
@@ -339,7 +339,7 @@ export function layoutArchipelago(archipelago: Archipelago, options: Archipelago
     idPrefix,
     title: options.title ?? archipelago.name,
     ...(options.description ? { description: options.description } : {}),
-    theme: options.theme ?? 'day',
+    appearance: options.appearance ?? 'light',
     frame: options.frame ?? true,
     labelFont: options.labelFont ?? tokens.fonts.smallcaps.map((f) => (f.includes(' ') ? `'${f}'` : f)).join(', '),
     labelSize,
@@ -350,26 +350,26 @@ export function layoutArchipelago(archipelago: Archipelago, options: Archipelago
   }
 }
 
-const declarations = (theme: Theme): string =>
-  Object.entries(archipelagoColours(theme))
+const declarations = (appearance: Appearance): string =>
+  Object.entries(archipelagoColours(appearance))
     .map(([role, value]) => `--ki-chart-${role}:${value}`)
     .join(';')
 
 /**
- * The chart's stylesheet. In `auto` its custom properties are set with the token stylesheet's own selectors, so they
- * inherit from the nearest themed surface exactly as `--paper` and `--ink` do. Elsewhere the root pins one theme.
+ * The chart's stylesheet. In `system` its custom properties are set with the token stylesheet's own selectors, so they
+ * inherit from the nearest surface with an appearance exactly as `--paper` and `--ink` do. Elsewhere the root pins one appearance.
  */
 function stylesheet(layout: ArchipelagoLayout): string {
   const root = `.${layout.idPrefix}`
   const rules: string[] = []
-  if (layout.theme === 'auto') {
+  if (layout.appearance === 'system') {
     for (const block of cssBlocks()) {
       const scheme = block.declarations.find(([property]) => property === 'color-scheme')?.[1]
-      const body = `${block.selector}{${declarations(scheme === 'dark' ? 'night' : 'light')}}`
+      const body = `${block.selector}{${declarations(scheme === 'dark' ? 'dark' : 'light')}}`
       rules.push(block.atRule ? `${block.atRule}{${body}}` : body)
     }
   } else {
-    rules.push(`${root}{${declarations(layout.theme === 'day' ? 'light' : 'night')}}`)
+    rules.push(`${root}{${declarations(layout.appearance === 'light' ? 'light' : 'dark')}}`)
   }
   const v = (role: ArchipelagoColourRole): string => `var(--ki-chart-${role})`
   rules.push(
