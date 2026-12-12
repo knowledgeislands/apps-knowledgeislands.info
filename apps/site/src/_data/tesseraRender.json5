@@ -10,9 +10,9 @@
   "layers": [
     {
       "layer": "tessera-tokens",
-      "release": "0.4.0",
-      "revision": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74",
-      "treeHash": "1b2d94ae2316b4566172c90c70b81ea13aeb7d53e4eb1b5eef343c7cb723141d"
+      "release": "0.5.0",
+      "revision": "eceacb2c90858735d6e5d971226e0d6956c7c715",
+      "treeHash": "fc458eec7d8cf192d2d014511fdd9f31341c6a1daf9b6b38f6bcc79dde8c8f25"
     },
     {
       "layer": "tessera-icons",
@@ -34,9 +34,9 @@
     },
     {
       "layer": "tessera-hexmap",
-      "release": "0.4.0",
-      "revision": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74",
-      "treeHash": "bdcc8ca4cbbafab266e8af292c71553af57ceea4c5a777efa3984966ed99a1e3"
+      "release": "0.5.0",
+      "revision": "eceacb2c90858735d6e5d971226e0d6956c7c715",
+      "treeHash": "9a2d0ce44c45730b44d2f827e117c1458dcecb49ac66ac7befe0b200980e67f3"
     },
     {
       "layer": "tessera-assets",

@@ -337,7 +337,7 @@ export async function vendorArchipelago(
     (typeof ARCHIPELAGO.layouts)[ArchipelagoLayoutName]
   ][]) {
     const svg = hexmap.renderArchipelagoSvg(archipelago, {
-      theme: 'auto',
+      appearance: 'system',
       frame: false,
       glyph,
       variant: name,

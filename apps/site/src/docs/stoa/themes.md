@@ -50,7 +50,7 @@ A theme is mostly a few hue anchors. `styles/tokens.css` derives every `--stoa-*
 
 ## The sample themes, side by side
 
-The Storybook carries three neutral themes so a unit can be seen in more than one. Each frame below fixes its theme for this page and follows this page's light or night.
+The Storybook carries three neutral themes so a unit can be seen in more than one. Each frame below fixes its theme for this page and follows this page's light or dark.
 
 {% stoaThemes "organisms-page-foot--with-site-footer" %}
 

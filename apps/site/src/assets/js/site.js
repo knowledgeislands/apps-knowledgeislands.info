@@ -15,13 +15,13 @@
     })
   }
 
-  // Night toggle (GDR-KI-DESIGN-025). The page follows the OS until a visitor presses the toggle; a choice
+  // Dark toggle (GDR-KI-DESIGN-025). The page follows the OS until a visitor presses the toggle; a choice
   // is stored in this browser only, and the inline script in the head applies it before paint. Choosing the
   // scheme the OS already shows clears the choice, so the page goes back to following the system.
   const toggle = document.querySelector('.theme-toggle')
   if (toggle instanceof HTMLButtonElement) {
     const root = document.documentElement
-    const osNight = window.matchMedia('(prefers-color-scheme: dark)')
+    const osDark = window.matchMedia('(prefers-color-scheme: dark)')
     const remember = (theme) => {
       try {
         if (theme) localStorage.setItem('ki-theme', theme)
@@ -30,40 +30,40 @@
         // Storage refused (private mode, blocked site data): the choice lasts for this page only.
       }
     }
-    const showsNight = () => {
-      const forced = root.getAttribute('data-theme')
-      return forced === 'night' || (forced !== 'light' && osNight.matches)
+    const showsDark = () => {
+      const forced = root.getAttribute('data-appearance')
+      return forced === 'dark' || (forced !== 'light' && osDark.matches)
     }
-    const render = () => toggle.setAttribute('aria-pressed', String(showsNight()))
+    const render = () => toggle.setAttribute('aria-pressed', String(showsDark()))
     toggle.addEventListener('click', () => {
-      const night = !showsNight()
-      if (night === osNight.matches) {
-        root.removeAttribute('data-theme')
+      const dark = !showsDark()
+      if (dark === osDark.matches) {
+        root.removeAttribute('data-appearance')
         remember(null)
       } else {
-        const theme = night ? 'night' : 'light'
-        root.setAttribute('data-theme', theme)
+        const theme = dark ? 'dark' : 'light'
+        root.setAttribute('data-appearance', theme)
         remember(theme)
       }
       render()
     })
-    osNight.addEventListener('change', render)
+    osDark.addEventListener('change', render)
     render()
     toggle.hidden = false
   }
 
   // Live Stoa stories (the stoaStory and stoaThemes shortcodes), frames of the vendored Storybook. Each frame starts
-  // in this page's light or night, following the toggle and the system, by Storybook's `globals=mode:<mode>`; a
+  // in this page's light or dark, following the toggle and the system, by Storybook's `globals=mode:<mode>`; a
   // choice the reader makes inside a frame still wins there. The frame is the same origin, so its height is read
   // from its own content and followed as the story changes, and the story is never cut off or framed in empty space.
   const stories = [...document.querySelectorAll('iframe[data-stoa-story]')]
   const workbenchLinks = [...document.querySelectorAll('a[data-stoa-workbench]')]
   if (stories.length || workbenchLinks.length) {
     const root = document.documentElement
-    const osNight = window.matchMedia('(prefers-color-scheme: dark)')
+    const osDark = window.matchMedia('(prefers-color-scheme: dark)')
     const scheme = () => {
-      const forced = root.getAttribute('data-theme')
-      return forced === 'night' || (forced !== 'light' && osNight.matches) ? 'dark' : 'light'
+      const forced = root.getAttribute('data-appearance')
+      return forced === 'dark' || (forced !== 'light' && osDark.matches) ? 'dark' : 'light'
     }
     // Storybook reads `globals=theme:<id>;mode:<mode>` from the URL of a frame and of the workbench alike, so a frame
     // is re-pointed, and a link to the workbench carries the same choice, by rewriting that one parameter.
@@ -155,8 +155,8 @@
           point(frame)
         })
     }
-    new MutationObserver(pointAll).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
-    osNight.addEventListener('change', pointAll)
+    new MutationObserver(pointAll).observe(root, { attributes: true, attributeFilter: ['data-appearance'] })
+    osDark.addEventListener('change', pointAll)
     pointAll()
   }
 

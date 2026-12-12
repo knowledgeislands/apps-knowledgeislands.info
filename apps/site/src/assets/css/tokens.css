@@ -7,7 +7,7 @@
    Templates and custom CSS use var(--color-*) directly; Tailwind utilities (bg-ocean, text-text-gold,
    font-display, etc.) come from the @theme blocks. The palette names this site has always used (ocean, navy,
    forest, moss, sandstone, parchment, teal, gold, mist, ink, ink-light, border, border-light) are all
-   defined by the vendored build; ink and teal are theme-aware there, following the night roles in dark mode. */
+   defined by the vendored build; ink and teal are theme-aware there, following the dark roles in dark mode. */
 
 @import "./ki-design/theme.css";
 
@@ -24,12 +24,12 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-appearance="light"]) {
     --color-surface: rgb(245 239 224 / 5%);
   }
 }
 
-/* Forced night from the header toggle (GDR-KI-DESIGN-025); the vendored tokens handle their own roles. */
-:root[data-theme="night"] {
+/* Forced dark from the header toggle (GDR-KI-DESIGN-025); the vendored tokens handle their own roles. */
+:root[data-appearance="dark"] {
   --color-surface: rgb(245 239 224 / 5%);
 }

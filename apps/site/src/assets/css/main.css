@@ -5,26 +5,26 @@
    with hairlines rather than white cards and shadows; Cormorant Garamond at display sizes, Cormorant SC
    for labels, Inter for reading. Values come from tokens.css; this file only composes them.
 
-   Navy surfaces carry data-theme="night" in the templates, so the night roles (ink = parchment,
+   Navy surfaces carry data-appearance="dark" in the templates, so the dark roles (ink = parchment,
    muted = #a9b4c4, accent = #9fbbd8) apply inside them in either colour scheme. A printed plate
-   carries data-theme="light" for the same reason the other way round.
+   carries data-appearance="light" for the same reason the other way round.
 
    The page itself follows the operating system's scheme until a visitor chooses one with the header's
-   night toggle, which sets data-theme on <html> (GDR-KI-DESIGN-025). The `night` variant below is the one
+   dark toggle, which sets data-appearance on <html> (GDR-KI-DESIGN-025). The `dark` variant below is the one
    place that rule is written: a page-level dark rule applies when the OS prefers dark and the root is not
-   forced light, or when the root is forced night. It keys on the root alone, so a navy section's own
-   data-theme="night" never switches the page around it. The other way round, a rule for content inside a
-   navy surface is written [data-theme="night"]:where(:not(:root)), so a forced-night root is not read as one
+   forced light, or when the root is forced dark. It keys on the root alone, so a navy section's own
+   data-appearance="dark" never switches the page around it. The other way round, a rule for content inside a
+   navy surface is written [data-appearance="dark"]:where(:not(:root)), so a forced-dark root is not read as one
    big navy section. */
 
-@custom-variant night {
+@custom-variant dark {
   @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+    &:where(:root:not([data-appearance="light"]), :root:not([data-appearance="light"]) *) {
       @slot;
     }
   }
 
-  &:where(:root[data-theme="night"], :root[data-theme="night"] *) {
+  &:where(:root[data-appearance="dark"], :root[data-appearance="dark"] *) {
     @slot;
   }
 }
@@ -33,15 +33,15 @@
   :root {
     --gutter: 1.5rem;
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
-    --sea-deep-night: #0b1b31;
-    --night-muted: #a9b4c4;
-    --night-soft: rgb(245 239 224 / 70%);
-    --night-strong: rgb(245 239 224 / 85%);
+    --sea-deep-dark: #0b1b31;
+    --dark-muted: #a9b4c4;
+    --dark-soft: rgb(245 239 224 / 70%);
+    --dark-strong: rgb(245 239 224 / 85%);
 
     /* Page roles. A page's CSS names a role, never a palette colour, so a scheme change is made here once
        rather than chased through each page. Each light value is the palette colour the role replaced on
        Model and Philosophy; the dark values are set in the dark-mode block. */
-    --color-night: var(--color-navy);
+    --color-dark: var(--color-navy);
     --color-inset: var(--color-mist);
     --color-on-fill: #fff;
     --color-rule-warm: var(--color-sandstone);
@@ -51,7 +51,7 @@
 
   /* The vendored aliases (--color-ink: var(--ink), …) are declared on :root, so they resolve there and
      inherit as fixed values. Re-declaring them on a themed surface makes them follow its roles. */
-  [data-theme] {
+  [data-appearance] {
     --color-paper: var(--paper);
     --color-ink: var(--ink);
     --color-muted: var(--muted);
@@ -365,7 +365,7 @@
     margin-inline: auto;
   }
 
-  [data-theme="night"]:where(:not(:root)) .kicker {
+  [data-appearance="dark"]:where(:not(:root)) .kicker {
     color: var(--color-gold);
   }
 
@@ -393,7 +393,7 @@
     margin-inline: auto;
   }
 
-  [data-theme="night"]:where(:not(:root)) .lead {
+  [data-appearance="dark"]:where(:not(:root)) .lead {
     color: rgb(245 239 224 / 80%);
   }
 
@@ -611,8 +611,8 @@
     padding: 0.625rem 1.125rem;
   }
 
-  /* The night toggle: a quiet square beside the menu, never brass (GDR-KI-DESIGN-025). The header is always
-     night, so it reads in parchment on navy whatever the page shows; pressed (night) takes the gold edge. */
+  /* The dark toggle: a quiet square beside the menu, never brass (GDR-KI-DESIGN-025). The header is always
+     dark, so it reads in parchment on navy whatever the page shows; pressed (dark) takes the gold edge. */
   .theme-toggle {
     flex: none;
     display: inline-grid;
@@ -697,7 +697,7 @@
   /* ─── Footer ─── */
 
   .site-footer {
-    background: var(--sea-deep-night);
+    background: var(--sea-deep-dark);
     color: var(--color-ink);
     padding-block: 4rem 2.5rem;
     font-size: 0.9375rem;
@@ -720,7 +720,7 @@
   }
 
   .site-footer .foot-meta {
-    color: var(--night-muted);
+    color: var(--dark-muted);
     font-size: 0.8125rem;
   }
 
@@ -761,7 +761,7 @@
   }
 
   .site-footer :where(.foot-base) p {
-    color: var(--night-muted);
+    color: var(--dark-muted);
     font-size: 0.8125rem;
     margin: 0;
   }
@@ -1544,7 +1544,7 @@
   /* The map's text equivalent, and the phone-width form of its cartouches (DESIGN.md 7.6, 13.5). */
   .districts {
     border-top: 1px solid rgb(245 239 224 / 10%);
-    background: var(--sea-deep-night);
+    background: var(--sea-deep-dark);
     color: var(--color-ink);
   }
 
@@ -1606,14 +1606,14 @@
   .districts span {
     display: block;
     font-size: 0.78125rem;
-    color: var(--night-muted);
+    color: var(--dark-muted);
   }
 
   /* /arcadia/: the islands under the chart, from the dated snapshot (GDR-KI-DESIGN-031). The heading takes
      the districts label's small capitals; the stamp sits beside it so the date reads as part of the title. */
   .chart-islands {
     border-top: 1px solid rgb(245 239 224 / 10%);
-    background: var(--sea-deep-night);
+    background: var(--sea-deep-dark);
     color: var(--color-ink);
   }
 
@@ -1644,7 +1644,7 @@
     margin: 0;
     font-size: 0.8125rem;
     letter-spacing: 0.04em;
-    color: var(--night-muted);
+    color: var(--dark-muted);
   }
 
   .chart-islands :where(ul) {
@@ -1690,7 +1690,7 @@
   .chart-islands :where(span) {
     display: block;
     font-size: 0.78125rem;
-    color: var(--night-muted);
+    color: var(--dark-muted);
   }
 
   /* The islands chart above the list: Tessera's archipelago drawing of the same snapshot, in two layouts. Its
@@ -1955,25 +1955,25 @@
     margin-bottom: 3rem;
   }
 
-  .card-night {
+  .card-dark {
     border: 1px solid rgb(245 239 224 / 16%);
     border-radius: var(--radius-lg);
     padding: 1.75rem;
     background: rgb(15 36 64 / 55%);
   }
 
-  .card-night .roundel {
+  .card-dark .roundel {
     background: transparent;
     color: var(--color-parchment);
     margin-bottom: 1.25rem;
   }
 
-  .card-night h3 {
+  .card-dark h3 {
     color: var(--color-parchment);
     margin-bottom: 0.625rem;
   }
 
-  .card-night p {
+  .card-dark p {
     margin: 0;
     font-size: 0.9375rem;
     line-height: 1.6;
@@ -2007,7 +2007,7 @@
     stroke-width: 1;
   }
 
-  [data-theme="night"]:where(:not(:root)) .compass-mark {
+  [data-appearance="dark"]:where(:not(:root)) .compass-mark {
     color: var(--color-gold);
   }
 
@@ -2034,13 +2034,13 @@
   /* The chart's cartouches are vendored from Tessera and drawn at the SVG's scale, so at laptop widths
      the subtitle renders near 10 px. Each line already clears AA (title 12.4:1, subtitle 6.8:1 at worst),
      but the grey subtitle and the translucent panel read faint over the terrain. The panel goes nearly
-     opaque and the subtitle takes the stronger night text (about 10:1), on both pages that inline the chart. */
+     opaque and the subtitle takes the stronger dark text (about 10:1), on both pages that inline the chart. */
   .chart-map .cartouche rect {
     fill-opacity: 0.95;
   }
 
   .chart-map .cartouche text + text {
-    fill: var(--night-strong);
+    fill: var(--dark-strong);
   }
 
   /* ─── /arcadia/: the legend above the map ─── */
@@ -2109,7 +2109,7 @@
     align-items: center;
     justify-content: center;
     padding: 0.5rem 0 2rem;
-    color: var(--night-muted);
+    color: var(--dark-muted);
   }
 
   .chart-map .ki-glyph {
@@ -2235,7 +2235,7 @@
 
   .crumbs {
     font-size: 0.8125rem;
-    color: var(--night-muted);
+    color: var(--dark-muted);
     margin: 0 0 1.25rem;
   }
 
@@ -2301,7 +2301,7 @@
   }
 
   .chip[aria-pressed="true"] .n {
-    color: var(--night-muted);
+    color: var(--dark-muted);
   }
 
   .guide-section {
@@ -2399,7 +2399,7 @@
     color: var(--color-accent);
   }
 
-  [data-theme="night"]:where(:not(:root)) .badge-agreed {
+  [data-appearance="dark"]:where(:not(:root)) .badge-agreed {
     background: rgb(159 187 216 / 14%);
   }
 
@@ -2420,7 +2420,7 @@
 
   .page-lead {
     font-size: 1.0625rem;
-    color: var(--night-soft);
+    color: var(--dark-soft);
     max-width: 55ch;
     line-height: 1.7;
   }
@@ -2669,23 +2669,23 @@
     margin-bottom: 0.25rem;
   }
 
-  /* A night panel inside a parchment section; in dark mode it takes the deeper sea so it still reads
+  /* A dark panel inside a parchment section; in dark mode it takes the deeper sea so it still reads
      as a panel against the dark page. */
-  .night-callout {
-    background: var(--color-night);
+  .dark-callout {
+    background: var(--color-dark);
     border-radius: var(--radius-lg);
     padding: 2.5rem;
     text-align: center;
   }
 
-  .night-callout-title {
+  .dark-callout-title {
     font-size: 1.75rem;
     margin-bottom: 1rem;
   }
 
-  .night-callout-text {
+  .dark-callout-text {
     font-size: 1rem;
-    color: var(--night-soft);
+    color: var(--dark-soft);
     max-width: 48ch;
     margin-inline: auto;
     line-height: 1.7;
@@ -2957,11 +2957,11 @@
 
 /* ─── Dark mode ─────────────────────────────────────────────────────
    The vendored tokens already switch the theme-aware roles (ink, muted, accent, teal, rule…) to their
-   night values, by the OS scheme or by data-theme on the root. What remains is the site's static palette
-   names used as surfaces and secondary text, each under the `night` variant defined at the top. */
+   dark values, by the OS scheme or by data-appearance on the root. What remains is the site's static palette
+   names used as surfaces and secondary text, each under the `dark` variant defined at the top. */
 :root {
-  @variant night {
-    --color-night: var(--sea-deep-night);
+  @variant dark {
+    --color-dark: var(--sea-deep-dark);
     --color-on-fill: var(--paper);
     --color-mist: #132b4a;
     --color-ink-light: var(--muted);
@@ -2972,8 +2972,8 @@
 }
 
 /* A printed plate stays printed: restore the light values of the static names inside it. */
-[data-theme="light"] {
-  @variant night {
+[data-appearance="light"] {
+  @variant dark {
     --color-mist: #eef1f5;
     --color-ink-light: #4a5568;
     --color-border: #d4c9b4;
@@ -2983,7 +2983,7 @@
 }
 
 html {
-  @variant night {
+  @variant dark {
     background-color: var(--color-paper);
   }
 }
@@ -2991,7 +2991,7 @@ html {
 .section-parchment,
 .on-parchment,
 .guide-filters {
-  @variant night {
+  @variant dark {
     background-color: var(--color-paper);
   }
 }
@@ -3002,15 +3002,15 @@ html {
 .painting-hero,
 .chart-section,
 .on-navy {
-  @variant night {
-    background-color: var(--sea-deep-night);
+  @variant dark {
+    background-color: var(--sea-deep-dark);
   }
 }
 
 .card-ki,
 .zone,
 .sym {
-  @variant night {
+  @variant dark {
     background-color: rgb(245 239 224 / 4%);
   }
 }
@@ -3018,25 +3018,25 @@ html {
 /* The translucent surface would let the rule colour behind the grid show through and dim the
    captions, so the cells sit on the section's own mist. */
 .model-index-cell {
-  @variant night {
+  @variant dark {
     background: linear-gradient(rgb(245 239 224 / 5%), rgb(245 239 224 / 5%)), var(--color-mist);
   }
 }
 
 .model-index-cell:hover {
-  @variant night {
+  @variant dark {
     background: linear-gradient(rgb(245 239 224 / 10%), rgb(245 239 224 / 10%)), var(--color-mist);
   }
 }
 
 .prose-ki a {
-  @variant night {
+  @variant dark {
     text-decoration-color: rgb(159 187 216 / 40%);
   }
 }
 
 .prose-ki :where(:not(pre)) > code {
-  @variant night {
+  @variant dark {
     background: rgb(245 239 224 / 6%);
   }
 }
@@ -3044,14 +3044,14 @@ html {
 /* The light scheme sets a navy block against parchment. Against the dark page
    that ground all but disappears, so it goes darker still and takes an edge. */
 .prose-ki pre {
-  @variant night {
-    background: var(--sea-deep-night);
+  @variant dark {
+    background: var(--sea-deep-dark);
     border: 1px solid var(--color-border);
   }
 }
 
 .philosophy-diagram {
-  @variant night {
+  @variant dark {
     --diagram-surface: #17345a;
     --diagram-subtle-surface: #132b4a;
     --diagram-ring: #5f7896;
@@ -3062,9 +3062,9 @@ html {
     --diagram-ocean: #9fbbd8;
     --diagram-teal: var(--color-teal);
     --diagram-forest: #8fc4a0;
-    /* The night node fills are light tints, so the numerals inside them turn to the deep sea rather than
+    /* The dark node fills are light tints, so the numerals inside them turn to the deep sea rather than
        staying parchment: SVG text is invisible to axe, and parchment on these fills measured 1.7:1. */
-    --diagram-node-ink: var(--sea-deep-night);
+    --diagram-node-ink: var(--sea-deep-dark);
   }
 }
 
@@ -3378,7 +3378,7 @@ html {
     height: 2.375rem;
   }
 
-  /* The night toggle joins the brand and the Menu at phone width, so the three sit a little closer. */
+  /* The dark toggle joins the brand and the Menu at phone width, so the three sit a little closer. */
   .header-wrap {
     gap: 0.5rem;
     min-height: 4rem;
@@ -3438,7 +3438,7 @@ html {
 }
 
 /* Narrowest phones: the Menu keeps its name for assistive technology but shows only its glyph, so the
-   wordmark, the night toggle and the Menu still fit one row. */
+   wordmark, the dark toggle and the Menu still fit one row. */
 @media (max-width: 420px) {
   .nav-menu summary {
     padding-inline: 0.625rem;

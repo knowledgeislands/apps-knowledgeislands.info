@@ -7,12 +7,12 @@
 // The source ref must match the ref declared in the sources frontmatter of src/arcadia/index.njk, and
 // drawnFrom must match the snapshot; verify:provenance fails the build when either disagrees.
 //
-// Drawn at d5b358b25969a67ad3dcae8bd3361eb6652b9b74.
+// Drawn at eceacb2c90858735d6e5d971226e0d6956c7c715.
 {
   "source": {
     "repository": "knowledgeislands/packages-tessera",
     "path": "packages/tessera-hexmap/src/archipelago.ts",
-    "ref": "d5b358b25969a67ad3dcae8bd3361eb6652b9b74"
+    "ref": "eceacb2c90858735d6e5d971226e0d6956c7c715"
   },
   "drawnFrom": {
     "path": "src/_data/arcadiaSnapshot.json5",
