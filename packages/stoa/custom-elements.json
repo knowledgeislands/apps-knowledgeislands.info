@@ -389,6 +389,9 @@
           ],
           "attributes": [
             {
+              "name": "knob-label"
+            },
+            {
               "type": {
                 "text": "'dial' | 'track'"
               },

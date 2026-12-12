@@ -205,6 +205,32 @@ export class StoaSolarDial extends Base {
       },
       listen
     )
+    // A radio group: the arrow keys move to the other choice and choose it, Home and End go to the first and last.
+    this.addEventListener(
+      'keydown',
+      (event) => {
+        const radio = /** @type {Element | null} */ (event.target)?.closest?.('[data-solar-period]')
+        if (!radio || event.altKey || event.ctrlKey || event.metaKey) return
+        const radios = [...this.querySelectorAll('[data-solar-period]')]
+        const at = radios.indexOf(radio)
+        const to =
+          event.key === 'ArrowRight' || event.key === 'ArrowDown'
+            ? (at + 1) % radios.length
+            : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+              ? (at - 1 + radios.length) % radios.length
+              : event.key === 'Home'
+                ? 0
+                : event.key === 'End'
+                  ? radios.length - 1
+                  : -1
+        if (to < 0) return
+        event.preventDefault()
+        const next = /** @type {HTMLElement} */ (radios[to])
+        next.focus()
+        next.click()
+      },
+      listen
+    )
     this.#mark()
   }
   disconnectedCallback() {
@@ -238,12 +264,16 @@ export class StoaSolarDial extends Base {
     // The Theme Menu's form: the choice, and the Sun Dial while a period is fixed. The dial is made when it is
     // shown, so it starts where the engine is, and dropped when Follow the sun is chosen.
     const fixed = live && !!state?.held
-    for (const button of this.querySelectorAll('[data-solar-period]'))
-      button.setAttribute('aria-pressed', String((button.getAttribute('data-solar-period') === 'fix') === fixed))
+    for (const button of this.querySelectorAll('[data-solar-period]')) {
+      const on = (button.getAttribute('data-solar-period') === 'fix') === fixed
+      button.setAttribute('aria-checked', String(on))
+      button.setAttribute('tabindex', on ? '0' : '-1')
+    }
     const sundial = this.querySelector('[data-solar-sundial]')
     if (sundial instanceof HTMLElement) {
       sundial.hidden = !fixed
-      if (fixed && !sundial.firstElementChild) sundial.innerHTML = '<stoa-sun-dial view="dial"></stoa-sun-dial>'
+      if (fixed && !sundial.firstElementChild)
+        sundial.innerHTML = '<stoa-sun-dial view="dial" knob-label="Period to hold"></stoa-sun-dial>'
       else if (!fixed) sundial.replaceChildren()
     }
     const times = this.querySelector('[data-solar-times]')

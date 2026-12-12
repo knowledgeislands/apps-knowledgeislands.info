@@ -166,6 +166,11 @@ export class StoaSunDial extends Base {
   /** This instance's prefix for the ids its SVG refers to, so two dials on a page never share one. */
   #uid = `stoa-sun-dial-${++instances}`
 
+  static observedAttributes = ['knob-label']
+  attributeChangedCallback() {
+    if (this.isConnected && this.querySelector('[data-knob]')) this.#update(false)
+  }
+
   connectedCallback() {
     const view = this.getAttribute('view')
     if (view === 'dial' || view === 'track') this.#view = view
@@ -408,7 +413,10 @@ export class StoaSunDial extends Base {
       )
       knob.setAttribute('aria-valuenow', solarMode ? String(Math.round(clockAt(a, times))) : moon.age.toFixed(1))
       knob.setAttribute('aria-valuemax', solarMode ? '1440' : '29.5')
-      knob.setAttribute('aria-label', solarMode ? 'Time of day' : 'Day of the lunar month')
+      knob.setAttribute(
+        'aria-label',
+        solarMode ? (this.getAttribute('knob-label') ?? 'Time of day') : 'Day of the lunar month'
+      )
     }
     // The page follows: the engine previews the moment, and the moon's light rides along for the night theme.
     const root = document.documentElement

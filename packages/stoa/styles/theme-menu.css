@@ -396,6 +396,17 @@
   :root[data-appearance-preference="solar"] .theme-menu__panel[data-has-solar] .theme-menu__section--solar {
     display: block;
   }
+  /* The choice row fills the panel and each choice keeps its words on one line, sharing the row between them. */
+  .theme-menu__section--solar .solar-dial__period {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .theme-menu__section--solar .solar-dial__period .stoa-segmented__option {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
   :root[data-appearance-preference="solar"] .theme-menu__panel[data-has-solar] [data-theme-palette] {
     display: none;
   }

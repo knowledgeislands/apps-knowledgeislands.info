@@ -3,7 +3,7 @@
 /* Two controls switch what a page shows, and they differ in what they switch.
    A segmented control (.stoa-segmented) redraws the same view: a calendar's months or list, a dashboard's
    current or over-time figures, the Appearance Switch. It is a group of buttons (role="group") with the chosen
-   one aria-pressed="true", raised as a chip on a muted track. Folder tabs (.stoa-tabs) switch between separate
+   one aria-pressed="true" (or, as a radio group, aria-checked="true"), raised as a chip on a muted track. Folder tabs (.stoa-tabs) switch between separate
    panels: the chosen tab is joined to its panel (.stoa-tabs__panel) with no rule between them. They are a
    tablist, each tab aria-selected and aria-controls its panel. Every colour, radius and shadow is a --stoa-* token.
    A unit adds its own class beside these (such as .cal-tabs) for where it sits, never for how it looks. */
@@ -47,7 +47,7 @@
     color: var(--stoa-foreground);
   }
 
-  .stoa-segmented__option[aria-pressed="true"] {
+  .stoa-segmented__option:is([aria-pressed="true"], [aria-checked="true"]) {
     background: var(--stoa-card);
     color: var(--stoa-foreground);
     box-shadow: var(--stoa-shadow-sm);
@@ -156,7 +156,7 @@
   }
 
   @media (forced-colors: active) {
-    .stoa-segmented__option[aria-pressed="true"],
+    .stoa-segmented__option:is([aria-pressed="true"], [aria-checked="true"]),
     .stoa-tabs__tab[aria-selected="true"] {
       outline: 2px solid Highlight;
       outline-offset: -2px;

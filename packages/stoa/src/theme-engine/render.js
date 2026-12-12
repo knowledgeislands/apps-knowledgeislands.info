@@ -128,7 +128,7 @@ export function renderSolarDial(config, options = {}) {
     const choose =
       solar.hold === false
         ? ''
-        : '<div class="appearance-group stoa-segmented solar-dial__period" role="group" aria-label="Solar period"><button type="button" class="stoa-segmented__option" data-solar-period="follow" aria-pressed="true">Follow the sun</button><button type="button" class="stoa-segmented__option" data-solar-period="fix" aria-pressed="false">Fix to a period</button></div><div class="solar-dial__sundial" data-solar-sundial hidden></div>'
+        : '<div class="appearance-group stoa-segmented solar-dial__period" role="radiogroup" aria-label="Solar period"><button type="button" role="radio" class="stoa-segmented__option" data-solar-period="follow" aria-checked="true" tabindex="0">Follow the sun</button><button type="button" role="radio" class="stoa-segmented__option" data-solar-period="fix" aria-checked="false" tabindex="-1">Fix to a period</button></div><div class="solar-dial__sundial" data-solar-sundial hidden></div>'
     const locate =
       solar.location === 'ask'
         ? '<button type="button" class="solar-dial__locate" data-solar-locate>Use my location</button>'
