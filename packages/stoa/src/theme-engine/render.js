@@ -59,7 +59,7 @@ export function renderThemeEngineMenu(config, menu = {}) {
   return renderThemeMenu({
     ...rest,
     ...(appearance ? { lead: renderAppearanceSwitch(config, { panel: false }) } : {}),
-    ...(solarOffered ? { solar: renderSolarDial(config) } : {}),
+    ...(solarOffered ? { solar: renderSolarDial(config, { period: true }) } : {}),
     foot: `${menu.foot ?? ''}${reset}`,
     single: ids.length === 1,
     themes: ids.map(
@@ -115,12 +115,26 @@ const DIAL_SCALE = /** @type {const} */ ([
  * With `view` it is the Sun Dial instead (0.28.0): the day as a ring (`dial`) or a track (`track`), turning on past
  * midnight, with a lunar mode and the cycle chart. Both need `solar.hold`.
  * @param {import('./core.js').ThemeConfig} config
- * @param {{view?: 'dial' | 'track'}} [options]
+ * With `period` (the Theme Menu's Solar controls) it is a choice of Follow the sun or Fix to a period, and fixing
+ * shows the Sun Dial's ring to hold one; the straight track is not drawn.
+ * @param {import('./core.js').ThemeConfig} config
+ * @param {{view?: 'dial' | 'track', period?: boolean}} [options]
  */
 export function renderSolarDial(config, options = {}) {
   validateThemeConfig(config)
   if (!solarEnabled(config.system)) return ''
   const solar = config.system.solar ?? {}
+  if (options.period && !options.view) {
+    const choose =
+      solar.hold === false
+        ? ''
+        : '<div class="appearance-group stoa-segmented solar-dial__period" role="group" aria-label="Solar period"><button type="button" class="stoa-segmented__option" data-solar-period="follow" aria-pressed="true">Follow the sun</button><button type="button" class="stoa-segmented__option" data-solar-period="fix" aria-pressed="false">Fix to a period</button></div><div class="solar-dial__sundial" data-solar-sundial hidden></div>'
+    const locate =
+      solar.location === 'ask'
+        ? '<button type="button" class="solar-dial__locate" data-solar-locate>Use my location</button>'
+        : ''
+    return `<stoa-solar-dial hidden data-period><div class="solar-dial">${choose}<p class="solar-dial__times" data-solar-times></p>${locate}</div></stoa-solar-dial>`
+  }
   // The Sun Dial (0.28.0): the ring or the track, with the moon. It holds a phase, so it needs `hold`.
   if (options.view && solar.hold !== false) {
     if (options.view !== 'dial' && options.view !== 'track') throw new Error('Sun Dial view must be dial or track')

@@ -3,7 +3,7 @@
   "catalogue": 1,
   "package": {
     "name": "stoa",
-    "version": "0.64.0",
+    "version": "0.64.1",
     "repository": "knowledgeislands/packages-stoa",
     "charter": "Stoa base, every site takes it: the styles and tokens, the Theme Engine and Theme Menu, the Shortcut Registry, Icons and the vendoring tools",
     "siblings": [
@@ -53,6 +53,23 @@
       "extensions": {
         "info.knowledgeislands.stoa": {
           "externalise": "candidate"
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "kind": "render-function",
+      "summary": "The visible name of an icon-only control, drawn by the app instead of the browser's native title: a dark bubble with an arrow, placed beside the control.",
+      "status": "stable",
+      "atomicLevel": "atom",
+      "entry": {
+        "specifier": "stoa/tooltip"
+      },
+      "story": "atoms-shared-small-parts--field-and-chips",
+      "extensions": {
+        "info.knowledgeislands.stoa": {
+          "externalise": "later"
         }
       }
     },
@@ -206,6 +223,14 @@
           "table-scroll"
         ],
         "story": "atoms-table-scroll--wide-table"
+      },
+      {
+        "id": "shared-parts",
+        "title": "Shared Small Parts",
+        "components": [
+          "tooltip"
+        ],
+        "story": "atoms-shared-small-parts--field-and-chips"
       },
       {
         "id": "tokens",

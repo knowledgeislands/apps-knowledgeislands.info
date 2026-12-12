@@ -6,7 +6,7 @@
 // Knowledge Islands skill, and either needs the owner's say. Each entry file
 // repeats its marking as `@externalise`, so the marking travels with the code.
 {
-  version: '0.64.0',
+  version: '0.64.1',
   units: [
     {
       id: 'icons',
@@ -26,6 +26,14 @@
       note: 'Sideways-scrolling table box marked by data-stoa-table-scroll; the style works without script, and a small script marks the three states, and <stoa-table-scroll> is the same box as a thin element.'
     },
 
+    {
+      id: 'tooltip',
+      status: 'stable',
+      summary: 'The visible name of an icon-only control, drawn by the app instead of the browser\'s native title: a dark bubble with an arrow, placed beside the control.',
+      entry: 'src/tooltip/index.js',
+      externalise: 'later',
+      note: 'Shared small part: .stoa-tip with .stoa-tip__bubble in styles/parts.css; initTooltips() places the bubble, keeps it inside the viewport, places it again on scroll and resize while shown, and lets Escape dismiss it.'
+    },
     {
       id: 'styles',
       status: 'stable',

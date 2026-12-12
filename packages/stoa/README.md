@@ -22,6 +22,7 @@ Every package imports the base by relative path (`../../stoa/...`) and imports n
 | Theme Engine | `src/theme-engine/index.js` | none | none |
 | Icons | `src/icons/index.js` | none | none |
 | Table scroll | `src/table-scroll/index.js` | `<stoa-table-scroll>` | none |
+| Tooltip | `src/tooltip/index.js` | none | none |
 
 The other units are in the READMEs of [`stoa-site`](../stoa-site/README.md), [`stoa-calendar`](../stoa-calendar/README.md), [`stoa-plan`](../stoa-plan/README.md) and [`stoa-review`](../stoa-review/README.md).
 
@@ -175,7 +176,7 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
 {
   "version": 2,
   "source": "packages-stoa",
-  "release": "0.64.0",
+  "release": "0.64.1",
   "revision": "<Stoa commit>",
   "vendored": "2026-12-06",
   "packages": ["stoa", "stoa-site"],
@@ -185,13 +186,13 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
   },
   "storybook": {
     "path": "public/stoa/storybook",
-    "release": "0.64.0",
+    "release": "0.64.1",
     "revision": "<Stoa commit>",
     "vendored": "2026-12-06",
     "hash": "<sha-256 over every path and digest>",
     "files": { "index.html": "<sha-256>", "iframe.html": "<sha-256>" }
   },
-  "deferred": [{ "version": "0.64.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
+  "deferred": [{ "version": "0.64.1", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
 }
 ```
 
@@ -275,7 +276,7 @@ Small parts that larger units share, in `styles/parts.css` (imported by `styles/
 
 - The field (`.stoa-field`) is one framed box `--stoa-control-size` (26px) high, with an optional icon (`__icon`), a name inside the frame (`__label`) and the bare native input (`__input`). Hover and focus change an edge or an outline, never the box. The Filter Bar's search box and the Site Map's filter are fields.
 - The chip (`.stoa-chip`) is a small labelled value: an optional field name (`__field`, drawn with a colon), its text (`__text`) and an optional remove button (`__remove`). `.stoa-chip--choice` is a chip that toggles a value: a button with `aria-pressed`, so the chosen one is never shown by colour alone, and kept visible in forced colours. The Filter Bar's filters are chips and its quick filters are choice chips.
-- The tooltip (`.stoa-tip`, with `__bubble`) is the visible name of an icon-only control, in place of the browser's native `title`: `<span class="stoa-tip"><button aria-label="Name" aria-describedby="id">…</button><span class="stoa-tip__bubble" role="tooltip" id="id">Name</span></span>`. The control keeps its accessible name and the bubble describes it. It shows on hover and on keyboard focus (`:focus-visible`), stays while the pointer is over it, and Escape dismisses it until the reader leaves and comes back. The bubble is fixed, so a scrolling box never clips it, and `initTooltips()` (from `stoa/tooltip`, idempotent) places it inside the viewport; `renderTipBubble(id, text)` writes the bubble and `tipFor(control, text, id)` wraps a control built in the DOM. The Filter Bar's Clear all filters, Quick filters, Filter help and Close help buttons and each pill's remove button use it. It needs script; the Filter Bar is hidden without it.
+- The tooltip (`.stoa-tip`, with `__bubble`) is the visible name of an icon-only control, in place of the browser's native `title`: `<span class="stoa-tip"><button aria-label="Name" aria-describedby="id">…</button><span class="stoa-tip__bubble" role="tooltip" id="id">Name</span></span>`. The control keeps its accessible name and the bubble describes it. It shows on hover and on keyboard focus (`:focus-visible`), stays while the pointer is over it, and Escape dismisses it until the reader leaves and comes back. The bubble is fixed, so a scrolling box never clips it, and `initTooltips()` (from `stoa/tooltip`, idempotent) places it inside the viewport; `renderTipBubble(id, text)` writes the bubble and `tipFor(control, text, id)` wraps a control built in the DOM. The Filter Bar's Quick filters, Filter help and Close help buttons and each pill's remove button use it. It needs script; the Filter Bar is hidden without it.
 - `--stoa-control-size` (26px) is the one height of a control and a field. The Header's own 36px controls are its approved exception and do not read it.
 - Cards in one row share one height (the Site Map's sister sites, the Status Dashboard's cards): the tallest sets it and the others fill it.
 

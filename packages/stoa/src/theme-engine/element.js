@@ -193,8 +193,15 @@ export class StoaSolarDial extends Base {
     this.addEventListener(
       'click',
       (event) => {
-        if (/** @type {Element | null} */ (event.target)?.closest('[data-solar-locate]') && stoaTheme.active)
-          stoaTheme.locate()
+        const target = /** @type {Element | null} */ (event.target)
+        if (target?.closest('[data-solar-locate]') && stoaTheme.active) stoaTheme.locate()
+        // The Theme Menu's choice: Follow the sun releases the period; Fix to a period holds the one now.
+        const choice = target?.closest('[data-solar-period]')?.getAttribute('data-solar-period')
+        if (choice && stoaTheme.active)
+          stoaTheme.set({
+            appearancePreference: 'solar',
+            held: choice === 'follow' ? null : (stoaTheme.state?.held ?? stoaTheme.state?.solar?.phase ?? null)
+          })
       },
       listen
     )
@@ -228,6 +235,17 @@ export class StoaSolarDial extends Base {
     if (held instanceof HTMLElement) held.hidden = !(live && state?.held)
     const follow = this.querySelector('[data-solar-follow]')
     if (follow instanceof HTMLInputElement) follow.checked = live && !state?.held
+    // The Theme Menu's form: the choice, and the Sun Dial while a period is fixed. The dial is made when it is
+    // shown, so it starts where the engine is, and dropped when Follow the sun is chosen.
+    const fixed = live && !!state?.held
+    for (const button of this.querySelectorAll('[data-solar-period]'))
+      button.setAttribute('aria-pressed', String((button.getAttribute('data-solar-period') === 'fix') === fixed))
+    const sundial = this.querySelector('[data-solar-sundial]')
+    if (sundial instanceof HTMLElement) {
+      sundial.hidden = !fixed
+      if (fixed && !sundial.firstElementChild) sundial.innerHTML = '<stoa-sun-dial view="dial"></stoa-sun-dial>'
+      else if (!fixed) sundial.replaceChildren()
+    }
     const times = this.querySelector('[data-solar-times]')
     if (times) times.textContent = solar ? solarTimes(solar) : ''
     const locate = this.querySelector('[data-solar-locate]')

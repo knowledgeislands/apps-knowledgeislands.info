@@ -172,26 +172,52 @@
     display: none;
   }
 
+  /* A dark bubble with an arrow to its control, in Day and in Night: the fill is the palette's primary taken toward
+     black, so it stays dark and keeps the palette's hue in both appearances, with light text. `initTooltips()` sets
+     data-side (below or above the control) and --stoa-tip-arrow, the arrow's distance from the bubble's left. */
   .stoa-tip__bubble {
+    --stoa-tip-bg: color-mix(in oklab, var(--stoa-primary) 42%, black);
     position: fixed;
     top: 0;
     left: 0;
     z-index: 400;
     display: none;
     max-width: min(20rem, calc(100vw - 16px));
-    padding: 4px 8px;
-    color: var(--stoa-popover-foreground);
+    padding: 5px 10px;
+    color: var(--stoa-tip-foreground, oklch(0.98 0.005 250));
     font-family: var(--stoa-font-sans);
     font-size: 12px;
     font-weight: 500;
     line-height: 1.3;
     white-space: normal;
-    background: var(--stoa-popover);
+    background: var(--stoa-tip-bg);
     border: 1px solid var(--stoa-border);
     border-radius: var(--stoa-radius-sm);
     box-shadow: var(--stoa-shadow-sm);
     pointer-events: auto;
     transition: none;
+  }
+
+  .stoa-tip__bubble::before {
+    content: "";
+    position: absolute;
+    left: var(--stoa-tip-arrow, 50%);
+    width: 8px;
+    height: 8px;
+    margin-left: -5px;
+    background: var(--stoa-tip-bg);
+    border: 1px solid var(--stoa-border);
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    transform: rotate(45deg);
+    /* Below the control by default: the arrow rises from the bubble's top edge. */
+    top: -5px;
+  }
+
+  .stoa-tip__bubble[data-side="above"]::before {
+    top: auto;
+    bottom: -5px;
+    border-color: transparent var(--stoa-border) var(--stoa-border) transparent;
   }
 
   .stoa-tip:is(:hover, :has(:focus-visible)):not([data-dismissed]) > .stoa-tip__bubble {
@@ -200,7 +226,18 @@
 
   @media (forced-colors: active) {
     .stoa-tip__bubble {
+      color: CanvasText;
+      background: Canvas;
       border-color: CanvasText;
+    }
+
+    .stoa-tip__bubble::before {
+      background: Canvas;
+      border-color: CanvasText transparent transparent CanvasText;
+    }
+
+    .stoa-tip__bubble[data-side="above"]::before {
+      border-color: transparent CanvasText CanvasText transparent;
     }
   }
 }

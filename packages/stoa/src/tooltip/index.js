@@ -5,7 +5,7 @@
 // bubble describes it. The bubble shows on hover and on keyboard focus (`:focus-visible`), stays while the pointer
 // is over it, and Escape dismisses it until the reader leaves and returns. Styles are in `styles/parts.css`.
 // `initTooltips()` adds the one delegated script that positions the bubble (fixed, so a scrolling box does not clip
-// it, and kept inside the viewport) and handles Escape; call it once from any unit that draws tips (it is idempotent).
+// it, kept inside the viewport and placed again on scroll and resize while shown) and handles Escape; call it once from any unit that draws tips (it is idempotent).
 
 import { esc } from '../internal/html.js'
 
@@ -49,9 +49,22 @@ function place(tip) {
   const edge = 8
   const left = Math.min(Math.max(anchor.left + anchor.width / 2 - width / 2, edge), innerWidth - width - edge)
   const below = anchor.bottom + gap
-  const top = below + height > innerHeight - edge ? Math.max(edge, anchor.top - gap - height) : below
+  const flip = below + height > innerHeight - edge
+  const top = flip ? Math.max(edge, anchor.top - gap - height) : below
   bubble.style.left = `${Math.round(left)}px`
   bubble.style.top = `${Math.round(top)}px`
+  // The arrow points at the control's centre, kept clear of the bubble's rounded corners.
+  bubble.dataset.side = flip ? 'above' : 'below'
+  const arrow = Math.min(Math.max(anchor.left + anchor.width / 2 - left, 10), Math.max(10, width - 10))
+  bubble.style.setProperty('--stoa-tip-arrow', `${Math.round(arrow)}px`)
+}
+
+/** Places every bubble that is showing again, as the page scrolls or resizes under it. */
+function replace() {
+  for (const tip of document.querySelectorAll('.stoa-tip')) {
+    const bubble = tip.querySelector('.stoa-tip__bubble')
+    if (bubble && getComputedStyle(bubble).display !== 'none') place(tip)
+  }
 }
 
 /** Starts the delegated script that places the bubbles and lets Escape dismiss them. Safe to call again. */
@@ -69,6 +82,18 @@ export function initTooltips() {
   }
   document.addEventListener('pointerover', enter)
   document.addEventListener('focusin', enter)
+  // A bubble is fixed, so it is placed again while shown: a scrolling box or a resize moves its control away.
+  /** @type {number} */
+  let queued = 0
+  const again = () => {
+    if (queued) return
+    queued = requestAnimationFrame(() => {
+      queued = 0
+      replace()
+    })
+  }
+  addEventListener('scroll', again, { capture: true, passive: true })
+  addEventListener('resize', again, { passive: true })
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return
     for (const tip of document.querySelectorAll('.stoa-tip'))
