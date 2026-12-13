@@ -2,6 +2,7 @@ import {
   type Appearance,
   contrastRatio,
   darkTerrain,
+  darkTerrainAmount,
   mix,
   type TerrainName,
   terrainNames,
@@ -242,10 +243,16 @@ export function layoutFlat(map: IslandMap, options: FlatOptions = {}): FlatLayou
   const padding = options.padding ?? size / 2
   const appearance = options.appearance ?? 'light'
   const tone = appearance === 'light' ? 'light' : 'dark'
-  const day = { ...tokens.terrain, ...options.palette }
+  const { ocean: ownOcean, ...ownLand } = options.palette ?? {}
+  const day = { ...tokens.terrain, ...ownLand }
   // Water is the appearance's sea (docs/spec/colour.md) unless the caller paints it; land in the dark appearance is its light fill mixed into navy.
-  const palette = { ...(appearance === 'light' ? day : darkTerrain(day)) }
-  if (options.palette?.ocean === undefined) palette.ocean = tokens.sea[tone].sea
+  const ocean =
+    ownOcean === undefined
+      ? tokens.sea[tone].sea
+      : appearance === 'light'
+        ? ownOcean
+        : mix(tokens.core.navy, ownOcean, darkTerrainAmount)
+  const palette: Record<TerrainName, string> = { ...(appearance === 'light' ? day : darkTerrain(day)), ocean }
   const roles = tokens.roles[tone]
   const name = options.structureName ?? sentenceCase
   const sorted = [...map.hexes].sort((a, b) => a.r - b.r || a.q - b.q)
