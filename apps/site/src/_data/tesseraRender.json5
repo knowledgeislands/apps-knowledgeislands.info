@@ -10,39 +10,39 @@
   "layers": [
     {
       "layer": "tessera-tokens",
-      "release": "0.8.0",
-      "revision": "f2b51aea515eba7c5d290d6b77c0d706f51d281c",
-      "treeHash": "d50ab3d2e332e414116401f6670feb37297d468f5b2bbc51001089f0eb647bfd"
+      "release": "0.9.0",
+      "revision": "4990647ee0fffa7973287bfa62202bf493c0c92b",
+      "treeHash": "e0d864c514c13eaf85f1fc9004edcedc4f603090b7ecffcdaa6479e4445b532d"
     },
     {
       "layer": "tessera-icons",
-      "release": "0.8.0",
-      "revision": "f2b51aea515eba7c5d290d6b77c0d706f51d281c",
-      "treeHash": "2a86492b28125548d2a4096b226cab7610e0bbf90401a148a67bdabbe2364840"
+      "release": "0.9.0",
+      "revision": "4990647ee0fffa7973287bfa62202bf493c0c92b",
+      "treeHash": "29d8c3bcb2cc755487584be21886d931e73f138a2bd7e729f49dd09bbd839906"
     },
     {
       "layer": "tessera-symbols",
-      "release": "0.8.0",
-      "revision": "f2b51aea515eba7c5d290d6b77c0d706f51d281c",
-      "treeHash": "0aae0cecd6dd9c62823e6f109e24f0fad76062e7f1ab9a529df249d5b6511a15"
+      "release": "0.9.0",
+      "revision": "4990647ee0fffa7973287bfa62202bf493c0c92b",
+      "treeHash": "40e8351a6bdfe902dcf1814d2cdc55d52cc39f69f9573d6b6d7b56d13a4b7702"
     },
     {
       "layer": "tessera-tiles",
-      "release": "0.8.0",
-      "revision": "f2b51aea515eba7c5d290d6b77c0d706f51d281c",
-      "treeHash": "24305ab7a4a23309f4fb88ad95f9051acda95c864b714ac215a31dd9e68205e1"
+      "release": "0.9.0",
+      "revision": "4990647ee0fffa7973287bfa62202bf493c0c92b",
+      "treeHash": "97b7a5e35ecdc751546fb7d18211bd7a1aa8debb2e1e6f7952e4d35319f95349"
     },
     {
       "layer": "tessera-hexmap",
-      "release": "0.8.0",
-      "revision": "f2b51aea515eba7c5d290d6b77c0d706f51d281c",
-      "treeHash": "8e2b030fb9b3e5afb2cc6bc8e3ebe03b9fbe343be3db2564d90e1554b323fbc3"
+      "release": "0.9.0",
+      "revision": "4990647ee0fffa7973287bfa62202bf493c0c92b",
+      "treeHash": "5d42efdf28beb238a86208321bfdddfbff1a0d4ef9105bd080a1d20b5074bbc9"
     },
     {
       "layer": "tessera-assets",
-      "release": "0.8.0",
-      "revision": "f2b51aea515eba7c5d290d6b77c0d706f51d281c",
-      "treeHash": "ff5090355bbd9b52e3d987cdc444e3dc6caaca05c6210be9711e7ed42c4c7794"
+      "release": "0.9.0",
+      "revision": "4990647ee0fffa7973287bfa62202bf493c0c92b",
+      "treeHash": "1874fc0b0650a32005f6ff512ffe760c87792f00a1362271da2894ede98c8260"
     }
   ],
   "files": [

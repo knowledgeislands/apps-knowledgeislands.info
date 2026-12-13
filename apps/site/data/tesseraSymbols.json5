@@ -8,12 +8,12 @@
 // Taken from knowledgeislands/packages-tessera packages/tessera-symbols/src/symbols.ts. The ref below must match the ref declared in the sources
 // frontmatter of src/field-guide/index.njk; verify:provenance fails the build when they disagree.
 //
-// Snapshot taken at f2b51aea515eba7c5d290d6b77c0d706f51d281c.
+// Snapshot taken at 4990647ee0fffa7973287bfa62202bf493c0c92b.
 {
   "source": {
     "repository": "knowledgeislands/packages-tessera",
     "path": "packages/tessera-symbols/src/symbols.ts",
-    "ref": "f2b51aea515eba7c5d290d6b77c0d706f51d281c"
+    "ref": "4990647ee0fffa7973287bfa62202bf493c0c92b"
   },
   "counts": {
     "symbols": 50
