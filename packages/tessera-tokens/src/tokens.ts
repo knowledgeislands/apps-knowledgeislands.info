@@ -89,7 +89,8 @@ export type WashName = (typeof washNames)[number]
 /** How far each wash's source colour is mixed into paper. */
 export const washAmount: Readonly<Record<WashName, number>> = { ok: 0.12, warn: 0.08, bad: 0.12 }
 
-export const terrainNames = [
+/** The land terrains, each with a flat fill token (`color.terrain.<name>`). */
+export const landTerrainNames = [
   'grassland',
   'forest',
   'hills',
@@ -100,9 +101,12 @@ export const terrainNames = [
   'river',
   'marsh',
   'snow',
-  'volcanic',
-  'ocean'
+  'volcanic'
 ] as const
+export type LandTerrainName = (typeof landTerrainNames)[number]
+
+/** Every terrain a hex can have: the land terrains and `ocean`, whose flat fill is the appearance's `color.sea.sea`. */
+export const terrainNames = [...landTerrainNames, 'ocean'] as const
 export type TerrainName = (typeof terrainNames)[number]
 
 export const seaNames = ['deep', 'sea', 'shallow', 'current', 'lane'] as const
@@ -164,8 +168,8 @@ export const tokens = {
     light: values<WashName, string>(doc.color.wash.light, washNames),
     dark: values<WashName, string>(doc.color.wash.dark, washNames)
   },
-  /** Flat terrain fills. `ocean` is a deprecated alias of `tile.water`; the flat chart paints water in `sea`. */
-  terrain: values<TerrainName, string>(doc.color.terrain, terrainNames),
+  /** Flat land fills. The flat chart paints water in `sea`, and the isometric tiles paint it in `tile.water`. */
+  terrain: values<LandTerrainName, string>(doc.color.terrain, landTerrainNames),
   /** Isometric tile colours: `water` is the Modern tiles' water, never the flat chart's sea. */
   tile: { water: doc.color.tile.water.$value },
   /** The fog hatch, a map state over any terrain (docs/spec/colour.md). */
@@ -212,10 +216,10 @@ export const darkTerrainAmount = 0.45
  * partial palette to derive dark values for overridden fills too.
  */
 export function darkTerrain(
-  fills: Readonly<Record<TerrainName, string>> = tokens.terrain,
+  fills: Readonly<Record<LandTerrainName, string>> = tokens.terrain,
   t: Tokens = tokens
-): Record<TerrainName, string> {
-  const out = {} as Record<TerrainName, string>
-  for (const name of terrainNames) out[name] = mix(t.core.navy, fills[name], darkTerrainAmount)
+): Record<LandTerrainName, string> {
+  const out = {} as Record<LandTerrainName, string>
+  for (const name of landTerrainNames) out[name] = mix(t.core.navy, fills[name], darkTerrainAmount)
   return out
 }

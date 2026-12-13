@@ -4,9 +4,9 @@ import { contrastFloor, contrastRatio, relativeLuminance } from './contrast.ts'
 import {
   appearances,
   darkTerrain,
+  landTerrainNames,
   resolveValue,
   roleNames,
-  terrainNames,
   textRoles,
   tokenDocument,
   tokens,
@@ -80,13 +80,13 @@ describe.each(appearances)('%s appearance contrast floors', (appearance) => {
 describe('dark terrain', () => {
   test('mixes every light fill 45 % into navy', () => {
     const dark = darkTerrain()
-    expect(Object.keys(dark)).toEqual([...terrainNames])
-    for (const name of terrainNames) expect(dark[name]).toBe(mix(tokens.core.navy, tokens.terrain[name], 0.45))
+    expect(Object.keys(dark)).toEqual([...landTerrainNames])
+    for (const name of landTerrainNames) expect(dark[name]).toBe(mix(tokens.core.navy, tokens.terrain[name], 0.45))
   })
 
   // Patterns are drawn in parchment in the dark appearance; labels sit on a halo, so the pattern floor is 3:1, not the text floor.
   test('is darker than light and keeps parchment patterns legible', () => {
-    for (const name of terrainNames) {
+    for (const name of landTerrainNames) {
       const dark = darkTerrain()[name]
       expect(relativeLuminance(dark)).toBeLessThan(relativeLuminance(tokens.terrain[name]))
       expect(contrastRatio(tokens.core.parchment, dark)).toBeGreaterThanOrEqual(contrastFloor.boundary)
@@ -113,8 +113,8 @@ describe('fog and tile water', () => {
     )
   })
 
-  test('the terrain ocean token is a deprecated alias of tile water', () => {
-    expect(tokens.terrain.ocean).toBe(tokens.tile.water)
+  test('tile water is its own token, and flat terrain has no ocean fill', () => {
+    expect(tokens.terrain).not.toHaveProperty('ocean')
     expect(resolveValue('{color.tile.water}')).toBe('#2f5878')
     expect(() => resolveValue('{color.nowhere}')).toThrow()
   })

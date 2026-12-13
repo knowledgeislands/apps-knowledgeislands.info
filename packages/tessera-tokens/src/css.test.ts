@@ -18,7 +18,8 @@ describe('tokens.css', () => {
   test('declares Tailwind v4 namespaced variables', () => {
     expect(css).toContain('--color-navy: #0f2440;')
     expect(css).toContain('--color-paper: var(--paper);')
-    expect(css).toContain('--color-terrain-ocean: ')
+    expect(css).toContain('--color-terrain-grassland: ')
+    expect(css).not.toContain('--color-terrain-ocean')
     expect(css).toContain("--font-display: 'Cormorant Garamond', Georgia, serif;")
     expect(css).toContain('--radius-md: 8px;')
     expect(css).toContain('--space-64: 64px;')
@@ -29,7 +30,6 @@ describe('tokens.css', () => {
     expect(css).toContain(`--fog: ${tokens.fog.dark};`)
     expect(css).toContain('--color-fog: var(--fog);')
     expect(css).toContain('--color-tile-water: #2f5878;')
-    expect(css).toContain('--color-terrain-ocean: var(--color-tile-water);')
     expect(css).toContain('--space-96: 96px;')
     expect(css).toContain('--radius-round: 999px;')
     expect(css).toContain('--motion-easing: cubic-bezier(0.4, 0, 0.2, 1);')

@@ -5,11 +5,11 @@ import {
   tokens as defaultTokens,
   durationNames,
   fontNames,
+  landTerrainNames,
   radiusNames,
   roleNames,
   spaceSteps,
   type Tokens,
-  terrainNames,
   washNames
 } from './tokens.ts'
 
@@ -47,10 +47,7 @@ function staticDeclarations(t: Tokens): Declaration[] {
     ...washNames.map((wash): Declaration => [`--color-wash-${wash}`, `var(--wash-${wash})`]),
     ['--color-fog', 'var(--fog)'],
     ['--color-tile-water', t.tile.water],
-    // `color.terrain.ocean` is a deprecated alias of `color.tile.water` (GDR-KI-DESIGN-023).
-    ...terrainNames.map(
-      (name): Declaration => [`--color-terrain-${name}`, name === 'ocean' ? 'var(--color-tile-water)' : t.terrain[name]]
-    ),
+    ...landTerrainNames.map((name): Declaration => [`--color-terrain-${name}`, t.terrain[name]]),
     ...fontNames.map((name): Declaration => [`--font-${name}`, fontStack(t.fonts[name])]),
     ...spaceSteps.map((step): Declaration => [`--space-${step}`, t.space[step]]),
     ...radiusNames.map((name): Declaration => [`--radius-${name}`, t.radius[name]]),
