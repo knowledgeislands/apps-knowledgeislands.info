@@ -262,7 +262,7 @@ export class StoaSunDial extends Base {
         this.dispatchEvent(
           new CustomEvent('stoa-solar-preview', { bubbles: true, detail: { position: 0, phase: null, solar: null } })
         )
-        if (stoaTheme.active) stoaTheme.set({ appearancePreference: 'solar', held: null })
+        this.#choose({ appearancePreference: 'solar', held: null })
         const solar = stoaTheme.state?.solar
         this.#total = solar ? wrap(turnOf(solar) - 1.5 * Math.PI) : 0
         this.#update(false)
@@ -280,10 +280,33 @@ export class StoaSunDial extends Base {
     for (const chart of this.querySelectorAll('[data-chart]')) this.#buildChart(/** @type {SVGGElement} */ (chart))
     this.#paint()
     this.#show()
+    // Follow the engine: a choice made elsewhere (stoaTheme.set({ held }), the menu's other controls) moves the knob.
+    document.addEventListener('stoa-theme-applied', () => this.#follow(), listen)
   }
   disconnectedCallback() {
     this.#abort.abort()
     this.#abort = new AbortController()
+  }
+
+  /** True while the dial's own choice is being applied, so the engine's answer does not move the knob again. */
+  #choosing = false
+  #choose(/** @type {import('./core.js').ThemeChoice} */ choice) {
+    if (!stoaTheme.active) return
+    this.#choosing = true
+    try {
+      stoaTheme.set(choice)
+    } finally {
+      this.#choosing = false
+    }
+  }
+  /** Move the Solar knob to where the engine now is, unless the reader is turning it or the dial made the change. */
+  #follow() {
+    if (this.#choosing || this.#dragging || this.#mode !== 'solar') return
+    const solar = stoaTheme.state?.solar
+    if (!solar) return
+    const turn = Math.floor(this.#total / TAU)
+    this.#total = turn * TAU + wrap(turnOf(solar) - 1.5 * Math.PI)
+    this.#update(false)
   }
 
   /** Switch between turning through the day and through the month, keeping the moon where it was. */
@@ -359,7 +382,7 @@ export class StoaSunDial extends Base {
       this.dispatchEvent(
         new CustomEvent('stoa-solar-preview', { bubbles: true, detail: { position: index, phase: null, solar: null } })
       )
-      if (stoaTheme.active) stoaTheme.set({ appearancePreference: 'solar', held: SOLAR_PHASES[index].code })
+      this.#choose({ appearancePreference: 'solar', held: SOLAR_PHASES[index].code })
       this.#update(false)
     } else {
       const stop = TAU / LUNAR_STOPS

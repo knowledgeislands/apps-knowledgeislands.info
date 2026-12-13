@@ -62,7 +62,8 @@
     cursor: not-allowed;
   }
 
-  .stoa-segmented__option:disabled[aria-pressed="false"] {
+  .stoa-segmented__option:disabled[aria-pressed="false"],
+  .stoa-segmented__option:disabled[aria-checked="false"] {
     opacity: 0.5;
   }
 
