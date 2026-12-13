@@ -1,5 +1,5 @@
 /** The twelve Modern terrain tiles: a top face, a stratified plinth and a small ink motif per terrain. */
-import { type TerrainName, tokens } from 'tessera-tokens'
+import { type LandTerrainName, type TerrainName, tokens } from 'tessera-tokens'
 import {
   ellipse,
   face,
@@ -23,7 +23,7 @@ import {
   seg
 } from './iso.ts'
 
-export const terrainFill = (name: TerrainName): string => `var(--terrain-${name}, ${tokens.terrain[name]})`
+export const terrainFill = (name: LandTerrainName): string => `var(--terrain-${name}, ${tokens.terrain[name]})`
 
 /** The isometric tiles' water: `--tile-water`, from `color.tile.water` (never the flat chart's sea). */
 export const tileWater = `var(--tile-water, ${tokens.tile.water})`

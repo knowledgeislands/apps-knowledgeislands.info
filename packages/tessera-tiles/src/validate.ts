@@ -5,7 +5,6 @@ import {
   islandPalettes,
   loopLengths,
   requiredIds,
-  resolveTileKey,
   type TileKey,
   tileGeometry,
   tileKey,
@@ -78,10 +77,8 @@ export function validateTileSet(manifest: unknown): TileSetReport {
       return
     }
     const at = tileKey(tile as { kind: (typeof tileKinds)[number]; id: string })
-    // A tile listed under a deprecated id covers the tile that replaced it.
-    const key = resolveTileKey(at)
-    if (seen.has(key)) errors.push(key === at ? `${at} is listed twice` : `${at} is listed twice (as ${key})`)
-    seen.add(key)
+    if (seen.has(at)) errors.push(`${at} is listed twice`)
+    seen.add(at)
 
     if (!oneOf(footprints, tile['footprint'])) errors.push(`${at} footprint must be one of ${footprints.join(', ')}`)
     else if (tile['footprint'] === 'edge' && tile['kind'] !== 'connector') {
@@ -141,9 +138,7 @@ export function validateTileSet(manifest: unknown): TileSetReport {
     if (family !== undefined) {
       if (!oneOf(architecturalFamilies, family)) {
         errors.push(`${at} family must be one of ${architecturalFamilies.join(', ')}`)
-      } else if (
-        !(tile['kind'] === 'structure' && oneOf(heroStructures, resolveTileKey(at).slice('structure/'.length)))
-      ) {
+      } else if (!(tile['kind'] === 'structure' && oneOf(heroStructures, at.slice('structure/'.length)))) {
         errors.push(`${at} family is for the hero structures only (${heroStructures.join(', ')})`)
       }
     }
@@ -151,7 +146,7 @@ export function validateTileSet(manifest: unknown): TileSetReport {
 
     const status = tile['status'] ?? 'final'
     if (!oneOf(tileStatuses, status)) errors.push(`${at} status must be one of ${tileStatuses.join(', ')}`)
-    else if (status !== 'final') unfinished.push(key)
+    else if (status !== 'final') unfinished.push(at)
   })
 
   const required = new Set(requiredIds)

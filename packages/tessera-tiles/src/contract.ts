@@ -112,9 +112,8 @@ export const tileKey = (tile: Pick<TileEntry, 'kind' | 'id'>): TileKey => `${til
 
 /**
  * `capital` is the Capital's compound: the Library and the Council Hall around an open civic square on a 7-hex flower
- * (GDR-KI-PRINCIPAL-011). Its old id, `citadel`, is a deprecated alias (see `tileAliases`). The Tower is no longer
- * required: a set may still carry its drawing as an extra. `causeway` is the translation layer, a low stone way across
- * shallow water (GDR-KI-DESIGN-018); its old id, `bridge`, is a deprecated alias.
+ * (GDR-KI-PRINCIPAL-011). The Tower is not required: a set may still carry its drawing as an extra. `causeway` is the
+ * translation layer, a low stone way across shallow water (GDR-KI-DESIGN-018).
  */
 const structureIds = [
   'capital',
@@ -144,19 +143,6 @@ export const requiredInventory: Readonly<Record<TileKind, readonly string[]>> = 
   decal: decalIds,
   connector: connectorIds
 }
-
-/**
- * Deprecated tile keys and the key that replaced each. Maps and sets drawn with an old id keep working: renderers
- * resolve an alias before looking a tile up, and the validator counts a tile listed under an old id as covering its
- * replacement.
- */
-export const tileAliases: Readonly<Record<string, TileKey>> = {
-  'structure/citadel': 'structure/capital',
-  'structure/bridge': 'structure/causeway'
-}
-
-/** The current key for a tile key, following a deprecated alias when there is one. */
-export const resolveTileKey = (key: TileKey): TileKey => tileAliases[key] ?? key
 
 /** Every required tile as a `kind/id` key, in inventory order. */
 export const requiredIds: readonly TileKey[] = tileKinds.flatMap((kind) =>

@@ -13,7 +13,6 @@ The art in the sets is Kris Brown's, as part of Knowledge Islands: all rights re
 
 - Each manifest entry's `anchor` stays in cell pixels (the contract keeps it inside the 256 × 196 cell); `art.anchor` is the same point in the SVG's canvas, which extends above the cell for tall art and beside it for the port (pair) and the Capital's compound, `capital` (flower).
 - The Capital is drawn civic (GDR-KI-PRINCIPAL-011): the domed Library and the colonnaded Council Hall face an open paved square with a fountain, a stoa on its east side and trees in its south-east corner, on a low dais with open stairs down both front faces. Nothing fortifies it: no tower, keep, battlements or walls.
-- The manifest's top-level `aliases` maps deprecated keys to their replacements (`structure/citadel` → `structure/capital` and `structure/bridge` → `structure/causeway`, from `tileAliases` in the contract). `TileSet.tile` in `scripts/compose.ts` follows them, so a map that still says `citadel` renders the Capital and one that says `bridge` renders the Causeway.
 - Quiet, weathered and ruined are not separate drawings: the top-level `conditions` block says which layer to hide (`[data-state="thriving"]`: lit windows, smoke, lamps, pennants) and which decals to stack. The contract lists states but cannot yet express this composition, so `validateTileSet` checks only that all four are declared.
 - Only frame 0 is drawn; `frames` records the intended loops, which follow the animation standard (the lighthouse 24, the mill 12; GDR-KI-DESIGN-022). No flat SVG twins and no extra variants yet.
 - The manifest declares `palette: "archipelago"`, and `family` on the heroes it plainly draws: `classical-observatory` for the Capital, the Library and the Council Hall, `civic-harbour-town` for the Port. The Lighthouse has no family yet.
@@ -54,7 +53,7 @@ Cells are addressed by column and row in odd-r offset coordinates, or by axial `
 A set is valid only when it covers the whole inventory, every structure in every condition state, at 1× and 2×:
 
 - **Terrain** (12): grassland, forest, hills, mountain, coastal, cliffs, sand, river, marsh, snow, volcanic, ocean.
-- **Structures** (16): capital (the Capital's compound; `citadel` is accepted as a deprecated alias, and the validator counts a tile listed under it as the Capital), library, council-hall, observatory, lighthouse, port, dock, rail-depot, airport, customs-house, causeway (the translation layer; `bridge` is accepted as a deprecated alias, as `citadel` is), workshop, mill, ruins, ancient-forest, cottage. Each in thriving, quiet, weathered and ruined.
+- **Structures** (16): capital (the Capital's compound), library, council-hall, observatory, lighthouse, port, dock, rail-depot, airport, customs-house, causeway (the translation layer), workshop, mill, ruins, ancient-forest, cottage. Each in thriving, quiet, weathered and ruined.
 - **Decals** (4): ivy, cracks, moss, fallen-roof.
 - **Connectors** (4): road, river, bridge-span, quay.
 

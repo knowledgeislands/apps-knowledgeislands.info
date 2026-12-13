@@ -1,7 +1,7 @@
 {
   "name": "tessera-tiles",
   "description": "The Knowledge Islands tile-set contract: manifest types, required inventory, geometry and a validator.",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "dependencies": {
     "tessera-tokens": "workspace:*"
   },

@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import {
   requiredIds,
-  resolveTileKey,
   type TileEntry,
   type TileManifest,
   tileGeometry,
@@ -34,20 +33,16 @@ describe('inventory', () => {
     expect(requiredIds).toContain('connector/river')
   })
 
-  test('the Capital is required, and citadel is only its deprecated alias (GDR-KI-PRINCIPAL-011)', () => {
+  test('the Capital is required, and the citadel and tower are not', () => {
     expect(requiredIds).toContain('structure/capital')
     expect(requiredIds).not.toContain('structure/citadel')
     expect(requiredIds).not.toContain('structure/tower')
-    expect(resolveTileKey('structure/citadel')).toBe('structure/capital')
-    expect(resolveTileKey('structure/library')).toBe('structure/library')
   })
 
-  test('the Causeway is required, and bridge is only its deprecated alias (GDR-KI-DESIGN-018)', () => {
+  test('the Causeway is required, and the structure bridge is not', () => {
     expect(requiredIds).toContain('structure/causeway')
     expect(requiredIds).not.toContain('structure/bridge')
     expect(requiredIds).toContain('connector/bridge-span')
-    expect(resolveTileKey('structure/bridge')).toBe('structure/causeway')
-    expect(resolveTileKey('connector/bridge-span')).toBe('connector/bridge-span')
   })
 
   test('geometry is consistent', () => {
@@ -109,25 +104,11 @@ describe('validateTileSet', () => {
     expect(report.errors).toEqual(['terrain/forest is listed twice'])
   })
 
-  test('a set drawn under the deprecated citadel id still covers the Capital', () => {
+  test('a set drawn under a retired id reports the new id missing', () => {
     const old = withTile(modern, 'structure/capital', (t) => ({ ...t, id: 'citadel' }))
     const report = validateTileSet(old)
-    expect(report.ok).toBe(true)
-    expect(report.missing).toEqual([])
-    expect(report.extras).toEqual([])
-    const both = validateTileSet({
-      ...modern,
-      tiles: [...modern.tiles, ...old.tiles.filter((t) => t.id === 'citadel')]
-    })
-    expect(both.errors).toEqual(['structure/citadel is listed twice (as structure/capital)'])
-  })
-
-  test('a set drawn under the deprecated bridge id still covers the Causeway', () => {
-    const old = withTile(modern, 'structure/causeway', (t) => ({ ...t, id: 'bridge' }))
-    const report = validateTileSet(old)
-    expect(report.ok).toBe(true)
-    expect(report.missing).toEqual([])
-    expect(report.extras).toEqual([])
+    expect(report.missing).toEqual(['structure/capital'])
+    expect(report.extras).toEqual(['structure/citadel'])
   })
 
   test('the optional fields are optional: a set without them is still valid', () => {
@@ -160,11 +141,6 @@ describe('validateTileSet', () => {
       'terrain/cliffs footprint edge is for connectors only',
       'structure/mill family is for the hero structures only (capital, library, council-hall, port, lighthouse)'
     ])
-  })
-
-  test('a hero drawn under a deprecated id may still carry a family', () => {
-    const old = withTile(modern, 'structure/capital', (t) => ({ ...t, id: 'citadel', family: 'collegiate' }))
-    expect(validateTileSet(old).errors).toEqual([])
   })
 
   test('reports unknown families and palettes, and a flat twin that is not an SVG path', () => {
