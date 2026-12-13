@@ -28,7 +28,7 @@ Washes follow one rule: the ok and bad roles, and decorative gold for warn, mixe
 - `tokens.css`: bare role variables (`--paper`, `--ink`, `--wash-ok`, `--fog`, …) on `:root` for light; dark under `@media (prefers-color-scheme: dark)` (unless the page sets `data-appearance="light"`) and under `[data-appearance="dark"]`. Also the Tailwind v4 namespaced variables (`--color-*`, `--font-*`, `--radius-*`), `--space-*` and `--motion-*` (including `--motion-easing` and `--motion-duration-state`, `-panel`, `-map`). `--color-terrain-ocean` is `var(--color-tile-water)`, kept for consumers that still use it.
 - `theme.css`: imports `tokens.css` and declares the Tailwind v4 `@theme` (literal values) and `@theme inline` (appearance-aware role aliases such as `--color-paper: var(--paper)`).
 - `tokens.ts`: the resolved values as a typed `as const` export.
-- `digest.txt`: SHA-256 of the CSS declarations in canonical form (`at-rule|selector|property:value` per line), so comments and whitespace never change it. The Observatory pins this when it vendors the stylesheet.
+- `digest.txt`: SHA-256 of the CSS declarations in canonical form (`at-rule|selector|property:value` per line), so comments and whitespace never change it. An app that vendors the stylesheet pins this.
 
 ## API
 
@@ -43,6 +43,7 @@ contrastRatio(tokens.roles.light.warn, tokens.roles.light.paper) // 5.15
 - `tokens`: every value, resolved and typed; `tokenDocument` is the raw DTCG tree.
 - Name lists and unions: `coreNames`, `roleNames`, `textRoles`, `washNames`, `terrainNames`, `seaNames`, `fontNames`, `spaceSteps`, `radiusNames`, `loopLengths`, `durationNames`.
 - `appearances`, `fixedAppearance(appearances?)`: the appearances the palette declares it supports (`light` and `dark`), and, from the appearances list it is given (it defaults to the palette's, because Tessera has no palette object), the one appearance, `'light'`, `'dark'` or `undefined`, that a palette supporting only one fixes the setting to. A surface that is fixed carries `data-appearance-fixed="light|dark"` on its root. The types are `Appearance` (`'light' | 'dark'`) and `AppearancePreference` (`Appearance | 'system'`). A palette is the colours only; the appearance is `light`, `dark` or `system`, set with `data-appearance`.
+- `appearanceChoices({ solar?, supported? })`, `AppearanceChoice`, `SolarAppearancePreference`: the options an Appearance control offers, as `{ value, label }`: System, Light and Dark, and **Solar** (`value: 'solar'`) only when the surface passes `solar: true`; it is off by default. A palette that fixes the appearance gets that one value and never Solar. `SolarAppearancePreference` is `AppearancePreference | 'solar'`; `data-appearance` never holds `solar`, because Solar resolves to light or dark. Tessera draws no appearance control and runs no solar engine, so the consumer supplies the control and the sun; while Solar is selected, its own controls replace the consumer's Palette control.
 - `resolveValue(value)`: follows a DTCG alias to its value.
 - Colour: `parseHex`, `toHex`, `mix(a, b, t)` (sRGB, as CSS `color-mix(in srgb, …)`).
 - `darkTerrain(fills?)`: the dark chart's terrain fills, each light fill mixed 45 % into navy (`darkTerrainAmount`).

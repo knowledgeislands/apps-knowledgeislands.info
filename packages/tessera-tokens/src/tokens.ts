@@ -38,6 +38,44 @@ export function fixedAppearance(supported: readonly Appearance[] = appearances):
   return supported.length === 1 ? supported[0] : undefined
 }
 
+/**
+ * An appearance setting on a surface that enables Solar: `AppearancePreference`, or `solar`, which follows the sun.
+ * Solar always resolves to `light` or `dark`, so `data-appearance` never holds `solar`.
+ */
+export type SolarAppearancePreference = AppearancePreference | 'solar'
+
+/** One option of an Appearance control: the preference it sets and the words on screen. */
+export interface AppearanceChoice {
+  readonly value: SolarAppearancePreference
+  readonly label: 'System' | 'Light' | 'Dark' | 'Solar'
+}
+
+/** What `appearanceChoices` takes. */
+export interface AppearanceChoiceOptions {
+  /** Offer Solar as a fourth choice. Off by default: Tessera does not enable it for a surface that does not ask. */
+  readonly solar?: boolean
+  /** The appearances the palette supports; defaults to this palette's (`appearances`). */
+  readonly supported?: readonly Appearance[]
+}
+
+/**
+ * The choices an Appearance control offers: System, Light and Dark, and Solar only when `solar` is true. A palette
+ * that supports one appearance fixes the setting (`fixedAppearance`), so the control offers that value alone and never
+ * Solar. While Solar is selected, the surface shows Solar's own controls in place of its Palette control; Tessera has
+ * no palette control to hide, so that swap belongs to the consumer.
+ */
+export function appearanceChoices(options: AppearanceChoiceOptions = {}): readonly AppearanceChoice[] {
+  const fixed = fixedAppearance(options.supported)
+  if (fixed) return [{ value: fixed, label: fixed === 'dark' ? 'Dark' : 'Light' }]
+  const choices: AppearanceChoice[] = [
+    { value: 'system', label: 'System' },
+    { value: 'light', label: 'Light' },
+    { value: 'dark', label: 'Dark' }
+  ]
+  if (options.solar === true) choices.push({ value: 'solar', label: 'Solar' })
+  return choices
+}
+
 export const roleNames = ['paper', 'ink', 'muted', 'accent', 'ok', 'teal', 'warn', 'bad', 'rule', 'boundary'] as const
 export type RoleName = (typeof roleNames)[number]
 

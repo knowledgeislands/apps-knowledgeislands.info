@@ -108,7 +108,7 @@ export function renderTailwindTheme(t: Tokens = defaultTokens): string {
 
 /**
  * SHA-256 of the declarations in canonical form (`at-rule|selector|property:value` per line), so formatting and
- * comments never change it. The Observatory pins this when it vendors the stylesheet.
+ * comments never change it. An app that vendors the stylesheet pins this. The old Observatory viewer that did so is gone; the legacy-final tag of apps-cairn.local holds it.
  */
 export function cssDigest(blocks: readonly CssBlock[] = cssBlocks()): string {
   const canonical = blocks
