@@ -3,7 +3,7 @@
 @import "../../../../../packages/stoa/styles/switch.css";
 @import "../../../../../packages/stoa/styles/icons.css";
 
-/* The Chart dialect of the Tessera design system (DESIGN.md 6, 7, 12.2): parchment, mist and navy surfaces
+/* The Chart dialect of the Tessera design system (design.md 6, 7, 12.2): parchment, mist and navy surfaces
    with hairlines rather than white cards and shadows; Cormorant Garamond at display sizes, Cormorant SC
    for labels, Inter for reading. Values come from tokens.css; this file only composes them.
 
@@ -777,7 +777,7 @@
     border-top: 1px solid var(--color-rule);
   }
 
-  /* A faint hex lattice on ocean, for the wider picture (DESIGN.md 7.2). */
+  /* A faint hex lattice on ocean, for the wider picture (design.md 7.2). */
   .lattice-bg {
     background-color: var(--color-ocean);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.43' height='96' viewBox='0 0 55.43 96'%3E%3Cpath d='M27.71 0 L55.43 16 L55.43 48 L27.71 64 L0 48 L0 16 Z M27.71 64 V96' fill='none' stroke='%23f5efe0' stroke-opacity='0.05'/%3E%3C/svg%3E");
@@ -794,7 +794,7 @@
     margin: 0 auto 3.5rem;
   }
 
-  /* Deckled hairline frame: the printed-atlas plate (DESIGN.md 7.3). */
+  /* Deckled hairline frame: the printed-atlas plate (design.md 7.3). */
   .deckle {
     position: relative;
     margin: 0;
@@ -1490,7 +1490,7 @@
     color: var(--color-parchment);
   }
 
-  /* Lamps flicker on the shared 8-frame loop (12 fps; DESIGN.md 11). Frame 0 under reduced motion. */
+  /* Lamps flicker on the shared 8-frame loop (12 fps; design.md 11). Frame 0 under reduced motion. */
   .lamp {
     animation: ki-lamp 667ms steps(8) infinite;
   }
@@ -1514,7 +1514,7 @@
     }
   }
 
-  /* The map's text equivalent, and the phone-width form of its cartouches (DESIGN.md 7.6, 13.5). */
+  /* The map's text equivalent, and the phone-width form of its cartouches (design.md 7.6, 13.5). */
   .districts {
     border-top: 1px solid rgb(245 239 224 / 10%);
     background: var(--sea-deep-dark);
@@ -3157,7 +3157,7 @@
     padding: 3rem 0;
   }
 
-  /* Cartouches collapse into the district list beneath the map (DESIGN.md 7.6). */
+  /* Cartouches collapse into the district list beneath the map (design.md 7.6). */
   .chart-map .cartouches {
     display: none;
   }
