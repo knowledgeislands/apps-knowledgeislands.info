@@ -59,7 +59,7 @@ Use descriptive, note-relative Markdown links, including in index notes. A desti
 
 ### End with a session digest when useful
 
-DIGEST writes `-/_DIGESTS/<UTC timestamp> <Short Topic>.md`, with the timestamp in `YYYY-MM-DDTHHMMSSZ` form and the topic in Title Case. It carries `note_type: session-digest` and `retain_until: YYYY-MM-DD`, normally 30 days ahead. Its sections are Context, Decisions, Facts Learned, Related Work and Keywords.
+DIGEST writes `-/_digests/<UTC timestamp>-<short-topic>.md`, with the timestamp in `YYYYMMDDTHHMMSSZ` form and the topic in lowercase kebab-case. It carries `note_type: session-digest` and `retain_until: YYYY-MM-DD`, normally 30 days ahead. Its sections are Context, Decisions, Facts Learned, Related Work and Keywords.
 
 The digest is a produced artefact rather than a Calendar record or a Streams work item. Extract useful knowledge or route it before discarding the digest, and retain the collection's `README.md` scaffold. A cross-repository handoff follows [trades](/docs/ways-of-working/trades/); DIGEST does not create a separate handoff format.
 
