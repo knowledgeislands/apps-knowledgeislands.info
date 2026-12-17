@@ -44,27 +44,23 @@ Check the registry before acting on the handoff. A sending repository knows its 
 
 Because the handoff is explicit, a newer upstream release does not change the site until someone decides it should. That is the point: the endpoint is a recommendation, and recommendations advance deliberately.
 
-### Automated release advances
+### Release advances
 
-The manual handoff above remains only for first-time registry entries and maturity changes. Existing tool versions advance through event-driven, CI-gated automation. After a `tools-*` repository publishes an immutable release and Homebrew tap validates its formula, the shared tools release bot dispatches `tool-release-published` with the tool slug, exact tag, source repository, formula path, and full tap commit.
+The manual handoff above remains only for first-time registry entries and maturity changes. Existing tool versions advance in the local sweep Kris runs after each release: the `tools-ki` post-release script, described in the [tools-ki releasing guide](https://github.com/knowledgeislands/tools-ki/blob/main/docs/guides/developer/releasing.md), updates the tool's formula in the Homebrew tap and then runs this repository's synchronizer, `apps/site/scripts/sync-tool-release.ts`, with the tool slug, exact tag, source repository, formula path and full tap commit. It runs as Kris with `gh`; no GitHub App, cross-repository dispatch or receiving workflow in this repository takes part.
 
-The tap fans the same verified event out to an explicit registry of consumer repositories. KI Website is one consumer, not the owner of the bot or event. Every consumer defines its own response and authority boundary; repository declaration never authorises a consumer to mutate another repository.
+The synchronizer independently requires all of the following before it writes anything:
 
-Website receiver independently requires all following before it writes anything:
+- the source release exists, is the repository's latest release, is published rather than draft or prerelease, and GitHub reports it immutable;
+- the formula at the supplied tap commit names the same source repository and version in every release URL;
+- the versioned installer exists and is non-empty;
+- the registry already maps the tool slug to the source repository; and
+- the requested version is not a downgrade.
 
-- source release exists, is repository's latest release, is published rather than draft or prerelease, and GitHub reports it immutable;
-- formula at supplied tap commit names same source repository and version in every release URL;
-- versioned installer exists and is non-empty;
-- registry already maps tool slug to source repository; and
-- requested version is not downgrade.
+Successful verification changes only the selected entry's `version`, `installer`, `manual` and `changelog` pins. The immutable upstream release is the human gate, so a verified version-only update needs no further website review (`ODR-KI-WEBSITE-001`). The synchronizer reads `GITHUB_TOKEN` or `GH_TOKEN` for its GitHub requests. Repeated runs are idempotent: an already-current registry produces no change.
 
-Successful verification changes only selected entry's `version`, `installer`, `manual`, and `changelog` pins. Receiver pushes deterministic `automation/tool-release-<tool>-<version>` branch through the shared `ki-tools-release-bot` GitHub App and opens or updates a pull request, then requests squash auto-merge with `gh pr merge --auto --squash`. It never commits to `main` directly. The immutable upstream release is the human gate, so a verified version-only update needs no further website review: the `main` ruleset requires pull requests and the `build` check, only repository admins may bypass it, and the App is not a bypass actor, so the PR merges - and the site deploys - only after `build` passes. A failing check leaves the PR open for a human.
+First-time entries, maturity changes and editorial changes never take this path. The synchronizer refuses an unregistered slug, a non-tool entry, a repository mismatch, a downgrade, or a block without exactly four coherent version pins, so none of these comes from the post-release script. Such changes arrive as ordinary human-authored changes.
 
-First-time entries, maturity changes, and editorial changes never take this path. The synchronizer refuses an unregistered slug, a non-tool entry, a repository mismatch, a downgrade, or a block without exactly four coherent version pins, and the workflow fails on any changed path other than the registry, so none of these produces a bot PR. Such changes arrive as ordinary human-authored PRs, which nothing auto-merges.
-
-Configure `KI_TOOLS_RELEASE_BOT_APP_ID` as a repository variable and `KI_TOOLS_RELEASE_BOT_PRIVATE_KEY` as an Actions secret. Install the shared App on `ki-website` with Contents and Pull requests read/write permissions so this receiver can prepare its branch, open its pull request and enable auto-merge. Repository auto-merge (`allow_auto_merge`) must stay enabled. The Homebrew tap holds the same settings to mint a token restricted to its committed consumer registry. Never commit or print the private key.
-
-Use receiver's manual workflow only to retry verified event, supplying same exact values. Repeated delivery is idempotent: already-current registry produces no commit or pull request. If dispatch is missed, network verifier continues to report upstream drift without silently changing recommendation.
+If the post-release step is missed, the network verifier continues to report upstream drift without silently changing the recommendation.
 
 ## Verification
 
