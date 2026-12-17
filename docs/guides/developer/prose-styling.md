@@ -6,7 +6,7 @@ Every Markdown page on this site renders inside a `.prose-ki` container, and the
 
 **Prose elements are styled centrally. An inline `style` attribute on a prose element is a bug.**
 
-The rules live in `apps/site/src/assets/css/main.css`, in the `@layer components` block, and use the semantic tokens from `tokens.css` — never a literal colour. Colour-dependent rules are mirrored into the `@media (prefers-color-scheme: dark)` block at the foot of the same file.
+The rules live in `apps/site/src/assets/css/main.css`, in the `@layer components` block, and use the semantic tokens from `tokens.css` — never a literal colour. The site has one fixed light appearance, so the file holds no dark colour-scheme block.
 
 A hand-built `.njk` page is a different matter: it carries full-bleed section backgrounds and composes its own layout, and inline styles there are how the site is built. The boundary is the prose container. When a template emits a `pre`, a `table` or a `code` inside `.prose-ki`, it takes the stylesheet's treatment and adds nothing of its own.
 

@@ -97,5 +97,5 @@ Tokens are not components; they are held in [Tokens](site-tokens.design.md). Eve
 
 ## Not part of the site's own library
 
-- The Tessera layers (`packages/tessera-*`) and Stoa (`packages/stoa`) are vendored whole and never edited here; the site uses their tokens, glyphs, symbols, hex map renderer and assets, and two Stoa stylesheets whose classes no page uses yet.
+- The Tessera layers (`packages/tessera-*`) and Stoa (`packages/stoa`) are vendored whole and never edited here; the site uses their tokens, glyphs, symbols, hex map renderer and assets. It imports no Stoa stylesheet.
 - Stoa's built Storybook at `/stoa/workbench/` is served as built output and shown through the story figures above.

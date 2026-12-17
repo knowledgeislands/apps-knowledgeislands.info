@@ -97,5 +97,4 @@ Then review by hand: the page at a phone width, a tablet width and a wide deskto
 ## Known gaps
 
 - `main.css` still holds some literal colour values in its own rules, which the rule above forbids for new work. They are replaced by tokens or page roles when a rule is next touched.
-- `prose-styling.md` says colour rules are mirrored into a dark colour-scheme block; the site has one fixed appearance, so no such block is kept.
 - There is no automated contrast check.

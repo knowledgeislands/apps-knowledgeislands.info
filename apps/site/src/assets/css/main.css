@@ -1,7 +1,5 @@
 @import "tailwindcss";
 @import "./tokens.css";
-@import "../../../../../packages/stoa/styles/switch.css";
-@import "../../../../../packages/stoa/styles/icons.css";
 
 /* The Chart dialect of the Tessera design system (design.md 6, 7, 12.2): parchment, mist and navy surfaces
    with hairlines rather than white cards and shadows; Cormorant Garamond at display sizes, Cormorant SC

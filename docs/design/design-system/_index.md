@@ -4,7 +4,7 @@ The design system of the Knowledge Islands website: the one home for what its pa
 
 ## What is here
 
-- [Tokens](site-tokens.design.md) maps the token source: the vendored Tessera token build, the site's own aliases, and the two Stoa stylesheets the main stylesheet imports.
+- [Tokens](site-tokens.design.md) maps the token source: the vendored Tessera token build and the site's own aliases. The site imports no Stoa stylesheet.
 - [Components](site-components.design.md) lists every component of the site sorted by atomic design (tokens, atoms, molecules, organisms, templates and pages), each with its signature, what it owns and does not own, and its hand-offs.
 - [Design book](site-design-book.design.md) says where agreed designs are recorded, and that the site holds no boards of its own yet.
 

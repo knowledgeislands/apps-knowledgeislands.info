@@ -10,7 +10,6 @@ Where the website's design values live, and the layers they pass through. This p
 | Vendored Tailwind theme | `apps/site/src/assets/css/ki-design/theme.css` | The same names as Tailwind `@theme` entries, so utilities such as `bg-ocean`, `text-text-gold` and `font-display` exist. Imports the file above |
 | Site aliases | `apps/site/src/assets/css/tokens.css` | The site's own additions on top of the vendored build: `--font-heading` as the site's historical name for the display face, and `--color-surface`, the faint paper wash used for cards. A token refresh replaces `ki-design/` and never this file |
 | Page roles | `apps/site/src/assets/css/main.css`, the `:root` block in `@layer base` | Names a page's CSS uses instead of a palette colour (`--color-dark`, `--color-inset`, `--color-on-fill`, `--color-rule-warm`, `--color-bullet`, `--color-wash-teal`), plus `--gutter`, `--ease` and a few dark-surface text values |
-| Stoa styles | `apps/site/src/assets/css/main.css`, its two `@import` lines | `packages/stoa/styles/switch.css` (segmented control and folder tabs) and `packages/stoa/styles/icons.css`, both in the `stoa-components` layer. They read `--stoa-*` custom properties, which `packages/stoa/styles/tokens.css` defines; the site does not import that file, and no template or page uses a `stoa-segmented`, `stoa-tabs` or `stoa-icon` class today. The site uses its own tokens everywhere it draws |
 
 ## Groups of token
 

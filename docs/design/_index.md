@@ -8,7 +8,7 @@ The website's interface is kept as one design system, in [design-system](design-
 
 | Design | Its job | Status |
 | --- | --- | --- |
-| [The website's tokens](design-system/site-tokens.design.md) | Maps the token source: the vendored Tessera build, the site's own aliases and the Stoa stylesheets it imports. It holds no value of its own | current |
+| [The website's tokens](design-system/site-tokens.design.md) | Maps the token source: the vendored Tessera build and the site's own aliases. It holds no value of its own | current |
 | [The website's components](design-system/site-components.design.md) | Lists every component, sorted by atomic design, with its signature, what it owns and its hand-offs | current |
 | [The website's design book](design-system/site-design-book.design.md) | Says where agreed designs are recorded and that the site holds no boards of its own yet | current |
 
