@@ -10,10 +10,7 @@ exclude = [
   ".claude/commands",
   ".claude/skills",
   ".claude/agents",
-  ".agents/skills",
-  "packages/tessera*",
-  "packages/stoa*",
-  "apps/site/vendor/stoa-storybook"
+  ".agents/skills"
 ]
 
 # MD033 inline HTML: <br> in table cells, angle-bracket placeholders in skills.
