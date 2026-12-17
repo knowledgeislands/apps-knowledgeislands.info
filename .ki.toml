@@ -49,6 +49,9 @@ license = "MIT"
 
 [skills.ki-engineering]
 
+[skills.ki-engineering.served_urls]
+"/assets/" = "Eleventy copies the vendored Stoa theme engine to /assets/ in the built site; browser scripts import it by URL"
+
 [skills.ki-decision-records]
 
 [skills.ki-guides]
