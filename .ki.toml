@@ -56,6 +56,20 @@ license = "MIT"
 
 [skills.ki-guides]
 
+[skills.ki-design]
+
+[skills.ki-design-system]
+tokens = [
+  "apps/site/src/assets/css/ki-design/tokens.css",
+  "apps/site/src/assets/css/tokens.css",
+]
+guide = "docs/guides/developer/site-design.md"
+checks = [
+  "apps/site/scripts/brand-appearance.test.ts",
+  "apps/site/scripts/header-fit.test.ts",
+  "apps/site/scripts/sync-ki-design.test.ts",
+]
+
 [skills.ki-env-binding]
 
 [skills.ki-env-binding-claude]

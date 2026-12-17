@@ -1,0 +1,56 @@
+{
+  "ki-document-type": "design-catalogue",
+  "title": "Knowledge Islands website design work",
+  "by": "actor:loreward",
+  "revised": "2026-12-17",
+  "repo": "knowledgeislands/apps-knowledgeislands.info",
+  "territory": "ki",
+  "standard": "https://github.com/knowledgeislands/ki-agent-backpack/blob/main/skills/keystone/ki-design/references/standard-design.md#44-where-a-design-is-written-down",
+  "pages": [
+    {
+      "id": "design-system",
+      "name": "Design system",
+      "boards": [
+        {
+          "id": "site-tokens",
+          "file": "design-system/site-tokens.design.md",
+          "title": "The website's tokens",
+          "kind": "document",
+          "standing": "current",
+          "stage": "built",
+          "maker": "actor:loreward",
+          "revised": "2026-12-17",
+          "benefits": [
+            "knowledgeislands/apps-knowledgeislands.info"
+          ]
+        },
+        {
+          "id": "site-components",
+          "file": "design-system/site-components.design.md",
+          "title": "The website's components",
+          "kind": "document",
+          "standing": "current",
+          "stage": "built",
+          "maker": "actor:loreward",
+          "revised": "2026-12-17",
+          "benefits": [
+            "knowledgeislands/apps-knowledgeislands.info"
+          ]
+        },
+        {
+          "id": "site-design-book",
+          "file": "design-system/site-design-book.design.md",
+          "title": "The website's design book",
+          "kind": "document",
+          "standing": "current",
+          "stage": "built",
+          "maker": "actor:loreward",
+          "revised": "2026-12-17",
+          "benefits": [
+            "knowledgeislands/apps-knowledgeislands.info"
+          ]
+        }
+      ]
+    }
+  ]
+}

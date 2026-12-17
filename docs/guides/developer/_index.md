@@ -14,6 +14,7 @@ For the developer maintaining the Knowledge Islands website: how it deploys, how
 ## Presentation
 
 - [Prose styling](prose-styling.md) — where the rules for Markdown elements live, which elements must be covered, and why an inline style on a prose element is a bug.
+- [Site design](site-design.md) — how to design or change a page: the principles, colour, type, layout, components, state and accessibility rules, and the checks to run before merging.
 - [Site interface](site-interface.md) — how the site is structured, the Voyage and the Atlas, and the patterns its pages are built from.
 
 ## Published pages
