@@ -168,7 +168,7 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
 {
   "version": 2,
   "source": "packages-stoa",
-  "release": "0.65.0",
+  "release": "0.69.0",
   "revision": "<Stoa commit>",
   "vendored": "2026-12-06",
   "packages": ["stoa", "stoa-site"],
@@ -178,13 +178,13 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
   },
   "storybook": {
     "path": "public/stoa/storybook",
-    "release": "0.65.0",
+    "release": "0.69.0",
     "revision": "<Stoa commit>",
     "vendored": "2026-12-06",
     "hash": "<sha-256 over every path and digest>",
     "files": { "index.html": "<sha-256>", "iframe.html": "<sha-256>" }
   },
-  "deferred": [{ "version": "0.65.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
+  "deferred": [{ "version": "0.69.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
 }
 ```
 

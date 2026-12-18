@@ -1,0 +1,41 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t,l as n,n as r,r as i,s as a,u as o}from"./iframe-C_IjAy1h.js";var s,c,l,u,d,f,p,m;function h(){return(h=e((()=>{a(),i(),s=`<nav id="tray-menu-sample" data-side-menu-content aria-label="Contents" style="display: grid; align-content: start; gap: 4px; padding: 8px 12px">
+  <a href="#overview">Overview</a><a href="#guide">Guide</a><a href="#reference">Reference</a></nav>`,c=`<div id="tray-panel-sample" data-side-menu-content role="region" aria-label="Outline" style="display: grid; align-content: start; gap: 4px; padding: 8px 16px">
+  <a href="#what">What It Is</a><a href="#how">How It Works</a></div>`,l=`<nav id="side-menu-sample" data-side-menu-content aria-label="Side menu" style="display: grid; align-content: start; gap: 4px; padding: 0 12px 8px">
+  ${o()}<a href="#overview">Overview</a><a href="#guide">Guide</a><a href="#reference">Reference</a></nav>`,u=`<div id="side-panel-sample" data-side-menu-content role="region" aria-label="Page panel" style="display: grid; align-content: start; gap: 4px; padding: 0 16px 8px">
+  ${o({side:`end`,name:`page panel`})}<strong>On This Page</strong><a href="#what">What It Is</a><a href="#how">How It Works</a></div>`,d={title:`Molecules/Side Menu`,component:`stoa-side-menu`,args:{"storage-key":`${r}side-menu`,shortcut:`Super+B`,"end-storage-key":`${r}side-panel`,"end-shortcut":`Super+Shift+B`,"shortcut-group":`On This Page`},argTypes:{"storage-key":{description:`The localStorage key the side menu's choice is kept under.`},shortcut:{description:`The key that docks and folds the side menu; leave it empty for a site with no shortcut scheme.`},"end-storage-key":{description:`The localStorage key the end panel's choice is kept under.`},"end-shortcut":{description:`The key that docks and folds the end panel.`},"shortcut-group":{description:`The heading the shortcuts are listed under.`}},parameters:{layout:`fullscreen`,docs:{description:{story:`A side menu at the start and a page panel at the end. Wider than 768 px each pin, or Super+B and Super+Shift+B, folds its menu to a narrow rail at the page's edge, a labelled one here (36 px; 12 px without a label), and the page takes the width; the rail opens the menu as a drawer over the page, and Esc, a click outside or a link inside closes it. The pin in the drawer docks it again. On a site the pre-paint scripts set the reader's choices before the first paint; at 768 px and below the site's own layout holds.`}}},render:(e,r)=>t(`<div style="display: grid; grid-template-columns: var(--stoa-side-menu-width) minmax(0, 1fr) var(--stoa-side-menu-end-width); height: 360px">
+  <aside style="background: var(--stoa-card)"><stoa-side-menu storage-key="${e[`storage-key`]}" shortcut="${e.shortcut}" shortcut-group="${e[`shortcut-group`]}">${n({controls:`side-menu-sample`,label:`Contents`})}${l}</stoa-side-menu></aside>
+  <main style="padding: 16px">The article takes the width the menus give up, and the drawers open over it.</main>
+  <aside style="background: var(--stoa-card)"><stoa-side-menu side="end" name="page panel" storage-key="${e[`end-storage-key`]}" shortcut="${e[`end-shortcut`]}" shortcut-group="${e[`shortcut-group`]}">${n({controls:`side-panel-sample`,side:`end`,name:`page panel`,label:`Outline`})}${u}</stoa-side-menu></aside>
+</div>`,r)},f={name:`Both Sides (Pin and Drawer, Older)`},p={name:`Rail Mode (Tray, No Pin)`,parameters:{docs:{description:{story:'The mode to use: `mode="rail"` on the element and `mode: \'rail\'` on the rail. Each side is a tray with one toggle and no pin. Open, the toggle is a header row over the menu, saying "Contents" at the start and "On This Page" at the end; one click, or Enter, Space or the shortcut, collapses it to a labelled strip, "Contents" or "Outline" set sideways, and the page takes the width. `aria-expanded` is true while open. The choice is kept per reader. With `drawer` as well a tray never docks, and its rail opens the menu over the page, as a wide page needs.'}}},render:(e,r)=>t(`<div style="display: grid; grid-template-columns: var(--stoa-side-menu-width) minmax(0, 1fr) var(--stoa-side-menu-end-width); height: 360px">
+  <aside style="background: var(--stoa-card)"><stoa-side-menu mode="rail" name="contents" storage-key="${e[`storage-key`]}-tray" shortcut="${e.shortcut}" shortcut-group="${e[`shortcut-group`]}">${n({controls:`tray-menu-sample`,name:`contents`,label:`Contents`,mode:`rail`})}${s}</stoa-side-menu></aside>
+  <main style="padding: 16px">The article takes the width the trays give up.</main>
+  <aside style="background: var(--stoa-card)"><stoa-side-menu mode="rail" side="end" name="outline" storage-key="${e[`end-storage-key`]}-tray" shortcut="${e[`end-shortcut`]}" shortcut-group="${e[`shortcut-group`]}">${n({controls:`tray-panel-sample`,side:`end`,name:`outline`,label:`Outline`,openLabel:`On This Page`,mode:`rail`})}${c}</stoa-side-menu></aside>
+</div>`,r)},m=[`BothSides`,`RailMode`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  name: 'Both Sides (Pin and Drawer, Older)'
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  name: 'Rail Mode (Tray, No Pin)',
+  parameters: {
+    docs: {
+      description: {
+        story: 'The mode to use: \`mode="rail"\` on the element and \`mode: \\'rail\\'\` on the rail. Each side is a tray with one toggle and no pin. Open, the toggle is a header row over the menu, saying "Contents" at the start and "On This Page" at the end; one click, or Enter, Space or the shortcut, collapses it to a labelled strip, "Contents" or "Outline" set sideways, and the page takes the width. \`aria-expanded\` is true while open. The choice is kept per reader. With \`drawer\` as well a tray never docks, and its rail opens the menu over the page, as a wide page needs.'
+      }
+    }
+  },
+  render: (args, context) => show(\`<div style="display: grid; grid-template-columns: var(--stoa-side-menu-width) minmax(0, 1fr) var(--stoa-side-menu-end-width); height: 360px">
+  <aside style="background: var(--stoa-card)"><stoa-side-menu mode="rail" name="contents" storage-key="\${args['storage-key']}-tray" shortcut="\${args.shortcut}" shortcut-group="\${args['shortcut-group']}">\${renderSideMenuRail({
+    controls: 'tray-menu-sample',
+    name: 'contents',
+    label: 'Contents',
+    mode: 'rail'
+  })}\${trayMenu}</stoa-side-menu></aside>
+  <main style="padding: 16px">The article takes the width the trays give up.</main>
+  <aside style="background: var(--stoa-card)"><stoa-side-menu mode="rail" side="end" name="outline" storage-key="\${args['end-storage-key']}-tray" shortcut="\${args['end-shortcut']}" shortcut-group="\${args['shortcut-group']}">\${renderSideMenuRail({
+    controls: 'tray-panel-sample',
+    side: 'end',
+    name: 'outline',
+    label: 'Outline',
+    openLabel: 'On This Page',
+    mode: 'rail'
+  })}\${trayPanel}</stoa-side-menu></aside>
+</div>\`, context)
+}`,...p.parameters?.docs?.source}}}})))()}h();export{f as BothSides,p as RailMode,m as __namedExportsOrder,d as default};

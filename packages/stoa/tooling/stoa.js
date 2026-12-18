@@ -43,7 +43,6 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
-  mkdtempSync,
   readdirSync,
   readFileSync,
   realpathSync,
@@ -52,7 +51,6 @@ import {
   symlinkSync,
   writeFileSync
 } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import {
   BASE_PACKAGE,
@@ -74,6 +72,7 @@ import {
   treeHash,
   writeLock
 } from './lock.js'
+import { removeTempDir, tempDir } from './temp-dir.js'
 
 /** @typedef {import('./lock.js').StoaLock} StoaLock */
 
@@ -107,14 +106,14 @@ export function defaultCheckout(root) {
  * @param {{ tests?: boolean }} [options]
  */
 function extract(checkout, revision, packages, { tests = false } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'stoa-'))
+  const dir = tempDir('stoa-')
   try {
     const tar = git(checkout, ['archive', '--format=tar', revision, ...packages.map(packageDir)])
     execFileSync('tar', ['-x', '-f', '-', '-C', dir], { input: tar })
     if (!tests)
       for (const name of packages) rmSync(join(dir, packageDir(name), TEST_DIR), { recursive: true, force: true })
   } catch (error) {
-    rmSync(dir, { recursive: true, force: true })
+    removeTempDir(dir)
     throw error
   }
   return dir
@@ -178,7 +177,7 @@ export function buildStorybook(checkout, revision, out) {
   const own = join(checkout, STORYBOOK_APP, 'node_modules')
   if (!existsSync(installed) || !existsSync(own))
     throw new Error(`${checkout} has no installed dependencies; run bun install there before building its Storybook`)
-  const tree = mkdtempSync(join(tmpdir(), 'stoa-storybook-'))
+  const tree = tempDir('stoa-storybook-')
   try {
     execFileSync('tar', ['-x', '-f', '-', '-C', tree], { input: git(checkout, ['archive', '--format=tar', revision]) })
     const lockfile = join(checkout, 'bun.lock')
@@ -208,7 +207,7 @@ export function buildStorybook(checkout, revision, out) {
       }
     )
   } finally {
-    rmSync(tree, { recursive: true, force: true })
+    removeTempDir(tree)
   }
 }
 

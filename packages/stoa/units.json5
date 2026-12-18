@@ -6,10 +6,24 @@
 // Knowledge Islands skill, and either needs the owner's say. Each entry file
 // repeats its marking as `@externalise`, so the marking travels with the code.
 {
-  version: '0.65.0',
+  version: '0.69.0',
+  // Concepts the kits spell alike (Canon, CANON-BOARD a): a thing Stoa has no part for, and the parts that exist
+  // as styles but have no unit above. Both are written into this package's catalogue.json.
+  noPart: [
+    {
+      concept: 'button',
+      reason: 'Stoa has no button part; buttons are plain elements styled inside each part.'
+    },
+  ],
+  uncatalogued: [
+    { concept: 'chip', name: 'Chip', atomicLevel: 'atom', where: '.stoa-chip' },
+    { concept: 'text-field', name: 'Field', atomicLevel: 'atom', where: '.stoa-field' },
+    { concept: 'segmented-control', name: 'Segmented control', atomicLevel: 'molecule', where: '.stoa-segmented' },
+  ],
   units: [
     {
       id: 'icons',
+      concept: 'icon-glyph',
       status: 'stable',
       summary: 'Semantic icon names drawn as Phosphor Duotone SVG, with a filled state for pressed or selected controls and optional hydration of placeholders.',
       entry: 'src/icons/index.js',
@@ -18,6 +32,7 @@
     },
     {
       id: 'table-scroll',
+      concept: 'table-scroll',
       status: 'stable',
       summary: 'A box that scrolls a wide table sideways with its first column fixed and edge shadows where more lies out of view.',
       entry: 'src/table-scroll/index.js',
@@ -28,6 +43,7 @@
 
     {
       id: 'tooltip',
+      concept: 'tooltip',
       status: 'stable',
       summary: 'The visible name of an icon-only control, drawn by the app instead of the browser\'s native title: a dark bubble with an arrow, placed beside the control.',
       entry: 'src/tooltip/index.js',
@@ -36,6 +52,7 @@
     },
     {
       id: 'styles',
+      concept: 'base-styles',
       status: 'stable',
       summary: 'Base styles, the --stoa-* colour and layout tokens and the layer order, with a bridge that maps a site\'s shadcn tokens onto them.',
       entry: 'styles/index.css',
@@ -44,6 +61,7 @@
     },
     {
       id: 'shortcuts',
+      concept: 'shortcut-registry',
       status: 'stable',
       summary: 'The Shortcut Registry, one keydown listener and one list of shortcuts, with the dialog that shows them.',
       entry: 'src/shortcuts/index.js',
@@ -53,6 +71,7 @@
     },
     {
       id: 'theme-engine',
+      concept: 'theme-engine',
       status: 'stable',
       summary: 'Holds the palette, appearance, Solar phase and axes on the page, stores the reader\'s choices and sets them before first paint, with the appearance, axis, solar and sun dial controls.',
       entry: 'src/theme-engine/index.js',
@@ -62,6 +81,7 @@
     },
     {
       id: 'theme-menu',
+      concept: 'theme-picker',
       status: 'stable',
       summary: 'A menu button and panel that lets the reader choose among the site\'s palettes, handing each choice to the Theme Engine.',
       entry: 'src/theme-menu/index.js',
