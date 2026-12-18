@@ -60,7 +60,7 @@
     }
   },
   "storybook": {
-    "path": "apps/site/vendor/stoa-storybook",
+    "path": "apps/workbench",
     "release": "0.65.0",
     "revision": "9ed5b0f6599b6fb834a6450d8b65938358adeb44",
     "vendored": "2026-12-13",

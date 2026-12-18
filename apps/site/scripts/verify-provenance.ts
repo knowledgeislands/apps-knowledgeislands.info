@@ -490,7 +490,7 @@ const checkStoaLock = (): void => {
           `${page}: cites ${source.path} at ${source.ref}, but Stoa is vendored at v${lock.release}. Advance the citation.`
         )
     }
-    const assets = resolve(siteRoot, 'vendor/stoa-storybook/assets')
+    const assets = resolve(siteRoot, '../../apps/workbench/assets')
     const scripts = readdirSync(assets)
       .filter((file) => file.endsWith('.js'))
       .map((file) => readFileSync(resolve(assets, file), 'utf-8'))

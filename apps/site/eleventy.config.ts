@@ -59,7 +59,7 @@ export default function (eleventyConfig: UserConfig) {
   // Stoa's built Storybook, vendored and locked by self:stoa:sync (ADR-STOA-070). It lives outside src/ so Eleventy
   // copies its pages rather than rendering them, and it refers to its own files relatively, so it runs from
   // /stoa/workbench/ or a dist/ folder.
-  eleventyConfig.addPassthroughCopy({ 'vendor/stoa-storybook': 'stoa/workbench' })
+  eleventyConfig.addPassthroughCopy({ '../../apps/workbench': 'stoa/workbench' })
   const escapeHtml = (value: string): string =>
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

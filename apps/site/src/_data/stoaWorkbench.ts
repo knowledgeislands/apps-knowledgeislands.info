@@ -32,7 +32,7 @@ const { units } = JSON5.parse(read('packages/stoa/units.json5')) as {
 const { themes } = JSON5.parse(read('apps/site/src/_data/stoaThemes.json5')) as {
   themes: { id: string; name: string; description: string; detail: string }[]
 }
-const { entries } = JSON.parse(read('apps/site/vendor/stoa-storybook/index.json')) as {
+const { entries } = JSON.parse(read('apps/workbench/index.json')) as {
   entries: Record<string, IndexEntry>
 }
 
