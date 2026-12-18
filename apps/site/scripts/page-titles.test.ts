@@ -8,8 +8,8 @@ const siteRoot = resolve(import.meta.dirname, '..')
 const dist = resolve(siteRoot, 'dist')
 const siteName = 'Knowledge Islands'
 
-/** Standalone artefacts served beside the site (Storybook, diagram viewers) do not use the base layout. */
-const standalone = ['stoa', 'diagrams', 'assets'].map((dir) => resolve(dist, dir))
+/** Standalone artefacts served beside the site (diagram viewers) do not use the base layout. */
+const standalone = ['diagrams', 'assets'].map((dir) => resolve(dist, dir))
 
 const titleOf = (html: string): string | undefined => /<title>([^<]*)<\/title>/.exec(html)?.[1]
 

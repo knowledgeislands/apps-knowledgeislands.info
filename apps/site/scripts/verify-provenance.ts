@@ -21,7 +21,7 @@
  * site's build. See docs/guides/developer/page-provenance.md.
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import JSON5 from 'json5'
@@ -455,54 +455,18 @@ const checkVendoredSnapshot = (vendored: string): void => {
 for (const vendored of vendoredData) checkVendoredSnapshot(vendored)
 
 /**
- * Holds the vendored Stoa and its Storybook to the pages that cite them. `stoa-lock.json` records one release for the
- * package and the Storybook alike, so the Storybook entry must name the package's release and revision, the
- * vendored `units.json5` must be that release, and every page citing it or the Storybook's own record must cite its
- * tag. The sample themes are the Storybook's own, so each id in `stoaThemes.json5` must still appear in the built
- * Storybook. (`self:stoa:verify` holds the files themselves to the lock.)
+ * Holds the vendored `units.json5` to the release `stoa-lock.json` records. (`self:stoa:verify` holds the files
+ * themselves to the lock.)
  */
 const checkStoaLock = (): void => {
   const where = 'stoa-lock.json'
   try {
     const lock = JSON.parse(readFileSync(resolve(repositoryRoot, where), 'utf-8'))
-    const storybook = lock.storybook
-    if (!storybook) {
-      fail(
-        `${where}: has no storybook entry, but the Stoa pages frame the built Storybook. Run self:stoa:sync with --storybook.`
-      )
-      return
-    }
-    if (storybook.release !== lock.release || storybook.revision !== lock.revision)
-      fail(
-        `${where}: the Storybook is ${storybook.release} at ${storybook.revision}, not the package's ${lock.release} at ${lock.revision}.`
-      )
     const units = readFileSync(resolve(repositoryRoot, 'packages/stoa/units.json5'), 'utf-8')
     if (!units.includes(`version: '${lock.release}'`))
       fail(`packages/stoa/units.json5: is not the locked release ${lock.release}. Run self:stoa:sync.`)
-    const cited = (path = '') => path === 'packages/stoa/units.json5' || /^docs\/decisions\/ADR-STOA-070-/.test(path)
-    for (const { page, source } of repositorySources) {
-      if (
-        source.repository === 'knowledgeislands/packages-stoa' &&
-        cited(source.path) &&
-        source.ref !== `v${lock.release}`
-      )
-        fail(
-          `${page}: cites ${source.path} at ${source.ref}, but Stoa is vendored at v${lock.release}. Advance the citation.`
-        )
-    }
-    const assets = resolve(siteRoot, '../../apps/workbench/assets')
-    const scripts = readdirSync(assets)
-      .filter((file) => file.endsWith('.js'))
-      .map((file) => readFileSync(resolve(assets, file), 'utf-8'))
-    const themes = JSON5.parse(readFileSync(resolve(siteRoot, 'src/_data/stoaThemes.json5'), 'utf-8')).themes
-    for (const theme of themes) {
-      if (!scripts.some((script) => [`"`, `'`, '`'].some((quote) => script.includes(`id:${quote}${theme.id}${quote}`))))
-        fail(
-          `src/_data/stoaThemes.json5: theme "${theme.id}" is not in the vendored Storybook. Update the sample themes.`
-        )
-    }
   } catch (error) {
-    fail(`${where}: could not be checked with the Storybook (${(error as Error).message}).`)
+    fail(`${where}: could not be checked (${(error as Error).message}).`)
   }
 }
 checkStoaLock()

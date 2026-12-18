@@ -16,7 +16,6 @@
       "!apps/site/src/assets/css/ki-design",
       "!apps/site/src/_includes/ki-design",
       "!apps/site/src/assets/diagrams",
-      "!apps/workbench",
       "!packages/tessera*",
       "!packages/stoa*",
       "!stoa-lock.json",

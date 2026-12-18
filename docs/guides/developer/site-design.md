@@ -72,9 +72,8 @@ The components document lists every class, partial, layout and macro, sorted by 
 
 ## Enhancement
 
-- Without script: every page, the navigation, the Menu, the Field Guide with every group shown, and the Stoa pages' captions and links to the workbench.
-- With script (`site.js`): Escape closes the Menu; the Field Guide filter; and the Stoa story frames, which start in the light appearance, size themselves to their story and offer a theme choice and a light or dark mode button.
-- The Stoa story frames are same-origin frames of the vendored Storybook at `/stoa/workbench/`. The site does not run Stoa's Theme Engine on its own pages.
+- Without script: every page, the navigation, the Menu, the Field Guide with every group shown.
+- With script (`site.js`): Escape closes the Menu, and the Field Guide filters its groups.
 - The site keeps no reader preference: it stores nothing in the browser.
 
 ## Words

@@ -53,7 +53,6 @@ Tokens are not components; they are held in [Tokens](site-tokens.design.md). Eve
 | Dark callout | `.dark-callout` | A navy statement panel | The statement | Model page |
 | Breadcrumb | `.crumbs` | The trail above a page title | The trail's links | `.page-head` |
 | Status key | `.status-key` | The legend of badge meanings | The meanings | Field Guide |
-| Story figure | `figure.stoa-story` with `.stoa-story__frame`, `.stoa-story__controls`, `.stoa-story__field`, `.stoa-story__select`, `.stoa-story__modes` | The frame of a live Stoa story, its caption and its theme and mode controls | The story (Stoa's Storybook); the shortcodes `stoaStory` and `stoaThemes` in `eleventy.config.ts` | Stoa docs pages, `site.js` |
 | Provenance footer | `partials/sources.njk`, `partials/provided-by.njk`, `partials/section-contents.njk`, `partials/up-link.njk` | The sources table, the Provided by box, the section contents with next page, and the link up to the section | The `sources` frontmatter, the feature-area crosswalk and the docs-section data they read | Markdown layout |
 
 ## Organisms
@@ -98,4 +97,3 @@ Tokens are not components; they are held in [Tokens](site-tokens.design.md). Eve
 ## Not part of the site's own library
 
 - The Tessera layers (`packages/tessera-*`) and Stoa (`packages/stoa`) are vendored whole and never edited here; the site uses their tokens, glyphs, symbols, hex map renderer and assets. It imports no Stoa stylesheet.
-- Stoa's built Storybook at `/stoa/workbench/` is served as built output and shown through the story figures above.
