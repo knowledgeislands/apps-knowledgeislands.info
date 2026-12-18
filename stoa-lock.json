@@ -1,16 +1,16 @@
 {
   "version": 2,
   "source": "../packages-stoa",
-  "release": "0.69.0",
-  "revision": "46f5d44cba60b8596cfc917635b433d2b7ef71f5",
+  "release": "0.70.0",
+  "revision": "3d82fdfea35fb13df8310499b8c22cd1a4e6126c",
   "vendored": "2026-12-18",
   "packages": ["stoa"],
   "files": {
     "stoa": {
-      "README.md": "907d533e58c5e2ba1a368495ef18ebb078e3b24fe8be744746b05f297c550fde",
-      "catalogue.json": "4ab6811bcaa63898dcb54d9afb8b84d712a5411b042315787b2e7accffc2dfe7",
+      "README.md": "9c54f128ab0662b5cac96a07e5bdbeaa9501fc87c1b4ac8594846693b9f89d37",
+      "catalogue.json": "39e765a643c30ffccd7cecc2b7c73c06f6cf26789cb8947a7b6ed9f45d8acbde",
       "custom-elements.json": "00d60a37825ae2bcd888666162999dc3787eb1f84f6df0c9f7c5588fbb599321",
-      "package.json": "c829950e9fa8b2707076f8812b54c823e1081a4f9a8624eb0de66c46b41a5e65",
+      "package.json": "2d22e52a05acdcc3fce41129ac34026657b5e4826ef222f7204c75f3e4e3828b",
       "src/icons/LICENSE-phosphor.txt": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
       "src/icons/data.js": "1d6535f1da4fe5fce6fd3dc732908fcc5485cc63c6a7962849f7d96314e796a5",
       "src/icons/index.js": "388e09bbdfb641988c6f0fb5e96eabfdd458eed534e630174f7be72549d817e0",
@@ -52,12 +52,12 @@
       "styles/tokens.css": "147f1be40067cc337ea7b534b4e5786dab7238d15ad87990a6d622c0cd91df46",
       "tooling/check-404.js": "9bbc964a28927891f222fc34896c4df0da26d07bc6f4e321ccd650884b20e3ef",
       "tooling/icons.js": "113dbc948ff3e805273846b05efc2b064251a346654fb703355578c9f290e5b9",
-      "tooling/lock.js": "e349a73574dab2d0e208529e356968e5a26359b7373e228c63b3cf658a97faf4",
-      "tooling/stoa.js": "f323a5cdf2b651a8a5424070c23776e9bfab4b87f657942037dbeca1132b778a",
+      "tooling/lock.js": "2d56170b0cb8eb8197d89ca814cd9938e22694ad01b20c76886f17f5252405db",
+      "tooling/stoa.js": "dd136ed96a5293b06e315ee7f0105aa75dd54bb92e16103ad1bed68db55c48ca",
       "tooling/temp-dir.js": "6988f636946a0d413d6d98420575a863d6ca9591a49181f986b8d04320cfc6ab",
       "tooling/tsconfig.json": "d31819b3c2f5463713f3723089f26ba3216ec7865ab947397fb3a7e5bc54dacf",
       "tsconfig.json": "d612866de265d4623c1cf10e2008ba18f92d13b8bb0bf9e88584b62fd75b15eb",
-      "units.json5": "92dc6095f31234b42f03943ef08d75e156f687c204d84a203e158dbda2937592"
+      "units.json5": "002898a49ca95cfeeae9d9d6849682fdde6fd2f9e1f869dcc51e33a7a62c05ec"
     }
   },
   "deferred": []

@@ -5,10 +5,9 @@
 // local edit shows. Its shape follows `skills-lock.json`: a format `version`,
 // then the source. Version 2 lists the packages and keeps one release and one
 // files map per package. Version 1, which vendored the single `packages/stoa/`
-// folder, is still read, and `sync` turns it into version 2. A site that also vendors the
-// built Storybook adds a `storybook` entry to the same lock (ADR-STOA-070): the folder it
-// lives in, the release and commit it was built from, a SHA-256 of every file and one
-// content hash over them.
+// folder, is still read, and `sync` turns it into version 2. Stoa builds no Storybook
+// (ADR-STOA-072), so a `storybook` entry an older release wrote is read past and never
+// written back.
 
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
@@ -39,17 +38,6 @@ const IGNORED = new Set(['node_modules', '.DS_Store', 'dist', '.cache'])
 export const TEST_DIR = 'test'
 
 /**
- * The built Storybook a site vendors, locked like a package: the folder it is served from.
- * @typedef {object} StorybookLock
- * @property {string} path  The folder, relative to the site's root, `/`-separated.
- * @property {string} release  The Stoa release it was built from.
- * @property {string} revision  The Stoa commit it was built from.
- * @property {string} vendored  The date it was built into the folder, `YYYY-MM-DD`.
- * @property {string} hash  SHA-256 over every file's path and digest, in path order.
- * @property {Record<string, string>} files  SHA-256 by path inside the folder.
- */
-
-/**
  * @typedef {object} Deferral
  * @property {string} version  The release kept out.
  * @property {string} [revision]  The Stoa commit kept out. Without it the
@@ -69,7 +57,8 @@ export const TEST_DIR = 'test'
  * @property {string} vendored  The date it was copied, `YYYY-MM-DD`.
  * @property {string[]} packages  The packages the site takes, the base package first.
  * @property {Record<string, Record<string, string>>} files  SHA-256 by path inside each package, by package.
- * @property {StorybookLock} [storybook]  The built Storybook, when the site vendors it.
+ * @property {string} [retiredStorybook]  The folder of the built Storybook an older release's lock named, which
+ *   `sync` removes. Never written to the file.
  * @property {Deferral[]} deferred
  * @property {true} [legacy]  Read from a version 1 file, which held `packages/stoa/`
  *   whole with its tests, and is written back as one until `sync` replaces it.
@@ -86,18 +75,17 @@ export const TEST_DIR = 'test'
 /**
  * Every file under `dir`, as sorted `/`-separated paths relative to it.
  * @param {string} dir  A package folder.
- * @param {{ tests?: boolean, all?: boolean }} [options]  `tests` keeps the package's `test/` folder, which a
- *   vendored tree leaves out; only a version 1 lock lists it. `all` keeps every file but `.DS_Store`, as a
- *   built Storybook is locked whole, where a package leaves out `dist`, `.cache` and `node_modules`.
+ * @param {{ tests?: boolean }} [options]  `tests` keeps the package's `test/` folder, which a vendored tree
+ *   leaves out; only a version 1 lock lists it.
  * @returns {string[]}
  */
-export function listFiles(dir, { tests = false, all = false } = {}) {
+export function listFiles(dir, { tests = false } = {}) {
   /** @type {string[]} */
   const out = []
   /** @param {string} at */
   const walk = (at) => {
     for (const entry of readdirSync(at, { withFileTypes: true })) {
-      if (all ? entry.name === '.DS_Store' : IGNORED.has(entry.name)) continue
+      if (IGNORED.has(entry.name)) continue
       const path = join(at, entry.name)
       if (entry.isDirectory()) {
         if (!tests && at === dir && entry.name === TEST_DIR) continue
@@ -117,32 +105,11 @@ export function digest(content) {
 /**
  * The digest of every file in a package tree.
  * @param {string} dir
- * @param {{ tests?: boolean, all?: boolean }} [options]
+ * @param {{ tests?: boolean }} [options]
  * @returns {Record<string, string>}
  */
 export function digestTree(dir, options) {
   return Object.fromEntries(listFiles(dir, options).map((f) => [f, digest(readFileSync(join(dir, f)))]))
-}
-
-/**
- * One digest for a whole tree: SHA-256 over each path and digest, in path order.
- * @param {Record<string, string>} files
- */
-export function treeHash(files) {
-  const hash = createHash('sha256')
-  for (const path of Object.keys(files).sort()) hash.update(`${path}\0${files[path]}\n`)
-  return hash.digest('hex')
-}
-
-/**
- * Whether a folder may hold the vendored Storybook: inside the site, below its root, and clear of the
- * packages, Git and the sync staging folder. @param {string} path
- */
-export function isStorybookPath(path) {
-  if (!path || path.includes('\\') || path.startsWith('/') || path.endsWith('/')) return false
-  const parts = path.split('/')
-  if (parts.some((p) => !p || p === '.' || p === '..' || p === '.git' || p === 'node_modules')) return false
-  return parts[0] !== PACKAGES_DIR && parts[0] !== STAGING_DIR
 }
 
 /**
@@ -196,13 +163,11 @@ export function readLock(root) {
       legacy: true
     }
   if (raw.version !== 2) throw new Error(`${LOCK_FILE} has an unknown version ${raw.version}`)
-  const sb = raw.storybook
-  if (sb !== undefined && (!sb || !isStorybookPath(sb.path) || !sb.files || typeof sb.hash !== 'string'))
-    throw new Error(`${LOCK_FILE} has a malformed storybook entry`)
   const names = /** @type {string[]} */ (raw.packages)
   if (!Array.isArray(names) || !names.includes(BASE_PACKAGE) || !names.every(isPackageName))
     throw new Error(`${LOCK_FILE} must list its packages, the base package ${BASE_PACKAGE} among them`)
-  return raw
+  const { storybook, ...lock } = raw
+  return typeof storybook?.path === 'string' ? { ...lock, retiredStorybook: storybook.path } : lock
 }
 
 /** Biome's line width, which a site's `biome.json` sets and every Stoa site keeps. */
@@ -246,7 +211,7 @@ export function formatJson(value, depth = 0, lead = 0) {
  * @param {StoaLock} lock
  */
 export function writeLock(root, lock) {
-  const { legacy, ...rest } = lock
+  const { legacy, retiredStorybook: _retired, ...rest } = lock
   const file = legacy
     ? {
         version: 1,
@@ -265,7 +230,6 @@ export function writeLock(root, lock) {
         vendored: rest.vendored,
         packages: rest.packages,
         files: rest.files,
-        ...(rest.storybook ? { storybook: rest.storybook } : {}),
         deferred: rest.deferred
       }
   // Written beside and renamed in, so an interruption never leaves half a lock.

@@ -6,7 +6,7 @@
 // Knowledge Islands skill, and either needs the owner's say. Each entry file
 // repeats its marking as `@externalise`, so the marking travels with the code.
 {
-  version: '0.69.0',
+  version: '0.70.0',
   // Concepts the kits spell alike (Canon, CANON-BOARD a): a thing Stoa has no part for, and the parts that exist
   // as styles but have no unit above. Both are written into this package's catalogue.json.
   noPart: [

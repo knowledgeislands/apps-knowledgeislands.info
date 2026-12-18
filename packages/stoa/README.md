@@ -26,7 +26,7 @@ Every package imports the base by relative path (`../../stoa/...`) and imports n
 
 The other units are in the READMEs of [`stoa-site`](../stoa-site/README.md), [`stoa-calendar`](../stoa-calendar/README.md), [`stoa-plan`](../stoa-plan/README.md) and [`stoa-review`](../stoa-review/README.md).
 
-Each package's `units.json5` lists its units with their `externalise` marking. `custom-elements.json` is the [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest): each element's tag, attributes, public members and events, generated per package from the elements' JSDoc in the Stoa repository (`bun run self:elements`), and named by `customElements` in each package's `package.json`. Editors, Storybook and a site's own documentation may read it.
+Each package's `units.json5` lists its units with their `externalise` marking. `custom-elements.json` is the [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest): each element's tag, attributes, public members and events, generated per package from the elements' JSDoc in the Stoa repository (`bun run self:elements`), and named by `customElements` in each package's `package.json`. Editors and a site's own documentation may read it.
 
 Every element uses light DOM. A build writes the full markup through the unit's pure `render*()` functions, so a reader without script still gets the content, and the element then upgrades it in place. The modules are plain ES modules with JSDoc types, checked by `tsc --checkJs`; they have no runtime dependency.
 
@@ -97,10 +97,6 @@ A site's own styles go in its own layer or selectors after Stoa's, never in the 
 
 > `packages/stoa*/` are vendored copies of `packages-stoa` at the one release in `stoa-lock.json`, which lists the packages the site uses. Never edit it here. Change it upstream first, as a request to the Stoa keeper or in that repository where your brief allows, then re-vendor with `bun run self:stoa:sync`. `self:stoa:verify` fails the build on any local edit or unlisted Stoa folder; `self:stoa:drift` shows what upstream has changed since, to accept with `sync` or reject with `defer`.
 
-A site that also vendors the built Storybook adds this line to that paragraph:
-
-> The folder `<folder>` is Stoa's built Storybook at the same release, built by `self:stoa:sync` and locked in `stoa-lock.json`; never edit it here, and change a story upstream, then re-sync.
-
 Run `verify` in `test` and list `stoa-lock.json` in Turborepo's `globalDependencies`, as Consumer build inputs and Vendoring below set out.
 
 ## Consumer build inputs
@@ -126,13 +122,7 @@ STOA_CHECKOUT=/path/to/packages-stoa \
 
 This writes each listed `packages/<name>/` tree and `stoa-lock.json`. Review them, add the scripts below and the repository's required vendoring rule, run `verify`, and commit those explicit paths with the adoption setup. Do not hand-edit a vendored package. Subsequent syncs use its local tool (`packages/stoa/tooling/stoa.js`); no build fetches upstream. A sync without `--packages` keeps the packages the lock already lists; `--packages` adds or drops packages, and a package taken out of the list has its folder removed.
 
-**The built Storybook.** A site that serves Stoa's Storybook vendors and locks it with the packages. Stoa commits nothing built: `sync` builds the Storybook of the tagged tree, offline, from the checkout's installed dependencies. The checkout needs `node` and `bun install` run at that tag's `bun.lock`; a sync from one that is not so prepared stops before it writes anything.
-
-```sh
-bun run self:stoa:sync --to <version> --storybook public/stoa/storybook
-```
-
-The folder is the site's own choice, inside the site and outside `packages/`. It is built at the same release and commit as the packages, and `stoa-lock.json` records it as a `storybook` entry: the folder, release, commit, date, a SHA-256 of every file and one content hash. A later `sync` keeps the folder and rebuilds it at the new release; `--storybook <other-folder>` moves it, and `--no-storybook` drops it and its entry. `verify` fails on a modified, missing or extra file in the folder, offline. `drift` reports the Storybook behind when `apps/storybook`, `packages/` (apart from tests and `packages/boundaries/`) or `bun.lock` changed since its commit, and a `defer` of the release covers it. `diff` writes no patch for it: it is built output, so a change goes upstream and a `sync` brings it back. A story is framed by its Storybook id as `<folder>/iframe.html?id=<story-id>&viewMode=story`, and the whole Storybook opens at `<folder>/index.html`. A site's own vendored tool that rewrites the lock drops the `storybook` entry, so run the first `--storybook` sync with the checkout's tool.
+Stoa builds no Storybook (ADR-STOA-072). A lock an older release wrote with a `storybook` entry loses it at the next `sync` with this tool, which removes the folder the entry names in the same commit.
 
 A consuming site adds these scripts to its root `package.json`:
 
@@ -146,9 +136,9 @@ A consuming site adds these scripts to its root `package.json`:
 
 | Script | What it does |
 | --- | --- |
-| `verify` | Offline. Recomputes the digest of every file of every listed package against `stoa-lock.json`, and fails on any modified, missing or extra file, or on an unlisted `packages/stoa*` folder; the same for the Storybook folder the lock names. Run it in `test`, before each commit and in the hosted build. |
-| `drift` | Reads a local checkout of Stoa, `../packages-stoa` or `STOA_CHECKOUT`, and lists the changelog entries and files changed in the listed packages since the vendored revision (and, for a locked Storybook, the files that build it), marking a `main` that is a snapshot after its release and showing its `Unreleased` entries. It exits 1 when the copy is behind and that release is not deferred. It never fetches. |
-| `sync [--packages <a,b>] [--to <version>] [--storybook <folder> \| --no-storybook] [--no-commit] [--co-author "Name <email>"]` | Accepts a release: copies the packages from the checkout's `main`, or from tag `v<version>`, rewrites the lock, and commits both paths as `chore(stoa): vendor packages-stoa v<version>`. With `--storybook` it also builds the Storybook of that revision into the folder and locks it; with a `storybook` entry in the lock it keeps and rebuilds the folder. |
+| `verify` | Offline. Recomputes the digest of every file of every listed package against `stoa-lock.json`, and fails on any modified, missing or extra file, or on an unlisted `packages/stoa*` folder. Run it in `test`, before each commit and in the hosted build. |
+| `drift` | Reads a local checkout of Stoa, `../packages-stoa` or `STOA_CHECKOUT`, and lists the changelog entries and files changed in the listed packages since the vendored revision, marking a `main` that is a snapshot after its release and showing its `Unreleased` entries. It exits 1 when the copy is behind and that release is not deferred. It never fetches. |
+| `sync [--packages <a,b>] [--to <version>] [--no-commit] [--co-author "Name <email>"]` | Accepts a release: copies the packages from the checkout's `main`, or from tag `v<version>`, rewrites the lock, and commits both paths as `chore(stoa): vendor packages-stoa v<version>`. |
 | `defer <version> --reason "<why>" [--by <name>]` | Rejects a release on record. `drift` then reports "behind, deferred" and passes. When the checkout's `main` carries that release, the deferral records its commit and covers only that snapshot, so a later change under the same release fails `drift` again. A deferral without a `revision` covers the whole release. |
 | `diff` | Writes the copies' local edits as a patch against the vendored revision, with Stoa's paths, for a change request. |
 
@@ -162,13 +152,13 @@ Human-run syncs may omit the trailer. The tool does not infer an identity from t
 
 An agent making a sync commit supplies `--co-author "<actual model> <model-email>"` with its real attribution, or uses `--no-commit` and makes the reviewed commit itself. The tool validates the supplied identity and adds a `Co-authored-by` trailer; it never invents a model identity for human use.
 
-`stoa-lock.json` follows the shape of `skills-lock.json`. One lock covers every package, which share one release; a package's `test/` folder is never vendored or locked. The optional `storybook` entry is present only for a site that vendors the built Storybook:
+`stoa-lock.json` follows the shape of `skills-lock.json`. One lock covers every package, which share one release; a package's `test/` folder is never vendored or locked:
 
 ```json
 {
   "version": 2,
   "source": "packages-stoa",
-  "release": "0.69.0",
+  "release": "0.70.0",
   "revision": "<Stoa commit>",
   "vendored": "2026-12-06",
   "packages": ["stoa", "stoa-site"],
@@ -176,15 +166,7 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
     "stoa": { "src/theme-engine/index.js": "<sha-256>" },
     "stoa-site": { "src/header/index.js": "<sha-256>" }
   },
-  "storybook": {
-    "path": "public/stoa/storybook",
-    "release": "0.69.0",
-    "revision": "<Stoa commit>",
-    "vendored": "2026-12-06",
-    "hash": "<sha-256 over every path and digest>",
-    "files": { "index.html": "<sha-256>", "iframe.html": "<sha-256>" }
-  },
-  "deferred": [{ "version": "0.69.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
+  "deferred": [{ "version": "0.70.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
 }
 ```
 
@@ -260,7 +242,7 @@ Import `renderIcon`, `inlineIcons`, `hydrateIcons` and `ICON_NAMES` from `stoa/i
 
 The foreground uses `currentColor`. The secondary geometry follows the same `currentColor` at `--stoa-icon-secondary-opacity`, which defaults to the upstream 0.2, so it stays visible and quiet in every palette and appearance; tune the opacity per surface (a header, a page, a dark page) rather than per palette. Set `--stoa-icon-secondary` to give the secondary layer a colour of its own where an icon should carry a hue, such as a theme's row in a menu. Load `styles/index.css` or `styles/icons.css`. `{state: true}` opts into filled active navigation, selected/checked or pressed controls through their ARIA state. Disabled, hover and expanded alone do not fill. `{weight: 'fill'}` is a deliberate fixed-state exception. `inlineIcons` and `hydrateIcons` handle site-owned `i[data-stoa-icon]` placeholders; Stoa units already emit SVG and need no hydration library. Keep any local classes in an adapter.
 
-`bun packages/stoa/tooling/icons.js` regenerates the vendored subset and MIT licence from the locked build-only `@phosphor-icons/core` dependency. Sites neither install nor fetch the icon family. Add a semantic alias, regenerate, and verify the renderers and the Storybook before releasing. A future family switch changes this shared module and mapping rather than site templates.
+`bun packages/stoa/tooling/icons.js` regenerates the vendored subset and MIT licence from the locked build-only `@phosphor-icons/core` dependency. Sites neither install nor fetch the icon family. Add a semantic alias, regenerate, and verify the renderers and the demo boards before releasing. A future family switch changes this shared module and mapping rather than site templates.
 
 ## Shared small parts
 

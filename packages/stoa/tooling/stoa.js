@@ -5,7 +5,6 @@
 //   bun packages/stoa/tooling/stoa.js verify
 //   bun packages/stoa/tooling/stoa.js drift
 //   bun packages/stoa/tooling/stoa.js sync [--to <version>] [--packages stoa,stoa-site,...] [--no-commit]
-//                                          [--storybook <folder> | --no-storybook]
 //   bun packages/stoa/tooling/stoa.js defer <version> --reason "<why>" [--by <name>]
 //
 // A deferral of the release on the checkout's `main` records that commit, so a
@@ -21,12 +20,8 @@
 //
 //   bun ../packages-stoa/packages/stoa/tooling/stoa.js sync --packages stoa,stoa-site
 //
-// `sync --storybook <folder>` also vendors Stoa's built Storybook (ADR-STOA-070): it builds
-// the tagged tree's `apps/storybook` from the checkout's installed dependencies, offline,
-// writes the static files into `<folder>` at the site's root, and adds a `storybook` entry
-// (folder, release, commit, a digest of every file and one content hash) to the lock, which
-// `verify` and `drift` then check as they do the packages. A later `sync` keeps and rebuilds
-// the folder the lock names; `--no-storybook` drops it. Stoa commits no built output.
+// Stoa builds no Storybook (ADR-STOA-072). A lock an older release wrote with a `storybook`
+// entry loses it at the next `sync`, which removes the folder it names in the same commit.
 //
 // `sync` stages the new copies beside the old (`.stoa-sync/` at the site's root), swaps each
 // package folder in by rename and writes the lock last, so an interrupted sync leaves the old
@@ -39,18 +34,7 @@
 // the checkout first when it means to compare against the remote.
 
 import { execFileSync } from 'node:child_process'
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  realpathSync,
-  renameSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync
-} from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import {
   BASE_PACKAGE,
@@ -59,9 +43,7 @@ import {
   compare,
   compareVersions,
   digestPackages,
-  digestTree,
   isPackageName,
-  isStorybookPath,
   LOCK_FILE,
   PACKAGES_DIR,
   packageDir,
@@ -69,7 +51,6 @@ import {
   SOURCE,
   STAGING_DIR,
   TEST_DIR,
-  treeHash,
   writeLock
 } from './lock.js'
 import { removeTempDir, tempDir } from './temp-dir.js'
@@ -143,72 +124,16 @@ function hasPackage(checkout, revision, name) {
 const packageVersion = (/** @type {string} */ checkout, /** @type {string} */ revision, /** @type {string} */ name) =>
   JSON.parse(gitText(checkout, ['show', `${revision}:${packageDir(name)}/package.json`])).version
 
-/** The Storybook project inside a Stoa checkout. */
-const STORYBOOK_APP = 'apps/storybook'
-
 /**
- * Whether the checkout holds the Storybook project at the revision.
- * @param {string} checkout
- * @param {string} revision
+ * Whether the Storybook folder an older release's lock names is safe for `sync` to remove: inside the site, below
+ * its root, and clear of the packages, Git and the sync staging folder.
+ * @param {string} path
  */
-function hasStorybook(checkout, revision) {
-  try {
-    execFileSync('git', ['-C', checkout, 'cat-file', '-e', `${revision}:${STORYBOOK_APP}/package.json`], {
-      stdio: 'ignore'
-    })
-    return true
-  } catch {
-    return false
-  }
-}
-
-/**
- * Builds the Storybook of a revision into `out`, offline. The revision is extracted to a temporary
- * folder, so the build never reads the working tree, and the checkout's installed dependencies are
- * linked in rather than fetched: the root `node_modules` whole, and the Storybook's own with the Stoa
- * packages pointing at the extracted ones. The checkout's `bun.lock` must be the revision's, which is
- * what its install matches; a different one stops the build with a message to install that revision's.
- * @param {string} checkout
- * @param {string} revision
- * @param {string} out  A folder that does not exist yet.
- */
-export function buildStorybook(checkout, revision, out) {
-  const installed = join(checkout, 'node_modules')
-  const own = join(checkout, STORYBOOK_APP, 'node_modules')
-  if (!existsSync(installed) || !existsSync(own))
-    throw new Error(`${checkout} has no installed dependencies; run bun install there before building its Storybook`)
-  const tree = tempDir('stoa-storybook-')
-  try {
-    execFileSync('tar', ['-x', '-f', '-', '-C', tree], { input: git(checkout, ['archive', '--format=tar', revision]) })
-    const lockfile = join(checkout, 'bun.lock')
-    if (!existsSync(lockfile) || readFileSync(lockfile, 'utf8') !== readFileSync(join(tree, 'bun.lock'), 'utf8'))
-      throw new Error(
-        `${checkout}'s bun.lock is not the one at ${revision.slice(0, 7)}, so its installed dependencies may not build that Storybook; check out that revision's dependencies with bun install, then sync`
-      )
-    symlinkSync(installed, join(tree, 'node_modules'), 'dir')
-    const app = join(tree, STORYBOOK_APP)
-    mkdirSync(join(app, 'node_modules'))
-    for (const entry of readdirSync(own)) {
-      if (entry.startsWith('.')) continue
-      symlinkSync(
-        isPackageName(entry) ? join(tree, packageDir(entry)) : realpathSync(join(own, entry)),
-        join(app, 'node_modules', entry),
-        'dir'
-      )
-    }
-    execFileSync(
-      'node',
-      [join(app, 'node_modules/storybook/dist/bin/dispatcher.js'), 'build', '--output-dir', out, '--quiet'],
-      {
-        cwd: app,
-        env: { ...process.env, CI: '1', STORYBOOK_DISABLE_TELEMETRY: '1' },
-        stdio: 'pipe',
-        maxBuffer: 1 << 28
-      }
-    )
-  } finally {
-    removeTempDir(tree)
-  }
+function isRetirablePath(path) {
+  if (!path || path.includes('\\') || path.startsWith('/') || path.endsWith('/')) return false
+  const parts = path.split('/')
+  if (parts.some((p) => !p || p === '.' || p === '..' || p === '.git' || p === 'node_modules')) return false
+  return parts[0] !== PACKAGES_DIR && parts[0] !== STAGING_DIR
 }
 
 /**
@@ -241,8 +166,8 @@ export function parsePackages(value) {
 export function verify(root) {
   const lock = readLock(root)
   const actual = digestPackages(root, lock)
-  const folders = [...lock.packages.map(packageDir), ...(lock.storybook ? [lock.storybook.path] : [])].join(', ')
-  const several = lock.packages.length + (lock.storybook ? 1 : 0) > 1
+  const folders = lock.packages.map(packageDir).join(', ')
+  const several = lock.packages.length > 1
   /** @type {string[]} */
   const problems = []
   for (const name of lock.packages) {
@@ -251,16 +176,6 @@ export function verify(root) {
       ...c.modified.map((f) => `  modified ${name}/${f}`),
       ...c.missing.map((f) => `  missing  ${name}/${f}`),
       ...c.extra.map((f) => `  extra    ${name}/${f}`)
-    )
-  }
-  const sb = lock.storybook
-  if (sb) {
-    const dir = join(root, sb.path)
-    const c = compare(sb.files, existsSync(dir) ? digestTree(dir, { all: true }) : {})
-    problems.push(
-      ...c.modified.map((f) => `  modified ${sb.path}/${f}`),
-      ...c.missing.map((f) => `  missing  ${sb.path}/${f}`),
-      ...c.extra.map((f) => `  extra    ${sb.path}/${f}`)
     )
   }
   const home = join(root, PACKAGES_DIR)
@@ -294,68 +209,13 @@ export function verify(root) {
 
 /**
  * What upstream changed since the lock's revision. Exits 1 when the copy is
- * behind and that release is not deferred. A locked Storybook is checked
- * against its own revision, by the files that build it.
+ * behind and that release is not deferred.
  * @param {string} root
  * @param {string} checkout
  * @param {string} [branch]
  * @returns {Result}
  */
 export function drift(root, checkout, branch = 'main') {
-  const packages = driftPackages(root, checkout, branch)
-  const lock = readLock(root)
-  if (!lock.storybook) return packages
-  const storybook = driftStorybook(lock, lock.storybook, checkout, branch)
-  return { code: Math.max(packages.code, storybook.code), lines: [...packages.lines, ...storybook.lines] }
-}
-
-/**
- * What changed since the Storybook was built, in what builds it: its project, the packages it bundles and the
- * lockfile, tests and the boundary checks apart.
- * @param {StoaLock} lock
- * @param {import('./lock.js').StorybookLock} sb
- * @param {string} checkout
- * @param {string} branch
- * @returns {Result}
- */
-function driftStorybook(lock, sb, checkout, branch) {
-  const head = gitText(checkout, ['rev-parse', branch])
-  if (head === sb.revision) return { code: 0, lines: [`stoa: storybook ${sb.path} current at v${sb.release}`] }
-  const changed = gitText(checkout, [
-    'diff',
-    '--name-only',
-    sb.revision,
-    branch,
-    '--',
-    STORYBOOK_APP,
-    'packages',
-    'bun.lock'
-  ])
-    .split('\n')
-    .filter((f) => {
-      if (!f) return false
-      const parts = f.split('/')
-      return !(f.startsWith('packages/boundaries/') || parts.includes(TEST_DIR))
-    })
-  if (!changed.length)
-    return { code: 0, lines: [`stoa: storybook ${sb.path} current at v${sb.release}; nothing that builds it changed`] }
-  const release = packageVersion(checkout, branch, BASE_PACKAGE)
-  const lines = [
-    `stoa: storybook ${sb.path} (v${sb.release}, ${sb.revision.slice(0, 7)}) is behind; ${changed.length} file(s) that build it changed upstream`,
-    ...changed.map((f) => `  changed ${f}`)
-  ]
-  const deferral = lock.deferred.find((d) => d.version === release && (!d.revision || d.revision === head))
-  if (deferral) return { code: 0, lines: [...lines, `stoa: storybook behind, deferred: ${deferral.reason}`] }
-  return { code: 1, lines: [...lines, 'stoa: accept with `self:stoa:sync`, or reject with `self:stoa:defer`'] }
-}
-
-/**
- * @param {string} root
- * @param {string} checkout
- * @param {string} branch
- * @returns {Result}
- */
-function driftPackages(root, checkout, branch) {
   const lock = readLock(root)
   const head = gitText(checkout, ['rev-parse', branch])
   const date = gitText(checkout, ['log', '-1', '--format=%cs', branch])
@@ -406,8 +266,8 @@ function driftPackages(root, checkout, branch) {
  * @property {string[]} packages  The packages the sync takes.
  * @property {string[]} folders  Every folder it replaces.
  * @property {string[]} absent  The folders that did not exist before it.
- * @property {string} [storybook]  The folder the built Storybook goes to, when the sync vendors it.
- * @property {string[]} [paths]  Every site-relative folder outside `packages/` it replaces, the Storybook's old and new.
+ * @property {string[]} [paths]  Every site-relative folder outside `packages/` it removes: the built Storybook an
+ *   older release's lock named.
  * @property {string[]} [absentPaths]  The `paths` that did not exist before it.
  */
 
@@ -440,7 +300,7 @@ export function recoverStaging(root) {
     !lock.legacy &&
     lock.revision === plan.revision &&
     lock.packages.join() === plan.packages.join() &&
-    (lock.storybook?.path ?? '') === (plan.storybook ?? '')
+    lock.retiredStorybook === undefined
   if (plan && !finished) {
     for (const name of plan.folders) {
       const old = join(staging, 'old', name)
@@ -472,13 +332,10 @@ export function recoverStaging(root) {
  * else the base package alone; a package the lock held and the new set drops is
  * removed. A version 1 lock, and the files that left the base package since, go the
  * same way: the base package folder is replaced whole, and the lock is written as
- * version 2.
+ * version 2. The built Storybook an older release's lock named is removed with its entry.
  * @param {string} root
  * @param {string} checkout
- * @param {{ to?: string, commit?: boolean, branch?: string, coAuthor?: string, packages?: string[],
- *   storybook?: string | false, build?: (checkout: string, revision: string, out: string) => void }} [options]
- *   `storybook` is the folder to build the Storybook into, `false` to drop the one the lock names, and left out
- *   to keep it; `build` replaces `buildStorybook`, which a test supplies.
+ * @param {{ to?: string, commit?: boolean, branch?: string, coAuthor?: string, packages?: string[] }} [options]
  * @returns {Result}
  */
 export function sync(root, checkout, options = {}) {
@@ -486,24 +343,11 @@ export function sync(root, checkout, options = {}) {
     return { code: 2, lines: ['stoa: --co-author must be Name <email>'] }
   const previous = existsSync(join(root, LOCK_FILE)) ? readLock(root) : undefined
   const packages = options.packages ?? previous?.packages ?? [BASE_PACKAGE]
-  const storybookPath = options.storybook === false ? undefined : (options.storybook ?? previous?.storybook?.path)
-  if (storybookPath !== undefined && !isStorybookPath(storybookPath))
+  const retired = previous?.retiredStorybook
+  if (retired !== undefined && !isRetirablePath(retired))
     return {
       code: 2,
-      lines: [
-        `stoa: ${JSON.stringify(storybookPath)} is not a folder for the Storybook: give one inside the site, outside packages/`
-      ]
-    }
-  const priorPath = previous?.storybook?.path
-  if (
-    storybookPath !== undefined &&
-    priorPath !== undefined &&
-    storybookPath !== priorPath &&
-    (storybookPath.startsWith(`${priorPath}/`) || priorPath.startsWith(`${storybookPath}/`))
-  )
-    return {
-      code: 2,
-      lines: [`stoa: the Storybook folder ${storybookPath} may not nest with its old one ${priorPath}`]
+      lines: [`stoa: ${LOCK_FILE} names ${JSON.stringify(retired)} as its Storybook folder; remove it by hand`]
     }
   const revision = gitText(checkout, ['rev-parse', options.to ? `v${options.to}^{commit}` : (options.branch ?? 'main')])
   const absent = packages.filter((name) => !hasPackage(checkout, revision, name))
@@ -512,8 +356,6 @@ export function sync(root, checkout, options = {}) {
       code: 2,
       lines: [`stoa: ${absent.join(', ')} not in ${SOURCE} at ${revision.slice(0, 7)}; the release has no such package`]
     }
-  if (storybookPath !== undefined && !hasStorybook(checkout, revision))
-    return { code: 2, lines: [`stoa: ${SOURCE} at ${revision.slice(0, 7)} has no Storybook to build`] }
   const versions = new Set(packages.map((name) => packageVersion(checkout, revision, name)))
   if (versions.size !== 1)
     return { code: 2, lines: [`stoa: the packages carry more than one release (${[...versions].join(', ')})`] }
@@ -539,33 +381,24 @@ export function sync(root, checkout, options = {}) {
   const staging = stagingPath(root)
   const fresh = join(staging, 'new')
   const displaced = join(staging, 'old')
-  const built = join(staging, 'storybook')
   try {
     mkdirSync(join(fresh, PACKAGES_DIR), { recursive: true })
     mkdirSync(displaced, { recursive: true })
     for (const name of packages) cpSync(join(tmp, packageDir(name)), join(fresh, packageDir(name)), { recursive: true })
     lock.files = digestPackages(fresh, lock)
-    if (storybookPath !== undefined) {
-      ;(options.build ?? buildStorybook)(checkout, revision, built)
-      const files = digestTree(built, { all: true })
-      if (!('index.html' in files))
-        throw new Error(`the Storybook build at ${revision.slice(0, 7)} wrote no index.html`)
-      lock.storybook = { path: storybookPath, release, revision, vendored: today(), hash: treeHash(files), files }
-    }
   } catch (error) {
     rmSync(staging, { recursive: true, force: true })
     throw error
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }
-  const paths = [...new Set([priorPath, storybookPath].filter((p) => p !== undefined))]
+  const paths = retired === undefined ? [] : [retired]
   /** @type {SyncPlan} */
   const plan = {
     revision,
     packages,
     folders,
     absent: folders.filter((name) => !existsSync(join(root, packageDir(name)))),
-    ...(lock.storybook ? { storybook: lock.storybook.path } : {}),
     paths,
     absentPaths: paths.filter((path) => !existsSync(join(root, path)))
   }
@@ -579,19 +412,15 @@ export function sync(root, checkout, options = {}) {
   for (const [i, path] of paths.entries()) {
     const target = join(root, path)
     if (existsSync(target)) renameSync(target, join(displaced, `path-${i}`))
-    if (path === storybookPath) {
-      mkdirSync(dirname(target), { recursive: true })
-      renameSync(built, target)
-    }
   }
   writeLock(root, lock)
   rmSync(staging, { recursive: true, force: true })
   const lines = [
     ...recovered,
     `stoa: vendored ${SOURCE} v${release} (${revision.slice(0, 7)}): ${packages.join(', ')}`,
-    ...(lock.storybook
-      ? [`stoa: built the Storybook into ${lock.storybook.path} (${lock.storybook.hash.slice(0, 12)})`]
-      : [])
+    ...(retired === undefined
+      ? []
+      : [`stoa: removed the built Storybook in ${retired} and its lock entry; Stoa builds no Storybook (ADR-STOA-072)`])
   ]
   if (previous?.legacy) lines.push('stoa: the version 1 lock is now version 2')
   if (options.commit === false) return { code: 0, lines }
@@ -710,7 +539,6 @@ export function main(argv, root = process.cwd()) {
           to: flag('--to'),
           commit: !rest.includes('--no-commit'),
           coAuthor: flag('--co-author'),
-          storybook: rest.includes('--no-storybook') ? false : flag('--storybook'),
           packages: packages === undefined ? undefined : parsePackages(packages)
         })
       } catch (error) {
@@ -729,7 +557,7 @@ export function main(argv, root = process.cwd()) {
       return {
         code: 2,
         lines: [
-          'usage: stoa.js verify | drift | sync [--to <version>] [--packages <a,b>] [--storybook <folder> | --no-storybook] | defer <version> --reason <why> | diff'
+          'usage: stoa.js verify | drift | sync [--to <version>] [--packages <a,b>] | defer <version> --reason <why> | diff'
         ]
       }
   }
