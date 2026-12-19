@@ -2,8 +2,8 @@
   "ki-document-type": "toolkit-catalogue",
   "catalogue": 1,
   "package": {
-    "name": "stoa",
-    "version": "0.70.0",
+    "name": "stoa-base-elements",
+    "version": "0.71.0",
     "repository": "knowledgeislands/packages-stoa",
     "charter": "Stoa base, every site takes it: the styles and tokens, the Theme Engine and Theme Menu, the Shortcut Registry, Icons and the vendoring tools",
     "siblings": [
@@ -23,7 +23,7 @@
       "status": "stable",
       "atomicLevel": "atom",
       "entry": {
-        "specifier": "stoa/icons"
+        "specifier": "stoa-base-elements/icons"
       },
       "story": "atoms-icon--layers",
       "extensions": {
@@ -41,7 +41,7 @@
       "status": "stable",
       "atomicLevel": "atom",
       "entry": {
-        "specifier": "stoa/table-scroll",
+        "specifier": "stoa-base-elements/table-scroll",
         "tag": "stoa-table-scroll"
       },
       "customElements": {
@@ -67,7 +67,7 @@
       "status": "stable",
       "atomicLevel": "atom",
       "entry": {
-        "specifier": "stoa/tooltip"
+        "specifier": "stoa-base-elements/tooltip"
       },
       "story": "atoms-shared-small-parts--field-and-chips",
       "extensions": {
@@ -84,7 +84,7 @@
       "summary": "Base styles, the --stoa-* colour and layout tokens and the layer order, with a bridge that maps a site's shadcn tokens onto them.",
       "status": "stable",
       "entry": {
-        "specifier": "stoa/styles/index.css"
+        "specifier": "stoa-base-elements/styles/index.css"
       },
       "story": "tokens-colours--semantic",
       "extensions": {
@@ -102,7 +102,7 @@
       "status": "stable",
       "atomicLevel": "molecule",
       "entry": {
-        "specifier": "stoa/shortcuts",
+        "specifier": "stoa-base-elements/shortcuts",
         "tag": "stoa-shortcuts-help"
       },
       "customElements": {
@@ -128,7 +128,7 @@
       "status": "stable",
       "atomicLevel": "molecule",
       "entry": {
-        "specifier": "stoa/theme-engine"
+        "specifier": "stoa-base-elements/theme-engine"
       },
       "customElements": [
         {
@@ -170,7 +170,7 @@
       "status": "stable",
       "atomicLevel": "molecule",
       "entry": {
-        "specifier": "stoa/theme-menu",
+        "specifier": "stoa-base-elements/theme-menu",
         "export": "renderThemeMenu",
         "tag": "stoa-theme-menu"
       },
@@ -227,8 +227,8 @@
   "glyphs": {
     "sets": [
       {
-        "id": "stoa-icons",
-        "name": "Stoa icons",
+        "id": "stoa-base-elements-icons",
+        "name": "Stoa Base Elements icons",
         "kind": "icon",
         "source": "src/icons/data.js",
         "format": "js-module",

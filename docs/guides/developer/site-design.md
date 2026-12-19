@@ -11,7 +11,7 @@ The design system folder, `docs/design/design-system/`, holds the token map (`si
 - **Name a role, never a colour.** CSS and templates use `var(--color-*)` or a Tailwind utility from the theme, and a page role such as `--color-inset` where one exists. A literal colour in a new rule is a defect.
 - **Compose, do not restyle.** `main.css` composes tokens into classes. A page takes a class from the components document before it adds a rule, and a Markdown page takes its looks from `.prose-ki` and adds no inline style.
 - **Everything reads without script.** Pages render and navigate fully without JavaScript; `apps/site/src/assets/js/site.js` only adds behaviour.
-- **Never edit a vendored layer.** `ki-design/`, `packages/tessera-*` and `packages/stoa` are refreshed from upstream under their locks.
+- **Never edit a vendored layer.** `ki-design/`, `packages/tessera-*` and `packages/stoa-base-elements` are refreshed from upstream under their locks.
 
 ## Colour
 

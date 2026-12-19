@@ -26,7 +26,8 @@ export async function check404(origin, { expectedHtml, cookie, fetcher = fetch }
 }
 if (import.meta.main) {
   try {
-    if (!process.argv[2]) throw new Error('Usage: bun packages/stoa/tooling/check-404.js <origin> [built-404.html]')
+    if (!process.argv[2])
+      throw new Error('Usage: bun packages/stoa-base-elements/tooling/check-404.js <origin> [built-404.html]')
     await check404(process.argv[2], {
       expectedHtml: readFileSync(process.argv[3] ?? 'apps/site/dist/404.html', 'utf8'),
       cookie: process.env.STOA_ACCESS_COOKIE

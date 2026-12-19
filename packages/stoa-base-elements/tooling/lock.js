@@ -5,9 +5,8 @@
 // local edit shows. Its shape follows `skills-lock.json`: a format `version`,
 // then the source. Version 2 lists the packages and keeps one release and one
 // files map per package. Version 1, which vendored the single `packages/stoa/`
-// folder, is still read, and `sync` turns it into version 2. Stoa builds no Storybook
-// (ADR-STOA-072), so a `storybook` entry an older release wrote is read past and never
-// written back.
+// folder, is still read, and `sync` turns it into version 2. Stoa builds no Storybook, so a `storybook` entry
+// an older release wrote is read past and never written back.
 
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
@@ -16,14 +15,23 @@ import { join, relative, sep } from 'node:path'
 export const LOCK_FILE = 'stoa-lock.json'
 /** Where a site keeps the packages, and where `packages-stoa` does. */
 export const PACKAGES_DIR = 'packages'
-/** The package every other needs, and the only one a version 1 lock names. */
-export const BASE_PACKAGE = 'stoa'
+/** The package every other needs. */
+export const BASE_PACKAGE = 'stoa-base-elements'
+/**
+ * What the base package was called before 0.71.0, and the only package a version 1 lock names. A lock that
+ * lists it is read as is, so `verify` and `diff` check the `packages/stoa/` folder it vendored, and `sync` replaces
+ * that folder with `BASE_PACKAGE`'s.
+ */
+export const RENAMED_BASE_PACKAGE = 'stoa'
 export const SOURCE = '../packages-stoa'
 /** Where `sync` stages new copies at the site's root; one left behind means a sync was interrupted. */
 export const STAGING_DIR = '.stoa-sync'
 
 /** The folder a package is vendored into, relative to the site's root. @param {string} name */
 export const packageDir = (name) => `${PACKAGES_DIR}/${name}`
+
+/** The base package under its current name, whichever of its names a lock or a `--packages` value gives. @param {string} name */
+export const currentName = (name) => (name === RENAMED_BASE_PACKAGE ? BASE_PACKAGE : name)
 
 /** A package name is a folder name under `packages/`, so it may not hold a path. @param {string} name */
 export const isPackageName = (name) => /^stoa(-[a-z][a-z0-9]*)*$/.test(name)
@@ -142,7 +150,7 @@ export function digestPackages(root, lock) {
 }
 
 /**
- * Reads the lock, a version 1 file as a lock of the one package `stoa`.
+ * Reads the lock, a version 1 file as a lock of the one package `stoa`, the base package's name before 0.71.0.
  * @param {string} root  The consuming site's root.
  * @returns {StoaLock}
  */
@@ -157,14 +165,18 @@ export function readLock(root) {
       release: raw.release,
       revision: raw.revision,
       vendored: raw.vendored,
-      packages: [BASE_PACKAGE],
-      files: { [BASE_PACKAGE]: raw.files },
+      packages: [RENAMED_BASE_PACKAGE],
+      files: { [RENAMED_BASE_PACKAGE]: raw.files },
       deferred: raw.deferred ?? [],
       legacy: true
     }
   if (raw.version !== 2) throw new Error(`${LOCK_FILE} has an unknown version ${raw.version}`)
   const names = /** @type {string[]} */ (raw.packages)
-  if (!Array.isArray(names) || !names.includes(BASE_PACKAGE) || !names.every(isPackageName))
+  if (
+    !Array.isArray(names) ||
+    !(names.includes(BASE_PACKAGE) || names.includes(RENAMED_BASE_PACKAGE)) ||
+    !names.every(isPackageName)
+  )
     throw new Error(`${LOCK_FILE} must list its packages, the base package ${BASE_PACKAGE} among them`)
   const { storybook, ...lock } = raw
   return typeof storybook?.path === 'string' ? { ...lock, retiredStorybook: storybook.path } : lock
@@ -219,7 +231,7 @@ export function writeLock(root, lock) {
         release: rest.release,
         revision: rest.revision,
         vendored: rest.vendored,
-        files: rest.files[BASE_PACKAGE],
+        files: rest.files[RENAMED_BASE_PACKAGE],
         deferred: rest.deferred
       }
     : {

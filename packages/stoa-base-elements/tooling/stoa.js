@@ -2,25 +2,27 @@
 // @ts-check
 // The vendoring tools, run from a consuming site's root:
 //
-//   bun packages/stoa/tooling/stoa.js verify
-//   bun packages/stoa/tooling/stoa.js drift
-//   bun packages/stoa/tooling/stoa.js sync [--to <version>] [--packages stoa,stoa-site,...] [--no-commit]
-//   bun packages/stoa/tooling/stoa.js defer <version> --reason "<why>" [--by <name>]
+//   bun packages/stoa-base-elements/tooling/stoa.js verify
+//   bun packages/stoa-base-elements/tooling/stoa.js drift
+//   bun packages/stoa-base-elements/tooling/stoa.js sync [--to <version>] [--packages stoa-base-elements,stoa-site,...] [--no-commit]
+//   bun packages/stoa-base-elements/tooling/stoa.js defer <version> --reason "<why>" [--by <name>]
 //
 // A deferral of the release on the checkout's `main` records that commit, so a
 // later snapshot under the same release label shows again.
-//   bun packages/stoa/tooling/stoa.js diff
+//   bun packages/stoa-base-elements/tooling/stoa.js diff
 //
-// A site takes the packages its lock lists: the base package `stoa`, which holds these
+// A site takes the packages its lock lists: the base package `stoa-base-elements`, which holds these
 // tools, and any of the others, at one release. `sync --packages` adds or drops packages
 // at a release; without it `sync` keeps the lock's. `sync` also turns a version 1 lock,
-// which held `packages/stoa/` alone and with its tests, into a version 2 lock. A site
+// which held `packages/stoa/` alone and with its tests, into a version 2 lock, and a lock that lists the
+// base package by its name before 0.71.0, `stoa`, into one that lists `stoa-base-elements`, whose folder
+// replaces `packages/stoa/`. A site
 // whose own copy of these tools is still the old one runs the new tools from the checkout,
 // from the site's root:
 //
-//   bun ../packages-stoa/packages/stoa/tooling/stoa.js sync --packages stoa,stoa-site
+//   bun ../packages-stoa/packages/stoa-base-elements/tooling/stoa.js sync --packages stoa-base-elements,stoa-site
 //
-// Stoa builds no Storybook (ADR-STOA-072). A lock an older release wrote with a `storybook`
+// Stoa builds no Storybook. A lock an older release wrote with a `storybook`
 // entry loses it at the next `sync`, which removes the folder it names in the same commit.
 //
 // `sync` stages the new copies beside the old (`.stoa-sync/` at the site's root), swaps each
@@ -42,11 +44,13 @@ import {
   changelogUnreleased,
   compare,
   compareVersions,
+  currentName,
   digestPackages,
   isPackageName,
   LOCK_FILE,
   PACKAGES_DIR,
   packageDir,
+  RENAMED_BASE_PACKAGE,
   readLock,
   SOURCE,
   STAGING_DIR,
@@ -138,7 +142,7 @@ function isRetirablePath(path) {
 
 /**
  * The package names a `--packages` value gives, the base package first and once.
- * @param {string} value  `stoa,stoa-site`.
+ * @param {string} value  `stoa-base-elements,stoa-site`. The base package's old name, `stoa`, is read as the new one.
  * @returns {string[]}
  */
 export function parsePackages(value) {
@@ -148,7 +152,8 @@ export function parsePackages(value) {
     .filter(Boolean)
   const bad = names.find((n) => !isPackageName(n))
   if (bad) throw new Error(`${JSON.stringify(bad)} is not a Stoa package name`)
-  return [BASE_PACKAGE, ...new Set(names.filter((n) => n !== BASE_PACKAGE))]
+  const renamed = names.map(currentName)
+  return [BASE_PACKAGE, ...new Set(renamed.filter((n) => n !== BASE_PACKAGE))]
 }
 
 /**
@@ -342,7 +347,7 @@ export function sync(root, checkout, options = {}) {
   if (options.coAuthor && !/^[^<>\r\n]+ <[^<>\s]+@[^<>\s]+>$/.test(options.coAuthor))
     return { code: 2, lines: ['stoa: --co-author must be Name <email>'] }
   const previous = existsSync(join(root, LOCK_FILE)) ? readLock(root) : undefined
-  const packages = options.packages ?? previous?.packages ?? [BASE_PACKAGE]
+  const packages = options.packages ?? previous?.packages.map(currentName) ?? [BASE_PACKAGE]
   const retired = previous?.retiredStorybook
   if (retired !== undefined && !isRetirablePath(retired))
     return {
@@ -420,9 +425,13 @@ export function sync(root, checkout, options = {}) {
     `stoa: vendored ${SOURCE} v${release} (${revision.slice(0, 7)}): ${packages.join(', ')}`,
     ...(retired === undefined
       ? []
-      : [`stoa: removed the built Storybook in ${retired} and its lock entry; Stoa builds no Storybook (ADR-STOA-072)`])
+      : [`stoa: removed the built Storybook in ${retired} and its lock entry; Stoa builds no Storybook`])
   ]
   if (previous?.legacy) lines.push('stoa: the version 1 lock is now version 2')
+  if (previous?.packages.includes(RENAMED_BASE_PACKAGE))
+    lines.push(
+      `stoa: the base package is now ${packageDir(BASE_PACKAGE)}/, replacing ${packageDir(RENAMED_BASE_PACKAGE)}/; point the scripts and import paths at it`
+    )
   if (options.commit === false) return { code: 0, lines }
   // A dropped package's folder is gone from disk, so it is added only when Git still tracks it.
   const tracked = [

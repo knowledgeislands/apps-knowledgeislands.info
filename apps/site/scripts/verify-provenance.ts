@@ -462,9 +462,9 @@ const checkStoaLock = (): void => {
   const where = 'stoa-lock.json'
   try {
     const lock = JSON.parse(readFileSync(resolve(repositoryRoot, where), 'utf-8'))
-    const units = readFileSync(resolve(repositoryRoot, 'packages/stoa/units.json5'), 'utf-8')
+    const units = readFileSync(resolve(repositoryRoot, 'packages/stoa-base-elements/units.json5'), 'utf-8')
     if (!units.includes(`version: '${lock.release}'`))
-      fail(`packages/stoa/units.json5: is not the locked release ${lock.release}. Run self:stoa:sync.`)
+      fail(`packages/stoa-base-elements/units.json5: is not the locked release ${lock.release}. Run self:stoa:sync.`)
   } catch (error) {
     fail(`${where}: could not be checked (${(error as Error).message}).`)
   }

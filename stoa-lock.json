@@ -1,16 +1,16 @@
 {
   "version": 2,
   "source": "../packages-stoa",
-  "release": "0.70.0",
-  "revision": "3d82fdfea35fb13df8310499b8c22cd1a4e6126c",
-  "vendored": "2026-12-18",
-  "packages": ["stoa"],
+  "release": "0.71.0",
+  "revision": "4c12c26e1586337544b035fa7d8541e444ec6a90",
+  "vendored": "2026-12-19",
+  "packages": ["stoa-base-elements"],
   "files": {
-    "stoa": {
-      "README.md": "9c54f128ab0662b5cac96a07e5bdbeaa9501fc87c1b4ac8594846693b9f89d37",
-      "catalogue.json": "39e765a643c30ffccd7cecc2b7c73c06f6cf26789cb8947a7b6ed9f45d8acbde",
+    "stoa-base-elements": {
+      "README.md": "2c4c8eae1c7f8a610f28df32ef6b3a270579bafd4885860fe0921fc55312ca1d",
+      "catalogue.json": "b6e964ef19ddc6f61b58373ca1f87ef19b1022a8c212265121e17266e882a59c",
       "custom-elements.json": "00d60a37825ae2bcd888666162999dc3787eb1f84f6df0c9f7c5588fbb599321",
-      "package.json": "2d22e52a05acdcc3fce41129ac34026657b5e4826ef222f7204c75f3e4e3828b",
+      "package.json": "dcac4513a70ec49efa5010cf35c4d9be9c283c615af6607031f1a0b8420f752e",
       "src/icons/LICENSE-phosphor.txt": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
       "src/icons/data.js": "1d6535f1da4fe5fce6fd3dc732908fcc5485cc63c6a7962849f7d96314e796a5",
       "src/icons/index.js": "388e09bbdfb641988c6f0fb5e96eabfdd458eed534e630174f7be72549d817e0",
@@ -50,14 +50,14 @@
       "styles/theme-engine.css": "1b3570ec4fea56b45ac03f764ae24df014fa484f581f9b2c363bc76549bea4fd",
       "styles/theme-menu.css": "21ca8396c3cbc4e7c7c7fabde53f0999c5ed1e15df4238a975e57c37d4465051",
       "styles/tokens.css": "147f1be40067cc337ea7b534b4e5786dab7238d15ad87990a6d622c0cd91df46",
-      "tooling/check-404.js": "9bbc964a28927891f222fc34896c4df0da26d07bc6f4e321ccd650884b20e3ef",
-      "tooling/icons.js": "113dbc948ff3e805273846b05efc2b064251a346654fb703355578c9f290e5b9",
-      "tooling/lock.js": "2d56170b0cb8eb8197d89ca814cd9938e22694ad01b20c76886f17f5252405db",
-      "tooling/stoa.js": "dd136ed96a5293b06e315ee7f0105aa75dd54bb92e16103ad1bed68db55c48ca",
+      "tooling/check-404.js": "ee479676c16658e30aced9beb169e8c6bd85339c0ecd107e9b7eb48b24c7867a",
+      "tooling/icons.js": "9246b296d54ec7e67c065b8a9b85c6092dd4faa4da4d8baa45290a97c2223816",
+      "tooling/lock.js": "1d8c1cc4a5b77cfdf8e9fd33cb961d7a18f82a742ad2170ace9d76b93718376a",
+      "tooling/stoa.js": "1fec3cf5e208498c4da0ba0e2960983c8bccb80dae064f31120c6a52ed96f2aa",
       "tooling/temp-dir.js": "6988f636946a0d413d6d98420575a863d6ca9591a49181f986b8d04320cfc6ab",
       "tooling/tsconfig.json": "d31819b3c2f5463713f3723089f26ba3216ec7865ab947397fb3a7e5bc54dacf",
       "tsconfig.json": "d612866de265d4623c1cf10e2008ba18f92d13b8bb0bf9e88584b62fd75b15eb",
-      "units.json5": "002898a49ca95cfeeae9d9d6849682fdde6fd2f9e1f869dcc51e33a7a62c05ec"
+      "units.json5": "b709f03d4469c03735f4d5c0a23f1f6b3aea744bb72adf6f497cf6f79fce287f"
     }
   },
   "deferred": []

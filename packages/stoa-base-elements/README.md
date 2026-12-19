@@ -1,16 +1,16 @@
-# stoa
+# stoa-base-elements
 
 The base of Stoa: the styles and tokens, the Theme Engine and Theme Menu, the Shortcut Registry, the icons and the vendoring tools. Stoa is one monorepo with one version and five packages. A site vendors the base and the packages it uses, and never edits its copy. Nothing in a site's build fetches Stoa.
 
 | Package | Holds |
 | --- | --- |
-| `stoa` | Base: styles and tokens, Theme Engine, Theme Menu, Shortcut Registry, icons, tooling |
+| `stoa-base-elements` | Base: styles and tokens, Theme Engine, Theme Menu, Shortcut Registry, icons, tooling |
 | `stoa-site` | Header, Side Menu, Command Bar, Search Index Contract, Page Foot, Help page and Site Map, build commit helper |
 | `stoa-calendar` | Calendar, Timeline, Today board |
 | `stoa-plan` | Plan views and the Timeline Chart |
 | `stoa-review` | Issues List, Filter Bar, Comment Mode, Diagram Viewer, Image Actions |
 
-Every package imports the base by relative path (`../../stoa/...`) and imports no other package, so a site always vendors `stoa` and then whichever of the others it uses. Each package has its own README, `units.json5` and `custom-elements.json`.
+Every package imports the base by relative path (`../../stoa-base-elements/...`) and imports no other package, so a site always vendors `stoa-base-elements` and then whichever of the others it uses. Each package has its own README, `units.json5` and `custom-elements.json`.
 
 ## Units
 
@@ -51,7 +51,7 @@ import stoaCalendar from './packages/stoa-calendar/src/calendar/eleventy.js'
 import stoaSearchIndex from './packages/stoa-site/src/search-index/eleventy.js'
 
 // A typed configuration adapter may use:
-// @param {import('./packages/stoa/src/internal/eleventy.js').StoaEleventyConfig} eleventyConfig
+// @param {import('./packages/stoa-base-elements/src/internal/eleventy.js').StoaEleventyConfig} eleventyConfig
 eleventyConfig.addPlugin(stoaCalendar, { set, siteUrl, producer, resolveSource })
 eleventyConfig.addPlugin(stoaSearchIndex, { kinds, entries, badges })
 ```
@@ -70,12 +70,12 @@ A TypeScript consumer with `composite: true` that imports a unit's `render.js` m
   "include": [
     "src/**/*",
     "packages/stoa-review/src/diagram-viewer/render.js",
-    "packages/stoa/src/internal/html.js"
+    "packages/stoa-base-elements/src/internal/html.js"
   ]
 }
 ```
 
-Eleventy plugins also import the type-only `src/internal/eleventy.js` through JSDoc. A composite site must name it in `include` even though it adds no runtime dependency. For example, an Issues List plugin integration includes `packages/stoa-review/src/issues-list/**/*.js`, `packages/stoa/src/internal/html.js` and `packages/stoa/src/internal/eleventy.js`.
+Eleventy plugins also import the type-only `src/internal/eleventy.js` through JSDoc. A composite site must name it in `include` even though it adds no runtime dependency. For example, an Issues List plugin integration includes `packages/stoa-review/src/issues-list/**/*.js`, `packages/stoa-base-elements/src/internal/html.js` and `packages/stoa-base-elements/src/internal/eleventy.js`.
 
 For another renderer or plugin, include its own transitive helpers too, or include `packages/stoa*/src/**/*.js` when the consumer can type-check the whole source tree. The browser's published import-map subset and the build's TypeScript inputs serve separate purposes.
 
@@ -113,25 +113,25 @@ A Node-typed build importing theme renderers also checks `theme-engine/core.js`,
 
 ## Vendoring
 
-For a first vendor, start with a clean consumer checkout and an existing local Stoa checkout at the intended release. There is no tool in the consumer yet: invoke the upstream tool by its absolute path from the consumer root. Set `STOA_CHECKOUT` when the upstream checkout is not the default: the first that exists of the sibling `../packages-stoa`, `../../ki/packages-stoa` (the estate layout, `~/kis/<territory>/<repo>` beside `~/kis/ki/packages-stoa`) and `../../knowledge-islands/packages-stoa`. Name every package the site uses; the base `stoa` is always included.
+For a first vendor, start with a clean consumer checkout and an existing local Stoa checkout at the intended release. There is no tool in the consumer yet: invoke the upstream tool by its absolute path from the consumer root. Set `STOA_CHECKOUT` when the upstream checkout is not the default: the first that exists of the sibling `../packages-stoa`, `../../ki/packages-stoa` (the estate layout, `~/kis/<territory>/<repo>` beside `~/kis/ki/packages-stoa`) and `../../knowledge-islands/packages-stoa`. Name every package the site uses; the base `stoa-base-elements` is always included.
 
 ```sh
 STOA_CHECKOUT=/path/to/packages-stoa \
-  bun /path/to/packages-stoa/packages/stoa/tooling/stoa.js sync --packages stoa,stoa-site --to <version> --no-commit
+  bun /path/to/packages-stoa/packages/stoa-base-elements/tooling/stoa.js sync --packages stoa-base-elements,stoa-site --to <version> --no-commit
 ```
 
-This writes each listed `packages/<name>/` tree and `stoa-lock.json`. Review them, add the scripts below and the repository's required vendoring rule, run `verify`, and commit those explicit paths with the adoption setup. Do not hand-edit a vendored package. Subsequent syncs use its local tool (`packages/stoa/tooling/stoa.js`); no build fetches upstream. A sync without `--packages` keeps the packages the lock already lists; `--packages` adds or drops packages, and a package taken out of the list has its folder removed.
+This writes each listed `packages/<name>/` tree and `stoa-lock.json`. Review them, add the scripts below and the repository's required vendoring rule, run `verify`, and commit those explicit paths with the adoption setup. Do not hand-edit a vendored package. Subsequent syncs use its local tool (`packages/stoa-base-elements/tooling/stoa.js`); no build fetches upstream. A sync without `--packages` keeps the packages the lock already lists; `--packages` adds or drops packages, and a package taken out of the list has its folder removed.
 
 Stoa builds no Storybook (ADR-STOA-072). A lock an older release wrote with a `storybook` entry loses it at the next `sync` with this tool, which removes the folder the entry names in the same commit.
 
 A consuming site adds these scripts to its root `package.json`:
 
 ```json
-"self:stoa:verify": "bun packages/stoa/tooling/stoa.js verify",
-"self:stoa:drift": "bun packages/stoa/tooling/stoa.js drift",
-"self:stoa:sync": "bun packages/stoa/tooling/stoa.js sync",
-"self:stoa:defer": "bun packages/stoa/tooling/stoa.js defer",
-"self:stoa:diff": "bun packages/stoa/tooling/stoa.js diff"
+"self:stoa:verify": "bun packages/stoa-base-elements/tooling/stoa.js verify",
+"self:stoa:drift": "bun packages/stoa-base-elements/tooling/stoa.js drift",
+"self:stoa:sync": "bun packages/stoa-base-elements/tooling/stoa.js sync",
+"self:stoa:defer": "bun packages/stoa-base-elements/tooling/stoa.js defer",
+"self:stoa:diff": "bun packages/stoa-base-elements/tooling/stoa.js diff"
 ```
 
 | Script | What it does |
@@ -158,15 +158,15 @@ An agent making a sync commit supplies `--co-author "<actual model> <model-email
 {
   "version": 2,
   "source": "packages-stoa",
-  "release": "0.70.0",
+  "release": "0.71.0",
   "revision": "<Stoa commit>",
   "vendored": "2026-12-06",
-  "packages": ["stoa", "stoa-site"],
+  "packages": ["stoa-base-elements", "stoa-site"],
   "files": {
-    "stoa": { "src/theme-engine/index.js": "<sha-256>" },
+    "stoa-base-elements": { "src/theme-engine/index.js": "<sha-256>" },
     "stoa-site": { "src/header/index.js": "<sha-256>" }
   },
-  "deferred": [{ "version": "0.70.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
+  "deferred": [{ "version": "0.71.0", "revision": "<Stoa commit>", "reason": "<why>", "decidedBy": "<name>", "date": "2026-12-10" }]
 }
 ```
 
@@ -208,9 +208,9 @@ const appearance = renderAppearanceSwitch(config)
 The generator returns `{ script, hash, html }`. The hash covers the exact inline script bytes, without its tags. HTML also includes one `application/json` block with id `stoa-theme-config`. Include it once. The generated script and runtime use the same resolution and attribute functions. Keep inline output unchanged if using its CSP hash. The generated menu/control styles also need your site's normal CSP style policy; script hashing alone does not authorise inline styles.
 
 ```js
-import { initStoaTheme, stoaTheme } from './stoa/src/theme-engine/engine.js'
-import { defineStoaAppearanceSwitch, defineStoaAxisSwitch } from './stoa/src/theme-engine/element.js'
-import { defineStoaThemeMenu } from './stoa/src/theme-menu/element.js'
+import { initStoaTheme, stoaTheme } from './stoa-base-elements/src/theme-engine/engine.js'
+import { defineStoaAppearanceSwitch, defineStoaAxisSwitch } from './stoa-base-elements/src/theme-engine/element.js'
+import { defineStoaThemeMenu } from './stoa-base-elements/src/theme-menu/element.js'
 initStoaTheme() // read the generated JSON after head/styles exist (a deferred module)
 defineStoaThemeMenu()
 defineStoaAppearanceSwitch()
@@ -232,17 +232,17 @@ Call `checkThemeSystem({ system, offer, resolve, hueTolerance })` in site tests.
 
 ## Table scroll
 
-Mark the box around a wide table with `data-stoa-table-scroll`, and load `styles/index.css` or `styles/table-scroll.css`. The box then scrolls its table sideways, so without script the whole table is still readable. Call `enhanceTableScroll(root?)` from `stoa/table-scroll` once the markup exists, and it marks each box: `data-stoa-overflow` while the table is wider than the box, `data-stoa-scrolled` once it has moved from the left edge, and `data-stoa-more` while more lies to the right. While the box overflows, the style fixes the first column (body cells in `--stoa-table-scroll-bg`, the header cell in `--stoa-table-scroll-head-bg`), draws a shadow beside it once the table has moved under it (`--stoa-table-scroll-shadow`) and fades the right edge while more lies beyond (`--stoa-table-scroll-fade`). It follows scrolling and resizing; the returned function stops following. A box added later needs another call, and calling twice for one box does nothing. `tableScrollState({ scrollWidth, clientWidth, scrollLeft })` gives the three states as a pure function. The unit is its own and does not extend the Issues List or Filter Bar tables, which a site may put in a marked box. It sets nothing on the table, so a site keeps its own table styles and gives no cell a background of its own beyond the fixed column.
+Mark the box around a wide table with `data-stoa-table-scroll`, and load `styles/index.css` or `styles/table-scroll.css`. The box then scrolls its table sideways, so without script the whole table is still readable. Call `enhanceTableScroll(root?)` from `stoa-base-elements/table-scroll` once the markup exists, and it marks each box: `data-stoa-overflow` while the table is wider than the box, `data-stoa-scrolled` once it has moved from the left edge, and `data-stoa-more` while more lies to the right. While the box overflows, the style fixes the first column (body cells in `--stoa-table-scroll-bg`, the header cell in `--stoa-table-scroll-head-bg`), draws a shadow beside it once the table has moved under it (`--stoa-table-scroll-shadow`) and fades the right edge while more lies beyond (`--stoa-table-scroll-fade`). It follows scrolling and resizing; the returned function stops following. A box added later needs another call, and calling twice for one box does nothing. `tableScrollState({ scrollWidth, clientWidth, scrollLeft })` gives the three states as a pure function. The unit is its own and does not extend the Issues List or Filter Bar tables, which a site may put in a marked box. It sets nothing on the table, so a site keeps its own table styles and gives no cell a background of its own beyond the fixed column.
 
-`<stoa-table-scroll>` (`defineStoaTableScroll()`, from `stoa/table-scroll`) is the same box as a thin element: write the table inside it and it scrolls without script, and once upgraded it carries the attribute, follows its own scrolling and resizing and marks the three states, with no call to `enhanceTableScroll`. Disconnecting stops that and takes back an attribute the element added. The attribute and `enhanceTableScroll` work as before, and the element is for pages that write their markup as elements.
+`<stoa-table-scroll>` (`defineStoaTableScroll()`, from `stoa-base-elements/table-scroll`) is the same box as a thin element: write the table inside it and it scrolls without script, and once upgraded it carries the attribute, follows its own scrolling and resizing and marks the three states, with no call to `enhanceTableScroll`. Disconnecting stops that and takes back an attribute the element added. The attribute and `enhanceTableScroll` work as before, and the element is for pages that write their markup as elements.
 
 ## Icons
 
-Import `renderIcon`, `inlineIcons`, `hydrateIcons` and `ICON_NAMES` from `stoa/icons` (or the vendored `src/icons/index.js`). `renderIcon('search', {className: 'my-icon', size: 20})` emits a complete decorative Phosphor Duotone SVG. The containing control owns its accessible name. Unknown names fail rather than disappear; add semantic mappings centrally in `src/icons/mapping.js` before using a new name. Caller-supplied trusted artwork remains possible in Header slots.
+Import `renderIcon`, `inlineIcons`, `hydrateIcons` and `ICON_NAMES` from `stoa-base-elements/icons` (or the vendored `src/icons/index.js`). `renderIcon('search', {className: 'my-icon', size: 20})` emits a complete decorative Phosphor Duotone SVG. The containing control owns its accessible name. Unknown names fail rather than disappear; add semantic mappings centrally in `src/icons/mapping.js` before using a new name. Caller-supplied trusted artwork remains possible in Header slots.
 
 The foreground uses `currentColor`. The secondary geometry follows the same `currentColor` at `--stoa-icon-secondary-opacity`, which defaults to the upstream 0.2, so it stays visible and quiet in every palette and appearance; tune the opacity per surface (a header, a page, a dark page) rather than per palette. Set `--stoa-icon-secondary` to give the secondary layer a colour of its own where an icon should carry a hue, such as a theme's row in a menu. Load `styles/index.css` or `styles/icons.css`. `{state: true}` opts into filled active navigation, selected/checked or pressed controls through their ARIA state. Disabled, hover and expanded alone do not fill. `{weight: 'fill'}` is a deliberate fixed-state exception. `inlineIcons` and `hydrateIcons` handle site-owned `i[data-stoa-icon]` placeholders; Stoa units already emit SVG and need no hydration library. Keep any local classes in an adapter.
 
-`bun packages/stoa/tooling/icons.js` regenerates the vendored subset and MIT licence from the locked build-only `@phosphor-icons/core` dependency. Sites neither install nor fetch the icon family. Add a semantic alias, regenerate, and verify the renderers and the demo boards before releasing. A future family switch changes this shared module and mapping rather than site templates.
+`bun packages/stoa-base-elements/tooling/icons.js` regenerates the vendored subset and MIT licence from the locked build-only `@phosphor-icons/core` dependency. Sites neither install nor fetch the icon family. Add a semantic alias, regenerate, and verify the renderers and the demo boards before releasing. A future family switch changes this shared module and mapping rather than site templates.
 
 ## Shared small parts
 
@@ -263,6 +263,6 @@ A control that switches what a page shows is one of two shared forms, in `styles
 - A segmented control (`.stoa-segmented` with `.stoa-segmented__option` buttons) redraws the same view: the Calendar's Months, Runway, List and Gantt, the Status Dashboard's Current and Over time, the Gantt's zoom and trace, the Appearance Switch and axis switch, the Sun Dial's modes. It is `role="group"` with a label, and the chosen option is `aria-pressed="true"`, raised as a chip on a muted track. The chip sits an even inset inside the track on every side and its corner is concentric with the track's: `--stoa-segmented-inset` (3px), `--stoa-segmented-border` (1px) and `--stoa-segmented-radius` set the geometry, and the chip's radius is the track's less the border and the inset. The icon form (`.stoa-segmented--icons`, as the Header's Appearance Switch) has square options of `--stoa-segmented-icon`, the track's radius following from it so each chip is a circle. Every option is a tab stop; Space and Enter choose.
 - Folder tabs (`.stoa-tabs` with `.stoa-tabs__tab` buttons and `.stoa-tabs__panel` panels) switch between separate panels: the Plan's Overview and Gantt. It is `role="tablist"`, each tab `role="tab"` with `aria-selected` and `aria-controls`, and the chosen tab is joined to its panel with no rule between them. One tab is a tab stop; the arrow keys, Home and End move between tabs.
 
-The Calendar, Plan and Review units rely on the base `stoa` sheet for their switch look: a site that loads a unit's CSS without `stoa/styles` loses the segmented and folder-tab looks, so it must load the base sheet. A bar inside a flex or grid container that has its own `gap` adds the two, so such a container should set `gap: 0` on that axis or leave the spacing to the bar.
+The Calendar, Plan and Review units rely on the base `stoa-base-elements` sheet for their switch look: a site that loads a unit's CSS without `stoa-base-elements/styles` loses the segmented and folder-tab looks, so it must load the base sheet. A bar inside a flex or grid container that has its own `gap` adds the two, so such a container should set `gap: 0` on that axis or leave the spacing to the bar.
 
 A unit adds its own class beside these for where the control sits (such as `.cal-tabs`), never for how it looks. The Appearance Switch's icon form and the toggles that open or close one thing (Critical path, Full view, the Filter Bar's quick filters) are not switches and keep their own looks.
