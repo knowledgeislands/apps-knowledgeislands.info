@@ -22,7 +22,7 @@ The site's pages describe the current work model and tools: the six pages and on
 
 ## Context
 
-ki.summit held this until the site is next worked on. The package reset of 29 November 2026 (MIGRATE-ALL a) set it aside here; the Held line is at store revision [0752399b](https://github.com/krisb/ki-cairn-store/blob/0752399b/work/ki/ki.summit/_index.md).
+ki.summit held this until the site is next worked on. The package reset of 29 November 2026 set it aside here; the Held line is at store revision [0752399b](https://github.com/krisb/ki-cairn-store/blob/0752399b/work/ki/ki.summit/_index.md).
 
 The delivery regroup of 3 December 2026 folded in two site steps from ki.summit's Estate stocktake (24), steps 4 and 5, as they serve the same outcome:
 

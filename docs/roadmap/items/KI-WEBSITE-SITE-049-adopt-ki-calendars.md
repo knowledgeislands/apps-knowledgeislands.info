@@ -22,7 +22,7 @@ The Knowledge Islands site declares its calendar sources under the `ki-calendars
 
 ## Context
 
-Kris accepted the `ki-calendars` skill, KI-HARNESS-GOV-243, on 6 December 2026. Step 2 of [Timelines' rollout (17)](https://github.com/krisb/ki-cairn-store/blob/52f8b527a/work/ki/ki.tools/17-timelines.change.md#5-steps) then released one draft adoption record per repository, written by Ferris and routed through the territory's governor. This is that draft: it adopts nothing until Kris adopts it. The skill owns where dated items live, the `[skills.ki-calendars]` declaration, the readers, the privacy rules and the hand-off file; Stoa owns the entry shape and checks, the feeds and every view. Private calendar sets stay unpublished in version 1.
+The `ki-calendars` skill, KI-HARNESS-GOV-243, was accepted. Step 2 of [Timelines' rollout (17)](https://github.com/krisb/ki-cairn-store/blob/52f8b527a/work/ki/ki.tools/17-timelines.change.md#5-steps) then released one draft adoption record per repository, written by Ferris and routed through the territory's governor. This is that draft: it adopts nothing until Kris adopts it. The skill owns where dated items live, the `[skills.ki-calendars]` declaration, the readers, the privacy rules and the hand-off file; Stoa owns the entry shape and checks, the feeds and every view. Private calendar sets stay unpublished in version 1.
 
 ## Boundary
 
