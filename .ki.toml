@@ -54,6 +54,7 @@ license = "MIT"
 [skills.ki-guides]
 
 [skills.ki-design]
+strict = true
 
 [skills.ki-design-system]
 tokens = [
