@@ -1,5 +1,5 @@
 ---
-ki-areas: { SITE: 49 }
+ki-areas: { SITE: 50 }
 ki-work: ki.apex
 ---
 
@@ -7,4 +7,4 @@ ki-work: ki.apex
 
 This ledger reserves fixed issuing-area namespaces. Allocate the next work item in its area as one greater than that area's high-water mark; never lower a value or reuse an issued number after a record is pruned. Reserve a number by committing this ledger's advance on its own before writing the record. Areas are not mutable themes or groups.
 
-- `SITE` reserves through `049`.
+- `SITE` reserves through `050`.
