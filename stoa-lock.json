@@ -1,16 +1,16 @@
 {
   "version": 2,
   "source": "../packages-stoa",
-  "release": "0.71.0",
-  "revision": "4c12c26e1586337544b035fa7d8541e444ec6a90",
-  "vendored": "2026-12-19",
+  "release": "0.71.1",
+  "revision": "c3b109dcaaa17d352b2e2a6dd99418c95f6d6b4d",
+  "vendored": "2026-12-24",
   "packages": ["stoa-base-elements"],
   "files": {
     "stoa-base-elements": {
       "README.md": "2c4c8eae1c7f8a610f28df32ef6b3a270579bafd4885860fe0921fc55312ca1d",
-      "catalogue.json": "b6e964ef19ddc6f61b58373ca1f87ef19b1022a8c212265121e17266e882a59c",
+      "catalogue.json": "dc874f2f340e4bd9dd9cb2c4c40d8ee77a2a6a762e3ef8f0c3c131efa7b70a2c",
       "custom-elements.json": "00d60a37825ae2bcd888666162999dc3787eb1f84f6df0c9f7c5588fbb599321",
-      "package.json": "dcac4513a70ec49efa5010cf35c4d9be9c283c615af6607031f1a0b8420f752e",
+      "package.json": "e0e51370aadccbf4eefcb5b96454fc0ace128e2e275c900e1901f046b4d11428",
       "src/icons/LICENSE-phosphor.txt": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
       "src/icons/data.js": "1d6535f1da4fe5fce6fd3dc732908fcc5485cc63c6a7962849f7d96314e796a5",
       "src/icons/index.js": "388e09bbdfb641988c6f0fb5e96eabfdd458eed534e630174f7be72549d817e0",
@@ -57,7 +57,7 @@
       "tooling/temp-dir.js": "6988f636946a0d413d6d98420575a863d6ca9591a49181f986b8d04320cfc6ab",
       "tooling/tsconfig.json": "d31819b3c2f5463713f3723089f26ba3216ec7865ab947397fb3a7e5bc54dacf",
       "tsconfig.json": "d612866de265d4623c1cf10e2008ba18f92d13b8bb0bf9e88584b62fd75b15eb",
-      "units.json5": "b709f03d4469c03735f4d5c0a23f1f6b3aea744bb72adf6f497cf6f79fce287f"
+      "units.json5": "80db16c35f6971208c126d92bd6290c6959c8d9fa9e27f6e64f55353c335ef70"
     }
   },
   "deferred": []
