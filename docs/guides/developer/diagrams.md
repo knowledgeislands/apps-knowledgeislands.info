@@ -22,14 +22,14 @@ The website declares `[skills.ki-diagrams]` in `.ki.toml`. Its own manifest is `
 
 Use one of the five standard types: `architecture`, `workflow`, `sequence`, `dataflow` or `lifecycle`. Each manifest table supplies `question`, `audience`, `traced`, `stale_when`, `regenerate` and `last_checked`, with `svg_form = "ki"` and `commit_html = true`. Add the README section and manifest entry before drawing the source with Archify.
 
-The `command-groups` source cites the eighteen headings in `tools-ki`'s `man/ki.1` at `v0.13.0`, with the release's full commit in `meta.repository`. Its manifest also traces the local page and CLI snapshot, which carry that upstream citation through website history. External evidence paths such as `man/ki.1` belong to the repository identified by the source, rather than claiming that the website owns the manual.
+The `work-model` source cites lines of the Work Process note in `ki-principal`, with the full commit in `meta.repository`, and its manifest traces the same note. External evidence paths belong to the repository identified in the source, rather than claiming that the website owns the document.
 
 ## Regeneration
 
 With the backpack's diagram skill, Archify and system Chrome or Chromium installed, run:
 
 ```bash
-bun run --cwd apps/site diagrams:build -- --svg command-groups
+bun run --cwd apps/site diagrams:build -- --svg work-model
 ```
 
 Replace the slug to build another site-owned diagram. The wrapper uses the diagram skill's `build-html.ts`; its `--svg` option delegates to `export-svg.ts --form ki` from the manifest. Archify's validation, delivery, artifact and browser gates must pass before generated forms are copied back. The diagram skill writes the portable source and HTML fingerprints in the receipt. Never edit that receipt by hand.
@@ -45,7 +45,7 @@ After reviewing the facts, advance `last_checked` to the website commit reviewed
 Use a literal slug and caption in a Docs Markdown page:
 
 ```njk
-{% figure "command-groups", "The eighteen command groups and what each operates on." %}
+{% figure "work-model", "The work lives in its package and its Git history." %}
 ```
 
 The `figure` shortcode resolves the slug against the site manifest or vendored data, refuses unknown or ambiguous names, and inlines the SVG in a `figure-diagram` figure. It escapes the caption and supplies an **Interactive** link with `target="_blank"` and `rel="noopener"`. The figure lands in Markdown, where an HTML block ends at the first blank line and whatever follows is rendered as prose; a `<p>` inside an inline SVG ends the SVG in the browser. The shortcode therefore drops the blank lines every exported SVG carries, and `verify:diagrams` reads each built page back to refuse prose markup inside a figure.
@@ -64,7 +64,7 @@ These are passthrough copies, outside template rendering. Heading anchors, exter
 
 ```bash
 bun run --cwd apps/site verify:diagrams
-bun run --cwd apps/site diagrams:build -- --check command-groups
+bun run --cwd apps/site diagrams:build -- --check work-model
 ki repo audit --skill ki-diagrams --repo .
 ```
 

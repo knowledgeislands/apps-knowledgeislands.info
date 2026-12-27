@@ -4,16 +4,16 @@
   "type": "architecture",
   "source": {
     "file": "work-model.architecture.json",
-    "sha256": "20ea5cb9a8cd311fc3b121ee5edcae1704fdffd43e749ee2b3bb2207f62c51fb",
-    "bytes": 3594
+    "sha256": "ea60eec78ccc5d8b27c3005fb99a20e128cc8d1441055bad0fccabc0b9930160",
+    "bytes": 3587
   },
   "html": {
     "file": "work-model.html",
-    "sha256": "1f6df4631ccef493cd03763772828023f3a365d0ceb7a3423558c36e0c82af17",
-    "bytes": 818976
+    "sha256": "8cb4511bc042d1777eae980049a5f2fe9a56cbc7ee54028432d5e98e25159892",
+    "bytes": 1215273
   },
   "renderer": {
     "name": "archify",
-    "version": "3.2.0"
+    "version": "3.4.0"
   }
 }

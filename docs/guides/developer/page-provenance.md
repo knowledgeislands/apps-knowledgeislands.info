@@ -108,10 +108,10 @@ The skill catalogue sync also accepts an explicit local repository, with the sam
 bun run --cwd apps/site sync:skills -- --ref <tag-or-commit> --from /absolute/path/to/ki-agent-backpack
 ```
 
-A skill the backpack still holds while it is being retired is left out with `--omit <skill>`, repeated for each, so the site does not offer it to a reader. The snapshot records how many were left out, not their names, and the sync refuses a name the catalogue does not hold. The current snapshot leaves out one skill:
+A skill the backpack still holds while it is being retired is left out with `--omit <skill>`, repeated for each, so the site does not offer it to a reader. The snapshot records how many were left out, not their names, and the sync refuses a name the catalogue does not hold. A ref from before a retirement finished still holds the skill, so check the snapshot's `omitted` count before re-syncing at an older ref.
 
 ```bash
-bun run --cwd apps/site sync:skills -- --ref 3963c00e08d4e8db9a908c0b99897f0d90780afc --from ~/kis/ki/ki-agent-backpack --omit ki-dodecakrisis
+bun run --cwd apps/site sync:skills -- --ref <tag-or-commit> --from ~/kis/ki/ki-agent-backpack
 ```
 
 `--from` resolves from the command's working directory (`apps/site` with the command above), so supply a path from there or an absolute path. It reads `skills/README.md` and the existing `skill-functions.ts` source from Git blobs at that exact ref, ignoring dirty working files. A missing ref or blob fails the sync, including in a partial clone; local mode never fetches or falls back to GitHub. Omit `--from` to keep the existing GitHub route. Both routes retain the same parsers, snapshot payload and provenance.

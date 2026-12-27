@@ -1,23 +1,412 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 638" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14" width="990" height="638" data-theme="light" fill="#000000" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace"><rect x="0" y="0" width="990" height="638" fill="#f5efe0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 638" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14" width="990" height="638" data-theme="light" fill="#000000" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace"><rect x="0" y="0" width="990" height="638" fill="#f5efe0"/><metadata id="archify-software-notices">NOTICE
+Archify
+Copyright (c) 2026 tt-a1i (Archify)
+Copyright (c) 2025 Cocoon AI
+
+Archify is distributed under the Apache License, Version 2.0 (LICENSE),
+except where a file, package manifest, or third-party notice specifies otherwise.
+The separately versioned DeepSeek Harness adapter remains MIT; its bundled
+Skill retains the license of the immutable source selected in release.json.
+
+Code and contributions received under the MIT License through pre-transition
+commit 82c7e0f089a02a4d514714adf37dc2061682da5f remain available under their
+original terms. Previously published releases keep their existing licenses. The complete historical MIT
+copyright and permission notice is preserved in LICENSE-MIT. This transition
+does not revoke existing MIT grants or assert a new patent grant on behalf
+of historical contributors.
+
+Archify originated from Cocoon-AI/architecture-diagram-generator:
+https://github.com/Cocoon-AI/architecture-diagram-generator
+
+Third-party components retain their own licenses; see THIRD_PARTY_NOTICES.md
+and the license files beside those components. Names and logos do not imply
+official endorsement, and the software license grants no general trademark
+permission.
+
+These software licenses cover Archify's embedded runtime and templates, not
+ownership of a user's authored content, business data, or source repository.
+
+LICENSE
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+LICENSE-MIT
+MIT License
+
+Copyright (c) 2026 tt-a1i (Archify)
+Copyright (c) 2025 Cocoon AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+THIRD_PARTY_NOTICES.md
+# Third-party notices
+
+Archify includes optional vector data for third-party brand marks. These marks
+are provided only to identify technologies and services in user-authored
+diagrams. Their inclusion does not imply sponsorship, endorsement, partnership,
+or affiliation with Archify.
+
+Archify's license and historical MIT grants are described in LICENSE, NOTICE,
+and LICENSE-MIT. The software license does not
+replace the copyright licenses, trademark policies, or brand guidelines that
+apply to third-party marks. Users are responsible for confirming that their
+particular use is permitted.
+
+## Simple Icons
+
+Most of the built-in vector paths and their metadata were generated from
+[Simple Icons 16.28.0](https://github.com/simple-icons/simple-icons/tree/16.28.0).
+Simple Icons makes its collection work available under
+[CC0 1.0 Universal](https://github.com/simple-icons/simple-icons/blob/16.28.0/LICENSE.md).
+
+As Simple Icons explains in its
+[disclaimer](https://github.com/simple-icons/simple-icons/blob/16.28.0/DISCLAIMER.md),
+CC0 for the collection does not mean that every underlying icon is CC0. License
+and brand-guideline metadata may be incomplete or change over time. The absence
+of an individual license entry is not a grant of permission.
+
+Archify embeds the selected icons as vector-path data and may render them in a
+user-selected color. The following individual licenses were recorded in the
+pinned Simple Icons 16.28.0 metadata:
+
+| Mark | Recorded source | Recorded license | Archify treatment |
+|---|---|---|---|
+| Angular | [Angular press kit](https://angular.dev/press-kit) | [`CC-BY-4.0`](https://creativecommons.org/licenses/by/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. |
+| Apache Airflow | [Apache logos](https://apache.org/logos) | [`Apache-2.0`](https://www.apache.org/licenses/LICENSE-2.0) | Embedded as vector-path data; Apache trademarks remain subject to the [ASF trademark policy](https://www.apache.org/foundation/marks/). |
+| Apache Kafka | [Apache logos](https://apache.org/logos) | [`Apache-2.0`](https://www.apache.org/licenses/LICENSE-2.0) | Embedded as vector-path data; Apache trademarks remain subject to the [ASF trademark policy](https://www.apache.org/foundation/marks/). |
+| .NET | [.NET brand repository](https://github.com/dotnet/brand/blob/c7d0f51b8ec59531332d05fb27a5b758a7a3d689/logo/dotnet-logo.svg) | [`CC0-1.0`](https://creativecommons.org/publicdomain/zero/1.0/) | Embedded as vector-path data; color may be changed by the authored diagram. |
+| JavaScript | [JS community logo](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg) | [`MIT`](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/LICENSE) | Embedded as vector-path data; color may be changed by the authored diagram. |
+| Jenkins | [Jenkins artwork source](https://get.jenkins.io/art/) | [`CC-BY-SA-3.0`](https://creativecommons.org/licenses/by-sa/3.0/) | Embedded as vector-path data; color may be changed by the authored diagram. Jenkins retains its trademark rights. |
+| Rust | [Rust project](https://www.rust-lang.org) | [`CC-BY-SA-4.0`](https://creativecommons.org/licenses/by-sa/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. See the [Rust media guide](https://www.rust-lang.org/policies/media-guide). |
+| Vue.js | [Vue logo source](https://github.com/vuejs/art/blob/a1c78b74569b70a25300925b4eacfefcc143b8f6/logo.svg) | [`CC-BY-NC-SA-4.0`](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. The non-commercial and share-alike conditions remain applicable; see the [Vue artwork terms](https://github.com/vuejs/art/blob/a1c78b74569b70a25300925b4eacfefcc143b8f6/README.md). |
+
+The source, guideline, and known license fields for every packaged mark are
+preserved in `renderers/shared/generated-brand-marks.mjs`.
+
+## OpenAI mark
+
+The OpenAI vector path is recorded from the
+[OpenAI brand guidelines](https://openai.com/brand/), not from Simple Icons.
+Use remains subject to those current guidelines and any applicable trademark
+rights. Its inclusion does not state or imply endorsement by OpenAI.
+
+## JetBrains Mono
+
+Delivered Archify viewer artifacts embed the JetBrains Mono variable font
+subsets served by Google Fonts. For characters covered by these subsets, font
+selection does not depend on a network request or a locally installed copy.
+Uncovered characters (including CJK) still use the system fallback stack;
+browser and operating-system rasterization can differ.
+JetBrains Mono is maintained at
+[github.com/JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono)
+and is distributed under the SIL Open Font License 1.1. The complete license
+text is preserved in `assets/JetBrainsMono-OFL.txt` in the packaged Skill and
+in the font CSS carried by standalone HTML and SVG exports.
+
+## Excalifont
+
+Delivered Archify viewer artifacts also embed the Excalifont Regular WOFF2 font
+for the hand-drawn visual presets (`sketch`, `pastel`, `playbook`, and
+`notebook`). For characters covered by Excalifont, rendering does not depend on
+a network request or locally installed font; uncovered characters (including
+CJK) fall back to the local handwriting/system font stack. Excalifont is
+maintained at [github.com/excalidraw/excalifont](https://github.com/excalidraw/excalifont)
+by Excalidraw and distributed under the SIL Open Font License 1.1, whose
+complete text is preserved in `assets/JetBrainsMono-OFL.txt` and in the
+embedded font CSS carried by standalone HTML and SVG exports.
+
+## Pele
+
+The explainer renders Mermaid chart fences with an unmodified subset of
+[Pele 1.3.0](https://github.com/obsidianmd/pele), copyright (c) 2026 kepano,
+distributed under the MIT License. The subset and its license text are in
+`explainer/vendor/pele/` in the packaged Skill. Charts are rendered to static
+SVG when a page is built; delivered pages contain no Pele code.
+
+## No additional rights granted
+
+Brand names, logos, and trademarks remain the property of their respective
+owners. This notice records provenance and known terms; it does not grant rights
+that Archify does not hold, and it does not state that every packaged mark has
+been cleared for every commercial, promotional, or redistributive use.
+
+## Story HTML parser
+
+The Node story scanner and builder include parse5 7.3.0 (MIT) and entities
+6.0.1 (BSD-2-Clause), bundled into `story/vendor/html-parser.mjs`. The parser is
+not embedded in generated HTML. Pinned sources, rebuild instructions and the
+complete licenses are in `story/vendor/`.
+
+## Code Analysis external diagnostics
+
+The Code Analysis module includes the unmodified
+[OASIS SARIF 2.1.0 schema](https://github.com/oasis-tcs/sarif-spec/blob/1742a253eb654bf8a4ed7c60eaef7412b2c23553/sarif-2.1/schema/sarif-schema-2.1.0.json)
+from revision `1742a253`. Its repository content is governed by the
+[OASIS license terms and policies](https://github.com/oasis-tcs/sarif-spec/blob/1742a253eb654bf8a4ed7c60eaef7412b2c23553/LICENSE.md),
+including RF on RAND Terms Mode. The original terms are preserved in
+`modules/code-analysis/import/vendor/OASIS-LICENSE.md` in the packaged Skill.
+
+The line-context fingerprint algorithm is adapted from
+[github/codeql-action](https://github.com/github/codeql-action/blob/592d162ba3b2f5a3411d2cbf01df9f82c492f269/src/fingerprints.ts),
+revision `592d162b`, copyright (c) 2020 GitHub, under the MIT License.
+The complete license is preserved in
+`modules/code-analysis/import/vendor/CODEQL-LICENSE.txt` in the packaged Skill.
+
+## Code Analysis Atlas 3D
+
+The Atlas 3D view includes the unmodified minified build of
+[three.js](https://github.com/mrdoob/three.js) r128 (`three@0.128.0` on npm,
+`build/three.min.js`), copyright 2010-2021 three.js authors, under the MIT
+License. It is embedded in the analysis page and runs only when Atlas 3D is
+opened. The complete license is preserved in
+`modules/code-analysis/overlay/vendor/THREE-LICENSE.txt` in the packaged Skill.</metadata>
         <title id="archify-diagram-title">The work model: supervisor, worker, the work and the two moves</title>
         <desc id="archify-diagram-description">An architecture diagram generated by Archify.</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#4a5568"/>
+            <polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" fill="#4a5568"/>
           </marker>
           <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#317070"/>
+            <polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" fill="#317070"/>
           </marker>
           <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#9b2c1c"/>
+            <polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" fill="#b43b57"/>
           </marker>
           <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#1b3a5c"/>
+            <polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" fill="#6d4fc2"/>
+          </marker>
+          <marker id="edge-port-default" data-connector-port="" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+            <circle cx="3" cy="3" r="2.4" fill="#4a5568"/>
+          </marker>
+          <marker id="edge-port-emphasis" data-connector-port="" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+            <circle cx="3" cy="3" r="2.4" fill="#317070"/>
+          </marker>
+          <marker id="edge-port-security" data-connector-port="" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+            <circle cx="3" cy="3" r="2.4" fill="#b43b57"/>
+          </marker>
+          <marker id="edge-port-dashed" data-connector-port="" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+            <circle cx="3" cy="3" r="2.4" fill="#6d4fc2"/>
           </marker>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" stroke-width="0.5px" fill="none" stroke="#d4c9b4"/>
+            <path d="M 40 0 L 0 0 0 40" stroke-width="0.5px" fill="none" stroke="#000000" stroke-opacity="0"/>
           </pattern>
         </defs>
         
@@ -30,103 +419,103 @@
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover">
-          <path data-graph-role="automatic-crossover-underlay" d="M 370 246 L 282 246 Q 274 246 274 238 L 274 114" fill="none" stroke="#f5efe0" stroke-width="5.5px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="work" data-edge-to="package" data-edge-label="lives in" data-edge-key="0" data-edge-id="work-package" data-composition-points="370,246;274,246;274,114" data-composition-crossover="halo" data-composition-independent="true" d="M 370 246 L 282 246 Q 274 246 274 238 L 274 114" data-animate="edge" stroke-width="1.5px" marker-end="url(#arrowhead)" fill="none" stroke="#4a5568"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 370 246 L 286 246 Q 274 246 274 234 L 274 114" fill="none" stroke="#f5efe0" stroke-width="5.5px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="work" data-edge-to="package" data-edge-label="lives in" data-edge-key="0" data-edge-id="work-package" data-composition-points="370,246;274,246;274,114" data-composition-crossover="halo" data-composition-independent="true" d="M 370 246 L 286 246 Q 274 246 274 234 L 274 114" data-animate="edge" stroke-width="1.5px" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)" fill="none" stroke="#4a5568"/>
         </g>
         <g data-graph-role="automatic-crossover">
-          <path data-graph-role="automatic-crossover-underlay" d="M 620 246 L 708 246 Q 716 246 716 238 L 716 114" fill="none" stroke="#f5efe0" stroke-width="5.5px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="work" data-edge-to="git" data-edge-label="committed at every send" data-edge-key="1" data-edge-id="work-git" data-composition-points="620,246;716,246;716,114" data-composition-crossover="halo" data-composition-independent="true" d="M 620 246 L 708 246 Q 716 246 716 238 L 716 114" data-animate="edge" stroke-width="1.5px" marker-end="url(#arrowhead-dashed)" fill="none" stroke="#1b3a5c" stroke-dasharray="4px, 4px"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 620 246 L 704 246 Q 716 246 716 234 L 716 114" fill="none" stroke="#f5efe0" stroke-width="5.5px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="work" data-edge-to="git" data-edge-label="committed at every send" data-edge-key="1" data-edge-id="work-git" data-composition-points="620,246;716,246;716,114" data-composition-crossover="halo" data-composition-independent="true" d="M 620 246 L 704 246 Q 716 246 716 234 L 716 114" data-animate="edge" stroke-width="1.5px" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)" fill="none" stroke="#6d4fc2" stroke-dasharray="4px, 4px"/>
         </g>
         <g data-graph-role="automatic-crossover">
-          <path data-graph-role="automatic-crossover-underlay" d="M 290 436 L 378 436 Q 386 436 386 428 L 386 304" fill="none" stroke="#f5efe0" stroke-width="5.5px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="supervisor" data-edge-to="work" data-edge-label="receive: with me" data-edge-key="2" data-edge-id="supervisor-work" data-composition-points="290,436;386,436;386,304" data-composition-crossover="halo" data-composition-independent="true" d="M 290 436 L 378 436 Q 386 436 386 428 L 386 304" data-animate="edge" stroke-width="1.5px" marker-end="url(#arrowhead)" fill="none" stroke="#4a5568"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 290 436 L 374 436 Q 386 436 386 424 L 386 304" fill="none" stroke="#f5efe0" stroke-width="5.5px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="supervisor" data-edge-to="work" data-edge-label="receive: with me" data-edge-key="2" data-edge-id="supervisor-work" data-composition-points="290,436;386,436;386,304" data-composition-crossover="halo" data-composition-independent="true" d="M 290 436 L 374 436 Q 386 436 386 424 L 386 304" data-animate="edge" stroke-width="1.5px" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)" fill="none" stroke="#4a5568"/>
         </g>
         <g data-graph-role="automatic-crossover">
-          <path data-graph-role="automatic-crossover-underlay" d="M 700 436 L 612 436 Q 604 436 604 428 L 604 304" fill="none" stroke="#f5efe0" stroke-width="5.8px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="worker" data-edge-to="work" data-edge-label="holds it: With worker" data-edge-key="3" data-edge-id="worker-work" data-composition-points="700,436;604,436;604,304" data-composition-crossover="halo" data-composition-independent="true" d="M 700 436 L 612 436 Q 604 436 604 428 L 604 304" data-animate="edge" stroke-width="1.8px" marker-end="url(#arrowhead-emphasis)" fill="none" stroke="#317070"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 700 436 L 616 436 Q 604 436 604 424 L 604 304" fill="none" stroke="#f5efe0" stroke-width="5.8px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="worker" data-edge-to="work" data-edge-label="holds it: With worker" data-edge-key="3" data-edge-id="worker-work" data-composition-points="700,436;604,436;604,304" data-composition-crossover="halo" data-composition-independent="true" d="M 700 436 L 616 436 Q 604 436 604 424 L 604 304" data-animate="edge" stroke-width="1.8px" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)" fill="none" stroke="#317070"/>
         </g>
         <g data-graph-role="automatic-crossover">
           <path data-graph-role="automatic-crossover-underlay" d="M 290 464 L 700 464" fill="none" stroke="#f5efe0" stroke-width="5.5px" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="supervisor" data-edge-to="worker" data-edge-label="send: Handoff to worker" data-edge-key="4" data-edge-id="supervisor-worker" data-composition-points="290,464;700,464" data-composition-crossover="halo" data-composition-independent="true" d="M 290 464 L 700 464" data-animate="edge" stroke-width="1.5px" marker-end="url(#arrowhead)" fill="none" stroke="#4a5568"/>
+          <path data-edge-from="supervisor" data-edge-to="worker" data-edge-label="send: Handoff to worker" data-edge-key="4" data-edge-id="supervisor-worker" data-composition-points="290,464;700,464" data-composition-crossover="halo" data-composition-independent="true" d="M 290 464 L 700 464" data-animate="edge" stroke-width="1.5px" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)" fill="none" stroke="#4a5568"/>
         </g>
-        <path data-edge-from="worker" data-edge-to="supervisor" data-edge-label="send: Handoff to supervisor" data-edge-key="5" data-edge-id="worker-supervisor" data-composition-points="825,494;825,570;165,570;165,494" d="M 825 494 L 825 562 Q 825 570 817 570 L 173 570 Q 165 570 165 562 L 165 494" data-animate="edge" stroke-width="1.5px" marker-end="url(#arrowhead)" fill="none" stroke="#4a5568"/>
+        <path data-edge-from="worker" data-edge-to="supervisor" data-edge-label="send: Handoff to supervisor" data-edge-key="5" data-edge-id="worker-supervisor" data-composition-points="825,494;825,570;165,570;165,494" d="M 825 494 L 825 558 Q 825 570 813 570 L 177 570 Q 165 570 165 558 L 165 494" data-animate="edge" stroke-width="1.5px" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)" fill="none" stroke="#4a5568"/>
 
         <!-- Components -->
-        <g id="node-package" data-node-id="package" data-node-label="Work package" tabindex="0" role="button" aria-label="Focus Work package, +/_WORK/&lt;id&gt;/: five files, read in levels, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="+/_WORK/&lt;id&gt;/: five files, read in levels" data-node-context="Architecture component">
-          <title>Work package · +/_WORK/&lt;id&gt;/: five files, read in levels · Architecture component</title>
+        <g id="node-package" data-node-id="package" data-node-label="Work package" tabindex="0" role="button" aria-label="Focus Work package, in the Cairn store: work/&lt;territory&gt;/&lt;id&gt;/, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="in the Cairn store: work/&lt;territory&gt;/&lt;id&gt;/" data-node-context="Architecture component" data-node-card="">
+          <title>Work package · in the Cairn store: work/&lt;territory&gt;/&lt;id&gt;/ · Architecture component</title>
           <rect x="40" y="40" width="250" height="74" rx="8" fill="#f5efe0"/>
-          <rect x="40" y="40" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#eef1f5" stroke="#1b3a5c"/>
-          <g aria-hidden="true" data-semantic-sigil="database" transform="translate(46 46) scale(0.4583333333333333)" fill="none" stroke="#1b3a5c" stroke-width="1.35px" stroke-linecap="round" stroke-linejoin="round" opacity="0.76"><rect x="4" y="6" width="3" height="14" vector-effect="non-scaling-stroke"/><rect x="7" y="4" width="3.5" height="16" vector-effect="non-scaling-stroke"/><path d="M11.5 7.5 L14.5 6.7 L17.7 19.2 L14.7 20 Z" vector-effect="non-scaling-stroke"/><path d="M4 9 H7 M7 7 H10.5 M7 17 H10.5" vector-effect="non-scaling-stroke"/><path d="M3 20 H21" vector-effect="non-scaling-stroke"/></g>
-          <text data-node-label="" x="165" y="75" font-size="11px" font-weight="600" text-anchor="middle" fill="#1a2030">Work package</text>
-        <text x="165" y="91" font-size="9px" text-anchor="middle" fill="#4a5568">+/_WORK/&lt;id&gt;/: five files, read in levels</text>
+          <rect x="40" y="40" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#f8f5fe" stroke="#1b3a5c"/>
+          <g data-sigil-anchor=""><g aria-hidden="true" data-semantic-sigil="database" transform="translate(49 56) scale(0.5)" fill="none" stroke="#1b3757" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="3" height="14"/><rect x="7" y="4" width="3.5" height="16"/><path d="M11.5 7.5 L14.5 6.7 L17.7 19.2 L14.7 20 Z"/><path d="M4 9 H7 M7 7 H10.5 M7 17 H10.5"/><path d="M3 20 H21"/></g></g>
+          <text data-node-label="" x="69" y="66" font-size="14px" font-weight="600" text-anchor="start" data-card-width="215" fill="#1a2030">Work package</text>
+          <text x="46" y="89" font-size="10.5px" text-anchor="start" data-card-width="238" fill="#4a5568"><tspan x="46" dy="-6.5">in the Cairn store: </tspan><tspan x="46" dy="13">work/&lt;territory&gt;/&lt;id&gt;/</tspan></text>
         </g>
 
-        <g id="node-git" data-node-id="git" data-node-label="Git, the logbook" tabindex="0" role="button" aria-label="Focus Git, the logbook, git log on the work folder is the history, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="git log on the work folder is the history" data-node-context="Architecture component">
+        <g id="node-git" data-node-id="git" data-node-label="Git, the logbook" tabindex="0" role="button" aria-label="Focus Git, the logbook, git log on the work folder is the history, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="git log on the work folder is the history" data-node-context="Architecture component" data-node-card="">
           <title>Git, the logbook · git log on the work folder is the history · Architecture component</title>
           <rect x="700" y="40" width="250" height="74" rx="8" fill="#f5efe0"/>
-          <rect x="700" y="40" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#eef1f5" stroke="#1b3a5c"/>
-          <g aria-hidden="true" data-semantic-sigil="database" transform="translate(706 46) scale(0.4583333333333333)" fill="none" stroke="#1b3a5c" stroke-width="1.35px" stroke-linecap="round" stroke-linejoin="round" opacity="0.76"><rect x="4" y="6" width="3" height="14" vector-effect="non-scaling-stroke"/><rect x="7" y="4" width="3.5" height="16" vector-effect="non-scaling-stroke"/><path d="M11.5 7.5 L14.5 6.7 L17.7 19.2 L14.7 20 Z" vector-effect="non-scaling-stroke"/><path d="M4 9 H7 M7 7 H10.5 M7 17 H10.5" vector-effect="non-scaling-stroke"/><path d="M3 20 H21" vector-effect="non-scaling-stroke"/></g>
-          <text data-node-label="" x="825" y="75" font-size="11px" font-weight="600" text-anchor="middle" fill="#1a2030">Git, the logbook</text>
-        <text x="825" y="91" font-size="9px" text-anchor="middle" fill="#4a5568">git log on the work folder is the history</text>
+          <rect x="700" y="40" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#f8f5fe" stroke="#1b3a5c"/>
+          <g data-sigil-anchor=""><g aria-hidden="true" data-semantic-sigil="database" transform="translate(709 56) scale(0.5)" fill="none" stroke="#1b3757" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="3" height="14"/><rect x="7" y="4" width="3.5" height="16"/><path d="M11.5 7.5 L14.5 6.7 L17.7 19.2 L14.7 20 Z"/><path d="M4 9 H7 M7 7 H10.5 M7 17 H10.5"/><path d="M3 20 H21"/></g></g>
+          <text data-node-label="" x="729" y="66" font-size="14px" font-weight="600" text-anchor="start" data-card-width="215" fill="#1a2030">Git, the logbook</text>
+          <text x="706" y="89" font-size="10.5px" text-anchor="start" data-card-width="238" fill="#4a5568"><tspan x="706" dy="-6.5">git log on the work </tspan><tspan x="706" dy="13">folder is the history</tspan></text>
         </g>
 
-        <g id="node-work" data-node-id="work" data-node-label="The work" tabindex="0" role="button" aria-label="Focus The work, the unit; outlives every session, Architecture component" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="the unit; outlives every session" data-node-context="Architecture component">
+        <g id="node-work" data-node-id="work" data-node-label="The work" tabindex="0" role="button" aria-label="Focus The work, the unit; outlives every session, Architecture component" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="the unit; outlives every session" data-node-context="Architecture component" data-node-card="">
           <title>The work · the unit; outlives every session · Architecture component</title>
           <rect x="370" y="230" width="250" height="74" rx="8" fill="#f5efe0"/>
-          <rect x="370" y="230" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#f1e8d3" stroke="#8a5a12"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" transform="translate(376 236) scale(0.6875)" fill="none" stroke="#8a5a12" stroke-width="1.35px" stroke-linecap="round" stroke-linejoin="round" opacity="0.76">
-            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z" vector-effect="non-scaling-stroke"/>
+          <rect x="370" y="230" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#fdf8f3" stroke="#8a5a12"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" transform="translate(379 261) scale(0.75)" fill="none" stroke="#7d5316" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"><rect x="-4" y="-4" width="24" height="24" rx="6.5" fill="#e9dfc9" stroke="none"/>
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
-          <text data-node-label="" x="495" y="265" font-size="11px" font-weight="600" text-anchor="middle" fill="#1a2030">The work</text>
-        <text x="495" y="281" font-size="9px" text-anchor="middle" fill="#4a5568">the unit; outlives every session</text>
+          <text data-node-label="" x="399" y="262.5" font-size="14px" font-weight="600" text-anchor="start" data-card-width="215" fill="#1a2030">The work</text>
+          <text x="399" y="279" font-size="10.5px" text-anchor="start" data-card-width="215" fill="#4a5568">the unit; outlives every session</text>
         </g>
 
-        <g id="node-supervisor" data-node-id="supervisor" data-node-label="Supervisor" tabindex="0" role="button" aria-label="Focus Supervisor, the owner, or the coordinator for its runs, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="the owner, or the coordinator for its runs" data-node-context="Architecture component">
+        <g id="node-supervisor" data-node-id="supervisor" data-node-label="Supervisor" tabindex="0" role="button" aria-label="Focus Supervisor, the owner, or the coordinator for its runs, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="the owner, or the coordinator for its runs" data-node-context="Architecture component" data-node-card="">
           <title>Supervisor · the owner, or the coordinator for its runs · Architecture component</title>
           <rect x="40" y="420" width="250" height="74" rx="8" fill="#f5efe0"/>
-          <rect x="40" y="420" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#eef1f5" stroke="#4a5568"/>
-          <g aria-hidden="true" data-semantic-sigil="person" transform="translate(46 426) scale(0.6875)" fill="none" stroke="#4a5568" stroke-width="1.35px" stroke-linecap="round" stroke-linejoin="round" opacity="0.76">
-            <circle cx="8" cy="4.5" r="2.5" vector-effect="non-scaling-stroke"/><path d="M3 14v-2a5 5 0 0 1 10 0v2" vector-effect="non-scaling-stroke"/>
-          </g>
-          <text data-node-label="" x="165" y="455" font-size="11px" font-weight="600" text-anchor="middle" fill="#1a2030">Supervisor</text>
-        <text x="165" y="471" font-size="9px" text-anchor="middle" fill="#4a5568">the owner, or the coordinator for its runs</text>
+          <rect x="40" y="420" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#f6f7f8" stroke="#4a5568"/>
+          <g data-sigil-anchor=""><g aria-hidden="true" data-semantic-sigil="person" transform="translate(49 436) scale(0.75)" fill="none" stroke="#444f61" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"><rect x="-4" y="-4" width="24" height="24" rx="6.5" fill="#e2ded3" stroke="none"/>
+            <circle cx="8" cy="4.5" r="2.5"/><path d="M3 14v-2a5 5 0 0 1 10 0v2"/>
+          </g></g>
+          <text data-node-label="" x="69" y="446" font-size="14px" font-weight="600" text-anchor="start" data-card-width="215" fill="#1a2030">Supervisor</text>
+          <text x="46" y="469" font-size="10.5px" text-anchor="start" data-card-width="238" fill="#4a5568"><tspan x="46" dy="-6.5">the owner, or the </tspan><tspan x="46" dy="13">coordinator for its runs</tspan></text>
         </g>
 
-        <g id="node-worker" data-node-id="worker" data-node-label="Worker" tabindex="0" role="button" aria-label="Focus Worker, the coordinating agent, or a run, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="the coordinating agent, or a run" data-node-context="Architecture component">
+        <g id="node-worker" data-node-id="worker" data-node-label="Worker" tabindex="0" role="button" aria-label="Focus Worker, the coordinating agent, or a run, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="the coordinating agent, or a run" data-node-context="Architecture component" data-node-card="">
           <title>Worker · the coordinating agent, or a run · Architecture component</title>
           <rect x="700" y="420" width="250" height="74" rx="8" fill="#f5efe0"/>
-          <rect x="700" y="420" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#ddddcc" stroke="#2d5a3d"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" transform="translate(706 426) scale(0.6875)" fill="none" stroke="#2d5a3d" stroke-width="1.35px" stroke-linecap="round" stroke-linejoin="round" opacity="0.76">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5" vector-effect="non-scaling-stroke"/>
+          <rect x="700" y="420" width="250" height="74" rx="8" data-animate="node" stroke-width="1.25px" fill="#f0f9f6" stroke="#2d5a3d"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" transform="translate(709 451) scale(0.75)" fill="none" stroke="#2b533b" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"><rect x="-4" y="-4" width="24" height="24" rx="6.5" fill="#dfdfce" stroke="none"/>
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="825" y="455" font-size="11px" font-weight="600" text-anchor="middle" fill="#1a2030">Worker</text>
-        <text x="825" y="471" font-size="9px" text-anchor="middle" fill="#4a5568">the coordinating agent, or a run</text>
+          <text data-node-label="" x="729" y="452.5" font-size="14px" font-weight="600" text-anchor="start" data-card-width="215" fill="#1a2030">Worker</text>
+          <text x="729" y="469" font-size="10.5px" text-anchor="start" data-card-width="215" fill="#4a5568">the coordinating agent, or a run</text>
         </g>
 
         <!-- Connection labels -->
         <g data-edge-from="work" data-edge-to="package" data-edge-label="lives in" data-edge-key="0" data-edge-id="work-package">
-          <rect x="249.8" y="160" width="48.4" height="14" rx="3" fill="#f5efe0" stroke="#9a8358" stroke-width="0.75px"/>
-          <text x="274" y="170" font-size="8px" text-anchor="middle" fill="#4a5568">lives in</text>
+          <rect x="249.8" y="160" width="48.4" height="14" rx="7" fill="#f5efe0" stroke="#4a5568" stroke-opacity="0.3" stroke-width="0.75px"/>
+          <text x="274" y="170" font-size="10px" font-weight="500" textLength="44.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#5b6474">lives in</text>
         </g>
         <g data-edge-from="work" data-edge-to="git" data-edge-label="committed at every send" data-edge-key="1" data-edge-id="work-git">
-          <rect x="655.8" y="160" width="120.39999999999999" height="14" rx="3" fill="#f5efe0" stroke="#9a8358" stroke-width="0.75px"/>
-          <text x="716" y="170" font-size="8px" text-anchor="middle" fill="#1b3a5c">committed at every send</text>
+          <rect x="655.8" y="160" width="120.39999999999999" height="14" rx="7" fill="#f5efe0" stroke="#6d4fc2" stroke-opacity="0.4" stroke-width="0.75px"/>
+          <text x="716" y="170" font-size="10px" font-weight="500" textLength="116.39999999999999" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#6d4fc2">committed at every send</text>
         </g>
         <g data-edge-from="supervisor" data-edge-to="work" data-edge-label="receive: with me" data-edge-key="2" data-edge-id="supervisor-work">
-          <rect x="342.6" y="350" width="86.8" height="14" rx="3" fill="#f5efe0" stroke="#9a8358" stroke-width="0.75px"/>
-          <text x="386" y="360" font-size="8px" text-anchor="middle" fill="#4a5568">receive: with me</text>
+          <rect x="342.6" y="350" width="86.8" height="14" rx="7" fill="#f5efe0" stroke="#4a5568" stroke-opacity="0.3" stroke-width="0.75px"/>
+          <text x="386" y="360" font-size="10px" font-weight="500" textLength="82.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#5b6474">receive: with me</text>
         </g>
         <g data-edge-from="worker" data-edge-to="work" data-edge-label="holds it: With worker" data-edge-key="3" data-edge-id="worker-work">
-          <rect x="548.6" y="350" width="110.8" height="14" rx="3" fill="#f5efe0" stroke="#9a8358" stroke-width="0.75px"/>
-          <text x="604" y="360" font-size="8px" text-anchor="middle" fill="#317070">holds it: With worker</text>
+          <rect x="548.6" y="350" width="110.8" height="14" rx="7" fill="#f5efe0" stroke="#317070" stroke-opacity="0.4" stroke-width="0.75px"/>
+          <text x="604" y="360" font-size="10px" font-weight="500" textLength="106.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#317070">holds it: With worker</text>
         </g>
         <g data-edge-from="supervisor" data-edge-to="worker" data-edge-label="send: Handoff to worker" data-edge-key="4" data-edge-id="supervisor-worker">
-          <rect x="434.8" y="444" width="120.39999999999999" height="14" rx="3" fill="#f5efe0" stroke="#9a8358" stroke-width="0.75px"/>
-          <text x="495" y="454" font-size="8px" text-anchor="middle" fill="#4a5568">send: Handoff to worker</text>
+          <rect x="434.8" y="444" width="120.39999999999999" height="14" rx="7" fill="#f5efe0" stroke="#4a5568" stroke-opacity="0.3" stroke-width="0.75px"/>
+          <text x="495" y="454" font-size="10px" font-weight="500" textLength="116.39999999999999" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#5b6474">send: Handoff to worker</text>
         </g>
         <g data-edge-from="worker" data-edge-to="supervisor" data-edge-label="send: Handoff to supervisor" data-edge-key="5" data-edge-id="worker-supervisor">
-          <rect x="425.2" y="550" width="139.6" height="14" rx="3" fill="#f5efe0" stroke="#9a8358" stroke-width="0.75px"/>
-          <text x="495" y="560" font-size="8px" text-anchor="middle" fill="#4a5568">send: Handoff to supervisor</text>
+          <rect x="425.2" y="550" width="139.6" height="14" rx="7" fill="#f5efe0" stroke="#4a5568" stroke-opacity="0.3" stroke-width="0.75px"/>
+          <text x="495" y="560" font-size="10px" font-weight="500" textLength="135.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#5b6474">send: Handoff to supervisor</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->

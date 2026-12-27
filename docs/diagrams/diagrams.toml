@@ -5,10 +5,10 @@
 type = "architecture"
 question = "Who holds a piece of work, where does it live, and what are the two moves that pass it between supervisor and worker?"
 audience = "Knowledge Islands users learning the work model"
-traced = ["Pillars/Philosophy/Model/Processes/Work Process/Work Process.md"]
-stale_when = "the roles, the two moves or the work package's homes in the Work Process note change from c070f022"
-regenerate = "Read the Work Process note in ki-principal at c070f022. Draw the supervisor and worker beneath the work, with the work package and the Git logbook as its homes, and label send and receive on the moves between the roles. Finalise with bun run --cwd apps/site diagrams:build -- --svg work-model."
-last_checked = "1056bb668c2ab6c6724118a784fd5fe7f9891a75"
+traced = ["pillars/philosophy/model/processes/work-process/_index.md"]
+stale_when = "the roles, the two moves or the work package's homes in the Work Process note change from 81b8902c"
+regenerate = "Read the Work Process note in ki-principal at 81b8902c. Draw the supervisor and worker beneath the work, with the work package and the Git logbook as its homes, and label send and receive on the moves between the roles. Finalise with bun run --cwd apps/site diagrams:build -- --svg work-model."
+last_checked = "1951cf5d31e9998d899234cf307aed279b34088f"
 svg_form = "ki"
 commit_html = true
 

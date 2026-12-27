@@ -6,7 +6,7 @@ Regenerate a site diagram with `bun run --cwd apps/site diagrams:build -- --svg 
 
 ## Work model
 
-Who holds a piece of work, where does it live, and what are the two moves that pass it between supervisor and worker? The figure follows the Work Process note in `ki-principal` at `c070f022`; each node cites the note's lines.
+Who holds a piece of work, where does it live, and what are the two moves that pass it between supervisor and worker? The figure follows the Work Process note in `ki-principal` at `81b8902c`; each node cites the note's lines.
 
 [![Supervisor, worker, the work, its package and the two moves](work-model.svg)](work-model.html)
 
