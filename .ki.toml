@@ -71,11 +71,6 @@ checks = [
 [skills.ki-env-binding]
 
 [skills.ki-env-housekeeping]
-
-[skills.ki-env-housekeeping-claude]
-auto_memory = "disabled"
-
-[skills.ki-env-housekeeping-chatgpt]
 auto_memory = "disabled"
 
 [skills.ki-env-tokenomics]
@@ -83,10 +78,6 @@ headroom = "recommended"
 preferred_model_type = "standard"
 # User-scoped; revisit if the global MCP set is pruned.
 budgets.mcp_servers = 20
-
-[skills.ki-env-tokenomics-claude]
-
-[skills.ki-env-tokenomics-chatgpt]
 
 # -----------------------------------------------------------------------------
 # Change management
