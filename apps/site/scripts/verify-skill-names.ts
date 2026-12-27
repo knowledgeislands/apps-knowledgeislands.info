@@ -39,7 +39,6 @@ export const ALLOWED_NAMES: ReadonlyMap<string, string> = new Map([
   ['ki-design', 'repository: the design system and site structure'],
   ['ki-specifications', 'repository: KI Specifications'],
   ['ki-agent-backpack', 'repository: the KI Agent Backpack'],
-  ['ki-techne-harness', 'repository: the Techne Harness'],
   ['ki-website', 'repository: this site'],
   // Configuration and convention names a reader types as written.
   ['ki-self', 'the [skills.ki-self] table in .ki.toml, a repository-owned provider rather than a backpack skill'],
