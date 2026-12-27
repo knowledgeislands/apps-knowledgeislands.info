@@ -14,12 +14,14 @@
  * reproducible (docs/guides/developer/page-provenance.md). The stamp therefore says when the chart was
  * drawn, which is the honest claim GDR-KI-DESIGN-031 asks for.
  *
- * Only public islands are charted. Visibility is not taken from any declaration: each repository is asked
- * for anonymously, with no token and no cookie, and only one GitHub shows to a stranger (HTTP 200) is kept.
- * A 404 means the island is not public and it is dropped without trace: the snapshot records neither its
- * name nor that anything was dropped. Any other answer stops the sync, because "GitHub would not say" is
- * not "public". The shared GitHub client is deliberately not used here, because it sends a token, and a
- * token would show private repositories.
+ * Only public islands are charted, with one exception: a repository src/_data/privateRepositories.json5 declares
+ * private is kept, because the site already names it wherever it draws on it, and the page names it in plain
+ * text as being from a private repository, with no link. The visibility of every other island is not taken
+ * from any declaration: each repository is asked for anonymously, with no token and no cookie, and only one
+ * GitHub shows to a stranger (HTTP 200) is kept. A 404 means the island is not public and it is dropped
+ * without trace: the snapshot records neither its name nor that anything was dropped. Any other answer stops
+ * the sync, because "GitHub would not say" is not "public". The shared GitHub client is deliberately not used
+ * here, because it sends a token, and a token would show private repositories.
  *
  * Usage: bun scripts/sync-arcadia-snapshot.ts [--from <path-to-ki-principal>] [--charted YYYY-MM-DD]
  *        (default: ../ki-principal beside this repository, charted today in UTC)
@@ -30,11 +32,13 @@ import { writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { ArcadiaSnapshot, Island } from './lib/arcadia-snapshot.ts'
+import { isPrivateRepositoryUrl, readPrivateRepositories } from './lib/visitor-links.ts'
 
 export const SOURCE_REPOSITORY = 'knowledgeislands/ki-principal'
 export const INVENTORY_PATH = 'Admin/Governance/Known Lands.md'
 export const ROSTER_PATH = '.ki.toml'
 export const SNAPSHOT_PATH = 'src/_data/arcadiaSnapshot.json5'
+export const PRIVATE_REPOSITORIES_PATH = 'src/_data/privateRepositories.json5'
 
 const commitPattern = /^[0-9a-f]{40}$/
 const datePattern = /^\d{4}-\d{2}-\d{2}$/
@@ -162,16 +166,19 @@ export const probeVisibility = async (url: string): Promise<Visibility> => {
 }
 
 /**
- * Reconciles the roster with the inventory, keeps the public islands, and orders them Capital first, then as
- * the roster lists them. The two inventories must agree exactly, as Known Lands says they do; a member in one
- * and not the other is a finding for the Capital's owners, not something to chart around.
+ * Reconciles the roster with the inventory, keeps the public islands and those `privateRepositories` declares
+ * private, and orders them Capital first, then as the roster lists them. A declared private repository is kept
+ * without asking GitHub, since the page names it without a link. The two inventories must agree exactly, as
+ * Known Lands says they do; a member in one and not the other is a finding for the Capital's owners, not
+ * something to chart around.
  */
 export async function buildArcadiaSnapshot(
   roster: Roster,
   inventory: readonly InventoryRow[],
   ref: string,
   charted: string,
-  probe: (url: string) => Promise<Visibility> = probeVisibility
+  probe: (url: string) => Promise<Visibility> = probeVisibility,
+  privateRepositories: readonly string[] = []
 ): Promise<ArcadiaSnapshot> {
   if (!commitPattern.test(ref)) throw new Error(`"${ref}" is not a 40-character commit`)
   if (!datePattern.test(charted) || Number.isNaN(Date.parse(charted))) {
@@ -194,12 +201,14 @@ export async function buildArcadiaSnapshot(
   const ordered = [roster.capital, ...roster.members.filter((url) => url !== roster.capital)]
   const islands: Island[] = []
   for (const url of ordered) {
-    if ((await probe(url)) !== 'public') continue
+    if (!isPrivateRepositoryUrl(url, privateRepositories) && (await probe(url)) !== 'public') continue
     const row = byUrl.get(url) as InventoryRow
     islands.push({ name: row.name, repository: url, role: row.role, concern: row.concern })
   }
   if (islands[0]?.repository !== roster.capital) {
-    throw new Error(`the capital ${roster.capital} is not public; refusing to chart Arcadia without it`)
+    throw new Error(
+      `the capital ${roster.capital} is neither public nor declared private in ${PRIVATE_REPOSITORIES_PATH}; refusing to chart Arcadia without it`
+    )
   }
   return {
     source: { repository: SOURCE_REPOSITORY, path: INVENTORY_PATH, roster: ROSTER_PATH, ref },
@@ -216,9 +225,10 @@ export const renderSnapshot = (snapshot: ArcadiaSnapshot): string =>
     '//   bun run --cwd apps/site sync:arcadia',
     '//',
     `// Taken from ${SOURCE_REPOSITORY} ${INVENTORY_PATH} (roles) and ${ROSTER_PATH} (the roster),`,
-    '// which must agree. Only repositories GitHub shows to an anonymous visitor are kept; nothing about the others',
-    '// is recorded. The ref below must match the ref declared for both files in the sources frontmatter of',
-    '// src/arcadia/index.njk; verify:provenance fails the build when they disagree.',
+    '// which must agree. Only repositories GitHub shows to an anonymous visitor are kept, and those',
+    `// ${PRIVATE_REPOSITORIES_PATH} declares private, which the page names without a link; nothing about the`,
+    '// others is recorded. The ref below must match the ref declared for both files in the sources frontmatter',
+    '// of src/arcadia/index.njk; verify:provenance fails the build when they disagree.',
     '//',
     `// Charted ${snapshot.charted} at ${snapshot.source.ref}.`,
     JSON.stringify(snapshot, null, 2),
@@ -248,11 +258,13 @@ async function main(): Promise<void> {
     parseRoster(git(from, 'show', `${ref}:${ROSTER_PATH}`)),
     parseInventory(git(from, 'show', `${ref}:${INVENTORY_PATH}`)),
     ref,
-    charted
+    charted,
+    probeVisibility,
+    readPrivateRepositories(resolve(siteRoot, PRIVATE_REPOSITORIES_PATH))
   )
   await writeFile(resolve(siteRoot, SNAPSHOT_PATH), renderSnapshot(snapshot))
 
-  console.log(`sync-arcadia-snapshot: charted ${snapshot.islands.length} public islands at ${ref} on ${charted}`)
+  console.log(`sync-arcadia-snapshot: charted ${snapshot.islands.length} islands at ${ref} on ${charted}`)
   console.log('Advance the ki-principal ref and reviewed date in src/arcadia/index.njk sources to match.')
 }
 

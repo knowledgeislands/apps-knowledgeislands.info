@@ -132,6 +132,46 @@ describe('buildArcadiaSnapshot', () => {
     assert.equal(renderSnapshot(snapshot).includes('observatory'), false)
   })
 
+  test('keeps a Capital declared private, without asking GitHub, and names it in the header', async () => {
+    const asked: string[] = []
+    const capitalPrivate = async (repository: string): Promise<Visibility> => {
+      asked.push(repository)
+      return repository === url('ki-principal') || privateRepos.has(repository) ? 'not-public' : 'public'
+    }
+    const snapshot = await buildArcadiaSnapshot(
+      parseRoster(toml(members)),
+      parseInventory(knownLands(rows)),
+      ref,
+      '2026-10-19',
+      capitalPrivate,
+      ['knowledgeislands/ki-principal']
+    )
+    assert.deepEqual(
+      snapshot.islands.map((island) => [island.name, island.repository]),
+      [
+        ['ki-principal', url('ki-principal')],
+        ['apps-knowledgeislands.info', url('apps-knowledgeislands.info')],
+        ['ki-design', url('ki-design')]
+      ]
+    )
+    assert.equal(asked.includes(url('ki-principal')), false)
+    assert.match(renderSnapshot(snapshot), /src\/_data\/privateRepositories\.json5 declares private/)
+    assert.equal(renderSnapshot(snapshot).includes('observatory'), false)
+  })
+
+  test('refuses a Capital that is neither public nor declared private', async () => {
+    await assert.rejects(
+      buildArcadiaSnapshot(
+        parseRoster(toml(members)),
+        parseInventory(knownLands(rows)),
+        ref,
+        '2026-10-19',
+        async () => 'not-public'
+      ),
+      /neither public nor declared private/
+    )
+  })
+
   test('refuses a roster and an inventory that disagree', async () => {
     await assert.rejects(
       buildArcadiaSnapshot(
