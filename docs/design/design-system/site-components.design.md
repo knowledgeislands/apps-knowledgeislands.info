@@ -53,7 +53,7 @@ Tokens are not components; they are held in [Tokens](site-tokens.design.md). Eve
 | Dark callout | `.dark-callout` | A navy statement panel | The statement | Model page |
 | Breadcrumb | `.crumbs` | The trail above a page title | The trail's links | `.page-head` |
 | Status key | `.status-key` | The legend of badge meanings | The meanings | Field Guide |
-| Provenance footer | `partials/sources.njk`, `partials/provided-by.njk`, `partials/section-contents.njk`, `partials/up-link.njk` | The sources table, the Provided by box, the section contents with next page, and the link up to the section | The `sources` frontmatter, the feature-area crosswalk and the docs-section data they read | Markdown layout |
+| Provenance footer | `partials/sources.njk`, `partials/provided-by.njk`, `partials/section-contents.njk`, `partials/up-link.njk` | The sources hand-off (it renders nothing), the Provided by box, the section contents with next page, and the link up to the section | The `sources` frontmatter, the feature-area crosswalk and the docs-section data they read | Markdown layout |
 
 ## Organisms
 

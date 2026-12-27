@@ -17,9 +17,9 @@
  * base layer gives it a deliberate element rule. That second route is why `a`
  * and `h1` need nothing here — `@layer base` already owns them.
  *
- * A `.prose-provenance` rule does not count. It refines the footer's table on
- * top of the `.prose-ki` base, so treating it as coverage would report the
- * body's tables as styled by a rule that never applies to them.
+ * A `.prose-provenance` rule does not count. It refines the footer on top of
+ * the `.prose-ki` base, so treating it as coverage would report the body's
+ * elements as styled by a rule that never applies to them.
  */
 
 import { readdirSync, readFileSync } from 'node:fs'
@@ -84,9 +84,9 @@ const styledByStylesheet = (): Set<string> => {
     for (const selector of head.split(',')) {
       const trimmed = selector.trim()
 
-      // `.prose-provenance` refines the footer's table on top of the `.prose-ki`
-      // base and is deliberately not counted: it would otherwise report the
-      // body's tables as covered by a rule that never reaches them.
+      // `.prose-provenance` refines the footer on top of the `.prose-ki` base
+      // and is deliberately not counted: it would otherwise report the body's
+      // elements as covered by a rule that never reaches them.
       if (trimmed.includes('.prose-ki')) {
         // `.prose-ki :not(pre) > code` and `.prose-ki pre code` both name `code`.
         for (const element of trimmed.matchAll(/\b([a-z][a-z0-9]*)\b/g)) {

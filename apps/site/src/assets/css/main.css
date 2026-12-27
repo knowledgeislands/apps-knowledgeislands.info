@@ -1063,8 +1063,8 @@
     margin-bottom: 1.25rem;
   }
 
-  /* Where a page's sources are declared, they are provenance rather than the
-     page's conclusion — see partials/sources.njk. */
+  /* The provenance footer, the section contents and the Provided by box, is
+     about the page rather than its conclusion. */
   .prose-provenance {
     margin-top: 3.5rem;
     padding-top: 1.25rem;
@@ -1076,21 +1076,6 @@
   .prose-provenance .overline {
     font-size: 0.9375rem;
     margin-bottom: 0.625rem;
-  }
-
-  .prose-provenance table {
-    font-size: 0.8125rem;
-    margin-bottom: 0;
-  }
-
-  .prose-provenance th,
-  .prose-provenance td {
-    padding: 0.4375rem 0.75rem 0.4375rem 0;
-  }
-
-  .prose-provenance th {
-    color: var(--color-ink-light);
-    border-bottom-width: 1px;
   }
 
   /* Markdown tables carry as much of the corpus as its prose does, so they are a

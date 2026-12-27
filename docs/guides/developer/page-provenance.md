@@ -63,10 +63,10 @@ A third case sits between the two. A **vendored** page declares its `sources` in
 | `/projects/ki/commands/` | The `ki` command inventory, from `man/ki.1` | `sync-cli-commands.ts` → `src/_data/cliCommands.json5` | ADR-KI-WEBSITE-001 |
 | `/field-guide/` | The canon and decided entries of Tessera's symbol library, from `packages/tessera-symbols`, taken whole and filtered for presentation in `src/_data/kiSymbols.ts` | `sync-ki-design.ts` → `data/tesseraSymbols.json5` | KI-WEBSITE-SITE-044 |
 | `/arcadia/` | The chosen Arcadia painting, from the locked assets layer, `packages/tessera-assets/art/arcadia.png`, as responsive images | `sync-ki-design.ts` → `src/_data/arcadiaPainting.json5` | KI-WEBSITE-SITE-045 |
-| `/arcadia/` | Arcadia's public islands with their roles, from `ki-principal` `Admin/Governance/Known Lands.md` and the `.ki.toml` roster, as a dated snapshot | `sync-arcadia-snapshot.ts` → `src/_data/arcadiaSnapshot.json5` | KI-WEBSITE-SITE-046 |
+| `/arcadia/` | Arcadia's public islands with their roles, from `ki-principal` `admin/governance/known-lands.md` and the `.ki.toml` roster, as a dated snapshot | `sync-arcadia-snapshot.ts` → `src/_data/arcadiaSnapshot.json5` | KI-WEBSITE-SITE-046 |
 | `/arcadia/` | The islands chart: that snapshot drawn as an archipelago by Tessera's renderer, `packages/tessera-hexmap/src/archipelago.ts` | `sync-ki-design.ts` → `src/_data/arcadiaArchipelago.json5` and two SVGs | KI-WEBSITE-SITE-047 |
 
-The Field Guide and `/arcadia/` are hand-built Nunjucks pages rather than prose, so they cannot inherit the provenance footer from the prose layout. `verify:provenance` lists them explicitly, checks their declarations like any Markdown page's, and requires each to include `partials/sources.njk` itself.
+The Field Guide and `/arcadia/` are hand-built Nunjucks pages rather than prose, so they cannot inherit the sources partial from the prose layout. `verify:provenance` lists them explicitly, checks their declarations like any Markdown page's, and requires each to include `partials/sources.njk` itself.
 
 The same sync also renders the design system the whole site is drawn in: the token CSS, the glyph sprite, the drawn Arcadia and the logo. It renders them from the **vendored Tessera layers**, never from a sibling checkout. The site vendors each layer it uses whole under its own lock, the tokens, icons, symbols, hex map and assets layers, as `packages/tessera-*/` with a `tessera-*-lock.json` at the root, kept with `bun run self:<layer>:sync` and checked with `self:<layer>:verify`. The copies are checked in Tessera and only verified here: they are excluded from this repository's lint, format, typecheck, unused-code and dependency checks and from its workspaces. Brand art reaches the site only through the assets layer, which carries Tessera's own brand and no consumer's. `sync:design` first verifies every copy against its lock, then renders, and records the release, commit and tree hash of each layer in `src/_data/tesseraRender.json5`. `verify:provenance` runs each copy's own `verify` and fails when a lock has moved on without a re-render, so the build needs no network and no checkout outside this repository. The painting is encoded into AVIF, WebP and a JPEG fallback, never wider than the source; its manifest records that it is generated reference art whose licence is still to be recorded. Tessera was `knowledgeislands/ki-design`, with packages under `packages/tokens`, `packages/icons` and so on, until its 0.3.0 release on 14 November 2026; files rendered before then cite that name and those paths, and GitHub redirects the old name.
 
@@ -114,19 +114,19 @@ The snapshot's ref and the page's declared ref must agree, and the check **fails
 
 Nothing is fetched during a build. `apps/site/dist/` has to be reproducible, so a build that reached the network would depend on when it ran.
 
-## Publishing the declaration
+## The declaration is not published
 
-The frontmatter is not an internal note. The prose layout, `src/_includes/layouts/page.njk`, ends every page it renders with
+The frontmatter is a record for checking, not for readers. The prose layout, `src/_includes/layouts/page.njk`, ends every page it renders with
 
 ```njk
 {% include "partials/sources.njk" %}
 ```
 
-which renders the `sources` list as a provenance footer, linking each repository source at its pinned ref. A page declaring `sources: original` renders nothing. A source in a repository listed in `src/_data/privateRepositories.json5` is named in plain text, as being from that private repository, without a link, since GitHub answers a signed-out reader's request for a private repository with a 404. The same list keeps links off the islands on `/arcadia/` and the projects directory's private entries.
+and that partial renders nothing. Pages once ended with a "Written from" table of their sources, linking each at its pinned ref; the owner took it off the public pages, so the site no longer shows a reader where a page was written from. The declaration itself is unchanged and still complete: `verify:provenance` gates it, holds each vendored snapshot to the ref its page cites, and reads it in its network sweep.
 
-The check requires that include, and requires it of the layout rather than of each page. A citation readers cannot see is not a citation, and a hand-written table beside the frontmatter declaration is two records that will disagree — which is the failure the whole mechanism exists to prevent. The prompting guides once carried exactly that hand-written table; it is now generated from the same declaration the sweep reads.
+The check still requires that include, of the layout rather than of each page, so the partial stays the one place that decides whether the declaration is published, and publishing it again is a change to that file alone. A hand-written table beside the frontmatter would be two records that disagree, which is the failure the mechanism exists to prevent.
 
-It renders as a footer rather than as a `## Sources` heading. As a heading it was the last section of nearly every page, which made a table of links into other repositories read as the page's conclusion rather than as its provenance (KI-WEBSITE-SITE-024). The declaration is unchanged and still complete; only its weight on the page is.
+A repository listed in `src/_data/privateRepositories.json5` is still named in plain text wherever the site names it, without a link, since GitHub answers a signed-out reader's request for a private repository with a 404. The same list keeps links off the islands on `/arcadia/` and the projects directory's private entries.
 
 ## The sweep
 
@@ -163,7 +163,7 @@ Unlike `sources`, a prose link may point at `main`. A reader following a link wa
 
 ## Links a signed-out reader cannot open
 
-A token lifts the rate limit, and it also shows private repositories, so every check above passes a link into a private repository that every reader of the site would find missing. `--network` therefore ends with one pass that carries no credentials. It reads every `href` into `github.com` in the built `apps/site/dist/`, so it covers the provenance footer, prose, the projects directory and the islands chart alike. It asks GitHub for each linked repository once, as a signed-out reader would, one request at a time, and **fails** on a 404. Visibility belongs to the repository rather than to a path, so one request per repository answers the question a token changes. That keeps a full sweep to a few dozen requests, and the token-bearing path checks stay sound for public repositories. The pass reads the built site, so build before running it. A refusal stops the pass with a warning, as it does the other checks.
+A token lifts the rate limit, and it also shows private repositories, so every check above passes a link into a private repository that every reader of the site would find missing. `--network` therefore ends with one pass that carries no credentials. It reads every `href` into `github.com` in the built `apps/site/dist/`, so it covers prose, the projects directory and the islands chart alike. It asks GitHub for each linked repository once, as a signed-out reader would, one request at a time, and **fails** on a 404. Visibility belongs to the repository rather than to a path, so one request per repository answers the question a token changes. That keeps a full sweep to a few dozen requests, and the token-bearing path checks stay sound for public repositories. The pass reads the built site, so build before running it. A refusal stops the pass with a warning, as it does the other checks.
 
 A private link fails rather than warns because the site published it, and the remedy is the site's own: list the repository in `src/_data/privateRepositories.json5`, or turn the prose link into plain text. The build itself fails, offline, on any link into a repository that list declares private, and the sweep warns when a declared repository has become open, so the site can link it again.
 

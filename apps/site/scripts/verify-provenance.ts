@@ -43,7 +43,7 @@ const sourcesPartial = 'partials/sources.njk'
 const proseLayout = resolve(siteRoot, 'src/_includes/layouts/page.njk')
 /**
  * Hand-built pages that restate or vendor another repository's material. They carry their own layout, so they
- * cannot inherit the provenance footer from the prose layout; each must include it itself, and is checked for it.
+ * cannot inherit the sources partial from the prose layout; each must include it itself, and is checked for it.
  */
 const handBuiltPages = ['src/field-guide/index.njk', 'src/arcadia/index.njk'].map((page) => resolve(siteRoot, page))
 /** Vendored snapshots, each held to the ref its citing page declares. */
@@ -351,16 +351,17 @@ if (pages.length === 0) {
   fail('No published pages found; expected Markdown below src/docs/.')
 }
 
-// A declaration readers never see is not a published citation. Every page here
-// renders through the prose layout, so the layout is where that is held: the
-// check used to run per page, back when thirty-five bodies each pasted the
-// include in for themselves (KI-WEBSITE-SITE-024).
+// Every page hands its declaration to the sources partial, which is the one
+// place that decides whether it is published; it currently publishes nothing.
+// Every page here renders through the prose layout, so the layout is where
+// that is held: the check used to run per page, back when thirty-five bodies
+// each pasted the include in for themselves (KI-WEBSITE-SITE-024).
 if (!readFileSync(proseLayout, 'utf-8').includes(sourcesPartial)) {
-  fail(`${relative(siteRoot, proseLayout)}: does not include "${sourcesPartial}", so no page publishes its sources.`)
+  fail(`${relative(siteRoot, proseLayout)}: does not include "${sourcesPartial}", so no page hands its sources to it.`)
 }
 for (const page of handBuiltPages) {
   if (!readFileSync(page, 'utf-8').includes(sourcesPartial)) {
-    fail(`${relative(siteRoot, page)}: does not include "${sourcesPartial}", so it does not publish its sources.`)
+    fail(`${relative(siteRoot, page)}: does not include "${sourcesPartial}", so it does not hand its sources to it.`)
   }
 }
 

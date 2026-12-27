@@ -1,9 +1,8 @@
 // The repositories this site names but a signed-out reader cannot open.
 //
 // GitHub answers a signed-out request for a private repository with a 404, so the site never links into one.
-// A repository listed here is still named wherever the site draws on it: a source in a provenance footer, an
-// island on /arcadia/, an entry in the projects directory. Each is shown in plain text as being from a private
-// repository, with no link.
+// A repository listed here is still named wherever the site draws on it: an island on /arcadia/, an entry in
+// the projects directory. Each is shown in plain text as being from a private repository, with no link.
 //
 // The build fails on any link into a repository listed here, and `verify:provenance --network` fails on a link
 // into any other repository a signed-out reader cannot open, so a repository that goes private belongs here.
