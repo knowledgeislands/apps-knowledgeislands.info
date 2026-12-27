@@ -84,7 +84,7 @@
     state:
       'Public and actively developed, in continuous revision rather than versioned releases. The distilled account of the philosophy and the model is published on this site; the repository holds the full working record behind it.',
     limits:
-      'It mandates no implementation. Nothing here constrains any repository\'s code, and a change made in Arcadia obliges no tool to follow — KI Specifications exists for the cases where obligation is actually wanted. It is also not a tutorial: there is no getting-started path, because there is nothing here to install.',
+      'It mandates no implementation. Nothing here constrains any repository\'s code, and a change made in Arcadia obliges no tool to follow. It is also not a tutorial: there is no getting-started path, because there is nothing here to install.',
     role: 'Canonical source of the philosophy and conceptual model. It informs every other repository and mandates none of their implementations.',
     usage: 'A public Markdown knowledge base. Read it in the repository, or read the distilled account under Philosophy and Model on this site.',
     repository: 'https://github.com/knowledgeislands/ki-principal',
@@ -122,36 +122,6 @@
     availability: 'source',
     icon: 'archipelago',
     accent: 'teal'
-  },
-
-  // ── Portable standards ──────────────────────────────────────────────────
-  {
-    slug: 'ki-specifications',
-    name: 'ki-specifications',
-    kind: 'standard',
-    tagline: 'The canonical source of normative, portable Knowledge Islands contracts.',
-    description:
-      'KIPs, KIS documents, schemas, templates, conformance rules, reference examples, and the portable capability identity and inventory contracts. Specifications formalise concepts once they are proven and once implementations have supplied evidence; an Active KIS then governs every implementation claiming conformance within its scope.',
-    problem:
-      'A convention that exists only inside an implementation cannot be conformed to, argued with, or versioned — the code is simultaneously the rule and the only evidence of it. This repository is where a proven concept becomes a written contract that something else can claim conformance with, and be measured against.',
-    audience:
-      'Reach for it if you are implementing something that has to interoperate with Knowledge Islands, or proposing a change to a foundational concept rather than to a single tool. If you want to know how the tooling behaves today, the tool repositories and this site\'s guidance answer that faster.',
-    capabilities: [
-      'The KIP series: numbered proposals moving Draft to Review to Accepted, then Implemented once a specification exists.',
-      'The KIS series: the normative specification an accepted proposal produces, moving Draft to Active once there is real implementation experience behind it.',
-      'Schemas, templates, conformance rules and reference examples published alongside a specification.',
-      'A documented process for raising a proposal and stewarding it through review, and registries that track both series.'
-    ],
-    state:
-      'The process, the registries and the governance are in place; no KIP or KIS document is registered yet. The series start afresh at KIP-000001 and KIS-0001, so today this repository is the mechanism rather than the corpus. It is MIT licensed, text and schemas alike.',
-    limits:
-      'It formalises what implementations have already proved rather than designing ahead of them, which is why it is deliberately empty rather than speculatively full. The corpus is not published on this site: with nothing Active, there would be nothing to read.',
-    role: 'Canonical source of portable normative contracts. Active specifications constrain the backpack and the CLI; neither of them constrains a specification.',
-    usage: 'Read the canonical documents and schemas in the repository. The corpus is not yet published on this site.',
-    repository: 'https://github.com/knowledgeislands/ki-specifications',
-    availability: 'source',
-    icon: 'lighthouse',
-    accent: 'gold'
   },
 
   // ── Command-line tools ──────────────────────────────────────────────────
