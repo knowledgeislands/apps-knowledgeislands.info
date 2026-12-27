@@ -39,7 +39,8 @@ Quote `governs` and `reviewed`. An unquoted `reviewed` is read as a date by the 
 | `path` | The upstream document, relative to that repository's root. Required with `repository`. |
 | `ref` | The exact tag or 40-character commit the page was written from. Required with `repository`.† |
 | `url` | An external source that is not a Knowledge Islands repository — vendor model documentation, a standards body. |
-| `title` | The readable name the published table links by. Required with `url`; optional for a repository source, which falls back to `repository/path`. |
+| `title` | The readable name the published table links by. Required with `url` and with `visibility: private`; otherwise optional for a repository source, which falls back to `repository/path`. |
+| `visibility` | `private` for a source in a repository a signed-out reader cannot open. The table names it by its `title` in plain text, without a link. Leave it out for a public repository. |
 | `governs` | What in _this_ page came from that source. One sentence, so a refresh knows which section to re-read. |
 | `reviewed` | The ISO date a person last checked this page against that source. |
 
@@ -122,7 +123,7 @@ The frontmatter is not an internal note. The prose layout, `src/_includes/layout
 {% include "partials/sources.njk" %}
 ```
 
-which renders the `sources` list as a provenance footer, linking each repository source at its pinned ref. A page declaring `sources: original` renders nothing.
+which renders the `sources` list as a provenance footer, linking each repository source at its pinned ref. A page declaring `sources: original` renders nothing. A source declaring `visibility: private` is named without a link, since GitHub answers a signed-out reader's request for a private repository with a 404.
 
 The check requires that include, and requires it of the layout rather than of each page. A citation readers cannot see is not a citation, and a hand-written table beside the frontmatter declaration is two records that will disagree — which is the failure the whole mechanism exists to prevent. The prompting guides once carried exactly that hand-written table; it is now generated from the same declaration the sweep reads.
 
@@ -161,6 +162,12 @@ An unresolvable link is a **warning**, on the same reasoning as drift: an upstre
 
 Unlike `sources`, a prose link may point at `main`. A reader following a link wants the current document, and pinning prose links would freeze a reader's view of a living repository at whatever ref the page was last revised — the opposite of what the link is for. The check resolves whatever ref the link names.
 
+## Links a signed-out reader cannot open
+
+A token lifts the rate limit, and it also shows private repositories, so every check above passes a link into a private repository that every reader of the site would find missing. `--network` therefore ends with one pass that carries no credentials. It reads every `href` into `github.com` in the built `apps/site/dist/`, so it covers the provenance footer, prose, the projects directory and the islands chart alike. It asks GitHub for each linked repository once, as a signed-out reader would, one request at a time, and **fails** on a 404. Visibility belongs to the repository rather than to a path, so one request per repository answers the question a token changes. That keeps a full sweep to a few dozen requests, and the token-bearing path checks stay sound for public repositories. The pass reads the built site, so build before running it. A refusal stops the pass with a warning, as it does the other checks.
+
+A private link fails rather than warns because the site published it, and the remedy is the site's own: declare the source `visibility: private`, or turn the prose link into plain text.
+
 ## Refreshing a page
 
 1. Run the sweep with `--network` and take the reported pages.
@@ -172,4 +179,4 @@ Step 3 is where restating earns its keep. If every upstream change forced a matc
 
 ## What this does not cover
 
-Provenance records where prose came from. It makes no promise that the upstream document is correct, that a pinned source still exists at `main`, or that its repository is public — the [projects directory](projects-directory.md) rules on publicity still apply, and a page must not cite a source no reader can open. A private repository can be an honest source for the site's understanding, but it cannot be a published citation.
+Provenance records where prose came from. It makes no promise that the upstream document is correct or that a pinned source still exists at `main`. The [projects directory](projects-directory.md) rules on publicity still apply, and a page must not link a source no reader can open; the signed-out pass above catches one that does. A private repository can be an honest source for the site's understanding, but it cannot be a published citation: declare it `visibility: private` so the page names it without a link a reader cannot open.

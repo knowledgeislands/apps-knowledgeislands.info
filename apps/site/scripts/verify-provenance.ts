@@ -19,6 +19,10 @@
  * resolves the links a page's prose makes into Knowledge Islands repositories. Both are warnings,
  * never failures: an upstream repository editing or retiring its own guide must not break this
  * site's build. See docs/guides/developer/page-provenance.md.
+ *
+ * `--network` also follows every GitHub link the built site offers as a signed-out reader, sending no
+ * token, and fails on a repository that reader cannot open. A source in a private repository declares
+ * `visibility: private` and is published without a link, so it never reaches that pass.
  */
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -28,9 +32,11 @@ import JSON5 from 'json5'
 import { readFrontmatter } from './lib/frontmatter.ts'
 import { githubFetch, isRateLimited, rateLimitMessage } from './lib/github.ts'
 import { LAYERS, type LayerRecord, layerRecord, verifyLayer } from './lib/tessera-layers.ts'
+import { linkedRepositories, visitorVerdict } from './lib/visitor-links.ts'
 import { byExtension, walk } from './lib/walk.ts'
 
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const distDir = resolve(siteRoot, 'dist')
 const repositoryRoot = resolve(siteRoot, '../..')
 const publishedDirs = ['src/docs'].map((dir) => resolve(siteRoot, dir))
 const sourcesPartial = 'partials/sources.njk'
@@ -56,7 +62,7 @@ const prereleasePattern = /^v\d+\.\d+\.\d+-[0-9A-Za-z.-]+$/
 const commitPattern = /^[0-9a-f]{40}$/
 const datePattern = /^\d{4}-\d{2}-\d{2}$/
 
-const knownKeys = new Set(['repository', 'path', 'ref', 'url', 'title', 'governs', 'reviewed'])
+const knownKeys = new Set(['repository', 'path', 'ref', 'url', 'title', 'visibility', 'governs', 'reviewed'])
 
 /** Frontmatter values are quoted where a plain scalar would be ambiguous to Eleventy's YAML reader. */
 const unquote = (value: string): string => value.replace(/^'(.*)'$/, '$1').replace(/^"(.*)"$/, '$1')
@@ -67,6 +73,7 @@ interface Source {
   ref?: string
   url?: string
   title?: string
+  visibility?: string
   governs?: string
   reviewed?: string
 }
@@ -188,6 +195,16 @@ const checkEntry = (page: string, position: number, source: Source): void => {
     }
     if (!source.title) {
       fail(`${where}: an external source must carry a readable "title"; the published table links it by name.`)
+    }
+  }
+
+  if (source.visibility !== undefined) {
+    if (source.visibility !== 'private') {
+      fail(`${where}: visibility "${source.visibility}" is not recognised; only "private" is declared.`)
+    } else if (!source.repository) {
+      fail(`${where}: only a repository source can be private.`)
+    } else if (!source.title) {
+      fail(`${where}: a private source is published as its title without a link, so it must carry a "title".`)
     }
   }
 
@@ -604,6 +621,46 @@ const checkTesseraLayers = (): void => {
 
 checkTesseraLayers()
 
+/**
+ * Follows every GitHub repository the built site links as a signed-out reader, without a token.
+ *
+ * The checks above may carry a token, and a token shows private repositories, so a link into one passes
+ * them while every reader gets a 404. This pass asks once per repository, one request at a time, and
+ * stops at the first refusal, as the token-bearing checks do.
+ */
+const checkVisitorLinks = async (): Promise<number> => {
+  if (!existsSync(resolve(distDir, 'index.html'))) {
+    fail('dist/index.html is missing; build the site before the --network sweep, which reads the links it publishes.')
+    return 0
+  }
+  const linkedFrom = new Map<string, string[]>()
+  for (const file of walk(distDir, byExtension('.html')).sort()) {
+    const page = relative(siteRoot, file)
+    for (const repository of linkedRepositories(readFileSync(file, 'utf-8'))) {
+      const pages = linkedFrom.get(repository)
+      if (pages) pages.push(page)
+      else linkedFrom.set(repository, [page])
+    }
+  }
+  for (const [repository, pages] of linkedFrom) {
+    const verdict = await visitorVerdict(repository)
+    if (verdict.kind === 'missing') {
+      fail(
+        `${pages.join(', ')}: link${pages.length === 1 ? 's' : ''} github.com/${repository}, which a signed-out reader cannot open (HTTP ${verdict.status}). Publish a private source with "visibility: private", or drop the link.`
+      )
+    } else if (verdict.kind === 'declined') {
+      warn(
+        `GitHub declined further signed-out requests (HTTP ${verdict.status}); the remaining signed-out link checks were skipped. A token cannot help here, since it would show private repositories.`
+      )
+      break
+    } else if (verdict.kind === 'unknown') {
+      warn(`github.com/${repository}: could not be checked as a signed-out reader (${verdict.reason}).`)
+    }
+  }
+  return linkedFrom.size
+}
+
+let visitorRepositories = 0
 if (network && failures.length === 0) {
   for (const { page, source } of repositorySources) {
     await checkDrift(page, source)
@@ -611,6 +668,7 @@ if (network && failures.length === 0) {
   for (const { link, pages: linkedFrom } of linkTargets.values()) {
     await checkProseLink(linkedFrom, link)
   }
+  visitorRepositories = await checkVisitorLinks()
 }
 
 for (const message of warnings) {
@@ -626,6 +684,6 @@ if (failures.length > 0) {
 }
 
 const scope = network
-  ? `${pages.length} pages, ${repositorySources.length} repository sources and ${linkTargets.size} prose links resolved`
+  ? `${pages.length} pages, ${repositorySources.length} repository sources and ${linkTargets.size} prose links resolved, ${visitorRepositories} linked repositories open to a signed-out reader`
   : `${pages.length} pages`
 console.log(`Provenance verified (${scope}).`)
