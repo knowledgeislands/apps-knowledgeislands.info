@@ -9,9 +9,9 @@ sources:
     ref: 8897008fcee7b2c71a22115735ed038efccf7f32
     governs: 'Portable budgets, model purpose and report-only conformance'
     reviewed: '2026-10-25'
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/environment/ki-tokenomics/references/standards-tokenomics.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/environment/ki-env-tokenomics/references/standard-tokenomics.md
+    ref: abc6c26838090b9fae62d9f18214985701078e12
     governs: 'Budget categories, attribution and source-consumption policy'
     reviewed: '2026-10-25'
   - repository: knowledgeislands/ki-agentic-harness
