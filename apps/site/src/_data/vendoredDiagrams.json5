@@ -1,125 +1,13 @@
 // GENERATED FILE - do not edit.
 // bun run --cwd apps/site sync:diagrams -- --ref bb232e00707bd7c5c1fc261c514f7cbcdf7ab545
 // Copied byte for byte from knowledgeislands/ki-agent-backpack; source refs on embedding pages must match.
+// Empty since 2026-12-27: no page embeds a backpack diagram after the Docs cut, so the fourteen were removed.
 {
   "source": {
     "repository": "knowledgeislands/ki-agent-backpack",
     "path": "docs/diagrams/diagrams.toml",
     "ref": "bb232e00707bd7c5c1fc261c514f7cbcdf7ab545"
   },
-  "synced": "2026-11-14",
-  "diagrams": {
-    "skill-map": {
-      "type": "architecture",
-      "question": "What skills does the harness hold, in which source concern does each live, which functional areas does each serve, and what shape is each?",
-      "last_checked": "80fde15b648d3a93ab4a0a16c46e4c0dcab05a1a",
-      "svg": "skill-map.svg",
-      "html": "skill-map.html",
-      "receipt": "skill-map.receipt.json"
-    },
-    "skill-area-fundamentals": {
-      "type": "architecture",
-      "question": "Which outside skills do the Fundamentals skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "ccbe690457da02b9d5ff7f6c07a94c4650b41ee5",
-      "svg": "skill-area-fundamentals.svg",
-      "html": "skill-area-fundamentals.html",
-      "receipt": "skill-area-fundamentals.receipt.json"
-    },
-    "skill-area-records-and-code": {
-      "type": "architecture",
-      "question": "Which outside skills do the Records and code skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "8f4005240c3002a64af17add4bc8e878fd7e2ccd",
-      "svg": "skill-area-records-and-code.svg",
-      "html": "skill-area-records-and-code.html",
-      "receipt": "skill-area-records-and-code.receipt.json"
-    },
-    "skill-area-coordination": {
-      "type": "architecture",
-      "question": "Which outside skills do the Coordination skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "940341c56fb8ee94c902f53a9ca80bd8dfd01eb1",
-      "svg": "skill-area-coordination.svg",
-      "html": "skill-area-coordination.html",
-      "receipt": "skill-area-coordination.receipt.json"
-    },
-    "skill-area-work-and-delivery": {
-      "type": "architecture",
-      "question": "Which outside skills do the Work and delivery skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "8f4005240c3002a64af17add4bc8e878fd7e2ccd",
-      "svg": "skill-area-work-and-delivery.svg",
-      "html": "skill-area-work-and-delivery.html",
-      "receipt": "skill-area-work-and-delivery.receipt.json"
-    },
-    "skill-area-repository-types": {
-      "type": "architecture",
-      "question": "Which outside skills do the Repository types skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "80fde15b648d3a93ab4a0a16c46e4c0dcab05a1a",
-      "svg": "skill-area-repository-types.svg",
-      "html": "skill-area-repository-types.html",
-      "receipt": "skill-area-repository-types.receipt.json"
-    },
-    "skill-area-agentic-systems": {
-      "type": "architecture",
-      "question": "Which outside skills do the Agentic systems skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "940341c56fb8ee94c902f53a9ca80bd8dfd01eb1",
-      "svg": "skill-area-agentic-systems.svg",
-      "html": "skill-area-agentic-systems.html",
-      "receipt": "skill-area-agentic-systems.receipt.json"
-    },
-    "skill-area-environment": {
-      "type": "architecture",
-      "question": "Which outside skills do the Environment skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "ccbe690457da02b9d5ff7f6c07a94c4650b41ee5",
-      "svg": "skill-area-environment.svg",
-      "html": "skill-area-environment.html",
-      "receipt": "skill-area-environment.receipt.json"
-    },
-    "skill-area-acquire": {
-      "type": "architecture",
-      "question": "Which outside skills do the Acquire skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "a24e05270da551dedb03b5724edd7b44eefe99b0",
-      "svg": "skill-area-acquire.svg",
-      "html": "skill-area-acquire.html",
-      "receipt": "skill-area-acquire.receipt.json"
-    },
-    "skill-area-signals": {
-      "type": "architecture",
-      "question": "Which outside skills do the Signals skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "8f4005240c3002a64af17add4bc8e878fd7e2ccd",
-      "svg": "skill-area-signals.svg",
-      "html": "skill-area-signals.html",
-      "receipt": "skill-area-signals.receipt.json"
-    },
-    "skill-area-design": {
-      "type": "architecture",
-      "question": "Which outside skills do the Design skills rely on, which outside skills rely on them, and how do they rely on each other?",
-      "last_checked": "8f4005240c3002a64af17add4bc8e878fd7e2ccd",
-      "svg": "skill-area-design.svg",
-      "html": "skill-area-design.html",
-      "receipt": "skill-area-design.receipt.json"
-    },
-    "thread-model": {
-      "type": "workflow",
-      "question": "What steps does a piece of owner-directed work take, from the owner's message through a coordinating thread and a detached agent to the report, the mark and Project close?",
-      "last_checked": "b3b6a8085316555dfe92712595a442194b34905e",
-      "svg": "thread-model.svg",
-      "html": "thread-model.html",
-      "receipt": "thread-model.receipt.json"
-    },
-    "agentic-terms-by-example": {
-      "type": "architecture",
-      "question": "How do the agentic terms nest in practice, from machine and environment through agent host, agent and session to subagent threads and clients, with real examples?",
-      "last_checked": "a026fecbe018407c3c26673dd57c63786aee10bb",
-      "svg": "agentic-terms-by-example.svg",
-      "html": "agentic-terms-by-example.html",
-      "receipt": "agentic-terms-by-example.receipt.json"
-    },
-    "agentic-standards": {
-      "type": "architecture",
-      "question": "Which pair does each open agentic standard connect, MCP, ACP, AHP and A2A, and where do channels within and between agentic systems, and integrations, sit?",
-      "last_checked": "a026fecbe018407c3c26673dd57c63786aee10bb",
-      "svg": "agentic-standards.svg",
-      "html": "agentic-standards.html",
-      "receipt": "agentic-standards.receipt.json"
-    }
-  }
+  "synced": "2026-12-27",
+  "diagrams": {}
 }

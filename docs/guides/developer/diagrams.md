@@ -12,7 +12,7 @@ bun run --cwd apps/site sync:diagrams -- --ref bb232e00
 
 The default checkout is `../ki-agent-backpack` beside this repository. Pass `--from <path>` for another checkout. The ref must be a commit SHA; the script resolves it to forty characters and reads every file with `git show`, independently of the checkout's current revision.
 
-For every manifest entry with `commit_html = true`, the sync copies its SVG, HTML and receipt byte for byte into `apps/site/src/assets/diagrams/vendored/ki-agent-backpack/`. It replaces the snapshot, removing files no longer selected. The generated `apps/site/src/_data/vendoredDiagrams.json5` records the repository, manifest path, full ref, sync date, and each diagram's type, question, last-checked revision and file names. The fourteen diagrams at the pin above retain the backpack's `dual` SVG form. These immutable generated assets are excluded from Biome, alongside the vendored design assets; their contents must remain identical to upstream.
+For every manifest entry with `commit_html = true`, the sync copies its SVG, HTML and receipt byte for byte into `apps/site/src/assets/diagrams/vendored/ki-agent-backpack/`. It replaces the snapshot, removing files no longer selected. The generated `apps/site/src/_data/vendoredDiagrams.json5` records the repository, manifest path, full ref, sync date, and each diagram's type, question, last-checked revision and file names. No backpack diagram is vendored at present: after the December 2026 Docs cut no page embedded any of the fourteen at the pin above, so they were removed and the manifest's `diagrams` table is empty. Vendor a backpack diagram again only for a page that embeds it; it keeps the backpack's `dual` SVG form. These immutable generated assets are excluded from Biome, alongside the vendored design assets; their contents must remain identical to upstream.
 
 Every page embedding one declares a `knowledgeislands/ki-agent-backpack` source at exactly the snapshot's ref. A source for another repository, or the right ref on the wrong source entry, does not satisfy this requirement.
 
@@ -54,7 +54,7 @@ Figures use a parchment panel under both site charts. Site-owned `ki` SVGs carry
 
 ## Viewer addresses and transforms
 
-Eleventy copies the assets directory to `/diagrams/`, giving vendored viewers addresses such as `/diagrams/vendored/ki-agent-backpack/skill-map.html`. It copies site-owned HTML and SVGs from `docs/diagrams/` to `/diagrams/site/`; the command-groups viewer is `/diagrams/site/command-groups.html`.
+Eleventy copies the assets directory to `/diagrams/`, giving a vendored viewer an address such as `/diagrams/vendored/ki-agent-backpack/<slug>.html`. It copies site-owned HTML and SVGs from `docs/diagrams/` to `/diagrams/site/`; the work-model viewer is `/diagrams/site/work-model.html`.
 
 These are passthrough copies, outside template rendering. Heading anchors, external-link icons and `explicit-index-links` never process them; the transforms also guard the diagram output directory explicitly. Viewer bytes therefore match the committed HTML, including scripts and source links. Links in the surrounding site page still receive the normal portable-output rewrite.
 
