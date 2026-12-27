@@ -5,13 +5,14 @@ title: Old package shape pages
 ki-theme: website
 ki-priority: low
 ki-size: s
-ki-status: triage
+ki-status: cancelled
+ki-resolution: obsolete
 ki-assignee: work/ki.apex
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-11-29T22:12:00Z
-ki-updated-at: 2026-12-27T16:25:14Z
+ki-updated-at: 2026-12-27T20:00:07Z
 ---
 
 # Old package shape pages
@@ -33,6 +34,10 @@ The delivery regroup of 3 December 2026 folded in two site steps from ki.summit'
 
 - In: the six pages and the diagram; the command-groups diagram; the spent batch record.
 - Out: publishing; a push that publishes the site needs Kris's word.
+
+## Cancelled
+
+Cancelled on 27 December 2026 with Kris's agreement, in the Knowledge Islands roadmap cut: it was held, with no date, until the site was next worked on, and the site has just been republished. It leaves no outstanding change.
 
 ## Discussion
 
