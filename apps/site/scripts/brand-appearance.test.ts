@@ -5,7 +5,7 @@ import { describe, test } from 'node:test'
 import { byExtension, walk } from './lib/walk.ts'
 
 /**
- * BRANDED-APPEARANCE a: the site is branded, so it has one hard-coded light appearance. It does not follow the
+ * The site is branded, so it has one hard-coded light appearance. It does not follow the
  * operating system's light or dark, and its own stylesheets and scripts hold no prefers-color-scheme switching.
  */
 const siteRoot = resolve(import.meta.dirname, '..')

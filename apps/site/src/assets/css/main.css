@@ -9,7 +9,7 @@
    muted = #a9b4c4, accent = #9fbbd8) apply inside them in either colour scheme. A printed plate
    carries data-appearance="light" for the same reason the other way round.
 
-   The site is branded: one hard-coded light appearance (BRANDED-APPEARANCE a, GDR-KI-DESIGN-025), set on <html> in the
+   The site is branded: one hard-coded light appearance (GDR-KI-DESIGN-025), set on <html> in the
    base layout. It does not follow the operating system's scheme and offers no selector, so the stylesheet holds no
    dark page rules. A rule for content inside a navy surface is written [data-appearance="dark"]:where(:not(:root)). */
 
@@ -568,7 +568,7 @@
     border-bottom: 1px solid rgb(245 239 224 / 10%);
   }
 
-  /* The page you are on is shown by underlining its link, as the wide menu does (NAV-LOOK a): no chip, no bold-only mark.
+  /* The page you are on is shown by underlining its link, as the wide menu does: no chip, no bold-only mark.
      The underline is the text's own, in the gold the wide menu's rule takes. */
   .menu-panel a[aria-current="page"]:where(:not(.btn)) {
     text-decoration: underline;

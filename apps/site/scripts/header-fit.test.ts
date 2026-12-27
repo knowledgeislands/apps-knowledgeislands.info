@@ -1,7 +1,7 @@
 /**
  * The header's geometry, measured in a real browser: at every width that matters the page has no horizontal overflow
  * and nothing in the header sits outside the viewport, in light, its one appearance. The site is branded and carries no theme
- * selector (THEME-BRANDED a), so the header holds no Appearance Switch choice.
+ * selector, so the header holds no Appearance Switch choice.
  *
  * It drives headless Chrome over the DevTools protocol with no extra dependency, so it needs a built `dist/` and a
  * Chrome binary. It is opt-in, because it starts a browser: run it with

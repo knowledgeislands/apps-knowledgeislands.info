@@ -15,7 +15,7 @@
     })
   }
 
-  // The site is branded: one light appearance, no theme selector (BRANDED-APPEARANCE a).
+  // The site is branded: one light appearance, no theme selector.
 
   // Field Guide: filter the symbol groups by category. Without script the filter row is hidden and
   // every group shows.
