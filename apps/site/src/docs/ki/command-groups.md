@@ -1,97 +1,92 @@
 ---
-title: How Command Groups Divide
-description: The eighteen command groups in ki v0.13.0, what each operates on and when to use it.
-order: 2
+title: The ki CLI
+description: What each ki command group is for in ki v0.38.0, where ki keeps its files, how update and upgrade differ, and how commands select repositories and territories.
+order: 1
 permalink: /docs/ki/command-groups/
 sources:
   - repository: knowledgeislands/tools-ki
     path: man/ki.1
-    ref: v0.13.0
-    governs: 'The eighteen groups and their command scopes'
-    reviewed: '2026-10-25'
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/governance/ki-trades/SKILL.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
-    governs: 'The current hold on new trade submissions'
-    reviewed: '2026-10-25'
+    ref: v0.38.0
+    governs: 'The command groups and what each operates on, the four locations and their resolution order, and the refusals'
+    reviewed: '2026-12-27'
+  - repository: knowledgeislands/tools-ki
+    path: docs/guides/user/local-installation.md
+    ref: v0.38.0
+    governs: 'How ki update decides whether to replace the executable, and the local diagnose and repair commands'
+    reviewed: '2026-12-27'
+  - repository: knowledgeislands/tools-ki
+    path: docs/guides/user/repository-operations.md
+    ref: v0.38.0
+    governs: 'Repository selection, repair and ki repo upgrade'
+    reviewed: '2026-12-27'
+  - repository: knowledgeislands/tools-ki
+    path: docs/guides/user/territory-selection.md
+    ref: v0.38.0
+    governs: 'Territory handles, selectors and island condition'
+    reviewed: '2026-12-27'
 ---
 
-# How Command Groups Divide
+# The ki CLI
 
-You can choose a command by the thing you want to inspect or change: your installation, a repository, a territory, a work package or a source of knowledge. The eighteen groups below follow the manual shipped with `ki` at `v0.13.0`.
+You can choose a `ki` command by the thing you want to inspect or change: your machine, one repository, a territory, the work model or a knowledge base. This page says what each command group is for at `v0.38.0`, where `ki` keeps its files, and which of the two refresh commands you want; [every ki command](/docs/ki/commands/) is the full inventory, taken from the tool's own manual.
 
-{% figure "command-groups", "The eighteen command groups in tools-ki v0.13.0, labelled by what each operates on." %}
+`ki` is a host, not a rule book. `ki repo audit` and `ki repo conform` implement no checks of their own: they resolve the skills a repository declares, verify the installed backpack that supplies them, and run the operations those skills register. "The audit passed" therefore means exactly that the declared skills' checks passed, and says nothing about rules nobody declared.
 
-## General
+## The command groups
 
-The root invocation and `ki help` operate on the command tree. Use them to discover a command path or ask for help with a nested action before supplying its arguments.
+| Group | What it is for |
+| --- | --- |
+| `ki bootstrap`, `ki update` | Set up your user environment, and later refresh the executable and installed backpacks. |
+| `ki backpack` | Install, inspect, search and remove backpacks, and report what is missing or outdated. |
+| `ki skill` | Add or remove a skill in your user scope, for every repository you work in. |
+| `ki diag`, `ki doctor`, `ki repair`, `ki cleanup`, `ki inventory` | Inspect and mend the local installation: share-safe facts, health checks, user skill links, stale state and what is installed. |
+| `ki docs`, `ki completion`, `ki help` | Print documentation locations, shell completion and help. |
+| `ki repo` | Everything for one or more repositories: `init`, `educate`, `audit`, `conform`, `diag`, `repair`, `upgrade`, repository-scope `skill`, `roadmap`, `store`, `open` and `path`, and two file migrations, `rename-files` and `convert-links`, that only plan until you pass `--apply`. |
+| `ki registry` | Record which KI repositories are checked out on this machine, and where. |
+| `ki territory` | Discover territories from their Capitals, show and audit their members, and open or list their roots. |
+| `ki work` | Read the work model in the Cairn store: `status` shows work packages by view from each `_index.md`, `resolve` reads work ids and paths as Summit to Apex sets, and `base` flags change documents whose inputs have moved on. All three are read-only. |
+| `ki link` | Print a Markdown link for each roadmap work record you name. |
+| `ki kb` | Index and search one registered knowledge base. |
+| `ki tokens` | Collect, merge and report the estate's weekly token use as token snapshots. |
+| `ki estate` | Preview, apply or roll back moving this machine's checkouts to a tracked estate manifest. |
+| `ki mcp` | Install, update, list, roll back and remove versioned MCP server source releases. It does not bind a server into an agent client. |
+| `ki git`, `ki markdown` | Check a commit message against the Git message rules, and convert Markdown links between flavours in named files. |
+| `ki dev` | For backpack contributors: point an installed backpack at a local checkout and back to its verified archive. |
 
-## Global options
+Your installed binary is the authority on exact grammar: `ki --help`, `ki <command> --help` and `man ki` answer for the version you have.
 
-`--help` and `--version` inspect the selected command or the installed executable. Reach for them when checking grammar or confirming which release you are actually running.
+## Where ki keeps its files
 
-## Installation
+Each location takes the first value that is set in its row:
 
-`ki bootstrap` establishes your user environment: detected agents, the canonical backpack and core user skills. Use it on a new machine, or add `--refresh` after changing the agent runtimes you use; [getting started](/docs/ki/getting-started/) carries the first-run sequence.
+| Contents | Resolution order |
+| --- | --- |
+| Data: installed backpacks and MCP source releases | `$KI_DATA_HOME`, then `$XDG_DATA_HOME/ki`, then `~/.local/share/ki` |
+| Configuration: your user-scope declarations | `$KI_CONFIG_HOME`, then `$XDG_CONFIG_HOME/ki`, then `~/.config/ki` |
+| Cache: recoverable working material | `$KI_CACHE_HOME`, then `$XDG_CACHE_HOME/ki`, then `~/.cache/ki` |
+| State: the repository registry, among other things | `$KI_STATE_HOME`, then `$XDG_STATE_HOME/ki`, then `~/.local/state/ki` |
 
-## Local management
+`ki diag --full` prints the values in force. One file lives in none of these: each repository's `.ki.toml`, at its root, travels with the repository, so someone who clones it inherits the same governance without configuring their own machine.
 
-These commands inspect or maintain machine-local KI state: `ki inventory`, `ki diag`, `ki doctor`, `ki repair` and `ki update`, alongside completion, documentation locations, Markdown conversion, MCP source installations and editor projections. Use [local utility commands](/docs/ki/local-commands/) to distinguish inspection from a deliberate write.
+## Update and upgrade
 
-## User management
+The two refresh commands are not interchangeable.
 
-`ki skill add` and `ki skill remove` change which skills are active for you across repositories. Use them when a way of working should follow your agent rather than govern one particular island; [capability lifecycle](/docs/ki/capability-lifecycle/) explains the two activation scopes.
+| Command | Scope | Refreshes |
+| --- | --- | --- |
+| `ki update` | Your machine | Every installed backpack, and the `ki` executable where `ki` owns it. |
+| `ki repo upgrade` | One or more repositories | The backpacks that supply the skills those repositories declare. |
 
-## Repository options
+`ki update` advances each backpack to an exact published release, never to whatever a branch holds, so two machines running it land on the same payload, and it refuses any replacement that would drop a capability in use. It replaces the executable only when the installer it ships wrote that installation. A Homebrew installation is Homebrew's to upgrade, with `brew upgrade knowledgeislands/tap/ki`, and a linked development build is yours. `ki update --cli` makes the executable update a requirement, failing rather than quietly refreshing only the backpacks, which is what a script wants.
 
-Repository selectors choose the physical checkouts a `ki repo` action will operate on. Use `--repo`, `--territory`, `--estate` or `--principals`, with optional filters, when the current repository is too narrow or an explicit selection is clearer.
+`ki repo upgrade` stops rather than choosing when a declared skill resolves to two providers, or to none, and refuses a replacement that would remove a capability the repository still declares; all of these refusals come before anything changes. Neither command activates or deactivates a skill. To see whether anything is behind before changing it, `ki backpack outdated` reports and changes nothing, and `ki backpack missing` reports a wanted skill that no installed backpack supplies, which refreshing will never fix.
 
-## Repository management
+## Repositories and territories
 
-`ki repo` declares, opens, audits, conforms, diagnoses and repairs repositories, manages their skill declarations and source stores, and reads or maintains roadmap records. Reach for it when an island's declared governance or local projections need attention; [repositories and territory](/docs/ki/repositories-and-territory/) explains selection and repair.
+Repository commands act on the repository you are standing in unless you select others. `--repo <path-or-pattern>` names repositories, `-t <handle>` selects a registered territory, `--estate` every registered repository, `--principals` every territory Capital, and `-f <prefix>` narrows any of these by directory-name prefix, as in `ki repo -t ki -f tools- audit`. The registry that makes this possible is an inventory, not a judgement: `ki registry add` records a checkout's identity and path and applies no repairs.
 
-## Batch records
+A territory is found through its Capital. `ki territory list` shows the registered Capitals' handles, `ki territory show -t <handle>` lists the members with each one's declared maturity and its health from the latest audit on this machine, and `ki territory audit` reports every member it cannot resolve, with the repair for each. Repositories can also declare stores beside their Git checkout, such as a source store for material unsuitable for Git; `ki repo store` lists, creates and binds them.
 
-`ki repo batch` records an already-approved, exact set of Ready work items in one repository. Use it for a bounded delivery window that needs a protected authority envelope and an evidence ledger, as described in [work and agents](/docs/ki/work-and-agents/).
+## When a command refuses
 
-## Knowledge Base search
-
-`ki kb index`, `search` and `status` operate on a derived search index for one explicitly registered Knowledge Base. Use them to retrieve current local notes with scoped citations; the notes remain authoritative and search needs explicit provisioning.
-
-## Registry management
-
-`ki registry` records and lists canonical repository identities and their local checkout roots. Use it when a checkout must become visible to territory selection, trades or KB search, remembering that registration records presence rather than conformance.
-
-## Backpack management
-
-`ki harness` installs, inspects, reinstalls or removes compatible capability payloads. Use it when a skill's provider is missing or needs inspection; installing its payload and activating its skills remain separate decisions.
-
-## Trades
-
-`ki repo trade` inspects routes and operates each repository's local side of an exchange. New submissions are currently on hold under the pinned backpack; use the supported receipt and observation commands for existing records, with [trades and acquisition](/docs/ki/trades-and-acquisition/) explaining the boundary.
-
-## Territory management
-
-`ki territory` resolves a Capital's declared membership and can show, audit, open or inspect the selected local roots. Use it when you need an overview or editor view of several islands without changing what each island authorises.
-
-## Acquisition
-
-`ki acquire` lists enabled adapters and imports supplied source material into the selected receiver. Use ChatGPT's local-capture adapter or Granola's configured connection when preserving evidence; confirmed source marking is a separate operation from import.
-
-## Background agents
-
-`ki agent` prepares prompts, launches detached workers, queues dependent runs and reports their progress and results. Use it to delegate a bounded task while keeping its authority, status and report visible; [work and agents](/docs/ki/work-and-agents/) gives the operating sequence.
-
-## Work model
-
-`ki work status` reads work packages and groups them by who holds them and whether they are moving, stuck, blocked or on hold. Use it to find what needs attention without changing any work state.
-
-## Estate convergence
-
-`ki estate converge` previews how local checkouts differ from a tracked target manifest, and can deliberately apply or roll back recorded moves and repairs. Use it for a planned estate rearrangement, or its separate `--hooks` pass for supported hook bindings.
-
-## Development
-
-`ki dev` switches installed backpacks between verified archives and remembered local development checkouts, and checks or regenerates skill surfaces. Use it while maintaining a backpack; ordinary users normally stay on the verified installation.
-
-[Every ki command](/docs/ki/commands/) publishes all {{ cliCommands.counts.commands }} entries from the release manual, including arguments and options. Your installed executable's `--help` remains the authority for the version on your machine.
+`ki` refuses unknown options, ambiguous skills, unsafe paths and managed state it does not recognise, and each refusal names its way out. Most of what `ki` manages is a link between two records, a declaration and its payload or a registry entry and its checkout, so deleting a file that looks stale usually breaks the other half of the pair. Use the commands built to reconcile them: `ki doctor` and `ki repo diag` say what is broken, and `ki repair` and `ki repo repair`, each with a dry run first, mend user and repository links respectively.

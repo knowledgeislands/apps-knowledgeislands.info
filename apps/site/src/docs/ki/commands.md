@@ -2,13 +2,13 @@
 title: Every ki Command
 description: The complete ki command reference, grouped by operational scope, vendored from the tool's own manual at a pinned release.
 permalink: /docs/ki/commands/
-order: 4
+order: 2
 sources:
   - repository: knowledgeislands/tools-ki
     path: man/ki.1
-    ref: v0.13.0
+    ref: v0.38.0
     governs: 'The whole inventory below, vendored from the manual''s COMMAND GROUPS and SYNOPSIS sections rather than restated'
-    reviewed: '2026-10-25'
+    reviewed: '2026-12-27'
 ---
 
 # Every `ki` Command
@@ -45,6 +45,6 @@ The version you have installed is the authority on exact grammar. `ki --help` an
 
 ## What this page cannot tell you
 
-An inventory says what exists, not when to reach for it. The commands that carry a real decision have a page of their own: [the capability lifecycle](/docs/ki/capability-lifecycle/) for `harness` and `skill`, [update and upgrade](/docs/ki/update-upgrade/) for keeping an installation current, [local utility commands](/docs/ki/local-commands/) for the inspection surface, and [the ChatGPT capture format](/docs/ki/chatgpt-local-capture/) for local-capture input. [Work and agents](/docs/ki/work-and-agents/), [repositories and territory](/docs/ki/repositories-and-territory/) and [trades and acquisition](/docs/ki/trades-and-acquisition/) explain the other workflows from a user's view.
+An inventory says what exists, not when to reach for it. [The CLI overview](/docs/ki/command-groups/) says what each group is for, which of `ki update` and `ki repo upgrade` you want, and how repository and territory selection works. [Get Started](/docs/get-started/) walks the first run in order, from installing `ki` to a repository that audits clean.
 
 It also says nothing about exit codes, configuration file locations, or the environment variables `ki` reads. Those are in the same manual, under sections this page does not vendor, and `man ki` on a machine with the tool installed is the fastest way to them.

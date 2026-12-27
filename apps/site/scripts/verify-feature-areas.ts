@@ -5,7 +5,7 @@
  * must be able to understand, each mapped to the skills and commands that provide it and to the
  * page that explains it. The Docs sections are the reading view. Nothing in the build would
  * notice the two drifting apart: an area could name a skill the backpack has since renamed, point
- * at a page that was moved, or a page could be written in Ways of working that no area claims
+ * at a page that was moved, or a page could be written in Working with Agents that no area claims
  * and so carries no Provided by box. This gate holds the two views together.
  *
  * What is checked, all against source so the gate can run before a build:
@@ -16,7 +16,7 @@
  *     name the backpack no longer has;
  *   - every `page` an area names resolves to a Markdown page under `src/docs/` whose permalink
  *     is that path;
- *   - every Markdown page under the Skills, Ways of working, Knowledge and Standards sections is
+ *   - every Markdown page under the Skills, Working with Agents, Knowledge and Standards sections is
  *     claimed by exactly one area. Skills pages are exempt: they are about skills in general, not
  *     about one area, and carry no box.
  *
@@ -44,7 +44,7 @@ export type FeatureArea = {
 }
 
 /** The sections whose Markdown pages an area must claim. Skills is listed to be walked, then exempted. */
-export const CLAIMED_SECTIONS = ['skills', 'ways-of-working', 'knowledge', 'standards'] as const
+export const CLAIMED_SECTIONS = ['skills', 'working-with-agents', 'knowledge', 'standards'] as const
 export const EXEMPT_SECTIONS = ['skills'] as const
 
 /** The `page` field as a list, whether it was written as one path or several. */

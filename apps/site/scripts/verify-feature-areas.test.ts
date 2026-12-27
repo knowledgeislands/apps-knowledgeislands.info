@@ -21,7 +21,7 @@ const area = (overrides: Partial<FeatureArea> = {}): FeatureArea => ({
   title: 'Roadmap lifecycle',
   skills: ['ki-work', 'ki-next'],
   commands: ['ki batch'],
-  page: '/docs/ways-of-working/roadmap-lifecycle/',
+  page: '/docs/working-with-agents/roadmap-lifecycle/',
   ...overrides
 })
 
@@ -50,7 +50,7 @@ describe('pagesOf', () => {
 describe('checkFeatureAreas', () => {
   test('passes a crosswalk whose skills exist and whose pages are each claimed once', () => {
     const failures = checkFeatureAreas([area()], skills, [
-      page('ways-of-working', 'roadmap-lifecycle'),
+      page('working-with-agents', 'roadmap-lifecycle'),
       page('ki', 'commands')
     ])
     assert.deepEqual(failures, [])
@@ -58,15 +58,15 @@ describe('checkFeatureAreas', () => {
 
   test('fails a skill the catalogue does not hold', () => {
     const failures = checkFeatureAreas([area({ skills: ['ki-work', 'ki-retired'] })], skills, [
-      page('ways-of-working', 'roadmap-lifecycle')
+      page('working-with-agents', 'roadmap-lifecycle')
     ])
     assert.equal(failures.length, 1)
     assert.match(failures[0] ?? '', /ki-retired/)
   })
 
   test('fails a page path that matches no Markdown page', () => {
-    const failures = checkFeatureAreas([area({ page: '/docs/ways-of-working/missing/' })], skills, [
-      page('ways-of-working', 'roadmap-lifecycle')
+    const failures = checkFeatureAreas([area({ page: '/docs/working-with-agents/missing/' })], skills, [
+      page('working-with-agents', 'roadmap-lifecycle')
     ])
     assert.ok(failures.some((failure) => failure.includes('matches no Markdown page')))
     assert.ok(failures.some((failure) => failure.includes('no feature area claims it')))
@@ -74,7 +74,7 @@ describe('checkFeatureAreas', () => {
 
   test('fails a page in a claimed section that no area names', () => {
     const failures = checkFeatureAreas([area()], skills, [
-      page('ways-of-working', 'roadmap-lifecycle'),
+      page('working-with-agents', 'roadmap-lifecycle'),
       page('knowledge', 'knowledge-bases')
     ])
     assert.deepEqual(failures, [
@@ -84,14 +84,14 @@ describe('checkFeatureAreas', () => {
 
   test('fails a page two areas claim', () => {
     const second = area({ slug: 'tending', title: 'Tending', skills: ['ki-repo-kb'], commands: [] })
-    const failures = checkFeatureAreas([area(), second], skills, [page('ways-of-working', 'roadmap-lifecycle')])
+    const failures = checkFeatureAreas([area(), second], skills, [page('working-with-agents', 'roadmap-lifecycle')])
     assert.equal(failures.length, 1)
     assert.match(failures[0] ?? '', /claimed by 2 areas \(roadmap-lifecycle, tending\)/)
   })
 
   test('exempts Skills pages and ignores sections outside the four', () => {
     const failures = checkFeatureAreas([area()], skills, [
-      page('ways-of-working', 'roadmap-lifecycle'),
+      page('working-with-agents', 'roadmap-lifecycle'),
       page('skills', 'catalogue'),
       page('ki-agent-backpack', 'tuning')
     ])
@@ -102,7 +102,7 @@ describe('checkFeatureAreas', () => {
     const failures = checkFeatureAreas(
       [area(), area({ page: undefined }), area({ slug: 'Bad Slug', title: '', page: undefined })],
       skills,
-      [page('ways-of-working', 'roadmap-lifecycle')]
+      [page('working-with-agents', 'roadmap-lifecycle')]
     )
     assert.ok(failures.some((failure) => failure.includes('declared twice')))
     assert.ok(failures.some((failure) => failure.includes('kebab-case')))

@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 import { test } from 'node:test'
 import { receiptFailures, repositoryRoot } from './diagrams.ts'
 
-const slug = 'command-groups'
+const slug = 'work-model'
 const type = 'architecture'
 const names = [`${slug}.${type}.json`, `${slug}.html`, `${slug}.receipt.json`]
 

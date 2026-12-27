@@ -1,7 +1,7 @@
 ---
 title: Get Started
 order: 1
-description: Arcadia is the canonical instance of Knowledge Islands. Learn how the Contribution Process works, how to establish your own island, and how islands federate into archipelagos.
+description: Install ki, bootstrap your machine, give a first repository its identity, add the skills that govern it and run its first audit, with a check after every step.
 layout: layouts/base.njk
 ---
 {% from "macros/icons.njk" import kiIcon %}
@@ -9,191 +9,119 @@ layout: layouts/base.njk
 <!-- Hero -->
 <section class="section-navy hero-section hero-section-standard">
   <div class="page-container">
-    <p class="overline-gold">Arcadia</p>
-    <h1 class="heading-display-light" style="font-size: clamp(2.25rem, 4vw, 3.25rem); margin-bottom: 1.25rem; max-width: 32ch;">Start Your Own Knowledge Island</h1>
-    <p style="font-size: 1.125rem; color: rgb(245 239 224 / 75%); max-width: 52ch; line-height: 1.7; margin-bottom: 2rem;">Arcadia is the canonical, living instance of the Knowledge Islands model — this site is its public face. Here is how it works, and how you can build one.</p>
+    <p class="overline-gold">Get Started</p>
+    <h1 class="heading-display-light" style="font-size: clamp(2.25rem, 4vw, 3.25rem); margin-bottom: 1.25rem; max-width: 32ch;">From nothing installed to a repository that audits clean</h1>
+    <p style="font-size: 1.125rem; color: rgb(245 239 224 / 75%); max-width: 52ch; line-height: 1.7; margin-bottom: 2rem;">Five steps and about ten minutes. Each step ends with a command that proves it worked, so a problem shows itself at the step that caused it rather than three steps later.</p>
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <a href="/philosophy/" class="btn-ghost-light">Philosophy</a>
-      <a href="/model/" class="btn-ghost-light">The Model</a>
+      <a href="#install" class="btn-ghost-light">Start with step 1</a>
+      <a href="/model/#founding" class="btn-ghost-light">Founding an island</a>
     </div>
   </div>
 </section>
 
-<!-- What Arcadia is -->
+<!-- Before you start -->
 <section class="section-parchment section-pad">
   <div class="page-container" style="max-width: 64rem;">
     <div style="max-width: 42rem;">
-      <p class="overline">The canonical instance</p>
-      <h2 style="font-size: 1.875rem; margin-bottom: 1.25rem;">Arcadia is not documentation</h2>
+      <p class="overline">Before you start</p>
+      <h2 style="font-size: 1.875rem; margin-bottom: 1.25rem;">What this page sets up</h2>
       <div class="prose-ki" style="max-width: none;">
-        <p>Philosophy describes what Knowledge Islands <em>is</em>. The Model describes how it <em>works</em>. Arcadia is the third part: a record of what this island <em>does</em>.</p>
-        <p>Most knowledge management systems describe themselves abstractly. Arcadia demonstrates the model in practice — its Pillars, its Council, its active Streams, its Contribution Process. Every convention the model defines, Arcadia enacts. The reading order is: Philosophy → Model → here.</p>
+        <p><code>ki</code> is the command-line tool that installs Knowledge Islands skills on your machine and runs their checks against your repositories. A <strong>skill</strong> is a packaged standard or procedure an agent can follow; a <strong>backpack</strong> is a verified collection of them. You need a POSIX shell, <code>curl</code> or Homebrew, an agent runtime such as Claude Code or Codex, and a Git checkout of one repository you mean to govern.</p>
+        <p>This page is about the tools. Founding an island as a body of knowledge, with its Charter, its Council and its territory, is part of the model, and <a href="/model/#founding">The Model</a> describes it.</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Three-part structure cards -->
-    <div class="grid-3col" style="gap: 1.5rem; margin-top: 3rem;">
+<!-- The five steps -->
+<section class="section-mist section-pad">
+  <div class="page-container" style="max-width: 64rem;">
+    <p class="overline">The first run</p>
+    <h2 style="font-size: 1.875rem; margin-bottom: 2rem;">Five steps</h2>
+
+    <div class="prose-ki" style="max-width: 46rem;">
+
+      <h3 id="install">1. Install <code>ki</code></h3>
+      <p>Homebrew is the recommended route, because Homebrew then owns upgrades and removal:</p>
+      <pre><code>brew install knowledgeislands/tap/ki</code></pre>
+      <p>Naming the tap in the argument taps it for you. The alternative is this site's installer endpoint. Pass a release explicitly so you get the version you asked for; leaving it out resolves the latest release, which is convenient and not reproducible:</p>
+      <pre><code>curl -fsSL https://knowledgeislands.info/install/ki | sh -s -- v0.38.0</code></pre>
+      <p>The installer verifies a signed checksum manifest before it downloads anything, and places the executable in <code>~/.local/bin</code> unless <code>KI_CLI_INSTALL_DIR</code> says otherwise.</p>
+      <p><strong>Check it worked:</strong> <code>ki --version</code> prints the release, and <code>ki diag</code> prints a share-safe summary of the installation, including its mode. If the command is not found, the install directory is not on your <code>PATH</code>: add it and open a new shell rather than moving the binary.</p>
+
+      <h3 id="bootstrap">2. Bootstrap your user environment</h3>
+      <pre><code>ki bootstrap</code></pre>
+      <p>Bootstrap detects the agent runtimes on your machine, writes the KI user configuration, installs the verified canonical backpack, <code>knowledgeislands/ki-agent-backpack</code>, and links the two core user skills, <code>ki-keystone</code> and <code>ki-work</code>, into each agent's user skill directory. It reuses an existing agent configuration rather than replacing it, so running it again is safe.</p>
+      <p><strong>Check it worked:</strong> <code>ki doctor</code> checks the configuration, the agents it found, the installed backpacks and the skill links, and says what to do about anything broken. If it finds no agent, install your agent first and run <code>ki bootstrap --refresh</code>, which is also the command to use later when you add an agent.</p>
+
+      <h3 id="repository">3. Give a repository its identity</h3>
+      <p>A repository joins Knowledge Islands by carrying a <code>.ki.toml</code> at its root. If it already has one, register the checkout with <code>ki registry add --repo &lt;path&gt;</code>. If it has none, run this from the root of the existing Git checkout:</p>
+      <pre><code>ki repo init \
+  --repository https://github.com/example/lantern \
+  --capital https://github.com/example/lantern-capital \
+  --title "Lantern" \
+  --description "What this repository is for." \
+  --repo-code LANTERN \
+  --runtime claude-code \
+  --visibility public</code></pre>
+      <p><code>--capital</code> names the Capital of the repository's territory; give the repository's own address when it is its own Capital. Initialisation writes the identity and registers the checkout on your machine. It does not create a Git repository: the checkout must already exist. The provider of the repository's skills is declared once, as <code>backpacks</code> under <code>[repo]</code>, and each skill is declared by its bare name under <code>[skills]</code>.</p>
+      <p><strong>Check it worked:</strong> <code>ki repo diag</code> reports the repository's declared skills and their local links without changing anything.</p>
+
+      <h3 id="skills">4. Add skills in the right scope</h3>
+      <p>Scope is the one decision here. <strong>User scope is about you; repository scope is about the codebase.</strong></p>
+      <pre><code>ki skill add ki-coordination     # user scope: how you work, everywhere
+ki repo skill add ki-authoring   # repository scope: what governs this code</code></pre>
+      <p>Use a bare skill name. A backpack-qualified key such as <code>knowledgeislands/ki-agent-backpack:ki-authoring</code> is refused, because a repository declares what governs it and not where that came from. A bare name resolves when exactly one installed backpack supplies it; when two do, the command stops rather than choosing. Add <code>--replace</code> to overwrite an existing declaration, and <code>--repo &lt;path&gt;</code> to act on a repository other than the one you are in.</p>
+      <p>Installing a backpack and activating a skill are separate acts: an installed skill is available, and only a declaration puts it to work. To add another backpack, <code>ki backpack install &lt;backpack-id&gt;</code> installs it, <code>ki backpack info &lt;backpack-id&gt;</code> shows what it ships, and <code>ki backpack search &lt;query&gt;</code> finds a capability across everything installed. Not sure which skill you want? <a href="/docs/skills/by-outcome/">Choose a skill by outcome</a> starts from a plain goal, and <a href="/docs/skills/catalogue/">the catalogue</a> lists every skill.</p>
+      <p><strong>Check it worked:</strong> <code>ki repo diag</code> now lists the skill you declared, with a healthy link. Start a fresh agent session so the runtime picks the new skill up.</p>
+
+      <h3 id="governance">5. Run the governance</h3>
+      <p>Four commands, in rising order of consequence:</p>
+      <pre><code>ki repo educate            # explains what the declared skills expect; changes nothing
+ki repo audit              # runs their read-only checks; changes nothing
+ki repo conform --dry-run  # reports the repairs it would make
+ki repo conform            # applies them</code></pre>
+      <p><code>educate</code> is worth the minute: it tells you what the skills you just declared expect, which is more useful than reading a list of failures and guessing the rule behind each. <code>conform</code> stages its writes and stops before writing anything if the initial audit finds a blocking problem, so a failed conform leaves the tree as it was. Narrow any of them to one skill with <code>--skill &lt;skill&gt;</code>.</p>
+      <p><strong>You are done when</strong> <code>ki repo audit</code> exits clean. That means the checks of the skills this repository declares all passed, from backpacks whose payloads were verified: no more, and no less.</p>
+
+      <h3 id="already">If you already have something</h3>
+      <p><strong>An old <code>.ki/</code> or <code>.ki-meta/</code> directory</strong> is left over from an earlier layout. <code>ki</code> never runs anything from it; it is evidence for a migration to <code>.ki.toml</code>, and <code>ki repo diag</code> and <code>ki doctor</code> both report it. Leave unfamiliar legacy state in place until its replacement is proven rather than removing it piecemeal.</p>
+      <p><strong>A skill you want lives in a backpack you do not have.</strong> Install that backpack first, then declare the skill. Installing activates nothing on its own.</p>
+      <p><strong>You develop a backpack yourself.</strong> <code>ki dev local set</code> and <code>ki dev local on</code> point an installed backpack at your checkout, so uncommitted edits change what every session resolves; <code>ki dev local off</code> returns it to the verified archive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Where next -->
+<section class="section-parchment section-pad">
+  <div class="page-container" style="max-width: 64rem;">
+    <p class="overline">Where next</p>
+    <h2 style="font-size: 1.875rem; margin-bottom: 2rem;">Once the audit is clean</h2>
+    <div class="grid-3col" style="gap: 1.5rem;">
       <div class="card-ki">
         <div class="symbol-circle symbol-circle-teal" style="margin-bottom: 1rem;">
           {{ kiIcon("compass", 22) }}
         </div>
-        <h3 style="font-size: 1.0625rem; margin-bottom: 0.5rem;">Philosophy</h3>
-        <p class="text-muted" style="font-size: 0.9375rem;">The why — knowledge as a civilisation question, the three layers, the cycle.</p>
-        <a href="/philosophy/" style="font-size: 0.875rem; margin-top: 1rem; display: inline-block;">Read →</a>
+        <h3 style="font-size: 1.0625rem; margin-bottom: 0.5rem;">What a skill is</h3>
+        <p class="text-muted" style="font-size: 0.9375rem;">The kinds of skill, the modes they share, and how your runtime loads them once they are active.</p>
+        <a href="/docs/skills/what-a-skill-is/" style="font-size: 0.875rem; margin-top: 1rem; display: inline-block;">Read →</a>
       </div>
       <div class="card-ki">
         <div class="symbol-circle" style="margin-bottom: 1rem;">
           {{ kiIcon("lighthouse", 22) }}
         </div>
-        <h3 style="font-size: 1.0625rem; margin-bottom: 0.5rem;">The Model</h3>
-        <p class="text-muted" style="font-size: 0.9375rem;">The how — five pillars: Conventions, Processes, Activities, Agents, Tools.</p>
-        <a href="/model/" style="font-size: 0.875rem; margin-top: 1rem; display: inline-block;">Read →</a>
+        <h3 style="font-size: 1.0625rem; margin-bottom: 0.5rem;">Repository standards</h3>
+        <p class="text-muted" style="font-size: 0.9375rem;">What <code>.ki.toml</code> declares, the repository shapes, and how educate, audit and conform fit together.</p>
+        <a href="/docs/standards/repository-standards/" style="font-size: 0.875rem; margin-top: 1rem; display: inline-block;">Read →</a>
       </div>
-      <div class="card-ki" style="border-color: var(--color-gold); border-width: 1.5px;">
+      <div class="card-ki">
         <div class="symbol-circle symbol-circle-gold" style="margin-bottom: 1rem;">
           {{ kiIcon("island", 22) }}
         </div>
-        <h3 style="font-size: 1.0625rem; margin-bottom: 0.5rem;">Arcadia</h3>
-        <p class="text-muted" style="font-size: 0.9375rem;">The realisation — this island, its Capital, its Council, its conventions enacted.</p>
-        <span style="font-size: 0.875rem; margin-top: 1rem; display: inline-block; color: var(--color-text-gold);">You are here</span>
+        <h3 style="font-size: 1.0625rem; margin-bottom: 0.5rem;">The ki CLI</h3>
+        <p class="text-muted" style="font-size: 0.9375rem;">What each command group is for, where <code>ki</code> keeps its files, and how update and upgrade differ.</p>
+        <a href="/docs/ki/command-groups/" style="font-size: 0.875rem; margin-top: 1rem; display: inline-block;">Read →</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- The Contribution Process -->
-<section class="section-mist section-pad">
-  <div class="page-container" style="max-width: 64rem;">
-    <p class="overline">How knowledge enters</p>
-    <h2 style="font-size: 1.875rem; margin-bottom: 1rem;">The Contribution Process</h2>
-    <p class="prose-ki" style="max-width: none; margin-bottom: 2.5rem;">Nothing arrives in the Library directly. Every piece of knowledge travels a defined path: from outside the island, through the Port, into Streams where it forms, and only then — if it passes the Enactment Process — into the canonical Library.</p>
-
-    <!-- Flow steps -->
-    <div style="display: flex; flex-direction: column; gap: 0;">
-      <!-- Step 1 -->
-      <div style="display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--color-border);">
-        <div style="width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-ocean); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-          {{ kiIcon("harbour", 20) }}
-        </div>
-        <div>
-          <h3 style="font-size: 1.0625rem; margin-bottom: 0.375rem;">1 — Port receives</h3>
-          <p class="text-muted" style="font-size: 0.9375rem;">Material arrives from outside — email, notes, conversations, linked references. The Port is the point of entry: nothing has been assessed yet, nothing is canonical. It exists so material is not lost before someone can look at it.</p>
-        </div>
-      </div>
-      <!-- Step 2 -->
-      <div style="display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--color-border);">
-        <div style="width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-teal); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-          {{ kiIcon("current", 20) }}
-        </div>
-        <div>
-          <h3 style="font-size: 1.0625rem; margin-bottom: 0.375rem;">2 — Streams form it</h3>
-          <p class="text-muted" style="font-size: 0.9375rem;">From the Port, material moves into Streams — the living edge where knowledge is forming but not yet canonical. Notes connect to other notes. Patterns emerge. A Stream is always in motion; it is the island's working memory.</p>
-        </div>
-      </div>
-      <!-- Step 3 -->
-      <div style="display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--color-border);">
-        <div style="width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-forest); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-          {{ kiIcon("lighthouse", 20) }}
-        </div>
-        <div>
-          <h3 style="font-size: 1.0625rem; margin-bottom: 0.375rem;">3 — Enactment assesses</h3>
-          <p class="text-muted" style="font-size: 0.9375rem;">A council member proposes a change via the Enactment Process — the governance gate. Proposals must be scoped, generic enough to belong in the canonical Library, and ratified by the Council before they alter any Pillar. Visitors can identify gaps; only council members may propose changes.</p>
-        </div>
-      </div>
-      <!-- Step 4 -->
-      <div style="display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem 0;">
-        <div style="width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-gold); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-          {{ kiIcon("book", 20) }}
-        </div>
-        <div>
-          <h3 style="font-size: 1.0625rem; margin-bottom: 0.375rem;">4 — Library holds it</h3>
-          <p class="text-muted" style="font-size: 0.9375rem;">Ratified knowledge enters the Library — the canonical record. The Calendar holds what happened; the Pillars hold the model; the Resources hold reference material. Once in the Library, knowledge is stable — changes require a new Enactment proposal.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Establishing Your Island -->
-<section class="section-parchment section-pad">
-  <div class="page-container" style="max-width: 64rem;">
-    <p class="overline">Starting from scratch</p>
-    <h2 style="font-size: 1.875rem; margin-bottom: 1rem;">Establishing Your Island</h2>
-    <p class="prose-ki" style="max-width: none; margin-bottom: 2.5rem;">Every island requires three things before it can function as a Knowledge Island: a Charter, a Council, and a Contribution Process. These are not optional — they are what distinguishes a Knowledge Island from a folder of notes.</p>
-
-    <div class="grid-3col" style="gap: 1.5rem;">
-      <div class="card-ki">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-          <div class="symbol-circle" style="margin-bottom: 0;">{{ kiIcon("compass", 20) }}</div>
-          <h3 style="font-size: 1rem; margin: 0;">The Charter</h3>
-        </div>
-        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">An identity document that declares the island's name, its principal, its council, and its <strong>adoption table</strong> — which activities are enacted as-specified and which are vetoed or adapted.</p>
-        <p style="font-size: 0.875rem; color: var(--color-ink-light);">Required fields: island name · principal · task prefix · council roster · adoption decisions</p>
-      </div>
-      <div class="card-ki">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-          <div class="symbol-circle symbol-circle-forest" style="margin-bottom: 0;">{{ kiIcon("tree", 20) }}</div>
-          <h3 style="font-size: 1rem; margin: 0;">The Council</h3>
-        </div>
-        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">The governing body of the island — the people who ratify proposals, hold governance authority, and ensure the island meets its constitutional baseline. Council membership, citizenship records, and integration configuration all live in the island's <code>Admin/</code> zone.</p>
-        <p style="font-size: 0.875rem; color: var(--color-ink-light);">Holds: council · citizenship · integrations · routing · calendar</p>
-      </div>
-      <div class="card-ki">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-          <div class="symbol-circle symbol-circle-teal" style="margin-bottom: 0;">{{ kiIcon("harbour", 20) }}</div>
-          <h3 style="font-size: 1rem; margin: 0;">Contribution Process</h3>
-        </div>
-        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">The governance mechanism for all changes to the canonical Library. Without a defined process, the Library drifts — entries accumulate without ratification, structure erodes. The process is what keeps the Library trustworthy.</p>
-        <p style="font-size: 0.875rem; color: var(--color-ink-light);">Gate for: all Pillar changes · new conventions · activity adoption</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Territories & Archipelago -->
-<section class="section-mist section-pad">
-  <div class="page-container" style="max-width: 64rem;">
-    <p class="overline">Federation</p>
-    <h2 style="font-size: 1.875rem; margin-bottom: 1rem;">Territories and Archipelagos</h2>
-    <p class="prose-ki" style="max-width: none; margin-bottom: 2.5rem;">No island is an island forever. Knowledge Islands are designed to federate — to share conventions, propose changes to the canonical model, and form territories without surrendering independence.</p>
-
-    <div class="grid-2col" style="gap: 2rem; align-items: start;">
-      <div>
-        <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">Territories</h3>
-        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">A <strong>territory</strong> is one or more islands under shared jurisdiction. The key member is the <strong>principal island</strong> — the seat of governance, the Capital — the seat of governance — holding the Charter for the whole territory. Any additional islands in the territory are <strong>satellites</strong>: they share governance conventions but maintain their own stores and may have distinct scope or audience.</p>
-        <p class="text-muted" style="font-size: 0.9375rem;">The boundary rule is simple: if customs exist between two stores — if material doesn't flow freely without controls — they are separate territories. If everything flows freely, they are one island.</p>
-      </div>
-      <div>
-        <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">Archipelagos</h3>
-        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">An <strong>archipelago</strong> is a geographic concept — a natural grouping of islands by proximity or shared character, independent of governance. A territory may contain one archipelago or span several; an archipelago may sit wholly within one territory or straddle two. Islands that share a common parent model can propose changes to that canonical model via the Contribution Process, but the change must be generic enough to benefit all islands, not just the proposing territory.</p>
-        <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.25rem; margin-top: 1rem;">
-          <p style="font-size: 0.875rem; color: var(--color-ink); margin: 0; line-height: 1.6;"><strong>Arcadia in an archipelago:</strong> Arcadia is the canonical instance — the model's source of truth. An island adopting Arcadia's model references it; if they find a gap or a better approach, they can propose a change via the Contribution Process. The change is assessed by Arcadia's Council before any update to the canonical Library.</p>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--color-ocean); border-radius: var(--radius-lg);">
-      <div style="display: flex; align-items: flex-start; gap: 1.25rem;">
-        <div style="flex-shrink: 0; color: var(--color-parchment); margin-top: 0.125rem;">{{ kiIcon("archipelago", 24) }}</div>
-        <div>
-          <p style="color: var(--color-parchment); font-size: 0.9375rem; line-height: 1.7; margin: 0;"><strong style="color: white;">The boundary principle.</strong> Independent knowledge stores with shared governance are a <em>territory</em>. Islands in geographic proximity or sharing a natural character form an <em>archipelago</em>. These are orthogonal structures — a territory may span multiple archipelagos; an archipelago may bridge multiple territories. The governance question (whose Enactment Process ratifies a change?) is always answered by territory, not by geography.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="section-ocean section-pad">
-  <div class="page-container" style="text-align: center; max-width: 48rem;">
-    <div style="width: 4rem; height: 4rem; border-radius: 50%; background: rgb(245 239 224 / 12%); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--color-parchment);">
-      {{ kiIcon("island", 28) }}
-    </div>
-    <h2 class="heading-display-light" style="font-size: 2rem; margin-bottom: 1rem;">Build something worth knowing</h2>
-    <p style="font-size: 1.0625rem; color: rgb(245 239 224 / 70%); line-height: 1.7; margin-bottom: 2rem;">Knowledge Islands is a living practice, not a product. If the model resonates, the right first step is to establish a Charter and open a Port — the rest follows from the cycle.</p>
-    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-      <a href="/model/" class="btn-primary">Study the Model</a>
-      <a href="/philosophy/" class="btn-ghost-light">Back to Philosophy</a>
     </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
 ---
 title: Docs
-description: "Every guide the site publishes, grouped into sections you can work through, followed by the catalogue of every public project in the ecosystem."
+description: "A map of the Docs: six sections you can work through, from first setup to the ki command line."
 permalink: /docs/
 layout: layouts/base.njk
 ---
@@ -11,7 +11,7 @@ layout: layouts/base.njk
   <div class="page-container" style="max-width: 64rem;">
     <p class="overline-gold">Documentation</p>
     <h1 class="heading-display-light" style="font-size: clamp(2.25rem, 4vw, 3.25rem); margin-bottom: 1.25rem; max-width: 24ch;">Understand Knowledge Islands, then put it to work.</h1>
-    <p style="font-size: 1.125rem; color: rgb(245 239 224 / 75%); max-width: 58ch; line-height: 1.7;">{{ docsSections.length }} sections take you from first setup through skills, ways of working, knowledge and standards to the CLI, backpack and supporting guidance. Each card shows its page count and starting point. Begin at Get Started, or choose the subject you need.</p>
+    <p style="font-size: 1.125rem; color: rgb(245 239 224 / 75%); max-width: 58ch; line-height: 1.7;">{{ docsSections.length }} sections take you from first setup through skills, working with agents, knowledge and standards to the ki command line. Each card shows its page count and starting point. Begin at Get Started, or choose the subject you need.</p>
   </div>
 </section>
 
@@ -41,39 +41,12 @@ layout: layouts/base.njk
   </div>
 </section>
 
-<section class="section-mist section-pad" id="catalogue">
-  <div class="page-container" style="max-width: 64rem;">
-    <div class="prose-ki" style="max-width: none; margin-bottom: 2rem;">
-      <p class="overline">The catalogue</p>
-      <h2>Every public project, and what it is the authority for.</h2>
-      <p>The sections above answer <em>how do I</em>. This catalogue answers <em>what is this</em>: every repository in the ecosystem, with what it owns and where it lives. Each card opens the project's own page; <a href="/projects/">Projects</a> holds the same catalogue grouped by kind, with a word on each group.</p>
-    </div>
-
-    <div class="grid-2col" style="gap: 1.5rem;">
-  {#- Rendered from the same project registry /projects/index.njk reads, card for card, so the
-      catalogue here and the directory there cannot list different projects. -#}
-  {%- for project in projects %}
-      <a href="{{ project.route | default('/projects/' + project.slug + '/') }}" class="card-ki tool-card" style="color: inherit; text-decoration: none;">
-        <div class="symbol-circle symbol-circle-{{ project.accent }}">{{ kiIcon(project.icon, 22) }}</div>
-        <h3 style="font-size: 1.25rem; margin-bottom: 0.625rem;"><code>{{ project.name }}</code></h3>
-        <p class="text-muted" style="font-size: 0.9375rem; margin: 0;">{{ project.tagline }}</p>
-        {%- if project.version %}
-        <p class="text-muted" style="font-size: 0.8125rem; margin: 0.625rem 0 0;">{{ project.version }} · {{ project.maturity }}</p>
-        {%- else %}
-        <p class="text-muted" style="font-size: 0.8125rem; margin: 0.625rem 0 0;">{{ project.availability }}{% if project.route %} · {{ project.route }}{% endif %}</p>
-        {%- endif %}
-      </a>
-  {%- endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section-parchment section-pad">
+<section class="section-mist section-pad">
   <div class="page-container" style="max-width: 64rem;">
     <div class="prose-ki" style="max-width: none;">
       <p class="overline">What is not here</p>
-      <h2>The catalogue is a directory, not a section.</h2>
-      <p>The catalogue below the sections, and <a href="/projects/">Projects</a>, list every repository in the ecosystem with what it owns and where it lives. They answer <em>what is this</em>. The sections above answer <em>how do I</em>, which is a different question with a different home: nothing in the catalogue is a guide, and no guide lives under a project.</p>
+      <h2>Projects are a directory, not a section.</h2>
+      <p><a href="/projects/">Projects</a> lists every public repository in the ecosystem with what it owns and where it lives. It answers <em>what is this</em>. The sections above answer <em>how do I</em>, which is a different question with a different home: nothing in Projects is a guide, and no guide lives under a project.</p>
     </div>
   </div>
 </section>

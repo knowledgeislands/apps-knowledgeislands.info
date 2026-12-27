@@ -2,28 +2,28 @@
 title: Engineering and Git
 description: Keep code comprehensible, verification meaningful and commits safe in a shared repository.
 permalink: /docs/standards/engineering-and-git/
-order: 3
+order: 4
 sources:
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/governance/ki-engineering/SKILL.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/repository/ki-engineering/SKILL.md
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Common TypeScript and Bun tooling and artifact-specific layering'
-    reviewed: '2026-10-25'
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/governance/ki-engineering/references/standards-engineering.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+    reviewed: '2026-12-27'
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/repository/ki-engineering/references/standard-engineering.md
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Code design, workspace boundaries, testing and declared script ownership'
-    reviewed: '2026-10-25'
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/governance/ki-git/SKILL.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+    reviewed: '2026-12-27'
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/repository/ki-git/SKILL.md
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Primary checkout use and the Git policy boundary'
-    reviewed: '2026-10-25'
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/governance/ki-git/references/standards-git.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
-    governs: 'Conventional Commits, explicit staging, shared-tree safety and separate publication authority'
-    reviewed: '2026-10-25'
+    reviewed: '2026-12-27'
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/repository/ki-git/references/standard-git.md
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
+    governs: 'Conventional Commits, explicit staging, shared-tree safety, the working approaches and worktree location, and the push rule'
+    reviewed: '2026-12-27'
 ---
 
 # Engineering and Git
@@ -56,7 +56,7 @@ Ivo changes how the fictional Tern Holm survey tool validates an observation. He
 
 Before committing, he inspects the working tree and index, tracks the paths his session touched and stages those paths explicitly. Another session's draft remains outside his commit. In a shared tree, Git writes are serialised and each writer rechecks the current state before advancing it. Hooks run normally; a missing or failing gate is resolved rather than bypassed.
 
-Ordinary interactive work uses the primary checkout. A branch or worktree is chosen when an explicit review or isolation requirement calls for it. A required worktree lives under a runtime-owned root outside repositories and workspace-discovery roots. Branch choice makes the review boundary explicit; it does not grant integration authority.
+Ordinary interactive work uses the repository's primary checkout, and `main` is open by default: a small, focused, verified change is committed there, and several human and agent threads may share the checkout when their file-level changes stay disjoint and they coordinate Git writes. A branch or a linked worktree is chosen only when a repository instruction, an explicit request or an unattended run needs an isolated review boundary or concurrent work. A writing background run that does get a worktree keeps it under one runtime-owned root outside the repository, such as the agent host's own workspaces folder, never beside the repository or inside it; it may fast-forward its own branch into the local `main` once its gates pass on the rebased range, and retires the worktree when its work has landed; if a step fails, it keeps the worktree and branch and reports them as stranded rather than forcing the fold. A worktree separates files and the index, not credentials, caches or services outside the repository. Branch choice makes the review boundary explicit; it does not grant integration authority.
 
 A verified local commit preserves the unit. Publishing, integrating into a primary branch and releasing are separate authority decisions. Where publication is authorised, inspect what the ref will carry, including earlier unpublished commits, before pushing it.
 

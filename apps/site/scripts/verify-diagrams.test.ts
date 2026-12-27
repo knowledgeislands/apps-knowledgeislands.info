@@ -93,13 +93,10 @@ test('the full gate detects missing artefacts and stale viewer receipts', () => 
       }
     }
     assert.deepEqual(verifyDiagrams(root), [])
-    rmSync(resolve(root, 'docs/diagrams/command-groups.svg'))
-    assert.ok(verifyDiagrams(root).some((failure) => failure.includes('missing command-groups.svg')))
-    copyFileSync(
-      resolve(repositoryRoot, 'docs/diagrams/command-groups.svg'),
-      resolve(root, 'docs/diagrams/command-groups.svg')
-    )
-    writeFileSync(resolve(root, 'docs/diagrams/command-groups.html'), '<html>Stale viewer</html>')
+    rmSync(resolve(root, 'docs/diagrams/work-model.svg'))
+    assert.ok(verifyDiagrams(root).some((failure) => failure.includes('missing work-model.svg')))
+    copyFileSync(resolve(repositoryRoot, 'docs/diagrams/work-model.svg'), resolve(root, 'docs/diagrams/work-model.svg'))
+    writeFileSync(resolve(root, 'docs/diagrams/work-model.html'), '<html>Stale viewer</html>')
     assert.ok(verifyDiagrams(root).some((failure) => failure.startsWith('build-html --check:')))
   } finally {
     rmSync(root, { recursive: true, force: true })
@@ -121,13 +118,11 @@ test('passthrough viewers and SVGs remain byte-identical after the site build', 
   }
   for (const suffix of ['svg', 'html'])
     assert.deepEqual(
-      readFileSync(resolve(site, `dist/diagrams/site/command-groups.${suffix}`)),
-      readFileSync(resolve(repositoryRoot, `docs/diagrams/command-groups.${suffix}`))
+      readFileSync(resolve(site, `dist/diagrams/site/work-model.${suffix}`)),
+      readFileSync(resolve(repositoryRoot, `docs/diagrams/work-model.${suffix}`))
     )
-  const pageHtml = readFileSync(resolve(site, 'dist/docs/ki/command-groups/index.html'), 'utf8')
+  const pageHtml = readFileSync(resolve(site, 'dist/docs/working-with-agents/the-work-model/index.html'), 'utf8')
   assert.match(pageHtml, /<figure class="figure-diagram">/)
-  assert.deepEqual(inlineFigureFailures(pageHtml, 'command-groups'), [])
-  const skills = readFileSync(resolve(site, 'dist/docs/skills/how-the-skills-fit-together/index.html'), 'utf8')
-  assert.deepEqual(inlineFigureFailures(skills, 'how-the-skills-fit-together'), [])
-  assert.match(pageHtml, /href="\.\.\/\.\.\/\.\.\/diagrams\/site\/command-groups.html" target="_blank" rel="noopener"/)
+  assert.deepEqual(inlineFigureFailures(pageHtml, 'the-work-model'), [])
+  assert.match(pageHtml, /href="\.\.\/\.\.\/\.\.\/diagrams\/site\/work-model.html" target="_blank" rel="noopener"/)
 })

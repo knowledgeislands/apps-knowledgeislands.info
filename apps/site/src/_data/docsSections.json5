@@ -2,7 +2,7 @@
 //
 // A section is a finite body of material a reader can enter, work through, and finish. The
 // grid states how many pages each holds, because "Prompting" says nothing about whether it is
-// an afternoon or a reference you dip into, while "Prompting · 14 pages" tells a reader what
+// an afternoon or a reference you dip into, while "Prompting · 14 pages" told a reader what
 // they are agreeing to (KI-WEBSITE-SITE-037).
 //
 // Counts and first-page links are NOT declared here. They are derived at build time from the
@@ -13,26 +13,22 @@
 //
 // `slug` is the directory under src/docs/ and the first path segment of every page in it.
 
+
 [
   {
     slug: 'get-started',
     title: 'Get Started',
-    description: 'Stand up your own island: the harness, the repositories, and the first thing worth doing with them.'
+    description: 'Install ki, bootstrap the backpack, set up a first repository and add the skills it needs.'
   },
   {
     slug: 'skills',
     title: 'Skills',
-    description: 'What a skill is, how the sixty-four fit together, which one serves which outcome.'
+    description: 'What a skill is, every skill in the backpack, which one serves which outcome, and the agent environment they run in.'
   },
   {
     slug: 'working-with-agents',
     title: 'Working with Agents',
-    description: 'A plain-English course in how work is held, handed to agents, reviewed and kept safe, one feature at a time.'
-  },
-  {
-    slug: 'ways-of-working',
-    title: 'Ways of Working',
-    description: 'How work is defined, held, moved, delegated, traded, tended and finished.'
+    description: 'How work is held, handed to agents, reviewed, planned through the roadmap and tended, in plain English.'
   },
   {
     slug: 'knowledge',
@@ -42,31 +38,11 @@
   {
     slug: 'standards',
     title: 'Standards',
-    description: 'What every repository, record, codebase, document and diagram conforms to.'
+    description: 'What every repository, document, decision record and codebase conforms to.'
   },
   {
     slug: 'ki',
     title: 'The ki CLI',
-    description: 'The commands that operate installations, repositories, territory, work and knowledge, and when to use them.'
-  },
-  {
-    slug: 'ki-agent-backpack',
-    title: 'The Agent Backpack',
-    description: 'How to install, govern and tune the backpack, use its skills and maintain the agent environment.'
-  },
-  {
-    slug: 'prompting',
-    title: 'Prompting',
-    description: 'Model-specific prompting guidance for the frontier and open-weight models the ecosystem works with.'
-  },
-  {
-    slug: 'optional-tools',
-    title: 'Optional Tools',
-    description: 'The tools on a reader\'s own machine that make working this way easier, and which are genuinely optional.'
-  },
-  {
-    slug: 'contribute',
-    title: 'Contribute',
-    description: 'How an island proposes an improvement to the shared model through the Contribution Process.'
+    description: 'What each command group of the ki command line is for, and every command it has.'
   }
 ]

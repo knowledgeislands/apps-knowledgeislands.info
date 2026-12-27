@@ -1,54 +1,59 @@
 ---
 title: Writing
-description: Put rationale, accepted behaviour, procedures and future work in their right homes, with readable Markdown and TOML.
+description: Put rationale, accepted behaviour, procedures and future work in their right homes, with readable Markdown and TOML and diagrams that stay true.
 permalink: /docs/standards/writing/
-order: 4
+order: 2
 sources:
   - repository: knowledgeislands/ki-agent-backpack
     path: skills/keystone/ki-authoring/SKILL.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Mechanical authoring tools and judgement-led conventions'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agent-backpack
     path: skills/keystone/ki-authoring/references/standard-markdown.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Paragraphs, descriptive links and readable table footnotes'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agent-backpack
     path: skills/keystone/ki-authoring/references/standard-toml.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'TOML presentation without changing configuration meaning'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agent-backpack
     path: skills/keystone/ki-authoring/references/standard-readme.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Purpose-first entry points and proportional README navigation'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agent-backpack
     path: skills/keystone/ki-authoring/references/standard-knowledge-promotion.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Placement of durable learning in its governing document'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agent-backpack
     path: skills/authoring/ki-guides/SKILL.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Repository-local guides and their scope'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agent-backpack
-    path: skills/authoring/ki-guides/references/standards-guides.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    path: skills/authoring/ki-guides/references/standard-guides.md
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Audience folders, self-contained procedures and supplementary links'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agent-backpack
     path: skills/authoring/ki-specs/SKILL.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Accepted behaviour, quality properties and truthful conformance'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agent-backpack
-    path: skills/authoring/ki-specs/references/standards-specs.md
-    ref: 42eeac357f5e953c80c0762397603e2a286672d7
+    path: skills/authoring/ki-specs/references/standard-specs.md
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'Requirement identity, lifecycle fields, gaps and append-only numbering'
-    reviewed: '2026-11-17'
+    reviewed: '2026-12-27'
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/authoring/ki-diagrams/references/standard-diagrams.md
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
+    governs: 'Archify as the tool, committed forms, the manifest, embedding, privacy, regeneration and freshness'
+    reviewed: '2026-12-27'
 ---
 
 # Writing
@@ -57,9 +62,9 @@ You can turn a useful explanation into a document another reader can act on, cho
 
 ## What it is
 
-Writing standards make knowledge readable and place it under the owner that can keep it true. They cover Markdown and TOML presentation, the README that introduces a repository, guides that explain how to do something and specifications that state accepted behaviour and quality properties.
+Writing standards make knowledge readable and place it under the owner that can keep it true. They cover Markdown and TOML presentation, the README that introduces a repository, guides that explain how to do something, specifications that state accepted behaviour and quality properties, and diagrams that explain a system.
 
-The distinction begins with the reader's question. A [Decision Record](/docs/standards/decision-records/) answers why. A specification answers what must be true. A guide answers how to use, operate, contribute to or maintain a system. A [work record](/docs/ways-of-working/roadmap-lifecycle/) holds delivery still to do. A README opens the repository and gives each reader a proportionate route into it.
+The distinction begins with the reader's question. A [Decision Record](/docs/standards/decision-records/) answers why. A specification answers what must be true. A guide answers how to use, operate, contribute to or maintain a system. A [work record](/docs/working-with-agents/roadmap-lifecycle/) holds delivery still to do. A diagram answers how the parts relate, beside the prose rather than instead of it. A README opens the repository and gives each reader a proportionate route into it.
 
 ## How it works
 
@@ -87,16 +92,24 @@ Each accepted requirement has a unique prefix and serial, a normative statement 
 
 IDs are append-only and never reused. Retired requirements retain their numbers. Unaccepted candidates can sit as unnumbered Gaps; an accepted requirement that is not implemented belongs in the contract with truthful conformance, rather than being hidden as a Gap.
 
+### Diagrams
+
+A living diagram is a maintained explanation of one question for one audience, governed by `ki-diagrams`. It is authored in Archify from a committed JSON source, traced to the files or notes it draws from, and kept with a self-contained SVG under `docs/diagrams/`, so it can be reviewed and rebuilt without a hosted drawing service. Choose the diagram type by the question: what parts connect, what steps a process takes, what happens in order between participants, where data goes, or what states one thing moves through. If an explanation needs two types, draw two figures.
+
+The manifest, `docs/diagrams/diagrams.toml`, gives every diagram a table: its type, question, audience, the paths it was traced from, `stale_when`, how to regenerate it and the commit it was last checked against, together with the SVG form it is exported in and whether its interactive HTML viewer is committed. A committed viewer carries a receipt proving which source produced it, generated by the build and never edited by hand. A matching receipt is not freshness: when a traced file changes in a way `stale_when` names, the evidence is re-read and the figure rebuilt; an irrelevant change needs only review and an advanced `last_checked`. A page embeds the SVG with a caption and a link to its viewer rather than a screenshot, and committed diagrams carry no local paths, email addresses, private repository names or real people.
+
+{% figure "diagram-regeneration", "Review the traced evidence, update the JSON source, build the viewer, export its SVG and check the receipt and freshness before committing the set." %}
+
 ## How you use it
 
 Mara documents the fictional Tern Holm survey tool. Its README explains what the tool does and how to begin. A user guide explains how to enter and validate an observation. A specification states that invalid coordinates are rejected with an actionable message, gives the next requirement ID, names the planned command-level check and records the current evidence. The rationale for rejecting partial observations belongs in a Decision Record.
 
-When a session discovers a better recovery procedure, Mara updates the owning guide. A changed accepted behaviour updates the specification and its conformance evidence. A useful observation is routed into the island's knowledge rather than copied into several documents. She finishes the intended edits, runs the authoring formatter once and reviews the result for meaning.
+When a session discovers a better recovery procedure, Mara updates the owning guide. A changed accepted behaviour updates the specification and its conformance evidence. A useful observation is routed into the island's knowledge rather than copied into several documents. She finishes the intended edits, runs the authoring formatter once and reviews the result for meaning. When she adds a workflow diagram of how a survey is reviewed, she writes its question and manifest entry before drawing, cites the procedure it traces, and commits the source, SVG, receipt and manifest as one set.
 
 ## What it provides
 
-You get a clear path from purpose to action, a testable account of accepted behaviour and one durable home for each kind of knowledge. Mechanical formatting removes routine variation while review checks that the document answers its reader's question.
+You get a clear path from purpose to action, a testable account of accepted behaviour, diagrams with a declared purpose and maintenance trigger, and one durable home for each kind of knowledge. Mechanical formatting removes routine variation while review checks that the document answers its reader's question.
 
 ## Boundaries
 
-Formatting cannot establish procedural truth, and a well-formed requirement does not prove conformance. Review still checks the evidence and whether the reader can complete the outcome. Specifications do not settle rationale, guides do not grant publication authority and READMEs do not replace governed collections. [Diagrams](/docs/standards/diagrams/) explain relationships and processes alongside prose under their own source and freshness rules.
+Formatting cannot establish procedural truth, and a well-formed requirement does not prove conformance. Review still checks the evidence and whether the reader can complete the outcome. Specifications do not settle rationale, guides do not grant publication authority and READMEs do not replace governed collections. A matching diagram receipt does not prove the facts drawn, and a freshness warning does not prove a redraw is needed; both take judgement.

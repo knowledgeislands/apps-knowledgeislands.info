@@ -28,69 +28,28 @@
     title: 'The work model',
     skills: ['ki-coordination', 'ki-work-package'],
     commands: ['ki work status'],
-    page: '/docs/ways-of-working/the-work-model/'
+    page: '/docs/working-with-agents/the-work-model/'
   },
   {
-    slug: 'work-packages',
-    title: 'Work packages',
+    slug: 'the-work-package',
+    title: 'The work package',
     skills: ['ki-work-package'],
     commands: ['ki work status'],
-    page: '/docs/ways-of-working/work-packages/'
+    page: '/docs/working-with-agents/the-work-package/'
   },
   {
-    slug: 'coordination',
-    title: 'Coordination',
-    skills: ['ki-coordination', 'ki-subagents', 'ki-subagents-claude', 'ki-subagents-chatgpt'],
-    commands: ['ki agent send', 'ki work status'],
-    page: '/docs/ways-of-working/coordination/'
-  },
-  {
-    slug: 'background-runs',
-    title: 'Delegation and background runs',
-    skills: ['ki-delegation'],
-    commands: ['ki agent'],
-    page: '/docs/ways-of-working/background-runs/'
+    slug: 'coordinating-background-agents',
+    title: 'Coordination, background runs and findings',
+    skills: ['ki-coordination', 'ki-delegation', 'ki-subagents', 'ki-agentic-bots'],
+    commands: [],
+    page: '/docs/working-with-agents/coordinating-background-agents/'
   },
   {
     slug: 'roadmap-lifecycle',
-    title: 'Roadmap lifecycle',
-    skills: [
-      'ki-work',
-      'ki-work-roadmap',
-      'ki-work-github-issues',
-      'ki-work-linear'
-    ],
-    commands: ['ki repo roadmap', 'ki repo batch'],
-    page: '/docs/ways-of-working/roadmap-lifecycle/'
-  },
-  {
-    slug: 'work-design',
-    title: 'Work design',
-    skills: ['ki-work'],
-    commands: [],
-    page: '/docs/ways-of-working/work-design/'
-  },
-  {
-    slug: 'trades',
-    title: 'Trades',
-    skills: ['ki-trades', 'ki-trade'],
-    commands: ['ki repo trade'],
-    page: '/docs/ways-of-working/trades/'
-  },
-  {
-    slug: 'recurring-work',
-    title: 'Recurring work',
-    skills: ['ki-work-recurring', 'ki-repo-kb-activities'],
-    commands: [],
-    page: '/docs/ways-of-working/recurring-work/'
-  },
-  {
-    slug: 'findings',
-    title: 'Findings',
-    skills: ['ki-coordination'],
-    commands: [],
-    page: '/docs/ways-of-working/findings/',
-    interim: true
+    title: 'Roadmap lifecycle, recurring work and design',
+    skills: ['ki-work', 'ki-work-roadmap', 'ki-work-forge'],
+    commands: ['ki work resolve'],
+    page: '/docs/working-with-agents/roadmap-lifecycle/'
   },
   {
     slug: 'tending',
@@ -103,83 +62,48 @@
   {
     slug: 'knowledge-bases',
     title: 'Knowledge bases',
-    skills: ['ki-repo-kb', 'ki-repo-kb-principal', 'ki-repo-kb-streams', 'ki-repo-kb-live-artifacts'],
+    skills: ['ki-repo-kb', 'ki-knowledge-graph', 'ki-work'],
     commands: ['ki kb'],
     page: ['/docs/knowledge/knowledge-bases/', '/docs/knowledge/query-save-update/']
   },
   {
     slug: 'acquisition',
     title: 'Acquisition',
-    skills: ['ki-acquire', 'ki-acquire-chatgpt', 'ki-acquire-granola'],
-    commands: ['ki acquire'],
-    page: '/docs/knowledge/acquiring-knowledge/'
-  },
-  {
-    slug: 'recap',
-    title: 'Recap',
-    skills: ['ki-work'],
+    skills: ['ki-acquire'],
     commands: [],
-    page: '/docs/knowledge/recap-and-handover/'
+    page: '/docs/knowledge/acquiring-knowledge/'
   },
   {
     slug: 'repository-standards',
     title: 'Repository standards',
-    // All existing repository standards; KB overlays also serve Knowledge bases and Recurring work.
     skills: [
       'ki-repo',
-      'ki-repo-dotfiles-chezmoi',
       'ki-repo-backpack',
-      'ki-repo-homebrew-tap',
+      'ki-repo-dotfiles-chezmoi',
       'ki-repo-kb',
-      'ki-repo-kb-activities',
-      'ki-repo-kb-live-artifacts',
-      'ki-repo-kb-principal',
-      'ki-repo-kb-streams',
       'ki-repo-mcp',
       'ki-repo-packages',
-      'ki-repo-project',
-      'ki-repo-specifications',
       'ki-repo-tools',
       'ki-repo-website',
-      'ki-repo-website-app',
       'ki-repo-website-cloudflare',
-      'ki-repo-website-content',
+      'ki-calendars',
       'ki-keystone'
     ],
-    commands: ['ki registry', 'ki repo', 'ki harness', 'ki territory', 'ki estate converge'],
-    page: ['/docs/standards/repository-standards/', '/docs/ki/repositories-and-territory/']
+    commands: ['ki repo', 'ki registry', 'ki territory', 'ki backpack', 'ki skill'],
+    page: '/docs/standards/repository-standards/'
   },
   {
     slug: 'conformance-standards',
-    title: 'Decision records, engineering, writing and diagrams',
+    title: 'Writing, decision records, engineering and Git',
     skills: ['ki-decision-records', 'ki-engineering', 'ki-git', 'ki-authoring', 'ki-guides', 'ki-specs', 'ki-diagrams'],
     commands: [],
-    page: [
-      '/docs/standards/decision-records/',
-      '/docs/standards/engineering-and-git/',
-      '/docs/standards/writing/',
-      '/docs/standards/diagrams/'
-    ]
+    page: ['/docs/standards/writing/', '/docs/standards/decision-records/', '/docs/standards/engineering-and-git/']
   },
   {
     slug: 'agent-environment',
     title: 'Agent environment',
-    skills: [
-      'ki-env',
-      'ki-env-binding',
-      'ki-env-binding-claude',
-      'ki-env-binding-chatgpt',
-      'ki-env-binding-chezmoi',
-      'ki-env-tokenomics',
-      'ki-env-tokenomics-claude',
-      'ki-env-tokenomics-chatgpt',
-      'ki-env-housekeeping',
-      'ki-env-housekeeping-claude',
-      'ki-env-housekeeping-chatgpt',
-      'ki-agentic-radar',
-      'ki-model-radar'
-    ],
-    commands: ['ki mcp'],
-    page: '/docs/ki-agent-backpack/agent-environment/'
+    skills: ['ki-env', 'ki-env-binding', 'ki-env-tokenomics', 'ki-env-housekeeping', 'ki-radar'],
+    commands: ['ki mcp', 'ki tokens'],
+    page: '/docs/skills/agent-environment/'
   }
 ]

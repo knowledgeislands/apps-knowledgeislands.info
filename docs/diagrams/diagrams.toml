@@ -1,29 +1,6 @@
 # Living diagrams manifest: one table per diagram, keyed by its slug.
 # See the ki-diagrams standard for each field.
 
-[command-groups]
-type = "architecture"
-question = "What are the eighteen ki command groups, and what does each operate on?"
-audience = "Knowledge Islands users choosing a command group"
-traced = ["man/ki.1", "apps/site/src/docs/ki/command-groups.md", "apps/site/src/_data/cliCommands.json5"]
-stale_when = "the command groups or their operational scopes in tools-ki man/ki.1 change from v0.13.0"
-regenerate = "Read man/ki.1 at tools-ki v0.13.0. Draw all eighteen COMMAND GROUPS headings as an Archify architecture diagram, citing their manual line ranges. Preserve their order and state what each operates on. Finalize with bun run --cwd apps/site diagrams:build -- --svg command-groups."
-last_checked = "3c3c815ceecf8b3530889c785b656c47347c4b21"
-svg_form = "ki"
-commit_html = true
-
-[agent-environment]
-
-type = "architecture"
-question = "How do portable MCP inventory and context policy reach Claude and Codex?"
-audience = "Knowledge Islands users understanding their agent environment"
-traced = ["skills/environment/ki-binding/SKILL.md", "skills/environment/ki-binding-claude/SKILL.md", "skills/environment/ki-binding-chatgpt/SKILL.md", "skills/environment/ki-binding-chezmoi/SKILL.md", "skills/environment/ki-tokenomics/SKILL.md", "skills/environment/ki-tokenomics-claude/SKILL.md", "skills/environment/ki-tokenomics-chatgpt/SKILL.md"]
-stale_when = "the portable inventory, binding ownership or bounded runtime evidence contracts change"
-regenerate = "Read the traced SKILL.md files in ki-agentic-harness at 8897008f. Draw inventory and client bindings above Claude and Codex, with portable budgets and their evidence adapters below. Keep configuration intent distinct from runtime health and show chezmoi as an optional rendering path. Finalise with bun run --cwd apps/site diagrams:build -- --svg agent-environment."
-last_checked = "57864b1fb3bcdfe271b2ba34fef7fce12cc64e54"
-svg_form = "ki"
-commit_html = true
-
 [work-model]
 type = "architecture"
 question = "Who holds a piece of work, where does it live, and what are the two moves that pass it between supervisor and worker?"
@@ -31,50 +8,6 @@ audience = "Knowledge Islands users learning the work model"
 traced = ["Pillars/Philosophy/Model/Processes/Work Process/Work Process.md"]
 stale_when = "the roles, the two moves or the work package's homes in the Work Process note change from c070f022"
 regenerate = "Read the Work Process note in ki-principal at c070f022. Draw the supervisor and worker beneath the work, with the work package and the Git logbook as its homes, and label send and receive on the moves between the roles. Finalise with bun run --cwd apps/site diagrams:build -- --svg work-model."
-last_checked = "1056bb668c2ab6c6724118a784fd5fe7f9891a75"
-svg_form = "ki"
-commit_html = true
-
-[seven-states]
-type = "lifecycle"
-question = "What are the seven states a piece of work can be in, and which move takes it from one to the next?"
-audience = "Knowledge Islands users reading a banner or a state file"
-traced = ["Pillars/Philosophy/Model/Processes/Work Process/Work Process.md"]
-stale_when = "the seven states, the receive words or the hold reasons in the Work Process note change from c070f022"
-regenerate = "Read the seven states table and the Words section of the Work Process note in ki-principal at c070f022. Draw every state with the note's own names, the receive words on the supervisor's receive, and the hold and release moves. Finalise with bun run --cwd apps/site diagrams:build -- --svg seven-states."
-last_checked = "1056bb668c2ab6c6724118a784fd5fe7f9891a75"
-svg_form = "ki"
-commit_html = true
-
-[work-folder]
-type = "architecture"
-question = "What does a work folder hold, how long does each file stay, and who may write into it?"
-audience = "Knowledge Islands users picking work up from its package"
-traced = ["skills/governance/ki-work-package/references/standards-work-package.md"]
-stale_when = "the closed list, the kept-until rules or the entry points of the work-package standard change from 8897008f"
-regenerate = "Read the work folder section and the exact package form of the work-package standard in ki-agentic-harness at 8897008f. Draw the five package files above the reports, briefs, findings and design note, inside the folder as a region, with the launcher, the steward, other work and the review holding area outside it. Finalise with bun run --cwd apps/site diagrams:build -- --svg work-folder."
-last_checked = "1056bb668c2ab6c6724118a784fd5fe7f9891a75"
-svg_form = "ki"
-commit_html = true
-
-[coordinating-turn]
-type = "sequence"
-question = "What happens in one coordinating turn, from an owner message through launch, wake and receive to the owner report?"
-audience = "Knowledge Islands users who own or coordinate work"
-traced = ["skills/change-management/ki-coordination/references/standards-coordination.md"]
-stale_when = "the responsive coordinator rules, the turn budget, the heartbeat or the owner report shape change from 8897008f"
-regenerate = "Read the responsive coordinator, reply forms and owner report sections of the coordination standard in ki-agentic-harness at 8897008f. Draw the owner, coordinator, work package, launcher and run, with the owner message, the launch, the five-minute wake, the receive and the owner report in order. Finalise with bun run --cwd apps/site diagrams:build -- --svg coordinating-turn."
-last_checked = "1056bb668c2ab6c6724118a784fd5fe7f9891a75"
-svg_form = "ki"
-commit_html = true
-
-[background-run]
-type = "sequence"
-question = "How does a background run travel from brief to prune, and which file carries each step?"
-audience = "Knowledge Islands users delegating work to background agents"
-traced = ["skills/governance/ki-delegation/references/standards-background-runs.md"]
-stale_when = "the run packet, the status line contract, the DONE signal or the close gate change from 8897008f"
-regenerate = "Read the detachment, run packet, run events, reporting and reference launcher sections of the background-run standard in ki-agentic-harness at 8897008f. Draw the coordinator, work package, launcher, run state folder and detached run, with the brief, launch, status marks, report, receive and prune in order. Finalise with bun run --cwd apps/site diagrams:build -- --svg background-run."
 last_checked = "1056bb668c2ab6c6724118a784fd5fe7f9891a75"
 svg_form = "ki"
 commit_html = true
@@ -87,57 +20,6 @@ traced = ["skills/change-management/ki-work-roadmap/references/standards-reposit
 stale_when = "the status set, the horizon rule, the lifecycle moves table or the prune commit boundary change from 8897008f"
 regenerate = "Read the status and horizon, lifecycle moves and lifecycle commit boundaries sections of the repository roadmaps standard in ki-agentic-harness at 8897008f. Draw triage, draft, ready, in-progress, awaiting-review, done and pruned as the main path, with hold and cancelled beside it and every move labelled as the table names it. Finalise with bun run --cwd apps/site diagrams:build -- --svg record-lifecycle."
 last_checked = "1056bb668c2ab6c6724118a784fd5fe7f9891a75"
-svg_form = "ki"
-commit_html = true
-
-[work-design-loop]
-type = "workflow"
-question = "How does an undecided proposal become owner decisions and a piloted rollout?"
-audience = "Knowledge Islands users understanding work design loop"
-traced = [
-  "skills/change-management/ki-work-design/references/standards-work-design.md",
-]
-stale_when = "the five stages, review independence, owner authority or pilot gate change from 8897008f"
-regenerate = "Read the work-design standard in ki-agentic-harness at 8897008f. Draw brief, independent reviews on different models or runtimes, merged report, owner decisions, pilot and wider waves. Only the owner decides, and pilot lessons enter every wave brief. Finalise with bun run --cwd apps/site diagrams:build -- --svg work-design-loop."
-last_checked = "1edd468af8b76b1cf075a411bdbd95bc3284f9a9"
-svg_form = "ki"
-commit_html = true
-
-[trade]
-type = "sequence"
-question = "How do local trade copies reach receipt, receiver disposition and eligible release without transferring ownership?"
-audience = "Knowledge Islands users understanding trade"
-traced = [
-  "skills/governance/ki-trades/references/standards-trades.md",
-]
-stale_when = "the route, immutable record, receiver disposition or observation-led release rules change from 8897008f"
-regenerate = "Read the trade and trade-operations standards in ki-agentic-harness at 8897008f. Draw sender, Capital policy, sender record, receiver and receiver record. Show granted route, preparation, frozen submission, explicit receipt, human-confirmed local disposition, observation, eligible release and later receiver pruning. Ownership never transfers and observations are local reads. Finalise with bun run --cwd apps/site diagrams:build -- --svg trade."
-last_checked = "1edd468af8b76b1cf075a411bdbd95bc3284f9a9"
-svg_form = "ki"
-commit_html = true
-
-[recurring-occurrence]
-type = "workflow"
-question = "How is a recurring obligation adopted, scheduled, run, evidenced and reviewed?"
-audience = "Knowledge Islands users understanding recurring occurrence"
-traced = [
-  "skills/change-management/ki-work-recurring/references/standards-recurring-work.md",
-  "skills/repo-structure/ki-repo-kb-activities/references/standards-activities.md",
-]
-stale_when = "the admission, single-run reservation or successful-run reconciliation rules change from 8897008f"
-regenerate = "Read the recurring-work and Activity standards in ki-agentic-harness at 8897008f. Draw adoption, schedule evaluation, one reserved ordinary run, retained evidence, review and approved closure. Only approved ki-accept closure advances successful-run evidence; admission and execution remain separate. Finalise with bun run --cwd apps/site diagrams:build -- --svg recurring-occurrence."
-last_checked = "1edd468af8b76b1cf075a411bdbd95bc3284f9a9"
-svg_form = "ki"
-commit_html = true
-
-[finding-life]
-type = "lifecycle"
-question = "What happens to a finding between the owner asking for it and its settled home?"
-audience = "Knowledge Islands users reading how a coordinating session carries the answer to a question they asked."
-traced = ["+/_WORK/ki.ways-of-working/design/findings.md"]
-stale_when = "The finding states, the two ways a finding is settled or the four dispositions in the findings design note change from f3297dcb"
-regenerate = "Read the findings design note at the pinned ki-principal revision and redraw the lifecycle. Finalise with bun run --cwd apps/site diagrams:build -- --svg finding-life."
-last_checked = "1edd468af8b76b1cf075a411bdbd95bc3284f9a9"
 svg_form = "ki"
 commit_html = true
 
@@ -160,23 +42,6 @@ traced = ["+/_WORK/ki.ways-of-working/design/tending.md"]
 stale_when = "The split of levels between runs and the territory pass, the six dispositions or the report rule in the tending design note change from f3297dcb"
 regenerate = "Read the tending design note at the pinned ki-principal revision and redraw the pass. Finalise with bun run --cwd apps/site diagrams:build -- --svg tending-pass."
 last_checked = "1edd468af8b76b1cf075a411bdbd95bc3284f9a9"
-svg_form = "ki"
-commit_html = true
-
-
-[kb-zones]
-
-type = "architecture"
-question = "How do an island's five zones, directional working areas, index notes and principal overlay fit together?"
-audience = "Knowledge Islands users keeping and handing over knowledge"
-traced = [
-  "skills/repo-structure/ki-repo-kb/SKILL.md",
-  "skills/repo-structure/ki-repo-kb-principal/references/standards-principal.md",
-  "skills/repo-structure/ki-repo-kb-live-artifacts/SKILL.md",
-]
-stale_when = "the zone model, index convention, principal declarations or Live Artifact pairing changes from harness 8897008f"
-regenerate = "Read the traced files at ki-agentic-harness 8897008f. Draw the five indexed zones, the inbound and outbound working areas, and the designated principal overlay on Admin. Show Live Artifacts as authoritative Markdown paired with an HTML render. Finalise with bun run --cwd apps/site diagrams:build -- --svg kb-zones."
-last_checked = "de1b44ef7c25d5a4619c4c86311bf085740a8db3"
 svg_form = "ki"
 commit_html = true
 
@@ -218,37 +83,6 @@ last_checked = "de1b44ef7c25d5a4619c4c86311bf085740a8db3"
 svg_form = "ki"
 commit_html = true
 
-
-[recap-handover]
-
-type = "workflow"
-question = "How does a grounded live-session recap reconcile changes, decisions, unfinished work and learning routes?"
-audience = "Knowledge Islands users keeping and handing over knowledge"
-traced = [
-  "skills/change-management/ki-recap/SKILL.md",
-  "skills/change-management/ki-recap/references/standards-session-recap.md",
-]
-stale_when = "recap scope, the three legs, Actions, learning confirmation or carry-forward outputs change from harness 8897008f"
-regenerate = "Read the traced files at ki-agentic-harness 8897008f. Draw fresh grounding across the whole live thread, then Summarise, Surface what is outstanding and Harvest the learnings in that order. End with Actions and the carry-forward digest. Keep recorded deferrals distinct from unfinished thread work and learning writes subject to confirmation. Finalise with bun run --cwd apps/site diagrams:build -- --svg recap-handover."
-last_checked = "de1b44ef7c25d5a4619c4c86311bf085740a8db3"
-svg_form = "ki"
-commit_html = true
-
-[repository-shapes]
-type = "architecture"
-question = "How do the universal repository contract, primary shapes and supporting overlays compose?"
-audience = "Knowledge Islands users applying repository, writing and diagram standards"
-traced = [
-  "skills/keystone/ki-repo/SKILL.md",
-  "skills/repo-structure/ki-repo-project/SKILL.md",
-  "skills/repo-structure/ki-repo-website/SKILL.md",
-  "skills/repo-structure/ki-repo-kb/SKILL.md",
-]
-stale_when = "Repository kind, primary-shape selection or the ownership of the specialist and website overlays changes from harness 8897008f"
-regenerate = "Read the traced files at ki-agentic-harness 8897008fcee7b2c71a22115735ed038efccf7f32. Redraw the current model answering the question, preserving authority boundaries. Finalise with bun run --cwd apps/site diagrams:build -- --svg repository-shapes."
-last_checked = "8b4b7b75a637c969693278cb6bda125175bbbf88"
-svg_form = "ki"
-commit_html = true
 
 [audit-conform]
 type = "workflow"

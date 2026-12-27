@@ -1,7 +1,7 @@
 ---
 title: Tending
 description: The two tracks and nine levels of a tending pass, how each level picks up the one below, the focus rule, what a pass may change and what it only reports, and the light report it ends with.
-order: 10
+order: 5
 permalink: /docs/ways-of-working/tending/
 sources:
   - repository: knowledgeislands/ki-principal
@@ -9,11 +9,11 @@ sources:
     ref: f3297dcb635ea7c2b3202084c4b613243fa95a14
     governs: 'The structural and PMO tracks, their levels and what each looks at, how captures move upwards, the running-pass rules, the focus rule and its six dispositions, and the report'
     reviewed: '2026-10-25'
-  - repository: knowledgeislands/ki-agentic-harness
+  - repository: knowledgeislands/ki-agent-backpack
     path: skills/keystone/ki-repo/references/mode-review.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+    ref: 3963c00e08d4e8db9a908c0b99897f0d90780afc
     governs: 'The review lenses that the structural track reads at its third level'
-    reviewed: '2026-10-25'
+    reviewed: '2026-12-27'
 ---
 
 # Tending
