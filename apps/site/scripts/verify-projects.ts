@@ -216,9 +216,11 @@ const checkRegistry = (projects: Project[]): void => {
       fail(`${where}: "repository" must be a ${repositoryPrefix}* URL`)
     }
 
-    if (project.route !== undefined) {
+    // A route may instead be the entry's own public repository: the card then links straight to it,
+    // and the README there carries what a generated page would have said.
+    if (project.route !== undefined && project.route !== project.repository) {
       if (typeof project.route !== 'string' || !project.route.startsWith('/')) {
-        fail(`${where}: "route" must be an absolute site path, or be omitted entirely`)
+        fail(`${where}: "route" must be an absolute site path or the entry's own repository, or be omitted entirely`)
       } else if (project.route.startsWith('/projects/')) {
         fail(`${where}: "route" must not point back into /projects/; omit it and the page is generated`)
       }
@@ -260,6 +262,7 @@ const checkBuild = (projects: Project[]): void => {
 
   for (const project of projects) {
     if (typeof project.route === 'string') {
+      if (project.route === project.repository) continue
       if (!existsSync(outputFor(project.route))) {
         fail(`${project.slug}: declared route ${project.route} has no generated page in dist/`)
       }

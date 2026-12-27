@@ -90,6 +90,7 @@
     role: 'Canonical source of the philosophy and conceptual model. It informs every other repository and mandates none of their implementations.',
     usage: 'A private Markdown knowledge base. Read the distilled account under Philosophy and Model on this site.',
     repository: 'https://github.com/knowledgeislands/ki-principal',
+    route: '/arcadia/',
     availability: 'source',
     icon: 'island',
     accent: 'gold'
@@ -294,6 +295,7 @@
     role: 'The knowledge-base filesystem adapter. It reads and writes notes; it holds no knowledge of its own.',
     usage: 'Not yet published to a registry. Clone the repository, build it, and register the built server with your MCP client.',
     repository: 'https://github.com/knowledgeislands/mcp-ki-kb-fs',
+    route: 'https://github.com/knowledgeislands/mcp-ki-kb-fs',
     availability: 'source',
     icon: 'book',
     accent: 'teal'
@@ -322,6 +324,7 @@
     role: 'A read-only-by-default Git observation adapter for wide working sets.',
     usage: 'Not yet published to a registry. Clone the repository, build it, and register the built server with your MCP client.',
     repository: 'https://github.com/knowledgeislands/mcp-git-audit',
+    route: 'https://github.com/knowledgeislands/mcp-git-audit',
     availability: 'source',
     icon: 'route',
     accent: 'forest'
@@ -351,6 +354,7 @@
     role: 'A local hygiene adapter for agent-runtime state. It observes and prunes; it decides nothing about knowledge.',
     usage: 'Not yet published to a registry. Clone the repository, build it, and register the built server with your MCP client.',
     repository: 'https://github.com/knowledgeislands/mcp-housekeeping-claude',
+    route: 'https://github.com/knowledgeislands/mcp-housekeeping-claude',
     availability: 'source',
     icon: 'current',
     accent: 'teal'
@@ -381,6 +385,7 @@
     role: 'A Google Workspace adapter with a deliberately narrowed write surface.',
     usage: 'Not yet published to a registry. Clone the repository, supply your own Google Cloud OAuth credentials, and register the built server with your MCP client.',
     repository: 'https://github.com/knowledgeislands/mcp-gsuite',
+    route: 'https://github.com/knowledgeislands/mcp-gsuite',
     availability: 'source',
     icon: 'compass',
     accent: 'gold'
@@ -410,6 +415,7 @@
     role: 'A Microsoft 365 adapter covering the Outlook and OneDrive surfaces.',
     usage: 'Not yet published to a registry. Clone the repository, supply your own Microsoft app registration, and register the built server with your MCP client.',
     repository: 'https://github.com/knowledgeislands/mcp-m365',
+    route: 'https://github.com/knowledgeislands/mcp-m365',
     availability: 'source',
     icon: 'grid',
     accent: 'forest'
@@ -439,37 +445,9 @@
     role: 'Release transport for the command-line tools. Each tool repository remains the authority for what it released.',
     usage: 'brew install knowledgeislands/tap/<tool> — naming the tap in the argument taps it implicitly.',
     repository: 'https://github.com/knowledgeislands/homebrew-tap',
+    route: 'https://github.com/knowledgeislands/homebrew-tap',
     availability: 'published',
     icon: 'harbour',
-    accent: 'teal'
-  },
-  {
-    slug: 'stoa',
-    name: 'packages-stoa',
-    kind: 'platform',
-    tagline: 'Stoa: web components and styles that static sites share, rendered at build time.',
-    description:
-      'Stoa is a small set of light-DOM web components and styles for static sites: a header, a page foot, a theme engine, search, filters, calendars, issue tables and a diagram viewer. Each unit has a pure renderer that writes complete markup at build time and an element that upgrades it in the browser, so every page reads without script. Sites vendor the whole package at a release, under a lock, rather than installing it.',
-    problem:
-      'Sites built by the same people drift apart one component at a time: each grows its own header, its own theme switch, its own search, and a fix made in one never reaches the others. Copying code between them spreads the drift; a shared package from a registry makes every build depend on something it fetches. Stoa holds the shared parts in one place and lets each site take a reviewed release into its own repository, checked file by file.',
-    audience:
-      'Reach for it if you build static sites, especially with Eleventy, and want them to share a frame, themes, search and dated content without a framework or a runtime dependency. It is not a design system for a single-page application, and it brings no brand: a site supplies its own identity.',
-    capabilities: [
-      'A Theme Engine that resolves themes and System, Light, Dark or Solar mode, with a pre-paint script and keys named from a prefix.',
-      'A responsive Header and a Page Foot that frame a page, with site-owned brand, navigation, sources and footer.',
-      'A Command Bar searching a build-time index from the keyboard, a shortcut registry and a Filter Bar that keeps its query in the address.',
-      'Calendar views with subscribable feeds, a Timeline and a Today board, all from one calendar set.',
-      'A validated Issues List and an accessible Diagram Viewer, and a workbench that shows every unit live with editable inputs.'
-    ],
-    state:
-      'In use by several static sites, released in tagged versions with a changelog and a consumer register. Most units are marked as candidates to stand alone later; until then they ship together in one package.',
-    limits:
-      'It ships no site identity: brand, palettes, navigation, content and source registers stay with each site. It is not published to a package registry, and nothing in a site\'s build fetches it. The repository is private, and nothing here grants a licence to use, copy or redistribute.',
-    role: 'Canonical source of the shared Stoa units and of the tool sites use to vendor and verify them.',
-    usage: 'Vendor packages/stoa-base-elements into a site at a release with its own tool, then render the units at build time and define their elements in the browser. Try each one first in the workbench.',
-    repository: 'https://github.com/knowledgeislands/packages-stoa',
-    availability: 'source',
-    icon: 'weave',
     accent: 'teal'
   },
   {

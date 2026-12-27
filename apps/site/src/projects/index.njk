@@ -18,7 +18,7 @@ layout: layouts/base.njk
     <p class="overline-gold">The ecosystem</p>
     <h1 class="heading-display-light" style="font-size: clamp(2.25rem, 4vw, 3.25rem); margin-bottom: 1.25rem; max-width: 22ch;">Every project, and what it is the authority for.</h1>
     <p style="font-size: 1.125rem; color: rgb(245 239 224 / 75%); max-width: 56ch; line-height: 1.7;">Knowledge Islands is not one program. It is a set of repositories with deliberately separate authority — philosophy, engineering discipline, agentic capabilities, command-line tools, MCP adapters, and the infrastructure that delivers them. This page names all of them, says what each one owns, and sends you to the owner.</p>
-    <p style="margin-top: 1.5rem; font-size: 0.9375rem; color: rgb(245 239 224 / 60%);">Only public repositories are listed.</p>
+    <p style="margin-top: 1.5rem; font-size: 0.9375rem; color: rgb(245 239 224 / 60%);">Public repositories are listed, and Knowledge Islands Principal, which is private, because the ecosystem cannot be described without it.</p>
   </div>
 </section>
 
@@ -39,10 +39,13 @@ layout: layouts/base.njk
         <div class="symbol-circle symbol-circle-{{ project.accent }}">{{ kiIcon(project.icon, 22) }}</div>
         <h3 style="font-size: 1.25rem; margin-bottom: 0.625rem;"><code>{{ project.name }}</code></h3>
         <p class="text-muted" style="font-size: 0.9375rem; margin: 0;">{{ project.tagline }}</p>
+        {%- if project.route == project.repository %}
+        <p class="text-muted" style="font-size: 0.875rem; margin: 0.625rem 0 0;">{{ project.audience }}</p>
+        {%- endif %}
         {%- if project.version %}
         <p class="text-muted" style="font-size: 0.8125rem; margin: 0.625rem 0 0;">{{ project.version }} · {{ project.maturity }}</p>
         {%- else %}
-        <p class="text-muted" style="font-size: 0.8125rem; margin: 0.625rem 0 0;">{{ project.availability }}{% if project.route %} · {{ project.route }}{% endif %}</p>
+        <p class="text-muted" style="font-size: 0.8125rem; margin: 0.625rem 0 0;">{{ project.availability }}{% if project.route == project.repository %} · repository on GitHub{% elif project.route %} · {{ project.route }}{% endif %}</p>
         {%- endif %}
       </a>
     {%- endif %}
@@ -59,7 +62,7 @@ layout: layouts/base.njk
     <div class="prose-ki" style="max-width: none;">
       <p class="overline">Why the list is shaped this way</p>
       <h2>Separate authority is the point, not an accident of history.</h2>
-      <p>The split exists so that a philosophical claim cannot quietly become an engineering mandate, a CLI implementation cannot quietly define a standard, and a page on this site cannot quietly become the source of truth for something it merely describes. Each project has a page here that says what it solves, who it is for, what state it is in and what it does not do; each repository remains the authority for its own interfaces and releases.</p>
+      <p>The split exists so that a philosophical claim cannot quietly become an engineering mandate, a CLI implementation cannot quietly define a standard, and a page on this site cannot quietly become the source of truth for something it merely describes. Each project either has a page here that says what it solves, who it is for, what state it is in and what it does not do, or links straight to a repository whose README says it; each repository remains the authority for its own interfaces and releases.</p>
       <p>One registry stands behind this page, including the released tools. A tool is a project that happens to ship a binary, so it carries a version and an installer where the others do not; the site still hosts no artefact and owns no executable behaviour. Every promise about a specific release belongs to the repository that published it.</p>
     </div>
   </div>
