@@ -37,7 +37,6 @@ eleventyExcludeFromCollections: true
 /specifications/decision-records/rdr/ /docs/standards/decision-records/#rdr 301
 /specifications/decision-records/kdr /docs/standards/decision-records/#kdr 301
 /specifications/decision-records/kdr/ /docs/standards/decision-records/#kdr 301
-/specifications/decision-records/* /docs/standards/decision-records/ 301
 /specifications/decision-records /docs/standards/decision-records/ 301
 /specifications/decision-records/ /docs/standards/decision-records/ 301
 /specifications / 302
@@ -138,7 +137,6 @@ eleventyExcludeFromCollections: true
 # Cloudflare's splat does not match it.
 /guidance/recommended-tools /docs/skills/agent-environment/ 301
 /guidance/recommended-tools/ /docs/skills/agent-environment/ 301
-/guidance/prompting/* /docs/skills/agent-environment/ 301
 /guidance/prompting /docs/skills/agent-environment/ 301
 /guidance/prompting/ /docs/skills/agent-environment/ 301
 /guidance /docs/ 301
@@ -194,7 +192,6 @@ eleventyExcludeFromCollections: true
 # The prompting guides, Get Started, Contribute and Optional Tools kept their page names and
 # gained the /docs/ prefix. A splat covers the thirteen model pages; the bare path needs its
 # own rule because Cloudflare's splat does not match it.
-/prompting/* /docs/skills/agent-environment/ 301
 /prompting /docs/skills/agent-environment/ 301
 /prompting/ /docs/skills/agent-environment/ 301
 /get-started /docs/get-started/ 301
@@ -227,10 +224,8 @@ eleventyExcludeFromCollections: true
 /docs/ki-agentic-harness/installing-a-harness/ /docs/get-started/ 301
 /docs/ki-agentic-harness/how-the-harness-works /docs/skills/what-a-skill-is/ 301
 /docs/ki-agentic-harness/how-the-harness-works/ /docs/skills/what-a-skill-is/ 301
-/docs/ki-agentic-harness/* /docs/skills/what-a-skill-is/ 301
 /docs/ki-agentic-harness /docs/skills/what-a-skill-is/ 301
 /docs/ki-agentic-harness/ /docs/skills/what-a-skill-is/ 301
-/projects/ki-agentic-harness/* /projects/ki-agent-backpack/ 301
 /projects/ki-agentic-harness /projects/ki-agent-backpack/ 301
 /projects/ki-agentic-harness/ /projects/ki-agent-backpack/ 301
 
@@ -329,11 +324,21 @@ eleventyExcludeFromCollections: true
 /projects/mcp-gsuite /projects/ 301
 /projects/mcp-m365/ /projects/ 301
 /projects/mcp-m365 /projects/ 301
-/docs/ki-agent-backpack/* /docs/skills/what-a-skill-is/ 301
 /docs/ki-agent-backpack /docs/skills/what-a-skill-is/ 301
 /docs/ki-agent-backpack/ /docs/skills/what-a-skill-is/ 301
+/docs/ways-of-working /docs/working-with-agents/the-work-model/ 301
+/docs/ways-of-working/ /docs/working-with-agents/the-work-model/ 301
+
+# Section splats, last. Cloudflare counts every rule after the first splat as dynamic and
+# accepts at most 100 dynamic rules, so a splat placed among the static rules made the deploy
+# fail. Keeping every splat here also keeps the first-match order the rules above rely on:
+# a named page and the bare section path, which a splat does not match, always come first.
+/specifications/decision-records/* /docs/standards/decision-records/ 301
+/guidance/prompting/* /docs/skills/agent-environment/ 301
+/prompting/* /docs/skills/agent-environment/ 301
+/docs/ki-agentic-harness/* /docs/skills/what-a-skill-is/ 301
+/projects/ki-agentic-harness/* /projects/ki-agent-backpack/ 301
+/docs/ki-agent-backpack/* /docs/skills/what-a-skill-is/ 301
 /docs/prompting/* /docs/skills/agent-environment/ 301
 /docs/optional-tools/* /docs/skills/agent-environment/ 301
 /docs/contribute/* /model/#processes 301
-/docs/ways-of-working /docs/working-with-agents/the-work-model/ 301
-/docs/ways-of-working/ /docs/working-with-agents/the-work-model/ 301

@@ -180,6 +180,25 @@ const checkRegistry = (tools: Tool[]): void => {
   }
 }
 
+/**
+ * Cloudflare's own `_redirects` limits, which a local build never meets: every rule after the first
+ * splat or placeholder counts as dynamic, and at most 100 dynamic and 2,000 static rules are accepted.
+ * A splat placed among the static rules once pushed the count past 100 and failed the Workers Build,
+ * so a static rule after a dynamic one is refused outright.
+ */
+const checkRedirectLimits = (lines: string[]): void => {
+  const sources = lines.filter((line) => line !== '' && !line.startsWith('#')).map((line) => line.split(/\s+/)[0] ?? '')
+  const isDynamic = (source: string): boolean => /\*|:[A-Za-z]\w*/.test(source)
+  const firstDynamic = sources.findIndex(isDynamic)
+  const staticCount = firstDynamic === -1 ? sources.length : firstDynamic
+  const late = firstDynamic === -1 ? [] : sources.slice(firstDynamic).filter((source) => !isDynamic(source))
+  if (late.length > 0)
+    fail(`dist/_redirects has static rules after a splat, starting at ${late[0]}; move every splat to the end`)
+  if (sources.length - staticCount > 100)
+    fail(`dist/_redirects has ${sources.length - staticCount} dynamic rules; Cloudflare accepts 100`)
+  if (staticCount > 2000) fail(`dist/_redirects has ${staticCount} static rules; Cloudflare accepts 2,000`)
+}
+
 /** Checks the built output when one is present; a clean tree simply skips this. */
 const checkBuild = (tools: Tool[]): void => {
   const redirectsPath = resolve(distDir, '_redirects')
@@ -200,6 +219,7 @@ const checkBuild = (tools: Tool[]): void => {
     if (lines.some((line) => line.startsWith('/harness/install'))) {
       fail('dist/_redirects still carries the retired /harness/install route')
     }
+    checkRedirectLimits(lines)
   }
 
   for (const tool of tools) {
