@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import { USER_AGENT } from './github.ts'
-import { linkedRepositories, visitorVerdict } from './visitor-links.ts'
+import { isPrivateRepositoryUrl, linkedRepositories, visitorVerdict } from './visitor-links.ts'
 
 describe('linkedRepositories', () => {
   test('reads each repository an href points into, once, in order of first appearance', () => {
@@ -66,5 +66,14 @@ describe('visitorVerdict', () => {
       throw new Error('offline')
     }) as unknown as typeof fetch
     assert.deepEqual(await visitorVerdict('a/b', offline), { kind: 'unknown', reason: 'offline' })
+  })
+})
+
+describe('isPrivateRepositoryUrl', () => {
+  test('matches a repository URL against the declared owner/repo names', () => {
+    const declared = ['knowledgeislands/ki-principal']
+    assert.equal(isPrivateRepositoryUrl('https://github.com/knowledgeislands/ki-principal', declared), true)
+    assert.equal(isPrivateRepositoryUrl('https://github.com/knowledgeislands/ki-principal/', declared), true)
+    assert.equal(isPrivateRepositoryUrl('https://github.com/knowledgeislands/tools-ki', declared), false)
   })
 })

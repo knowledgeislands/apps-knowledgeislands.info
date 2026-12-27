@@ -25,6 +25,7 @@ eleventyComputed:
   fields those sections need.
 #}
 {%- set released = project.version is defined %}
+{%- set privateProject = (project.repository | replace("https://github.com/", "")) in privateRepositories %}
 
 <section class="section-navy hero-section hero-section-standard">
   <div class="page-container" style="max-width: 64rem;">
@@ -34,7 +35,7 @@ eleventyComputed:
     {%- if released %}
     <p style="margin-top: 1.5rem; font-size: 0.9375rem; color: rgb(245 239 224 / 60%);">Released command-line tool · currently published as <code>{{ project.version }}</code> · {{ project.maturity }}</p>
     {%- else %}
-    <p style="margin-top: 1.5rem; font-size: 0.9375rem; color: rgb(245 239 224 / 60%);">Public {{ project.kind }} repository · {{ project.availability }}</p>
+    <p style="margin-top: 1.5rem; font-size: 0.9375rem; color: rgb(245 239 224 / 60%);">{{ "Private" if privateProject else "Public" }} {{ project.kind }} repository · {{ project.availability }}</p>
     {%- endif %}
   </div>
 </section>
@@ -55,11 +56,17 @@ eleventyComputed:
       <aside class="card-ki">
         <div class="symbol-circle symbol-circle-{{ project.accent }}">{{ kiIcon(project.icon, 22) }}</div>
         <h2 style="font-size: 1.125rem; margin-bottom: 0.75rem;"><code>{{ project.name }}</code> at source.</h2>
+        {%- if privateProject %}
+        <p class="text-muted" style="font-size: 0.9375rem;">{{ project.name }} is built in the private {{ project.repository | replace("https://github.com/", "") }} repository, which a signed-out reader cannot open. That repository is where its issues, history and current work live, and it is the authority for anything this page and the code disagree about.</p>
+        {%- else %}
         <p class="text-muted" style="font-size: 0.9375rem;">{{ project.name }} is built{{ " and released" if released }} in the open. The repository is where its issues, history and current work live, and it is the authority for anything this page and the code disagree about.</p>
+        {%- endif %}
         {%- if released %}
         <p style="margin: 0.75rem 0 0;"><a href="{{ project.manual }}">The manual at {{ project.version }}</a></p>
         <p style="margin: 0.375rem 0 0;"><a href="{{ project.changelog }}">Release history</a></p>
         <p style="margin: 0.375rem 0 0;"><a href="{{ project.repository }}">Source repository</a></p>
+        {%- elif privateProject %}
+        <p style="margin: 0.75rem 0 0;">Source repository: private</p>
         {%- else %}
         <p style="margin: 0.75rem 0 0;"><a href="{{ project.repository }}">Source repository</a></p>
         {%- endif %}

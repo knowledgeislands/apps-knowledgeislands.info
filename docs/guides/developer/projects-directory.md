@@ -74,7 +74,7 @@ A new public repository is added by editing the registry: nothing else needs tou
 
 Two things to check before adding an entry:
 
-- **Is it public?** Run `gh repo view knowledgeislands/<repo> --json visibility`. A private repository must not be listed at all, not even as "coming soon".
+- **Is it public?** Run `gh repo view knowledgeislands/<repo> --json visibility`. A private repository is not listed, not even as "coming soon", unless the ecosystem cannot be described without it. Such an entry's repository is listed in `apps/site/src/_data/privateRepositories.json5`, and its page is labelled private and names the repository without a link.
 - **Does it claim a release it does not have?** A repository with no tags and no published package is `source`. Advertising an install path that does not resolve is worse than admitting there is not one yet.
 
 Making a repository public is not by itself a reason to list it. The directory describes the ecosystem, so an entry should be something a reader could meaningfully use or learn from.
@@ -90,4 +90,4 @@ bun run --cwd apps/site verify:projects -- --network # additionally confirm ever
 
 Offline, the gate checks that every entry is complete and well-formed, that slugs are unique and collide with no tool, that `kind`, `availability`, and `accent` are known values, that each icon name exists in the icon macro, that every repository URL is under the `knowledgeislands` owner, and that no entry smuggles in a release promise. When `dist/` is present it also checks that `/projects/` was generated, that every entry without a `route` produced a page, and that every declared `route` resolves to a file the build actually wrote.
 
-With `--network` it reads each repository through the GitHub API. A repository that is private or missing is a **failure** — the directory must never advertise one. An archived repository is a **warning**, since archiving is a reason to review the entry rather than proof it should go.
+With `--network` it reads each repository through the GitHub API. A repository that is missing, or private without being listed in `privateRepositories.json5`, is a **failure**: the directory must never link a reader to a repository they cannot open. A listed repository that has become public is a **warning**. An archived repository is a **warning**, since archiving is a reason to review the entry rather than proof it should go.

@@ -14,9 +14,11 @@
 // `/install/<slug>` redirects to the installer published at the declared
 // immutable release tag.
 //
-// Only public repositories appear. A private or internally operated repository
-// is deliberately absent; the directory is a public surface and must not leak
-// the existence of work that is not itself public.
+// Public repositories appear, and a private one only where the ecosystem cannot
+// be described without it. A repository listed in privateRepositories.json5 is
+// labelled private on its page and named without a link, since a signed-out
+// reader cannot open it. Any other private or internally operated repository is
+// deliberately absent.
 //
 // Fields
 //   slug         route segment for `/projects/<slug>/`, and the card anchor
@@ -70,7 +72,7 @@
     description:
       'Knowledge Islands Principal is where the approach is developed and proved before anything is built on it. It holds the philosophy, the conceptual model, and the worked record that shows the model surviving contact with real knowledge work — and it does so without mandating any particular tooling implementation.',
     problem:
-      'An approach to knowledge work that lives in slide decks and habits cannot be argued with, and cannot be inherited. Knowledge Islands Principal is the opposite arrangement: one public knowledge base where the philosophy and the conceptual model are developed in the open and kept as a living record, so anything built downstream can be traced back to a stated idea rather than to an assumption nobody wrote down.',
+      'An approach to knowledge work that lives in slide decks and habits cannot be argued with, and cannot be inherited. Knowledge Islands Principal is the opposite arrangement: one knowledge base where the philosophy and the conceptual model are developed and kept as a living record, so anything built downstream can be traced back to a stated idea rather than to an assumption nobody wrote down.',
     audience:
       'Read it if you want to understand why Knowledge Islands is shaped the way it is before deciding whether any of the tooling is worth adopting, or if you are working out how to hold your own approach explicitly. It is not a manual, and it will not tell you which command to run.',
     capabilities: [
@@ -82,11 +84,11 @@
       'A Streams area carrying the live working record, so the reasoning is visible rather than only its conclusions.'
     ],
     state:
-      'Public and actively developed, in continuous revision rather than versioned releases. The distilled account of the philosophy and the model is published on this site; the repository holds the full working record behind it.',
+      'Private and actively developed, in continuous revision rather than versioned releases. The distilled account of the philosophy and the model is published on this site; the private repository holds the full working record behind it.',
     limits:
       'It mandates no implementation. Nothing here constrains any repository\'s code, and a change made in Arcadia obliges no tool to follow. It is also not a tutorial: there is no getting-started path, because there is nothing here to install.',
     role: 'Canonical source of the philosophy and conceptual model. It informs every other repository and mandates none of their implementations.',
-    usage: 'A public Markdown knowledge base. Read it in the repository, or read the distilled account under Philosophy and Model on this site.',
+    usage: 'A private Markdown knowledge base. Read the distilled account under Philosophy and Model on this site.',
     repository: 'https://github.com/knowledgeislands/ki-principal',
     availability: 'source',
     icon: 'island',
@@ -462,7 +464,7 @@
     state:
       'In use by several static sites, released in tagged versions with a changelog and a consumer register. Most units are marked as candidates to stand alone later; until then they ship together in one package.',
     limits:
-      'It ships no site identity: brand, palettes, navigation, content and source registers stay with each site. It is not published to a package registry, and nothing in a site\'s build fetches it. Public visibility does not grant a licence to use, copy or redistribute.',
+      'It ships no site identity: brand, palettes, navigation, content and source registers stay with each site. It is not published to a package registry, and nothing in a site\'s build fetches it. The repository is private, and nothing here grants a licence to use, copy or redistribute.',
     role: 'Canonical source of the shared Stoa units and of the tool sites use to vendor and verify them.',
     usage: 'Vendor packages/stoa-base-elements into a site at a release with its own tool, then render the units at build time and define their elements in the browser. Try each one first in the workbench.',
     repository: 'https://github.com/knowledgeislands/packages-stoa',

@@ -10,9 +10,9 @@
   the page rather than as its provenance (KI-WEBSITE-SITE-024). The declaration is unchanged and still
   complete; only its weight on the page is.
 
-  A source in a private repository declares `visibility: private` and renders as its title in plain text:
-  a signed-out reader following a link into it gets GitHub's 404, so the row names the source without
-  offering a link that cannot open.
+  A source in a repository listed in src/_data/privateRepositories.json5 renders in plain text, as being
+  from that private repository: a signed-out reader following a link into it gets GitHub's 404, so the
+  row names the source without offering a link that cannot open.
 
   See docs/guides/developer/page-provenance.md.
 #}
@@ -28,8 +28,8 @@
       <tr>
         {%- if source.url %}
         <td><a href="{{ source.url }}">{{ source.title or source.url }}</a></td>
-        {%- elif source.visibility == 'private' %}
-        <td>{{ source.title }}, from the private {{ source.repository }} repository, at <code>{{ source.ref }}</code></td>
+        {%- elif source.repository in privateRepositories %}
+        <td>{{ source.title or source.path }}, from the private {{ source.repository }} repository, at <code>{{ source.ref }}</code></td>
         {%- else %}
         <td><a href="https://github.com/{{ source.repository }}/blob/{{ source.ref }}/{{ source.path | replace(" ", "%20") }}">{{ source.title or (source.repository + "/" + source.path) }}</a> at <code>{{ source.ref }}</code></td>
         {%- endif %}

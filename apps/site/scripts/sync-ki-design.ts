@@ -46,6 +46,7 @@ import {
   resolveLayersWithin,
   verifyLayer
 } from './lib/tessera-layers.ts'
+import { isPrivateRepositoryUrl, readPrivateRepositories } from './lib/visitor-links.ts'
 
 export const SOURCE_REPOSITORY = 'knowledgeislands/packages-tessera'
 export const SYMBOLS_PATH = 'packages/tessera-symbols/src/symbols.ts'
@@ -274,11 +275,18 @@ export const islandGlyph = (role: string): string => ISLAND_GLYPHS[role] ?? (ISL
 export interface ArchipelagoInput {
   id: string
   name: string
-  islands: { id: string; role: string; href: string; glyph: string; title: string; capital?: true }[]
+  islands: { id: string; role: string; href?: string; glyph: string; title: string; capital?: true }[]
 }
 
-/** The snapshot as an archipelago: each island linked to its repository, titled with its role and concern. */
-export function archipelagoFromSnapshot(snapshot: ArcadiaSnapshot): ArchipelagoInput {
+/**
+ * The snapshot as an archipelago: each island linked to its repository, titled with its role and concern. An island
+ * whose repository src/_data/privateRepositories.json5 declares private is drawn without a link, since a signed-out
+ * reader following one gets GitHub's 404.
+ */
+export function archipelagoFromSnapshot(
+  snapshot: ArcadiaSnapshot,
+  privateRepositories: readonly string[] = []
+): ArchipelagoInput {
   const capitals = snapshot.islands.filter((island) => island.role === 'Capital')
   if (capitals.length !== 1) throw new Error(`the snapshot names ${capitals.length} Capitals, not one`)
   return {
@@ -287,9 +295,9 @@ export function archipelagoFromSnapshot(snapshot: ArcadiaSnapshot): ArchipelagoI
     islands: snapshot.islands.map((island) => ({
       id: island.name,
       role: island.role,
-      href: island.repository,
+      ...(isPrivateRepositoryUrl(island.repository, privateRepositories) ? {} : { href: island.repository }),
       glyph: islandGlyph(island.role),
-      title: `${island.name} — ${island.role} · ${island.concern}`,
+      title: `${island.name} — ${island.role} · ${island.concern}${isPrivateRepositoryUrl(island.repository, privateRepositories) ? ' · private repository' : ''}`,
       ...(island.role === 'Capital' ? { capital: true as const } : {})
     }))
   }
@@ -330,7 +338,10 @@ export async function vendorArchipelago(
   out: (path: string) => string
 ): Promise<ArchipelagoManifest> {
   const snapshot = JSON5.parse(await readFile(out(ARCHIPELAGO.snapshot), 'utf-8')) as ArcadiaSnapshot
-  const archipelago = archipelagoFromSnapshot(snapshot)
+  const archipelago = archipelagoFromSnapshot(
+    snapshot,
+    readPrivateRepositories(out('src/_data/privateRepositories.json5'))
+  )
   const files = {} as Record<ArchipelagoLayoutName, string>
   for (const [name, layout] of Object.entries(ARCHIPELAGO.layouts) as [
     ArchipelagoLayoutName,

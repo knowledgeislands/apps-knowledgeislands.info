@@ -12,7 +12,25 @@
  * changes. Asking once per repository keeps a full sweep to a few dozen requests.
  */
 
+import { readFileSync } from 'node:fs'
+import JSON5 from 'json5'
 import { USER_AGENT } from './github.ts'
+
+/** The `owner/repo` names `src/_data/privateRepositories.json5` declares private, read from `path`. */
+export const readPrivateRepositories = (path: string): string[] => {
+  const declared: unknown = JSON5.parse(readFileSync(path, 'utf-8'))
+  if (
+    !Array.isArray(declared) ||
+    !declared.every((entry) => typeof entry === 'string' && /^[\w.-]+\/[\w.-]+$/.test(entry))
+  ) {
+    throw new Error(`${path}: must be an array of owner/repo names`)
+  }
+  return declared
+}
+
+/** Whether a repository URL such as `https://github.com/owner/repo` names a repository in `privateRepositories`. */
+export const isPrivateRepositoryUrl = (url: string, privateRepositories: readonly string[]): boolean =>
+  privateRepositories.includes(url.replace(/^https:\/\/github\.com\//, '').replace(/\/+$/, ''))
 
 /** First path segments of `github.com` that name a GitHub page rather than an account. */
 const RESERVED = new Set([

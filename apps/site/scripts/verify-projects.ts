@@ -27,6 +27,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import JSON5 from 'json5'
 import { githubFetch } from './lib/github.ts'
+import { isPrivateRepositoryUrl, readPrivateRepositories } from './lib/visitor-links.ts'
 
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const registryPath = resolve(siteRoot, 'src/_data/projects.json5')
@@ -276,13 +277,16 @@ const checkBuild = (projects: Project[]): void => {
   }
 }
 
+const privateRepositories = readPrivateRepositories(resolve(siteRoot, 'src/_data/privateRepositories.json5'))
+
 const checkNetwork = async (projects: Project[]): Promise<void> => {
   for (const project of projects) {
     const repository = project.repository.slice('https://github.com/'.length)
     try {
       const response = await githubFetch(`https://api.github.com/repos/${repository}`)
+      const declaredPrivate = isPrivateRepositoryUrl(project.repository, privateRepositories)
       if (response.status === 404) {
-        fail(`${project.slug}: ${project.repository} is not publicly visible`)
+        if (!declaredPrivate) fail(`${project.slug}: ${project.repository} is not publicly visible`)
         continue
       }
       if (!response.ok) {
@@ -290,7 +294,12 @@ const checkNetwork = async (projects: Project[]): Promise<void> => {
         continue
       }
       const metadata = (await response.json()) as { private?: boolean; archived?: boolean }
-      if (metadata.private === true) fail(`${project.slug}: ${repository} is private and must not be listed`)
+      if (metadata.private === true && !declaredPrivate)
+        fail(
+          `${project.slug}: ${repository} is private; list it in src/_data/privateRepositories.json5 so its page names it without a link, or remove the entry`
+        )
+      if (metadata.private === false && declaredPrivate)
+        warn(`${project.slug}: ${repository} is public, but src/_data/privateRepositories.json5 declares it private`)
       if (metadata.archived === true) warn(`${project.slug}: ${repository} is archived; confirm it still belongs here`)
     } catch (error) {
       warn(`${project.slug}: could not read ${repository} — ${(error as Error).message}`)

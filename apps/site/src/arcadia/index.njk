@@ -50,7 +50,8 @@ sources:
 
   Above the list, the same snapshot drawn as an archipelago by Tessera's renderer (GDR-KI-DESIGN-015), drawn
   by `sync:design` from the locked hex map layer in two layouts: a round cluster, and a tall one a phone can read; CSS shows one. Each island links
-  to its repository with its role and concern as the title. The glyphs type each island as Tessera's maps spec
+  to its repository with its role and concern as the title, except one in a repository listed in
+  src/_data/privateRepositories.json5, which is named without a link as being from a private repository. The glyphs type each island as Tessera's maps spec
   does (src/_data/arcadiaArchipelago.json5), and the list uses the same ones so it reads as the chart's key. The
   list stays: it is the chart's text equivalent and what the page shows without the drawing (GDR-KI-DESIGN-032).
 #}
@@ -102,7 +103,8 @@ sources:
       </div>
       <ul aria-labelledby="islands-title">
         {%- for island in arcadiaSnapshot.islands %}
-        <li>{{ kiGlyph(arcadiaArchipelago.glyphs[island.role] or arcadiaArchipelago.glyphs.default) }}<div><a href="{{ island.repository }}">{{ island.name }}</a><span>{{ island.role }} · {{ island.concern }}</span></div></li>
+        {%- set privateIsland = (island.repository | replace("https://github.com/", "")) in privateRepositories %}
+        <li>{{ kiGlyph(arcadiaArchipelago.glyphs[island.role] or arcadiaArchipelago.glyphs.default) }}<div>{% if privateIsland %}{{ island.name }}{% else %}<a href="{{ island.repository }}">{{ island.name }}</a>{% endif %}<span>{{ island.role }} · {{ island.concern }}{{ " · private repository" if privateIsland }}</span></div></li>
         {%- endfor %}
       </ul>
     </div>

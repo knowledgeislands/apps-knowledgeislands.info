@@ -4,9 +4,9 @@ description: Separate standing context from growing conversation, inspect reposi
 order: 6
 permalink: /docs/ki-agent-backpack/tuning/
 sources:
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/environment/ki-tokenomics/SKILL.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/environment/ki-env-tokenomics/SKILL.md
+    ref: abc6c26838090b9fae62d9f18214985701078e12
     governs: 'Portable budgets, model purpose and report-only conformance'
     reviewed: '2026-10-25'
   - repository: knowledgeislands/ki-agent-backpack
@@ -14,14 +14,14 @@ sources:
     ref: abc6c26838090b9fae62d9f18214985701078e12
     governs: 'Budget categories, attribution and source-consumption policy'
     reviewed: '2026-10-25'
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/environment/ki-tokenomics-claude/SKILL.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/environment/ki-env-tokenomics/references/standard-runtime-claude.md
+    ref: abc6c26838090b9fae62d9f18214985701078e12
     governs: 'Bounded Claude repository evidence'
     reviewed: '2026-10-25'
-  - repository: knowledgeislands/ki-agentic-harness
-    path: skills/environment/ki-tokenomics-chatgpt/SKILL.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+  - repository: knowledgeislands/ki-agent-backpack
+    path: skills/environment/ki-env-tokenomics/references/standard-runtime-chatgpt.md
+    ref: abc6c26838090b9fae62d9f18214985701078e12
     governs: 'Bounded Codex repository evidence'
     reviewed: '2026-10-25'
 ---
