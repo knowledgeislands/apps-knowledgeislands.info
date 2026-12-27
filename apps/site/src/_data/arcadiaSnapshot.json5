@@ -10,13 +10,13 @@
 // both files in the sources frontmatter of src/arcadia/index.njk; verify:provenance fails the build when
 // they disagree.
 //
-// Charted 2026-12-27 at 608c925806cc7f6aefba741a167277cb76d6bb0c.
+// Charted 2026-12-27 at 81b8902c55771541d130d3812a5dd488d5887f64.
 {
   "source": {
     "repository": "knowledgeislands/ki-principal",
     "path": "admin/governance/known-lands.md",
     "roster": ".ki.toml",
-    "ref": "608c925806cc7f6aefba741a167277cb76d6bb0c"
+    "ref": "81b8902c55771541d130d3812a5dd488d5887f64"
   },
   "charted": "2026-12-27",
   "islands": [
@@ -67,18 +67,6 @@
       "repository": "https://github.com/knowledgeislands/mcp-gsuite",
       "role": "MCP",
       "concern": "Google Workspace integration"
-    },
-    {
-      "name": "mcp-housekeeping-chatgpt",
-      "repository": "https://github.com/knowledgeislands/mcp-housekeeping-chatgpt",
-      "role": "MCP",
-      "concern": "ChatGPT housekeeping"
-    },
-    {
-      "name": "mcp-housekeeping-claude",
-      "repository": "https://github.com/knowledgeislands/mcp-housekeeping-claude",
-      "role": "MCP",
-      "concern": "Claude housekeeping"
     },
     {
       "name": "mcp-ki-kb-fs",
