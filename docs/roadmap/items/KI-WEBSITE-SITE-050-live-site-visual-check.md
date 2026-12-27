@@ -5,13 +5,14 @@ title: Live site visual check
 ki-project: website
 ki-priority: low
 ki-size: s
-ki-status: triage
+ki-status: cancelled
+ki-resolution: returned
 ki-assignee: work/ki.apex
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-24T16:54:00Z
-ki-updated-at: 2026-12-24T16:54:00Z
+ki-updated-at: 2026-12-27T13:17:00Z
 ---
 
 # KI-WEBSITE-SITE-050: Live site visual check
@@ -30,6 +31,10 @@ This was a Held line in ki.apex's package, "Limner's visual check of the live si
 
 - **In:** Limner opening the live site on a desktop and a phone width, in light appearance, and listing what looks wrong against the Chart dialect of the design system.
 - **Out:** fixing what the check finds, which becomes its own records; any publish, which needs Kris.
+
+## Cancelled
+
+Returned to ideas on Kris's word. This repository has no ideas place, so the idea now waits in Knowledge Islands Principal's Harbour area, `+/_harbour/live-site-visual-check.md`, serving the Website Project. Nothing was started.
 
 ## Discussion
 
