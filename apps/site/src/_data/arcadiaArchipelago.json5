@@ -16,27 +16,27 @@
   },
   "drawnFrom": {
     "path": "src/_data/arcadiaSnapshot.json5",
-    "ref": "2ea0067b733c9f0547da02a2f7c8bece429c467d",
-    "charted": "2026-10-27",
+    "ref": "608c925806cc7f6aefba741a167277cb76d6bb0c",
+    "charted": "2026-12-27",
     "islands": [
       "ki-principal",
+      "apps-agenticecosystems.info",
       "apps-knowledgeislands.info",
+      "apps-knowledgelandscapes.info",
       "homebrew-tap",
-      "ki-agentic-harness",
-      "ki-design",
-      "ki-specifications",
-      "ki-techne-harness",
+      "ki-agent-backpack",
       "mcp-git-audit",
       "mcp-gsuite",
       "mcp-housekeeping-chatgpt",
       "mcp-housekeeping-claude",
       "mcp-ki-kb-fs",
       "mcp-m365",
+      "packages-stoa",
+      "packages-tessera",
       "tools-git-almanac",
       "tools-ki",
       "tools-mgit",
-      "tools-rig",
-      "tools-techne"
+      "tools-rig"
     ]
   },
   "glyphs": {

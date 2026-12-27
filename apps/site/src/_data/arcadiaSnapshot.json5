@@ -3,20 +3,22 @@
 // GENERATED FILE — do not edit. Regenerate with:
 //   bun run --cwd apps/site sync:arcadia
 //
-// Taken from knowledgeislands/ki-principal Admin/Governance/Known Lands.md (roles) and .ki.toml (the roster),
-// which must agree. Only repositories GitHub shows to an anonymous visitor are kept; nothing about the others
-// is recorded. The ref below must match the ref declared for both files in the sources frontmatter of
-// src/arcadia/index.njk; verify:provenance fails the build when they disagree.
+// Taken from knowledgeislands/ki-principal admin/governance/known-lands.md (roles) and .ki.toml (the roster),
+// which must agree. Only knowledgeislands repositories are charted, and of those only the ones GitHub shows
+// to an anonymous visitor and the ones src/_data/privateRepositories.json5 declares private, which the page
+// names without a link; nothing about the others is recorded. The ref below must match the ref declared for
+// both files in the sources frontmatter of src/arcadia/index.njk; verify:provenance fails the build when
+// they disagree.
 //
-// Charted 2026-10-27 at 2ea0067b733c9f0547da02a2f7c8bece429c467d.
+// Charted 2026-12-27 at 608c925806cc7f6aefba741a167277cb76d6bb0c.
 {
   "source": {
     "repository": "knowledgeislands/ki-principal",
-    "path": "Admin/Governance/Known Lands.md",
+    "path": "admin/governance/known-lands.md",
     "roster": ".ki.toml",
-    "ref": "2ea0067b733c9f0547da02a2f7c8bece429c467d"
+    "ref": "608c925806cc7f6aefba741a167277cb76d6bb0c"
   },
-  "charted": "2026-10-27",
+  "charted": "2026-12-27",
   "islands": [
     {
       "name": "ki-principal",
@@ -25,10 +27,22 @@
       "concern": "KI governance, model and engineering practice"
     },
     {
+      "name": "apps-agenticecosystems.info",
+      "repository": "https://github.com/knowledgeislands/apps-agenticecosystems.info",
+      "role": "Publication",
+      "concern": "Public reference map of agentic ecosystems"
+    },
+    {
       "name": "apps-knowledgeislands.info",
       "repository": "https://github.com/knowledgeislands/apps-knowledgeislands.info",
       "role": "Publication",
       "concern": "Public source-labelled website"
+    },
+    {
+      "name": "apps-knowledgelandscapes.info",
+      "repository": "https://github.com/knowledgeislands/apps-knowledgelandscapes.info",
+      "role": "Publication",
+      "concern": "Holding page for Knowledge Landscapes"
     },
     {
       "name": "homebrew-tap",
@@ -37,28 +51,10 @@
       "concern": "Homebrew distribution"
     },
     {
-      "name": "ki-agentic-harness",
-      "repository": "https://github.com/knowledgeislands/ki-agentic-harness",
+      "name": "ki-agent-backpack",
+      "repository": "https://github.com/knowledgeislands/ki-agent-backpack",
       "role": "Capability",
       "concern": "Reusable agentic contracts"
-    },
-    {
-      "name": "ki-design",
-      "repository": "https://github.com/knowledgeislands/ki-design",
-      "role": "Capability",
-      "concern": "Shared design system"
-    },
-    {
-      "name": "ki-specifications",
-      "repository": "https://github.com/knowledgeislands/ki-specifications",
-      "role": "Standards",
-      "concern": "Portable contracts after V1"
-    },
-    {
-      "name": "ki-techne-harness",
-      "repository": "https://github.com/knowledgeislands/ki-techne-harness",
-      "role": "Product",
-      "concern": "Controller and execution fabric"
     },
     {
       "name": "mcp-git-audit",
@@ -97,6 +93,18 @@
       "concern": "Microsoft 365 integration"
     },
     {
+      "name": "packages-stoa",
+      "repository": "https://github.com/knowledgeislands/packages-stoa",
+      "role": "Package",
+      "concern": "Stoa, the shared site units each site vendors"
+    },
+    {
+      "name": "packages-tessera",
+      "repository": "https://github.com/knowledgeislands/packages-tessera",
+      "role": "Package",
+      "concern": "Tessera, the shared design system"
+    },
+    {
       "name": "tools-git-almanac",
       "repository": "https://github.com/knowledgeislands/tools-git-almanac",
       "role": "Tool",
@@ -119,12 +127,6 @@
       "repository": "https://github.com/knowledgeislands/tools-rig",
       "role": "Tool",
       "concern": "Local environment tooling"
-    },
-    {
-      "name": "tools-techne",
-      "repository": "https://github.com/knowledgeislands/tools-techne",
-      "role": "Tool",
-      "concern": "Techné operator command"
     }
   ]
 }

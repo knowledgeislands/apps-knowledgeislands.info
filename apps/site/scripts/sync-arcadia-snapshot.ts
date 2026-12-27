@@ -5,7 +5,7 @@
  * "Charted YYYY-MM-DD", never claiming to be live. An island is a repository; the territory's inventory is
  * owned by the Capital, Knowledge Islands Principal, in two places that must agree: the ordered roster
  * (`territory_members` under `[skills.ki-repo]` in its `.ki.toml`) and the role table under "Internal
- * inventory" in `Admin/Governance/Known Lands.md`. This reads both at the checkout's HEAD, refuses any
+ * inventory" in `admin/governance/known-lands.md`. This reads both at the checkout's HEAD, refuses any
  * disagreement between them, and writes `src/_data/arcadiaSnapshot.json5` with the commit they came from
  * and the date it was charted.
  *
@@ -13,6 +13,9 @@
  * territory itself would depend on when it ran and on the network, and `apps/site/dist/` must be
  * reproducible (docs/guides/developer/page-provenance.md). The stamp therefore says when the chart was
  * drawn, which is the honest claim GDR-KI-DESIGN-031 asks for.
+ *
+ * Only islands in the knowledgeislands organisation are charted. A roster member from another organisation
+ * (Known Lands lists them too) is left off the chart with a one-line note, never failing the sync.
  *
  * Only public islands are charted, with one exception: a repository src/_data/privateRepositories.json5 declares
  * private is kept, because the site already names it wherever it draws on it, and the page names it in plain
@@ -35,14 +38,16 @@ import type { ArcadiaSnapshot, Island } from './lib/arcadia-snapshot.ts'
 import { isPrivateRepositoryUrl, readPrivateRepositories } from './lib/visitor-links.ts'
 
 export const SOURCE_REPOSITORY = 'knowledgeislands/ki-principal'
-export const INVENTORY_PATH = 'Admin/Governance/Known Lands.md'
+export const INVENTORY_PATH = 'admin/governance/known-lands.md'
 export const ROSTER_PATH = '.ki.toml'
 export const SNAPSHOT_PATH = 'src/_data/arcadiaSnapshot.json5'
 export const PRIVATE_REPOSITORIES_PATH = 'src/_data/privateRepositories.json5'
 
 const commitPattern = /^[0-9a-f]{40}$/
 const datePattern = /^\d{4}-\d{2}-\d{2}$/
-const islandUrlPattern = /^https:\/\/github\.com\/knowledgeislands\/([a-z0-9]+(?:[-.][a-z0-9]+)*)$/
+export const ISLAND_OWNER = 'knowledgeislands'
+const repositoryUrlPattern =
+  /^https:\/\/github\.com\/([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)\/([a-z0-9]+(?:[-.][a-z0-9]+)*)$/
 
 /** One row of the Capital's inventory: the repository, its role in the territory, and the concern it owns. */
 export interface InventoryRow {
@@ -64,11 +69,15 @@ const tomlString = (raw: string, where: string): string => {
   return match[1]
 }
 
-const islandName = (url: string, where: string): string => {
-  const match = url.match(islandUrlPattern)
-  if (!match) throw new Error(`${where}: "${url}" is not a knowledgeislands repository URL`)
-  return match[1]
+/** The owner and name of a GitHub repository URL; anything else is refused. */
+const repositoryOf = (url: string, where: string): { owner: string; name: string } => {
+  const match = url.match(repositoryUrlPattern)
+  if (!match) throw new Error(`${where}: "${url}" is not a GitHub repository URL`)
+  return { owner: match[1], name: match[2] }
 }
+
+/** Whether a repository URL is in the knowledgeislands organisation, the only one /arcadia/ charts. */
+export const isIsland = (url: string): boolean => url.match(repositoryUrlPattern)?.[1] === ISLAND_OWNER
 
 /**
  * Reads the Capital and the ordered roster from `[skills.ki-repo]`. A deliberately narrow reader rather than a
@@ -84,7 +93,9 @@ export function parseRoster(toml: string): Roster {
   const capitalLine = table.find((line) => /^capital\s*=/.test(line))
   if (!capitalLine) throw new Error(`${ROSTER_PATH}: [skills.ki-repo] names no capital`)
   const capital = tomlString(capitalLine.slice(capitalLine.indexOf('=') + 1), `${ROSTER_PATH} capital`)
-  islandName(capital, `${ROSTER_PATH} capital`)
+  if (repositoryOf(capital, `${ROSTER_PATH} capital`).owner !== ISLAND_OWNER) {
+    throw new Error(`${ROSTER_PATH}: the capital ${capital} is not a ${ISLAND_OWNER} repository`)
+  }
 
   const open = table.findIndex((line) => /^territory_members\s*=\s*\[\s*$/.test(line))
   if (open === -1) throw new Error(`${ROSTER_PATH}: [skills.ki-repo] has no multi-line territory_members array`)
@@ -95,7 +106,7 @@ export function parseRoster(toml: string): Roster {
   for (const line of table.slice(open + 1, close)) {
     if (line.trim() === '') continue
     const url = tomlString(line.trim().replace(/,$/, ''), `${ROSTER_PATH} territory_members`)
-    islandName(url, `${ROSTER_PATH} territory_members`)
+    repositoryOf(url, `${ROSTER_PATH} territory_members`)
     if (members.includes(url)) throw new Error(`${ROSTER_PATH}: ${url} is listed twice`)
     members.push(url)
   }
@@ -141,7 +152,7 @@ export function parseInventory(markdown: string): InventoryRow[] {
     if (!link || link[1] !== link[2]) throw new Error(`${INVENTORY_PATH}: expected [name][name], found ${repository}`)
     const url = definitions.get(link[2])
     if (!url) throw new Error(`${INVENTORY_PATH}: [${link[2]}] has no link definition`)
-    if (islandName(url, INVENTORY_PATH) !== link[1]) {
+    if (repositoryOf(url, INVENTORY_PATH).name !== link[1]) {
       throw new Error(`${INVENTORY_PATH}: [${link[1]}] links ${url}, a different repository`)
     }
     if (rows.some((row) => row.url === url)) throw new Error(`${INVENTORY_PATH}: ${link[1]} is listed twice`)
@@ -168,7 +179,8 @@ export const probeVisibility = async (url: string): Promise<Visibility> => {
 /**
  * Reconciles the roster with the inventory, keeps the public islands and those `privateRepositories` declares
  * private, and orders them Capital first, then as the roster lists them. A declared private repository is kept
- * without asking GitHub, since the page names it without a link. The two inventories must agree exactly, as
+ * without asking GitHub, since the page names it without a link. A member outside the knowledgeislands
+ * organisation is not an island of the chart: it is left off, unasked, and passed to `note`. The two inventories must agree exactly, as
  * Known Lands says they do; a member in one and not the other is a finding for the Capital's owners, not
  * something to chart around.
  */
@@ -177,8 +189,15 @@ export async function buildArcadiaSnapshot(
   inventory: readonly InventoryRow[],
   ref: string,
   charted: string,
-  probe: (url: string) => Promise<Visibility> = probeVisibility,
-  privateRepositories: readonly string[] = []
+  {
+    probe = probeVisibility,
+    privateRepositories = [],
+    note = () => {}
+  }: {
+    probe?: (url: string) => Promise<Visibility>
+    privateRepositories?: readonly string[]
+    note?: (line: string) => void
+  } = {}
 ): Promise<ArcadiaSnapshot> {
   if (!commitPattern.test(ref)) throw new Error(`"${ref}" is not a 40-character commit`)
   if (!datePattern.test(charted) || Number.isNaN(Date.parse(charted))) {
@@ -201,6 +220,10 @@ export async function buildArcadiaSnapshot(
   const ordered = [roster.capital, ...roster.members.filter((url) => url !== roster.capital)]
   const islands: Island[] = []
   for (const url of ordered) {
+    if (!isIsland(url)) {
+      note(`skipped ${url}: outside the ${ISLAND_OWNER} organisation, which is all /arcadia/ charts`)
+      continue
+    }
     if (!isPrivateRepositoryUrl(url, privateRepositories) && (await probe(url)) !== 'public') continue
     const row = byUrl.get(url) as InventoryRow
     islands.push({ name: row.name, repository: url, role: row.role, concern: row.concern })
@@ -225,10 +248,11 @@ export const renderSnapshot = (snapshot: ArcadiaSnapshot): string =>
     '//   bun run --cwd apps/site sync:arcadia',
     '//',
     `// Taken from ${SOURCE_REPOSITORY} ${INVENTORY_PATH} (roles) and ${ROSTER_PATH} (the roster),`,
-    '// which must agree. Only repositories GitHub shows to an anonymous visitor are kept, and those',
-    `// ${PRIVATE_REPOSITORIES_PATH} declares private, which the page names without a link; nothing about the`,
-    '// others is recorded. The ref below must match the ref declared for both files in the sources frontmatter',
-    '// of src/arcadia/index.njk; verify:provenance fails the build when they disagree.',
+    `// which must agree. Only ${ISLAND_OWNER} repositories are charted, and of those only the ones GitHub shows`,
+    `// to an anonymous visitor and the ones ${PRIVATE_REPOSITORIES_PATH} declares private, which the page`,
+    '// names without a link; nothing about the others is recorded. The ref below must match the ref declared for',
+    '// both files in the sources frontmatter of src/arcadia/index.njk; verify:provenance fails the build when',
+    '// they disagree.',
     '//',
     `// Charted ${snapshot.charted} at ${snapshot.source.ref}.`,
     JSON.stringify(snapshot, null, 2),
@@ -259,8 +283,10 @@ async function main(): Promise<void> {
     parseInventory(git(from, 'show', `${ref}:${INVENTORY_PATH}`)),
     ref,
     charted,
-    probeVisibility,
-    readPrivateRepositories(resolve(siteRoot, PRIVATE_REPOSITORIES_PATH))
+    {
+      privateRepositories: readPrivateRepositories(resolve(siteRoot, PRIVATE_REPOSITORIES_PATH)),
+      note: (line) => console.log(`sync-arcadia-snapshot: ${line}`)
+    }
   )
   await writeFile(resolve(siteRoot, SNAPSHOT_PATH), renderSnapshot(snapshot))
 

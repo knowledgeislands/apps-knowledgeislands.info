@@ -73,9 +73,21 @@ describe('parseRoster', () => {
     assert.throws(() => parseRoster(toml(['ki-design'])), /not a territory member/)
   })
 
-  test('refuses a member that is not a knowledgeislands repository', () => {
+  test('accepts a member from another organisation, and refuses a member that is not a GitHub repository', () => {
+    const roster = parseRoster(
+      toml(members).replace(url('ki-design'), 'https://github.com/knowledge-wayfinder/kw-website')
+    )
+    assert.equal(roster.members.includes('https://github.com/knowledge-wayfinder/kw-website'), true)
     assert.throws(
-      () => parseRoster(toml(members).replace(url('ki-design'), 'https://github.com/someone/else')),
+      () => parseRoster(toml(members).replace(url('ki-design'), 'https://gitlab.com/someone/else')),
+      /not a GitHub repository URL/
+    )
+  })
+
+  test('refuses a capital from another organisation', () => {
+    const foreign = 'https://github.com/knowledge-wayfinder/ki-principal'
+    assert.throws(
+      () => parseRoster(toml(members).replaceAll(url('ki-principal'), foreign)),
       /not a knowledgeislands repository/
     )
   })
@@ -112,7 +124,7 @@ describe('buildArcadiaSnapshot', () => {
       parseInventory(knownLands(rows)),
       ref,
       '2026-10-19',
-      probe
+      { probe }
     )
     assert.deepEqual(
       snapshot.islands.map((island) => [island.name, island.role]),
@@ -125,7 +137,7 @@ describe('buildArcadiaSnapshot', () => {
     assert.equal(snapshot.charted, '2026-10-19')
     assert.deepEqual(snapshot.source, {
       repository: 'knowledgeislands/ki-principal',
-      path: 'Admin/Governance/Known Lands.md',
+      path: 'admin/governance/known-lands.md',
       roster: '.ki.toml',
       ref
     })
@@ -143,8 +155,7 @@ describe('buildArcadiaSnapshot', () => {
       parseInventory(knownLands(rows)),
       ref,
       '2026-10-19',
-      capitalPrivate,
-      ['knowledgeislands/ki-principal']
+      { probe: capitalPrivate, privateRepositories: ['knowledgeislands/ki-principal'] }
     )
     assert.deepEqual(
       snapshot.islands.map((island) => [island.name, island.repository]),
@@ -161,15 +172,40 @@ describe('buildArcadiaSnapshot', () => {
 
   test('refuses a Capital that is neither public nor declared private', async () => {
     await assert.rejects(
-      buildArcadiaSnapshot(
-        parseRoster(toml(members)),
-        parseInventory(knownLands(rows)),
-        ref,
-        '2026-10-19',
-        async () => 'not-public'
-      ),
+      buildArcadiaSnapshot(parseRoster(toml(members)), parseInventory(knownLands(rows)), ref, '2026-10-19', {
+        probe: async () => 'not-public'
+      }),
       /neither public nor declared private/
     )
+  })
+
+  test('leaves a member from another organisation off the chart, unasked, with a note', async () => {
+    const foreign = 'https://github.com/knowledge-wayfinder/kw-website'
+    const withForeign = (text: string): string => text.replaceAll(url('kw-website'), foreign)
+    const asked: string[] = []
+    const notes: string[] = []
+    const snapshot = await buildArcadiaSnapshot(
+      parseRoster(withForeign(toml([...members, 'kw-website']))),
+      parseInventory(withForeign(knownLands([...rows, ['kw-website', 'Publication', 'Wayfinder website']]))),
+      ref,
+      '2026-10-19',
+      {
+        probe: async (repository) => {
+          asked.push(repository)
+          return probe(repository)
+        },
+        note: (line) => notes.push(line)
+      }
+    )
+    assert.equal(
+      snapshot.islands.some((island) => island.name === 'kw-website'),
+      false
+    )
+    assert.equal(snapshot.islands.length, 3)
+    assert.equal(asked.includes(foreign), false)
+    assert.deepEqual(notes, [
+      `skipped ${foreign}: outside the knowledgeislands organisation, which is all /arcadia/ charts`
+    ])
   })
 
   test('refuses a roster and an inventory that disagree', async () => {
@@ -179,7 +215,7 @@ describe('buildArcadiaSnapshot', () => {
         parseInventory(knownLands(rows)),
         ref,
         '2026-10-19',
-        probe
+        { probe }
       ),
       /disagree/
     )
@@ -192,16 +228,18 @@ describe('buildArcadiaSnapshot', () => {
       concern
     ])
     await assert.rejects(
-      buildArcadiaSnapshot(parseRoster(toml(members)), parseInventory(knownLands(demoted)), ref, '2026-10-19', probe),
+      buildArcadiaSnapshot(parseRoster(toml(members)), parseInventory(knownLands(demoted)), ref, '2026-10-19', {
+        probe
+      }),
       /role Capital/
     )
   })
 
   test('stops when visibility cannot be told, rather than guessing', async () => {
     await assert.rejects(
-      buildArcadiaSnapshot(parseRoster(toml(members)), parseInventory(knownLands(rows)), ref, '2026-10-19', () =>
-        Promise.reject(new Error('answered HTTP 429'))
-      ),
+      buildArcadiaSnapshot(parseRoster(toml(members)), parseInventory(knownLands(rows)), ref, '2026-10-19', {
+        probe: () => Promise.reject(new Error('answered HTTP 429'))
+      }),
       /429/
     )
   })
@@ -209,7 +247,7 @@ describe('buildArcadiaSnapshot', () => {
   test('refuses a branch name or a malformed date', async () => {
     const roster = parseRoster(toml(members))
     const inventory = parseInventory(knownLands(rows))
-    await assert.rejects(buildArcadiaSnapshot(roster, inventory, 'main', '2026-10-19', probe), /40-character/)
-    await assert.rejects(buildArcadiaSnapshot(roster, inventory, ref, '19 October', probe), /ISO date/)
+    await assert.rejects(buildArcadiaSnapshot(roster, inventory, 'main', '2026-10-19', { probe }), /40-character/)
+    await assert.rejects(buildArcadiaSnapshot(roster, inventory, ref, '19 October', { probe }), /ISO date/)
   })
 })
