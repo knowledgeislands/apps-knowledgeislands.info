@@ -9,42 +9,76 @@ eleventyExcludeFromCollections: true
 {% for tool in tools %}/install/{{ tool.slug }} {{ tool.installer }} 302
 {% endfor %}
 # Repository bootstrap, owned by the KI Agent Backpack. Its script was retired in favour of
-# `ki bootstrap` and `ki repo init`, so the route opens the repository onboarding guide.
-/harness/bootstrap /docs/ki-agent-backpack/onboarding/ 302
+# `ki bootstrap` and `ki repo init`, so the route opens Get Started, which walks through both.
+/harness/bootstrap /docs/standards/repository-standards/ 302
+/harness/bootstrap/ /docs/standards/repository-standards/ 302
 
 # Retired sections.
 #
 # There is no specifications corpus to publish here (KI-WEBSITE-SITE-021).
+# The decision-record skill writes https://knowledgeislands.info/specifications/decision-records/<prefix>
+# into every record as its type URL. Each type lands on its anchor on the decision-records page;
+# the named types come before the splat because the first matching rule wins.
+/specifications/decision-records/sdr /docs/standards/decision-records/#sdr 301
+/specifications/decision-records/sdr/ /docs/standards/decision-records/#sdr 301
+/specifications/decision-records/pdr /docs/standards/decision-records/#pdr 301
+/specifications/decision-records/pdr/ /docs/standards/decision-records/#pdr 301
+/specifications/decision-records/adr /docs/standards/decision-records/#adr 301
+/specifications/decision-records/adr/ /docs/standards/decision-records/#adr 301
+/specifications/decision-records/ddr /docs/standards/decision-records/#ddr 301
+/specifications/decision-records/ddr/ /docs/standards/decision-records/#ddr 301
+/specifications/decision-records/xdr /docs/standards/decision-records/#xdr 301
+/specifications/decision-records/xdr/ /docs/standards/decision-records/#xdr 301
+/specifications/decision-records/odr /docs/standards/decision-records/#odr 301
+/specifications/decision-records/odr/ /docs/standards/decision-records/#odr 301
+/specifications/decision-records/gdr /docs/standards/decision-records/#gdr 301
+/specifications/decision-records/gdr/ /docs/standards/decision-records/#gdr 301
+/specifications/decision-records/rdr /docs/standards/decision-records/#rdr 301
+/specifications/decision-records/rdr/ /docs/standards/decision-records/#rdr 301
+/specifications/decision-records/kdr /docs/standards/decision-records/#kdr 301
+/specifications/decision-records/kdr/ /docs/standards/decision-records/#kdr 301
+/specifications/decision-records/* /docs/standards/decision-records/ 301
+/specifications/decision-records /docs/standards/decision-records/ 301
+/specifications/decision-records/ /docs/standards/decision-records/ 301
 /specifications / 302
+/specifications/ / 302
 
 # ki-specifications is retired and archived; it held no published specifications, so its
 # project page points to the project catalogue.
 /projects/ki-specifications /projects/ 301
+/projects/ki-specifications/ /projects/ 301
 
 # Techne Principal was retired and archived (KI-ARCADIA-ECO-008); its engineering
 # discipline now lives in Knowledge Islands Principal, so its project page points there.
-/projects/ki-techne-principal /projects/ki-principal/ 301
+/projects/ki-techne-principal /arcadia/ 301
+/projects/ki-techne-principal/ /arcadia/ 301
 
 # The Techne harness and its operator command are retired and archived, so their project
 # pages point to the project catalogue.
 /projects/ki-techne-harness /projects/ 301
+/projects/ki-techne-harness/ /projects/ 301
 /projects/techne /projects/ 301
+/projects/techne/ /projects/ 301
 
 # Arcadia Principal's repository was renamed ki-principal in the post-move
 # estate rename, so its project page moved with the slug.
-/projects/ki-arcadia-principal /projects/ki-principal/ 301
+/projects/ki-arcadia-principal /arcadia/ 301
+/projects/ki-arcadia-principal/ /arcadia/ 301
 
 # ki-plugins was retired and archived (KI-ARCADIA-ECO-010); the backpack is installed
 # through the ki CLI or npx skills add, so its project page points to the backpack.
 /projects/ki-plugins /projects/ki-agent-backpack/ 301
+/projects/ki-plugins/ /projects/ki-agent-backpack/ 301
 
 # Tooling was merged into Projects (KI-WEBSITE-SITE-020). A tool is a project that
 # ships a binary, so /tooling/<slug>/ becomes /projects/<slug>/. The two pages
 # that were task guidance filed under released tools follow the guidance move
 # below, so they point at their final home rather than at a redirect.
 # Cloudflare takes the first matching rule, so the named paths precede the splat.
-/tooling/harnesses /docs/ki-agent-backpack/installing-a-backpack/ 301
-/tooling/guidance /docs/ki-agent-backpack/repositories/ 301
+/tooling/harnesses /docs/get-started/ 301
+/tooling/harnesses/ /docs/get-started/ 301
+/tooling/guidance /docs/standards/repository-standards/ 301
+/tooling/guidance/ /docs/standards/repository-standards/ 301
 {% for tool in tools %}/tooling/{{ tool.slug }} /projects/{{ tool.slug }}/ 301
 {% endfor %}/tooling / 301
 
@@ -55,25 +89,45 @@ eleventyExcludeFromCollections: true
 # /docs/<section>/<page>/ when the guides moved again (KI-WEBSITE-SITE-037), so an
 # address published two moves ago still resolves in one hop rather than two.
 /guidance/cli /docs/ki/command-groups/ 301
+/guidance/cli/ /docs/ki/command-groups/ 301
 /guidance/cli/commands /docs/ki/commands/ 301
-/guidance/cli/capability-lifecycle /docs/ki/capability-lifecycle/ 301
-/guidance/cli/local-commands /docs/ki/local-commands/ 301
-/guidance/cli/update-upgrade /docs/ki/update-upgrade/ 301
-/guidance/cli/operator-guides /docs/ki/operator-guides/ 301
-/guidance/cli/chatgpt-local-capture /docs/ki/chatgpt-local-capture/ 301
-/guidance/harnesses /docs/ki-agent-backpack/installing-a-backpack/ 301
-/guidance/repositories /docs/ki-agent-backpack/repositories/ 301
+/guidance/cli/commands/ /docs/ki/commands/ 301
+/guidance/cli/capability-lifecycle /docs/standards/repository-standards/ 301
+/guidance/cli/capability-lifecycle/ /docs/standards/repository-standards/ 301
+/guidance/cli/local-commands /docs/ki/command-groups/ 301
+/guidance/cli/local-commands/ /docs/ki/command-groups/ 301
+/guidance/cli/update-upgrade /docs/ki/command-groups/ 301
+/guidance/cli/update-upgrade/ /docs/ki/command-groups/ 301
+/guidance/cli/operator-guides /docs/ki/command-groups/ 301
+/guidance/cli/operator-guides/ /docs/ki/command-groups/ 301
+/guidance/cli/chatgpt-local-capture /docs/knowledge/acquiring-knowledge/ 301
+/guidance/cli/chatgpt-local-capture/ /docs/knowledge/acquiring-knowledge/ 301
+/guidance/harnesses /docs/get-started/ 301
+/guidance/harnesses/ /docs/get-started/ 301
+/guidance/repositories /docs/standards/repository-standards/ 301
+/guidance/repositories/ /docs/standards/repository-standards/ 301
 /guidance/skills /docs/skills/what-a-skill-is/ 301
+/guidance/skills/ /docs/skills/what-a-skill-is/ 301
 /guidance/skills/by-outcome /docs/skills/by-outcome/ 301
+/guidance/skills/by-outcome/ /docs/skills/by-outcome/ 301
 /guidance/skills/catalogue /docs/skills/catalogue/ 301
-/guidance/using-ki /docs/ki-agent-backpack/how-the-backpack-works/ 301
-/guidance/using-ki/command-line-interface /docs/ki/naming-and-locations/ 301
-/guidance/using-ki/getting-started /docs/ki/getting-started/ 301
-/guidance/using-ki/onboarding /docs/ki-agent-backpack/onboarding/ 301
-/guidance/using-ki/planning-and-delivery /docs/ways-of-working/roadmap-lifecycle/ 301
-/guidance/using-ki/tuning /docs/ki-agent-backpack/tuning/ 301
-/guidance/using-ki/using-skills /docs/ki-agent-backpack/using-skills/ 301
-/guidance/using-ki/recommended-tools /docs/optional-tools/ 301
+/guidance/skills/catalogue/ /docs/skills/catalogue/ 301
+/guidance/using-ki /docs/skills/what-a-skill-is/ 301
+/guidance/using-ki/ /docs/skills/what-a-skill-is/ 301
+/guidance/using-ki/command-line-interface /docs/ki/command-groups/ 301
+/guidance/using-ki/command-line-interface/ /docs/ki/command-groups/ 301
+/guidance/using-ki/getting-started /docs/get-started/ 301
+/guidance/using-ki/getting-started/ /docs/get-started/ 301
+/guidance/using-ki/onboarding /docs/standards/repository-standards/ 301
+/guidance/using-ki/onboarding/ /docs/standards/repository-standards/ 301
+/guidance/using-ki/planning-and-delivery /docs/working-with-agents/roadmap-lifecycle/ 301
+/guidance/using-ki/planning-and-delivery/ /docs/working-with-agents/roadmap-lifecycle/ 301
+/guidance/using-ki/tuning /docs/skills/agent-environment/ 301
+/guidance/using-ki/tuning/ /docs/skills/agent-environment/ 301
+/guidance/using-ki/using-skills /docs/skills/what-a-skill-is/ 301
+/guidance/using-ki/using-skills/ /docs/skills/what-a-skill-is/ 301
+/guidance/using-ki/recommended-tools /docs/skills/agent-environment/ 301
+/guidance/using-ki/recommended-tools/ /docs/skills/agent-environment/ 301
 
 # What guidance had left was not a collection (KI-WEBSITE-SITE-028). Once the project
 # guides moved out, the directory held thirteen prompting guides for other vendors'
@@ -82,10 +136,13 @@ eleventyExcludeFromCollections: true
 # half now lives at an address that says what it is. The splat covers the model
 # pages without naming thirteen of them; the bare path needs its own rule because
 # Cloudflare's splat does not match it.
-/guidance/recommended-tools /docs/optional-tools/ 301
-/guidance/prompting/* /docs/prompting/:splat 301
-/guidance/prompting /docs/prompting/ 301
-/guidance /docs/prompting/ 301
+/guidance/recommended-tools /docs/skills/agent-environment/ 301
+/guidance/recommended-tools/ /docs/skills/agent-environment/ 301
+/guidance/prompting/* /docs/skills/agent-environment/ 301
+/guidance/prompting /docs/skills/agent-environment/ 301
+/guidance/prompting/ /docs/skills/agent-environment/ 301
+/guidance /docs/ 301
+/guidance/ /docs/ 301
 
 # Guidance became Docs (KI-WEBSITE-SITE-037). A guide is one page of a finite body of
 # material a reader works through, not a footnote to the repository it describes, so the
@@ -95,43 +152,70 @@ eleventyExcludeFromCollections: true
 # The project pages stay where they are — /projects/ is still the catalogue of what exists —
 # so each moved guide is named rather than covered by a splat, which would swallow the
 # project page above it.
-/projects/ki/capability-lifecycle /docs/ki/capability-lifecycle/ 301
-/projects/ki/chatgpt-local-capture /docs/ki/chatgpt-local-capture/ 301
+/projects/ki/capability-lifecycle /docs/standards/repository-standards/ 301
+/projects/ki/capability-lifecycle/ /docs/standards/repository-standards/ 301
+/projects/ki/chatgpt-local-capture /docs/knowledge/acquiring-knowledge/ 301
+/projects/ki/chatgpt-local-capture/ /docs/knowledge/acquiring-knowledge/ 301
 /projects/ki/command-groups /docs/ki/command-groups/ 301
+/projects/ki/command-groups/ /docs/ki/command-groups/ 301
 /projects/ki/commands /docs/ki/commands/ 301
-/projects/ki/getting-started /docs/ki/getting-started/ 301
-/projects/ki/local-commands /docs/ki/local-commands/ 301
-/projects/ki/naming-and-locations /docs/ki/naming-and-locations/ 301
-/projects/ki/operator-guides /docs/ki/operator-guides/ 301
-/projects/ki/update-upgrade /docs/ki/update-upgrade/ 301
-/projects/ki-agentic-harness/how-the-harness-works /docs/ki-agent-backpack/how-the-backpack-works/ 301
-/projects/ki-agentic-harness/installing-a-harness /docs/ki-agent-backpack/installing-a-backpack/ 301
-/projects/ki-agentic-harness/onboarding /docs/ki-agent-backpack/onboarding/ 301
-/projects/ki-agentic-harness/planning-and-delivery /docs/ways-of-working/roadmap-lifecycle/ 301
-/projects/ki-agentic-harness/repositories /docs/ki-agent-backpack/repositories/ 301
+/projects/ki/commands/ /docs/ki/commands/ 301
+/projects/ki/getting-started /docs/get-started/ 301
+/projects/ki/getting-started/ /docs/get-started/ 301
+/projects/ki/local-commands /docs/ki/command-groups/ 301
+/projects/ki/local-commands/ /docs/ki/command-groups/ 301
+/projects/ki/naming-and-locations /docs/ki/command-groups/ 301
+/projects/ki/naming-and-locations/ /docs/ki/command-groups/ 301
+/projects/ki/operator-guides /docs/ki/command-groups/ 301
+/projects/ki/operator-guides/ /docs/ki/command-groups/ 301
+/projects/ki/update-upgrade /docs/ki/command-groups/ 301
+/projects/ki/update-upgrade/ /docs/ki/command-groups/ 301
+/projects/ki-agentic-harness/how-the-harness-works /docs/skills/what-a-skill-is/ 301
+/projects/ki-agentic-harness/how-the-harness-works/ /docs/skills/what-a-skill-is/ 301
+/projects/ki-agentic-harness/installing-a-harness /docs/get-started/ 301
+/projects/ki-agentic-harness/installing-a-harness/ /docs/get-started/ 301
+/projects/ki-agentic-harness/onboarding /docs/standards/repository-standards/ 301
+/projects/ki-agentic-harness/onboarding/ /docs/standards/repository-standards/ 301
+/projects/ki-agentic-harness/planning-and-delivery /docs/working-with-agents/roadmap-lifecycle/ 301
+/projects/ki-agentic-harness/planning-and-delivery/ /docs/working-with-agents/roadmap-lifecycle/ 301
+/projects/ki-agentic-harness/repositories /docs/standards/repository-standards/ 301
+/projects/ki-agentic-harness/repositories/ /docs/standards/repository-standards/ 301
 /projects/ki-agentic-harness/skill-catalogue /docs/skills/catalogue/ 301
+/projects/ki-agentic-harness/skill-catalogue/ /docs/skills/catalogue/ 301
 /projects/ki-agentic-harness/skills /docs/skills/what-a-skill-is/ 301
+/projects/ki-agentic-harness/skills/ /docs/skills/what-a-skill-is/ 301
 /projects/ki-agentic-harness/skills-by-outcome /docs/skills/by-outcome/ 301
-/projects/ki-agentic-harness/tuning /docs/ki-agent-backpack/tuning/ 301
-/projects/ki-agentic-harness/using-skills /docs/ki-agent-backpack/using-skills/ 301
+/projects/ki-agentic-harness/skills-by-outcome/ /docs/skills/by-outcome/ 301
+/projects/ki-agentic-harness/tuning /docs/skills/agent-environment/ 301
+/projects/ki-agentic-harness/tuning/ /docs/skills/agent-environment/ 301
+/projects/ki-agentic-harness/using-skills /docs/skills/what-a-skill-is/ 301
+/projects/ki-agentic-harness/using-skills/ /docs/skills/what-a-skill-is/ 301
 
 # The prompting guides, Get Started, Contribute and Optional Tools kept their page names and
 # gained the /docs/ prefix. A splat covers the thirteen model pages; the bare path needs its
 # own rule because Cloudflare's splat does not match it.
-/prompting/* /docs/prompting/:splat 301
-/prompting /docs/prompting/ 301
+/prompting/* /docs/skills/agent-environment/ 301
+/prompting /docs/skills/agent-environment/ 301
+/prompting/ /docs/skills/agent-environment/ 301
 /get-started /docs/get-started/ 301
-/contribute /docs/contribute/ 301
-/optional-tools /docs/optional-tools/ 301
+/get-started/ /docs/get-started/ 301
+/contribute /model/#processes 301
+/contribute/ /model/#processes 301
+/optional-tools /docs/skills/agent-environment/ 301
+/optional-tools/ /docs/skills/agent-environment/ 301
 
 # The Skills and Ways of working sections opened and took four pages the harness section had
 # been holding: the three skills pages and the roadmap lifecycle (website docs structure, unit
 # wow-docs-structure). The older /guidance/ and /projects/ rules above were repointed at the
 # same time, so every historical address still resolves in one hop.
 /docs/ki-agentic-harness/skills /docs/skills/what-a-skill-is/ 301
+/docs/ki-agentic-harness/skills/ /docs/skills/what-a-skill-is/ 301
 /docs/ki-agentic-harness/skills-by-outcome /docs/skills/by-outcome/ 301
+/docs/ki-agentic-harness/skills-by-outcome/ /docs/skills/by-outcome/ 301
 /docs/ki-agentic-harness/skill-catalogue /docs/skills/catalogue/ 301
-/docs/ki-agentic-harness/planning-and-delivery /docs/ways-of-working/roadmap-lifecycle/ 301
+/docs/ki-agentic-harness/skill-catalogue/ /docs/skills/catalogue/ 301
+/docs/ki-agentic-harness/planning-and-delivery /docs/working-with-agents/roadmap-lifecycle/ 301
+/docs/ki-agentic-harness/planning-and-delivery/ /docs/working-with-agents/roadmap-lifecycle/ 301
 
 # The KI Agentic Harness was renamed the KI Agent Backpack on 14 November 2026, and its
 # Docs section and project page moved with it. The named rules above already point at the
@@ -139,9 +223,117 @@ eleventyExcludeFromCollections: true
 # catch the rest. Cloudflare takes the first matching rule, so the
 # named /docs/ki-agentic-harness/ and /projects/ki-agentic-harness/ paths above precede
 # these splats, and each bare path needs its own rule because a splat does not match it.
-/docs/ki-agentic-harness/installing-a-harness /docs/ki-agent-backpack/installing-a-backpack/ 301
-/docs/ki-agentic-harness/how-the-harness-works /docs/ki-agent-backpack/how-the-backpack-works/ 301
-/docs/ki-agentic-harness/* /docs/ki-agent-backpack/:splat 301
-/docs/ki-agentic-harness /docs/ki-agent-backpack/how-the-backpack-works/ 301
+/docs/ki-agentic-harness/installing-a-harness /docs/get-started/ 301
+/docs/ki-agentic-harness/installing-a-harness/ /docs/get-started/ 301
+/docs/ki-agentic-harness/how-the-harness-works /docs/skills/what-a-skill-is/ 301
+/docs/ki-agentic-harness/how-the-harness-works/ /docs/skills/what-a-skill-is/ 301
+/docs/ki-agentic-harness/* /docs/skills/what-a-skill-is/ 301
+/docs/ki-agentic-harness /docs/skills/what-a-skill-is/ 301
+/docs/ki-agentic-harness/ /docs/skills/what-a-skill-is/ 301
 /projects/ki-agentic-harness/* /projects/ki-agent-backpack/ 301
 /projects/ki-agentic-harness /projects/ki-agent-backpack/ 301
+/projects/ki-agentic-harness/ /projects/ki-agent-backpack/ 301
+
+# The Docs were cut down to six sections (December 2026). Prompting and Optional Tools were removed,
+# The Agent Backpack and Ways of Working dissolved into Skills, Working with Agents and Standards,
+# and the ki CLI kept its overview and command list. Every removed or merged page lands in one hop
+# on the page that now carries its material; the rules above that pointed at those pages were
+# repointed at the same time. Single pages come before the section splats, because the first
+# matching rule wins, and each splat has its bare and slashed path beside it. Tending stays at its
+# address, so Ways of Working has no splat.
+/docs/skills/how-the-skills-fit-together/ /docs/skills/catalogue/ 301
+/docs/skills/how-the-skills-fit-together /docs/skills/catalogue/ 301
+/docs/ki-agent-backpack/how-the-backpack-works/ /docs/skills/what-a-skill-is/ 301
+/docs/ki-agent-backpack/how-the-backpack-works /docs/skills/what-a-skill-is/ 301
+/docs/ki-agent-backpack/using-skills/ /docs/skills/what-a-skill-is/ 301
+/docs/ki-agent-backpack/using-skills /docs/skills/what-a-skill-is/ 301
+/docs/ki-agent-backpack/installing-a-backpack/ /docs/get-started/ 301
+/docs/ki-agent-backpack/installing-a-backpack /docs/get-started/ 301
+/docs/ki-agent-backpack/onboarding/ /docs/standards/repository-standards/ 301
+/docs/ki-agent-backpack/onboarding /docs/standards/repository-standards/ 301
+/docs/ki-agent-backpack/repositories/ /docs/standards/repository-standards/ 301
+/docs/ki-agent-backpack/repositories /docs/standards/repository-standards/ 301
+/docs/ki-agent-backpack/tuning/ /docs/skills/agent-environment/ 301
+/docs/ki-agent-backpack/tuning /docs/skills/agent-environment/ 301
+/docs/ki-agent-backpack/agent-environment/ /docs/skills/agent-environment/ 301
+/docs/ki-agent-backpack/agent-environment /docs/skills/agent-environment/ 301
+/docs/ways-of-working/the-work-model/ /docs/working-with-agents/the-work-model/ 301
+/docs/ways-of-working/the-work-model /docs/working-with-agents/the-work-model/ 301
+/docs/ways-of-working/work-packages/ /docs/working-with-agents/the-work-package/ 301
+/docs/ways-of-working/work-packages /docs/working-with-agents/the-work-package/ 301
+/docs/ways-of-working/trades/ /docs/working-with-agents/the-work-model/ 301
+/docs/ways-of-working/trades /docs/working-with-agents/the-work-model/ 301
+/docs/ways-of-working/coordination/ /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/ways-of-working/coordination /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/ways-of-working/background-runs/ /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/ways-of-working/background-runs /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/ways-of-working/findings/ /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/ways-of-working/findings /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/ways-of-working/roadmap-lifecycle/ /docs/working-with-agents/roadmap-lifecycle/ 301
+/docs/ways-of-working/roadmap-lifecycle /docs/working-with-agents/roadmap-lifecycle/ 301
+/docs/ways-of-working/recurring-work/ /docs/working-with-agents/roadmap-lifecycle/ 301
+/docs/ways-of-working/recurring-work /docs/working-with-agents/roadmap-lifecycle/ 301
+/docs/ways-of-working/work-design/ /docs/working-with-agents/roadmap-lifecycle/ 301
+/docs/ways-of-working/work-design /docs/working-with-agents/roadmap-lifecycle/ 301
+/docs/working-with-agents/blind-reviews-and-confidence/ /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/working-with-agents/blind-reviews-and-confidence /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/working-with-agents/running-agents-under-orca/ /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/working-with-agents/running-agents-under-orca /docs/working-with-agents/coordinating-background-agents/ 301
+/docs/working-with-agents/worktrees-for-writing-runs/ /docs/standards/engineering-and-git/ 301
+/docs/working-with-agents/worktrees-for-writing-runs /docs/standards/engineering-and-git/ 301
+/docs/working-with-agents/reading-secrets-safely/ /docs/skills/agent-environment/ 301
+/docs/working-with-agents/reading-secrets-safely /docs/skills/agent-environment/ 301
+/docs/knowledge/recap-and-handover/ /docs/knowledge/query-save-update/ 301
+/docs/knowledge/recap-and-handover /docs/knowledge/query-save-update/ 301
+/docs/standards/diagrams/ /docs/standards/writing/#diagrams 301
+/docs/standards/diagrams /docs/standards/writing/#diagrams 301
+/docs/ki/getting-started/ /docs/get-started/ 301
+/docs/ki/getting-started /docs/get-started/ 301
+/docs/ki/capability-lifecycle/ /docs/standards/repository-standards/ 301
+/docs/ki/capability-lifecycle /docs/standards/repository-standards/ 301
+/docs/ki/naming-and-locations/ /docs/ki/command-groups/ 301
+/docs/ki/naming-and-locations /docs/ki/command-groups/ 301
+/docs/ki/update-upgrade/ /docs/ki/command-groups/ 301
+/docs/ki/update-upgrade /docs/ki/command-groups/ 301
+/docs/ki/local-commands/ /docs/ki/command-groups/ 301
+/docs/ki/local-commands /docs/ki/command-groups/ 301
+/docs/ki/repositories-and-territory/ /docs/ki/command-groups/ 301
+/docs/ki/repositories-and-territory /docs/ki/command-groups/ 301
+/docs/ki/operator-guides/ /docs/ki/command-groups/ 301
+/docs/ki/operator-guides /docs/ki/command-groups/ 301
+/docs/ki/work-and-agents/ /docs/ki/command-groups/ 301
+/docs/ki/work-and-agents /docs/ki/command-groups/ 301
+/docs/ki/trades-and-acquisition/ /docs/knowledge/acquiring-knowledge/ 301
+/docs/ki/trades-and-acquisition /docs/knowledge/acquiring-knowledge/ 301
+/docs/ki/chatgpt-local-capture/ /docs/knowledge/acquiring-knowledge/ 301
+/docs/ki/chatgpt-local-capture /docs/knowledge/acquiring-knowledge/ 301
+/docs/prompting/ /docs/skills/agent-environment/ 301
+/docs/prompting /docs/skills/agent-environment/ 301
+/docs/optional-tools/ /docs/skills/agent-environment/ 301
+/docs/optional-tools /docs/skills/agent-environment/ 301
+/docs/contribute/ /model/#processes 301
+/docs/contribute /model/#processes 301
+/projects/ki-principal/ /arcadia/ 301
+/projects/ki-principal /arcadia/ 301
+/projects/stoa/ /projects/ 301
+/projects/stoa /projects/ 301
+/projects/homebrew-tap/ /projects/ki/ 301
+/projects/homebrew-tap /projects/ki/ 301
+/projects/mcp-ki-kb-fs/ /projects/ 301
+/projects/mcp-ki-kb-fs /projects/ 301
+/projects/mcp-git-audit/ /projects/ 301
+/projects/mcp-git-audit /projects/ 301
+/projects/mcp-housekeeping-claude/ /projects/ 301
+/projects/mcp-housekeeping-claude /projects/ 301
+/projects/mcp-gsuite/ /projects/ 301
+/projects/mcp-gsuite /projects/ 301
+/projects/mcp-m365/ /projects/ 301
+/projects/mcp-m365 /projects/ 301
+/docs/ki-agent-backpack/* /docs/skills/what-a-skill-is/ 301
+/docs/ki-agent-backpack /docs/skills/what-a-skill-is/ 301
+/docs/ki-agent-backpack/ /docs/skills/what-a-skill-is/ 301
+/docs/prompting/* /docs/skills/agent-environment/ 301
+/docs/optional-tools/* /docs/skills/agent-environment/ 301
+/docs/contribute/* /model/#processes 301
+/docs/ways-of-working /docs/working-with-agents/the-work-model/ 301
+/docs/ways-of-working/ /docs/working-with-agents/the-work-model/ 301
