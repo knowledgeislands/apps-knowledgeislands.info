@@ -8,12 +8,12 @@
 // The ref below must match the ref declared in the sources frontmatter of src/arcadia/index.njk;
 // verify:provenance fails the build when they disagree.
 //
-// Painting taken at 4990647ee0fffa7973287bfa62202bf493c0c92b.
+// Painting taken at bb204f9f6f4e4349f0d2f449e671d3c3b1642682.
 {
   "source": {
     "repository": "knowledgeislands/packages-tessera",
     "path": "packages/tessera-assets/art/arcadia.png",
-    "ref": "4990647ee0fffa7973287bfa62202bf493c0c92b"
+    "ref": "bb204f9f6f4e4349f0d2f449e671d3c3b1642682"
   },
   "licence": "generated reference art; licence to be recorded (KI-DESIGN-ART-002)",
   "width": 1672,

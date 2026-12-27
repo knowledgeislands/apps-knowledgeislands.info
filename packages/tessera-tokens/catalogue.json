@@ -4,10 +4,17 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-tokens",
-    "version": "0.9.0",
+    "version": "0.12.1",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Knowledge Islands design tokens: DTCG source, CSS variables, Tailwind v4 theme and WCAG contrast checks.",
-    "siblings": ["tessera-icons", "tessera-symbols", "tessera-tiles", "tessera-hexmap", "tessera-assets", "tessera"]
+    "siblings": [
+      "tessera-icons",
+      "tessera-symbols",
+      "tessera-tiles",
+      "tessera-hexmap",
+      "tessera-assets",
+      "tessera-elements"
+    ]
   },
   "tokens": {
     "files": [

@@ -172,9 +172,9 @@ export const tokens = {
   terrain: values<LandTerrainName, string>(doc.color.terrain, landTerrainNames),
   /** Isometric tile colours: `water` is the Modern tiles' water, never the flat chart's sea. */
   tile: { water: doc.color.tile.water.$value },
-  /** The fog hatch, a map state over any terrain (docs/spec/colour.md). */
+  /** The fog hatch, a map state over any terrain (docs/specs/colour.md). */
   fog: { light: doc.color.fog.light.$value, dark: doc.color.fog.dark.$value } satisfies Record<Appearance, string>,
-  /** Map water by appearance (docs/spec/colour.md). */
+  /** Map water by appearance (docs/specs/colour.md). */
   sea: {
     light: values<SeaName, string>(doc.color.sea.light, seaNames),
     dark: values<SeaName, string>(doc.color.sea.dark, seaNames)
@@ -208,7 +208,7 @@ export function washSource(appearance: Appearance, wash: WashName, t: Tokens = t
   return wash === 'warn' ? t.core.gold : t.roles[appearance][wash]
 }
 
-/** How far each light terrain fill is mixed into navy for the dark chart (docs/spec/colour.md). */
+/** How far each light terrain fill is mixed into navy for the dark chart (docs/specs/colour.md). */
 export const darkTerrainAmount = 0.45
 
 /**

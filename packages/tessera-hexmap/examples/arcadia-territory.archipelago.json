@@ -58,18 +58,6 @@
       "glyph": "causeway"
     },
     {
-      "id": "mcp-housekeeping-chatgpt",
-      "role": "MCP",
-      "href": "https://github.com/knowledgeislands/mcp-housekeeping-chatgpt",
-      "glyph": "causeway"
-    },
-    {
-      "id": "mcp-housekeeping-claude",
-      "role": "MCP",
-      "href": "https://github.com/knowledgeislands/mcp-housekeeping-claude",
-      "glyph": "causeway"
-    },
-    {
       "id": "mcp-ki-kb-fs",
       "role": "MCP",
       "href": "https://github.com/knowledgeislands/mcp-ki-kb-fs",

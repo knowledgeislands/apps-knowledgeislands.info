@@ -49,8 +49,7 @@ export interface IslandMap {
 }
 
 export type ValidationResult =
-  | { readonly ok: true; readonly map: IslandMap }
-  | { readonly ok: false; readonly errors: string[] }
+  { readonly ok: true; readonly map: IslandMap } | { readonly ok: false; readonly errors: string[] }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)

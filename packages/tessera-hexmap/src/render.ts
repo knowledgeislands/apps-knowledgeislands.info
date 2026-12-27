@@ -245,7 +245,7 @@ export function layoutFlat(map: IslandMap, options: FlatOptions = {}): FlatLayou
   const tone = appearance === 'light' ? 'light' : 'dark'
   const { ocean: ownOcean, ...ownLand } = options.palette ?? {}
   const day = { ...tokens.terrain, ...ownLand }
-  // Water is the appearance's sea (docs/spec/colour.md) unless the caller paints it; land in the dark appearance is its light fill mixed into navy.
+  // Water is the appearance's sea (docs/specs/colour.md) unless the caller paints it; land in the dark appearance is its light fill mixed into navy.
   const ocean =
     ownOcean === undefined
       ? tokens.sea[tone].sea

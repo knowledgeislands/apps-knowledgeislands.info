@@ -4,16 +4,25 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-hexmap",
-    "version": "0.9.0",
+    "version": "0.12.1",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Pure TypeScript hex map engine: axial coordinates, flat and isometric geometry, islandmap/v1 and an SVG renderer.",
-    "siblings": ["tessera-tokens", "tessera-icons", "tessera-symbols", "tessera-tiles", "tessera-assets", "tessera"]
+    "siblings": [
+      "tessera-tokens",
+      "tessera-icons",
+      "tessera-symbols",
+      "tessera-tiles",
+      "tessera-assets",
+      "tessera-elements"
+    ]
   },
   "components": [
     {
       "id": "render-flat-svg",
       "name": "renderFlatSvg",
+      "concept": "hex-map",
       "kind": "render-function",
+      "atomicLevel": "organism",
       "summary": "Renders an island map as a standalone, deterministic SVG string.",
       "status": "stable",
       "entry": {
@@ -24,7 +33,9 @@
     {
       "id": "render-archipelago-svg",
       "name": "renderArchipelagoSvg",
+      "concept": "hex-map",
       "kind": "render-function",
+      "atomicLevel": "organism",
       "summary": "Renders an archipelago as a standalone, deterministic SVG string with no script.",
       "status": "stable",
       "entry": {

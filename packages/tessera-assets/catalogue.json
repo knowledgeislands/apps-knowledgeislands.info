@@ -4,10 +4,17 @@
   "catalogue": 1,
   "package": {
     "name": "tessera-assets",
-    "version": "0.9.0",
+    "version": "0.12.1",
     "repository": "knowledgeislands/packages-tessera",
     "charter": "Tessera's own brand art: the Arcadia painting, the logo roundel and favicon, and the site preview's hero and plate.",
-    "siblings": ["tessera-tokens", "tessera-icons", "tessera-symbols", "tessera-tiles", "tessera-hexmap", "tessera"]
+    "siblings": [
+      "tessera-tokens",
+      "tessera-icons",
+      "tessera-symbols",
+      "tessera-tiles",
+      "tessera-hexmap",
+      "tessera-elements"
+    ]
   },
   "howItWorks": {
     "documents": [
