@@ -358,14 +358,51 @@ export function withFunctionalAreas(catalogue: ParsedCatalogue, areas: Functiona
   }
 }
 
+/**
+ * Leaves named skills out of a joined catalogue: a skill the backpack still holds while it is
+ * being retired should not be offered to a reader as something to reach for. The skill leaves its
+ * guild, every area group and the count of its kind, and a guild or group it empties goes with it.
+ * Naming a skill the catalogue does not hold fails, so an omission outlives nothing it was meant for.
+ */
+export function withoutSkills(catalogue: Catalogue, omit: readonly string[]): Catalogue {
+  if (omit.length === 0) return catalogue
+  const held = new Map(catalogue.domains.flatMap((domain) => domain.skills.map((skill) => [skill.name, skill])))
+  const unknown = omit.filter((name) => !held.has(name))
+  if (unknown.length > 0) throw new Error(`cannot omit ${unknown.join(', ')}: not in the catalogue`)
+  const gone = new Set(omit)
+  const counts = { ...catalogue.counts }
+  for (const name of gone) {
+    const kind = (held.get(name)?.kind ?? '').toLowerCase()
+    if (kind !== 'governance' && kind !== 'process' && kind !== 'knowledge')
+      throw new Error(`${name}: unknown kind ${kind}`)
+    counts[kind] -= 1
+    counts.total -= 1
+  }
+  return {
+    counts,
+    areas: catalogue.areas
+      .map((area) => ({
+        ...area,
+        groups: area.groups
+          .map((group) => ({ ...group, skills: group.skills.filter((name) => !gone.has(name)) }))
+          .filter((group) => group.skills.length > 0)
+      }))
+      .filter((area) => area.groups.length > 0),
+    domains: catalogue.domains
+      .map((domain) => ({ ...domain, skills: domain.skills.filter((skill) => !gone.has(skill.name)) }))
+      .filter((domain) => domain.skills.length > 0)
+  }
+}
+
 /** Kept verbatim so the emitted file explains itself to whoever opens it next. */
 const header = (
   ref: string,
-  path: SourcePath
+  path: SourcePath,
+  omitted: readonly string[] = []
 ): string => `// Vendored snapshot of the backpack's generated capability catalogue.
 //
 // GENERATED FILE — do not edit. Regenerate with:
-//   bun run --cwd apps/site sync:skills -- --ref <tag-or-commit>
+//   bun run --cwd apps/site sync:skills -- --ref <tag-or-commit> [--omit <skill>]...
 //
 // Parsed from ${SOURCE_REPOSITORY} ${path} between the
 // ki-repo-backpack:capability-catalogue markers, which that standard names normatively, and from
@@ -377,7 +414,7 @@ const header = (
 // src/docs/skills/catalogue.md; verify:provenance fails the build when they disagree.
 // See docs/guides/developer/page-provenance.md.
 //
-// Snapshot taken at ${ref}.
+// Snapshot taken at ${ref}.${omitted.length > 0 ? `\n// ${omitted.length} skill${omitted.length === 1 ? '' : 's'} the backpack is retiring left out with --omit; docs/guides/developer/page-provenance.md gives the command.` : ''}
 `
 
 const execFileAsync = promisify(execFile)
@@ -455,19 +492,24 @@ async function main(): Promise<void> {
   const ref = refFlag === -1 ? undefined : process.argv[refFlag + 1]
   const fromFlag = process.argv.indexOf('--from')
   const from = fromFlag === -1 ? undefined : process.argv[fromFlag + 1]
-  if (!ref || (fromFlag !== -1 && (!from || from.startsWith('--')))) {
-    throw new Error('usage: sync-skill-catalogue.ts --ref <tag-or-commit> [--from <repository>]')
+  const omitted = process.argv.flatMap((arg, index) => (process.argv[index - 1] === '--omit' ? [arg] : []))
+  if (!ref || (fromFlag !== -1 && (!from || from.startsWith('--'))) || omitted.some((name) => name.startsWith('--'))) {
+    throw new Error('usage: sync-skill-catalogue.ts --ref <tag-or-commit> [--from <repository>] [--omit <skill>]...')
   }
   const sources = await readCatalogueSources(ref, from)
 
-  const catalogue = withFunctionalAreas(parseCatalogue(sources.catalogue), parseFunctionalAreas(sources.functions))
+  const catalogue = withoutSkills(
+    withFunctionalAreas(parseCatalogue(sources.catalogue), parseFunctionalAreas(sources.functions)),
+    omitted
+  )
   const payload = {
     source: { repository: SOURCE_REPOSITORY, path: sources.path, roster: AREAS_PATH, ref },
+    ...(omitted.length > 0 ? { omitted: omitted.length } : {}),
     ...catalogue
   }
 
   const target = resolve(import.meta.dirname, '../src/_data/skillCatalogue.json5')
-  await writeFile(target, `${header(ref, sources.path)}${JSON.stringify(payload, null, 2)}\n`)
+  await writeFile(target, `${header(ref, sources.path, omitted)}${JSON.stringify(payload, null, 2)}\n`)
 
   console.log(
     `sync-skill-catalogue: ${catalogue.counts.total} skills (${catalogue.counts.governance} governance, ${catalogue.counts.process} process, ${catalogue.counts.knowledge} knowledge) across ${catalogue.domains.length} domains and ${catalogue.areas.length} functional areas at ${ref}`

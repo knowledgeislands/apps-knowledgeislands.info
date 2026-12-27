@@ -1,9 +1,9 @@
-// Vendored snapshot of the harness's generated capability catalogue.
+// Vendored snapshot of the backpack's generated capability catalogue.
 //
 // GENERATED FILE — do not edit. Regenerate with:
-//   bun run --cwd apps/site sync:skills -- --ref <tag-or-commit>
+//   bun run --cwd apps/site sync:skills -- --ref <tag-or-commit> [--omit <skill>]...
 //
-// Parsed from knowledgeislands/ki-agent-backpack skills/README.md between the
+// Parsed from knowledgeislands/ki-agent-backpack skills/_index.md between the
 // ki-repo-backpack:capability-catalogue markers, which that standard names normatively, and from
 // skills/repository/ki-repo-backpack/scripts/rubric/contexts/skill-functions.ts,
 // the functional-area table its skill diagrams are drawn from, read at the same commit. The second
@@ -13,18 +13,20 @@
 // src/docs/skills/catalogue.md; verify:provenance fails the build when they disagree.
 // See docs/guides/developer/page-provenance.md.
 //
-// Snapshot taken at bb232e00707bd7c5c1fc261c514f7cbcdf7ab545.
+// Snapshot taken at 3963c00e08d4e8db9a908c0b99897f0d90780afc.
+// 1 skill the backpack is retiring left out with --omit; docs/guides/developer/page-provenance.md gives the command.
 {
   "source": {
     "repository": "knowledgeislands/ki-agent-backpack",
-    "path": "skills/README.md",
+    "path": "skills/_index.md",
     "roster": "skills/repository/ki-repo-backpack/scripts/rubric/contexts/skill-functions.ts",
-    "ref": "bb232e00707bd7c5c1fc261c514f7cbcdf7ab545"
+    "ref": "3963c00e08d4e8db9a908c0b99897f0d90780afc"
   },
+  "omitted": 1,
   "counts": {
-    "total": 65,
-    "governance": 60,
-    "process": 4,
+    "total": 39,
+    "governance": 35,
+    "process": 3,
     "knowledge": 1
   },
   "areas": [
@@ -44,7 +46,7 @@
           ]
         },
         {
-          "title": "Skills and harness",
+          "title": "Skills and backpack",
           "skills": [
             "ki-skills",
             "ki-repo-backpack"
@@ -54,7 +56,7 @@
           "title": "Knowledge",
           "skills": [
             "ki-knowledge-graph",
-            "ki-agentic-systems"
+            "ki-agentic-ecosystems"
           ]
         },
         {
@@ -108,14 +110,8 @@
             "ki-delegation",
             "ki-work-package",
             "ki-coordination",
-            "ki-meeting"
-          ]
-        },
-        {
-          "title": "Trades",
-          "skills": [
-            "ki-trades",
-            "ki-trade"
+            "ki-meeting",
+            "ki-work-forge"
           ]
         }
       ]
@@ -130,10 +126,7 @@
           "title": "Work items",
           "skills": [
             "ki-work",
-            "ki-work-roadmap",
-            "ki-work-github-issues",
-            "ki-work-linear",
-            "ki-work-recurring"
+            "ki-work-roadmap"
           ]
         }
       ]
@@ -148,53 +141,43 @@
           "title": "Websites",
           "skills": [
             "ki-repo-website",
-            "ki-repo-website-content",
-            "ki-repo-website-app",
             "ki-repo-website-cloudflare"
           ]
         },
         {
           "title": "Knowledge bases",
           "skills": [
-            "ki-repo-kb",
-            "ki-repo-kb-streams",
-            "ki-repo-kb-activities",
-            "ki-repo-kb-live-artifacts",
-            "ki-repo-kb-principal"
+            "ki-repo-kb"
           ]
         },
         {
-          "title": "Projects",
+          "title": "Dated items",
           "skills": [
-            "ki-repo-project"
+            "ki-calendars"
           ]
         },
         {
           "title": "Single-type repositories",
           "skills": [
-            "ki-repo-specifications",
             "ki-repo-mcp",
             "ki-repo-backpack",
             "ki-repo-tools",
             "ki-repo-packages",
-            "ki-repo-homebrew-tap",
             "ki-repo-dotfiles-chezmoi"
           ]
         }
       ]
     },
     {
-      "slug": "agentic-systems",
-      "title": "Agentic systems",
+      "slug": "agentic-ecosystems",
+      "title": "Agentic ecosystems",
       "short": "agentic",
       "purpose": "define agent roles and coordinate agents",
       "groups": [
         {
           "skills": [
             "ki-subagents",
-            "ki-subagents-claude",
-            "ki-subagents-chatgpt",
-            "ki-delegation-orca"
+            "ki-agentic-bots"
           ]
         }
       ]
@@ -208,26 +191,19 @@
         {
           "title": "MCP binding",
           "skills": [
-            "ki-env-binding",
-            "ki-env-binding-claude",
-            "ki-env-binding-chatgpt",
-            "ki-env-binding-chezmoi"
+            "ki-env-binding"
           ]
         },
         {
           "title": "Tokenomics",
           "skills": [
-            "ki-env-tokenomics",
-            "ki-env-tokenomics-claude",
-            "ki-env-tokenomics-chatgpt"
+            "ki-env-tokenomics"
           ]
         },
         {
           "title": "Housekeeping",
           "skills": [
-            "ki-env-housekeeping",
-            "ki-env-housekeeping-claude",
-            "ki-env-housekeeping-chatgpt"
+            "ki-env-housekeeping"
           ]
         }
       ]
@@ -240,10 +216,7 @@
       "groups": [
         {
           "skills": [
-            "ki-dodecakrisis",
             "ki-acquire",
-            "ki-acquire-chatgpt",
-            "ki-acquire-granola",
             "ki-knowledge-graph",
             "ki-exchange-dynamics"
           ]
@@ -259,8 +232,7 @@
         {
           "skills": [
             "ki-acquire",
-            "ki-agentic-radar",
-            "ki-model-radar"
+            "ki-radar"
           ]
         }
       ]
@@ -274,8 +246,7 @@
         {
           "skills": [
             "ki-design",
-            "ki-design-system",
-            "ki-design-inspiration"
+            "ki-design-system"
           ]
         }
       ]
@@ -283,61 +254,28 @@
   ],
   "domains": [
     {
-      "name": "Acquire",
+      "name": "Agentic Ecosystems",
       "skills": [
         {
-          "name": "ki-acquire-chatgpt",
-          "description": "Govern ChatGPT conversation capture: honest digest or full-thread coverage, routing from project and conversation evidence, and the capture end point recorded in the digest's README front matter. Use for ChatGPT capture or audit; `ki-acquire` owns the common contract.",
-          "kind": "Governance",
+          "name": "ki-agentic-bots",
+          "description": "Work as a bot actor on an agent host: bootstrap on every wake from a tracked file, keep background work with the bot's own subagents, mail other bots by name, count the work package as outstanding work and card questions only when due. Use when setting up, running or reviewing a bot, or writing a store's bootstrap file for its bots; `ki-agentic-ecosystems` defines what a bot is.",
+          "kind": "Process",
           "fields": [
             {
               "label": "Kind",
-              "value": "Governance"
+              "value": "Process"
             },
             {
               "label": "Applicability",
-              "value": "Declaration Only"
+              "value": "Invocation Only"
             },
             {
               "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
+              "value": "`help`"
             },
             {
               "label": "Dependencies",
-              "value": "`ki-acquire`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `chatgpt-codex`"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "acquire",
-              "title": "Acquire"
-            }
-          ]
-        },
-        {
-          "name": "ki-acquire-granola",
-          "description": "Acquire Granola meetings through read-only MCP calls: complete date windows, folder routing, transcripts and screenshots, one capture per meeting UUID, skipping on Acquired or Captured membership. Use for Granola import or audit; `ki-acquire` owns the common contract, the Inbox's `ki-muninn` owns CLI execution, and marking or retirement needs separate approval.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-acquire`"
+              "value": "`ki-authoring`, `ki-coordination`, `ki-delegation`, `ki-work-package`"
             },
             {
               "label": "Runtime",
@@ -346,118 +284,14 @@
           ],
           "areas": [
             {
-              "slug": "acquire",
-              "title": "Acquire"
-            }
-          ]
-        },
-        {
-          "name": "ki-dodecakrisis",
-          "description": "Govern D12, the Dodecakrisis: the ten sorting rules, mailbox queues and tags, guarded rules with a D12 prefix, protected labels read from the mail server, age-based sweeps, Deposit routes and the learning loop that turns corrections into proposed rules. Use to set up, audit, sort, sweep or improve a D12 mailbox; `ki-acquire` owns what happens after Deposit.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | sort <mailbox> | sweep <mailbox> | learn <mailbox> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "acquire",
-              "title": "Acquire"
-            }
-          ]
-        },
-        {
-          "name": "ki-exchange-dynamics",
-          "description": "Analyse a conversation, chat, thread, meeting or negotiation for its dynamics: chronology, sentiment kept apart from tension, phases and participants, as one evidence-linked analysis validated against a schema, then render it as an infographic or report. Use to analyse an exchange or audit an analysis; `ki-acquire` owns capture and `ki-diagrams` system diagrams.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | analyse <exchange> | render <analysis> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "acquire",
-              "title": "Acquire"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Agentic Systems",
-      "skills": [
-        {
-          "name": "ki-agentic-radar",
-          "description": "Maintain an evidence-backed radar for agentic protocols, interfaces, organisations, architectures, research, and vendor terms. Use for maturity, interoperability, or stance; `ki-agentic-systems` defines the terms, `ki-model-radar` owns models, `ki-acquire pulse` discovers signals, and `ki-work next` owns follow-on work.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | educate | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "signals",
-              "title": "Signals"
+              "slug": "agentic-ecosystems",
+              "title": "Agentic ecosystems"
             }
           ]
         },
         {
           "name": "ki-delegation",
-          "description": "Govern agent delegation: routine background runs on the agent host's own subagents (run packet, prompt shape, authority footers, decisions log, coordination, concurrency, monitoring) and durable packets for approved high-risk handoffs. Use when delegating to background agents or writing a delegation brief; `ki-coordination` governs the coordinating work that starts them.",
+          "description": "Govern agent delegation: routine background runs on the agent host's own subagents (run packet, prompt shape, authority footers, applying decisions, concurrency, monitoring) and durable packets for approved high-risk handoffs. Use when delegating to background agents or writing a delegation brief; `ki-coordination` governs the coordinating work.",
           "kind": "Governance",
           "fields": [
             {
@@ -490,41 +324,8 @@
           ]
         },
         {
-          "name": "ki-delegation-orca",
-          "description": "Start, wait on, steer, stop and close Orca supervised workers as a KI delegation launcher, on attended Macs for a work package that opts in. Use when a coordinator dispatches runs through `orca orchestration`; `ki-delegation` owns the portable run contract, `ki-coordination` the coordinating work, and Orca's own `orchestration` skill its command mechanics.",
-          "kind": "Process",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Process"
-            },
-            {
-              "label": "Applicability",
-              "value": "Invocation Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`start <brief> | wait | status | steer <dispatch> | stop <dispatch> | close <dispatch> | recover | help`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-delegation`, `ki-coordination`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "agentic-systems",
-              "title": "Agentic systems"
-            }
-          ]
-        },
-        {
-          "name": "ki-model-radar",
-          "description": "Maintain an evidence-backed radar for models and model-agent routes. Use for model comparisons, benchmark relevance, recommendations, or retirements. Use `ki-agentic-radar` for broader agentic standards, `ki-acquire pulse` for signal discovery, and `ki-env-tokenomics` for model purpose.",
+          "name": "ki-radar",
+          "description": "Maintain one evidence-backed radar, reviewed monthly, for agentic protocols, interfaces, organisations, architectures and research, and for models and model-agent routes with dated tier candidates. Use for maturity, interoperability, stance, model comparison, benchmark relevance, tiers or retirements; `ki-agentic-ecosystems` defines terms and `ki-acquire pulse` discovers signals.",
           "kind": "Governance",
           "fields": [
             {
@@ -557,7 +358,7 @@
         },
         {
           "name": "ki-subagents",
-          "description": "Define or assess runtime-neutral KI subagent roles: identity, delegation purpose, instructions, lane, grounding, hand-offs, orchestration, and evidence. Use before a native projection; use `ki-subagents-claude` or `ki-subagents-chatgpt` for runtime files, and `ki-agentic-systems` for what a subagent is.",
+          "description": "Define, audit or write KI subagent roles: runtime-neutral identity, delegation purpose, instructions, lane, grounding, hand-offs, orchestration and evidence, and their native agent files, Claude Code Markdown/YAML and Codex TOML, with their source shape and fields. Use `ki-agentic-ecosystems` for what a subagent is and `ki-skills` for a SKILL.md.",
           "kind": "Governance",
           "fields": [
             {
@@ -570,7 +371,7 @@
             },
             {
               "label": "Arguments",
-              "value": "`audit | conform | educate | refresh | help`"
+              "value": "`audit [agent-or-dir] | conform [agent] | educate [description] | refresh | help`"
             },
             {
               "label": "Dependencies",
@@ -583,74 +384,8 @@
           ],
           "areas": [
             {
-              "slug": "agentic-systems",
-              "title": "Agentic systems"
-            }
-          ]
-        },
-        {
-          "name": "ki-subagents-chatgpt",
-          "description": "Audit or write Codex TOML projections of approved portable KI subagent roles. Use for Codex-native agent source shape and fields; use `ki-subagents` for runtime-neutral role design and `ki-subagents-claude` for Claude Markdown/YAML.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Detected"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | educate | refresh | help`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-subagents`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `chatgpt-codex`"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "agentic-systems",
-              "title": "Agentic systems"
-            }
-          ]
-        },
-        {
-          "name": "ki-subagents-claude",
-          "description": "Audit or write Claude Code Markdown/YAML projections of approved portable KI subagent roles. Use for Claude-native agent source shape and fields; use `ki-subagents` for runtime-neutral role design and `ki-subagents-chatgpt` for Codex TOML.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Detected"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <agent-or-dir> | conform <agent> | help | educate <description> | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-subagents`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `claude-code`"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "agentic-systems",
-              "title": "Agentic systems"
+              "slug": "agentic-ecosystems",
+              "title": "Agentic ecosystems"
             }
           ]
         }
@@ -733,6 +468,39 @@
           ]
         },
         {
+          "name": "ki-exchange-dynamics",
+          "description": "Analyse a conversation, chat, thread, meeting or negotiation for its dynamics: chronology, sentiment kept apart from tension, phases and participants, as one evidence-linked analysis validated against a schema, then render it as an infographic or report. Use to analyse an exchange or audit an analysis; `ki-acquire` owns capture and `ki-diagrams` system diagrams.",
+          "kind": "Governance",
+          "fields": [
+            {
+              "label": "Kind",
+              "value": "Governance"
+            },
+            {
+              "label": "Applicability",
+              "value": "Declaration Only"
+            },
+            {
+              "label": "Arguments",
+              "value": "`audit <repo> | conform <repo> | educate <repo> | analyse <exchange> | render <analysis> | help | refresh`"
+            },
+            {
+              "label": "Dependencies",
+              "value": "None"
+            },
+            {
+              "label": "Runtime",
+              "value": "Portable"
+            }
+          ],
+          "areas": [
+            {
+              "slug": "acquire",
+              "title": "Acquire"
+            }
+          ]
+        },
+        {
           "name": "ki-guides",
           "description": "Create or audit repository-local guides for the practical how of using, operating, contributing to, or maintaining a system. Use `ki-decision-records` for why, `ki-specs` for accepted behaviour, `ki-work-roadmap` for future work, and `ki-authoring` for style.",
           "kind": "Governance",
@@ -806,41 +574,8 @@
       "name": "Design",
       "skills": [
         {
-          "name": "ki-design-inspiration",
-          "description": "Find website design inspiration in curated galleries and turn selected examples into practical directions for navigation, sections, calls to action, grids, motion, and other UI patterns. Use for visual references and adaptation ideas; website repository structure belongs to `ki-repo-website`, and keeping a design system to `ki-design-system`.",
-          "kind": "Process",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Process"
-            },
-            {
-              "label": "Applicability",
-              "value": "Invocation Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`help | inspire <website-or-component> | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "design",
-              "title": "Design"
-            }
-          ]
-        },
-        {
           "name": "ki-design-system",
-          "description": "Create, audit or refresh how a repository keeps its user-interface design: the token source, the design guide, the component library sorted by atomic design, shells and their state, design Specifications and Decision Records, the checks, the annotated board, and design work from brief to rule, drawn as information architecture, wireframes and mock-ups. Use for visual design method; use `ki-design` for design of any kind, `ki-design-inspiration` for visual references, and `ki-repo-packages` for packaging a web component library.",
+          "description": "Create, audit or refresh how a repository keeps its user-interface design: token source, design guide, component library sorted by atomic design, the annotated board, and design work from brief to wireframe and mock-up. Use for visual design method; `ki-design` covers design of any kind, and `ki-design inspire` visual references.",
           "kind": "Governance",
           "fields": [
             {
@@ -878,7 +613,7 @@
       "skills": [
         {
           "name": "ki-env-binding",
-          "description": "Govern the portable KI MCP inventory in XDG `mcp-servers.yaml`: schema, client targeting, and mcporter drift. Use runtime binding skills for Claude or Codex surfaces and `ki-env-binding-chezmoi` for chezmoi rendering.",
+          "description": "Govern how agents reach KI tools and access: the portable MCP inventory in XDG `mcp-servers.yaml`, its schema, client targeting and mcporter drift; MCP drift on Claude Code, Claude Desktop and Codex `[mcp_servers]` surfaces, with Codex's merge-safe renderer, and claude.ai connector controls; and credential access through the 1Password cached reader and Cloudflare's `cf-token`. Use `ki-repo-dotfiles-chezmoi` for chezmoi rendering.",
           "kind": "Governance",
           "fields": [
             {
@@ -900,108 +635,6 @@
             {
               "label": "Runtime",
               "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "environment",
-              "title": "Environment",
-              "group": "MCP binding"
-            }
-          ]
-        },
-        {
-          "name": "ki-env-binding-chatgpt",
-          "description": "Audit or safely render KI-targeted MCP servers into Codex native `[mcp_servers]` without taking over unrelated configuration. Use for Codex MCP drift or rendering; `ki-env-binding` owns portable source and `ki-env-binding-claude` owns Claude surfaces.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit [project] | conform [project] | help | educate [project] | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-env-binding`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `chatgpt-codex`"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "environment",
-              "title": "Environment",
-              "group": "MCP binding"
-            }
-          ]
-        },
-        {
-          "name": "ki-env-binding-chezmoi",
-          "description": "Audit or conform the chezmoi rendering path from canonical KI `mcp-servers.yaml` through a renderer partial and `chezmoi apply`. Use for that portable-source-to-dotfiles pipeline; `ki-env-binding` owns the source contract and `ki-repo-dotfiles-chezmoi` owns general chezmoi structure.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <target> | conform <target> | help | educate <target> | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-env-binding`, `ki-repo-dotfiles-chezmoi`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "environment",
-              "title": "Environment",
-              "group": "MCP binding"
-            }
-          ]
-        },
-        {
-          "name": "ki-env-binding-claude",
-          "description": "Audit or safely conform Claude-native MCP configuration across Claude Code, Claude Desktop, and the claude.ai web convention. Use when Claude MCP surfaces drift; `ki-env-binding` owns portable source and `ki-env-binding-chatgpt` owns Codex.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit [project] | conform [project] | help | educate [project] | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-env-binding`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `claude-code`"
             }
           ],
           "areas": [
@@ -1014,7 +647,7 @@
         },
         {
           "name": "ki-env-housekeeping",
-          "description": "Hold the housekeeping rules every agent host shares: an explicit native-memory policy, durable learning routed into reviewed guidance, read-only session sources, bounded evidence and separately authorised deletion. Use for portable housekeeping policy; `ki-env-housekeeping-claude` and `ki-env-housekeeping-chatgpt` own each host's state and `ki-acquire` session capture.",
+          "description": "Govern agent-host housekeeping: an explicit native-memory policy, durable learning routed into reviewed guidance, read-only session sources, bounded evidence and separately authorised deletion. Covers Claude Desktop, Cowork, Claude Code and VSCode state (memory, storage hygiene, plugins, caches, backups), and Codex local memory, repository-scoped Codex sessions and the ChatGPT local store. Use for local agent-host housekeeping, reviewed Codex thread deletion or ChatGPT store change detection; `ki-acquire` owns session capture and readable conversations, `ki-repo-kb` KB structure and `ki-env-tokenomics` context budgets.",
           "kind": "Governance",
           "fields": [
             {
@@ -1036,74 +669,6 @@
             {
               "label": "Runtime",
               "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "environment",
-              "title": "Environment",
-              "group": "Housekeeping"
-            }
-          ]
-        },
-        {
-          "name": "ki-env-housekeeping-chatgpt",
-          "description": "Audit ChatGPT opaque local-store evidence and Codex local memory or repository-scoped sessions. Use for ChatGPT store change detection, Codex memory reconciliation, or reviewed Codex thread cleanup; `ki-acquire-chatgpt` owns readable ChatGPT conversation acquisition.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-env-housekeeping`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `chatgpt-codex`"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "environment",
-              "title": "Environment",
-              "group": "Housekeeping"
-            }
-          ]
-        },
-        {
-          "name": "ki-env-housekeeping-claude",
-          "description": "Audit Claude Desktop, Cowork, Claude Code and VSCode state: memory, storage hygiene, plugins, caches and backups. Use for local Claude housekeeping; `ki-acquire` owns exception-based agent-session capture, `ki-repo-kb` KB structure and `ki-env-tokenomics` context budgets.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | help | educate | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-env-housekeeping`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `claude-code`"
             }
           ],
           "areas": [
@@ -1116,7 +681,7 @@
         },
         {
           "name": "ki-env-tokenomics",
-          "description": "Govern portable agent-context budgets, standing-surface attribution, and model-purpose policy. Use runtime adapters for observed Claude or Codex evidence and `ki-skills` for description quality.",
+          "description": "Govern agent-context budgets, standing-surface attribution, model-purpose policy and the token snapshot: a week's observed token use, each wake's fixed reload, and findings routed to owners. Audits non-secret repository evidence, Claude Code instructions, rules, settings, imports and MCP declarations, and Codex configuration, AGENTS.md, skills and custom agents. Use `ki-skills` for description quality and `ki-env-housekeeping` for session housekeeping.",
           "kind": "Governance",
           "fields": [
             {
@@ -1129,7 +694,7 @@
             },
             {
               "label": "Arguments",
-              "value": "`audit | conform | help | educate | refresh`"
+              "value": "`audit | conform | educate | snapshot | refresh | help`"
             },
             {
               "label": "Dependencies",
@@ -1138,74 +703,6 @@
             {
               "label": "Runtime",
               "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "environment",
-              "title": "Environment",
-              "group": "Tokenomics"
-            }
-          ]
-        },
-        {
-          "name": "ki-env-tokenomics-chatgpt",
-          "description": "Audit non-secret Codex repository evidence—configuration, AGENTS.md, skills, and custom agents—for portable tokenomics. Use `ki-env-tokenomics` for policy and `ki-env-tokenomics-claude` for Claude evidence; effective session state is outside this filesystem audit.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | educate | refresh | help`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-env-tokenomics`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `chatgpt-codex`"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "environment",
-              "title": "Environment",
-              "group": "Tokenomics"
-            }
-          ]
-        },
-        {
-          "name": "ki-env-tokenomics-claude",
-          "description": "Audit non-secret Claude Code repository evidence—instructions, rules, settings, imports, and MCP declarations—for portable tokenomics. Use `ki-env-tokenomics` for policy and `ki-env-tokenomics-chatgpt` for Codex evidence; effective session state is outside this filesystem audit.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | educate | refresh | help`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-env-tokenomics`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Runtime-bound: `claude-code`"
             }
           ],
           "areas": [
@@ -1223,7 +720,7 @@
       "skills": [
         {
           "name": "ki-acquire",
-          "description": "Lead the Acquire guild and govern source-independent knowledge capture and curation: supplied scope, honest coverage, faithful lean preservation, verified destinations, incremental curation into a staging knowledge graph, with the transient capture package as the only record. Use for common acquisition or curation rules, and for `pulse`: capture a submitted link, scan bounded public sources for what changed, or triage signals. ki-acquire-chatgpt and ki-acquire-granola own their provider contracts.",
+          "description": "Lead the Acquire guild and govern knowledge capture: supplied scope, honest coverage, faithful preservation, verified destinations and staging in a port. Use for common acquisition rules; to import or audit Granola meetings (read-only MCP, complete date windows, folder routing, transcripts and screenshots, one capture per meeting UUID, skipping on Acquired or Captured membership); to capture or audit ChatGPT conversations (digest or full-thread, routing, end point in README front matter) or Claude and Codex sessions; and for `pulse`: capture a submitted link, scan bounded public sources for what changed, or triage signals. Harbour's `ki-muninn` runs importers; marking or retirement needs separate approval.",
           "kind": "Governance",
           "fields": [
             {
@@ -1263,8 +760,8 @@
           ]
         },
         {
-          "name": "ki-agentic-systems",
-          "description": "Define the words of agentic systems as a knowledge graph: industry cards from model, agent harness, agent, session, subagent and skill to environment, machine, agent host and client, with Anthropic's, OpenAI's, Google's and Microsoft's own words in vendor subgraphs linked to them. Use to learn what an agentic term means, which sense a vendor name such as Claude or Codex carries, how vendors' words compare, or which card to link instead of redefining a term; `ki-agentic-radar` owns maturity and stance, and `ki-subagents` how to run subagents.",
+          "name": "ki-agentic-ecosystems",
+          "description": "Lead the Agentic ecosystems guild and define agentic terms as a knowledge graph: industry cards (model, agent harness, agent, session, subagent, skill, agent host) and vendor subgraphs. Use to learn what an agentic term means, which sense a vendor name such as Claude or Codex carries, how vendors' words compare, or which card to link instead of redefining a term; `ki-radar` owns maturity.",
           "kind": "Knowledge",
           "fields": [
             {
@@ -1273,7 +770,7 @@
             },
             {
               "label": "Leads",
-              "value": "Agentic Systems"
+              "value": "Agentic Ecosystems"
             },
             {
               "label": "Applicability",
@@ -1302,7 +799,7 @@
         },
         {
           "name": "ki-authoring",
-          "description": "Govern KI document formats, Markdown, TOML, README composition, industry white papers, and durable knowledge placement. Use to format or audit authored documents, shape a README, or decide where learning belongs; use `ki-skills` for SKILL.md quality, `ki-repo` for repository contracts, and `ki-engineering` for code toolchains.",
+          "description": "Lead the Authoring guild and govern KI document formats, the one review shape, Markdown, TOML, README composition, white papers and durable knowledge placement. Use to format, review or audit authored documents, shape a README, decide where learning belongs, or find the skill for decision records, diagrams, specifications or guides; `ki-skills` owns SKILL.md quality.",
           "kind": "Governance",
           "fields": [
             {
@@ -1345,7 +842,7 @@
         },
         {
           "name": "ki-design",
-          "description": "Lead the Design guild: how any design, technical or visual, is shaped before it is written down, from a brief through options and review, and each kind's levels. Use to start or review a design, or to find the design skill for it; `ki-design-system` owns interface design, `ki-work design` shaping a Project, and Authoring's skills the records a design leaves.",
+          "description": "Lead the Design guild: how any design, technical or visual, is shaped before it is written down, from a brief through options and review, and each kind's levels. Use to start or review a design, to find the design skill for it, or for `inspire`: design inspiration and visual references for a website, app or component from curated galleries, turned into directions for navigation, sections, calls to action, grids, colour and motion. `ki-design-system` owns interface design, `ki-work design` shaping a Project, `ki-repo-website` site structure, and Authoring's skills the records a design leaves.",
           "kind": "Governance",
           "fields": [
             {
@@ -1358,11 +855,11 @@
             },
             {
               "label": "Applicability",
-              "value": "Declaration Only"
+              "value": "Detected"
             },
             {
               "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
+              "value": "`audit <repo> | conform <repo> | educate <repo> | help | inspire <website-app-or-component> | refresh`"
             },
             {
               "label": "Dependencies",
@@ -1387,7 +884,7 @@
         },
         {
           "name": "ki-env",
-          "description": "Lead the Environment guild: where agents run, the tools and access bound to them, the limits on their context, and the state agent hosts leave on a machine. Use to find the environment skill for MCP binding, context budgets or local housekeeping; each family's lead owns its portable rules and its runtime skills each agent host's delta.",
+          "description": "Lead the Environment guild: where agents run, the tools and access bound to them, the limits on their context, and the state agent hosts leave on a machine. Use to find the environment skill for MCP binding, context budgets or local housekeeping; each family's lead owns its portable rules and, in runtime references, each agent host's delta.",
           "kind": "Governance",
           "fields": [
             {
@@ -1425,7 +922,7 @@
         },
         {
           "name": "ki-keystone",
-          "description": "Lead the Keystone guild, the guild of guilds: the guild map of every KI skill by guild and lead, where a session starts in a repository, and the rule for joining Keystone. Use to find which guild and lead skill own a piece of work, to audit a skill collection's guild tree, or for `bootstrap`: first-time KI setup and activation through the `ki` CLI, or setup and audit-activation problems. `ki-skills` owns the guild rules and skill shape.",
+          "description": "Lead the Keystone guild, the guild of guilds: the guild map of every KI skill, where a session starts in a repository, and the rule for joining Keystone. Use to find which guild and lead skill own a piece of work, to audit a skill collection's guild tree, or for `bootstrap`, first-time KI setup and activation through the `ki` CLI; `ki-skills` owns guild rules and skill shape.",
           "kind": "Governance",
           "fields": [
             {
@@ -1463,7 +960,7 @@
         },
         {
           "name": "ki-knowledge-graph",
-          "description": "Govern knowledge graphs: Semantic Markdown cards named by readable ids, a `_graph.md` root definition, typed links with SKOS by default, subgraphs, layered graphs with shadow nodes, and curating captured material through a staging graph to dispatch. Use to define a graph, curate, tend or dispatch knowledge; `ki-acquire` owns capture, `ki-dodecakrisis` sorting and `ki-repo-kb` knowledge-base structure.",
+          "description": "Govern knowledge graphs: Semantic Markdown cards with readable ids, a `_graph.md` root definition, typed SKOS links, subgraphs, layered graphs with anchors and shadow nodes, and tending. Use to define, layer or tend a graph; `ki-acquire` owns capture and `ki-repo-kb` knowledge-base structure.",
           "kind": "Governance",
           "fields": [
             {
@@ -1476,7 +973,7 @@
             },
             {
               "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | curate <capture> | tend <area> | dispatch <package> | help | refresh`"
+              "value": "`audit <repo> | conform <repo> | educate <repo> | tend <area> | help | refresh`"
             },
             {
               "label": "Dependencies",
@@ -1501,7 +998,7 @@
         },
         {
           "name": "ki-repo",
-          "description": "Audit or conform the universal KI repository contract declared by `.ki.toml`, including setup, GitHub settings, and top-level `+` and `-` working areas. Use for whole-repository review; specialised `ki-repo-*`, `ki-engineering`, and `ki-work-roadmap` skills own their narrower structures.",
+          "description": "Lead the Repository guild and audit or conform the universal KI repository contract declared by `.ki.toml`: setup, GitHub settings and the `+/`, `-/` and `docs/` folders every repository shares. Use for whole-repository review or to find the skill for a kind of repository; specialised `ki-repo-*` and `ki-engineering` skills own narrower structures.",
           "kind": "Governance",
           "fields": [
             {
@@ -1518,7 +1015,7 @@
             },
             {
               "label": "Detects",
-              "value": "`ki-decision-records`, `ki-engineering`, `ki-guides`, `ki-repo-homebrew-tap`, `ki-repo-kb`, `ki-repo-kb-streams`, `ki-repo-mcp`, `ki-repo-specifications`, `ki-repo-tools`, `ki-repo-website`, `ki-repo-website-app`, `ki-repo-website-cloudflare`, `ki-repo-website-content`, `ki-skills`, `ki-specs`, `ki-subagents`, `ki-subagents-chatgpt`, `ki-subagents-claude`, `ki-work-package`"
+              "value": "`ki-decision-records`, `ki-design`, `ki-engineering`, `ki-guides`, `ki-repo-kb`, `ki-repo-mcp`, `ki-repo-packages`, `ki-repo-tools`, `ki-repo-website`, `ki-repo-website-cloudflare`, `ki-skills`, `ki-specs`, `ki-subagents`, `ki-work-package`"
             },
             {
               "label": "Arguments",
@@ -1543,7 +1040,7 @@
         },
         {
           "name": "ki-skills",
-          "description": "Create, audit, review, extract, or optimise Agent Skills. Use for SKILL.md scope, descriptions, progressive disclosure, scripts, references, rubrics, or reusable capability analysis; use `ki-subagents` for agent roles and `ki-repo-backpack` for bundle layout.",
+          "description": "Create, audit, review, extract, or optimise Agent Skills. Use for SKILL.md scope, descriptions, progressive disclosure, scripts, references, rubrics, guild membership, or reusable capability analysis; use `ki-subagents` for agent roles, `ki-repo-backpack` for bundle layout, and `ki-keystone` for the guild map and which lead owns a piece of work.",
           "kind": "Governance",
           "fields": [
             {
@@ -1571,13 +1068,13 @@
             {
               "slug": "fundamentals",
               "title": "Fundamentals",
-              "group": "Skills and harness"
+              "group": "Skills and backpack"
             }
           ]
         },
         {
           "name": "ki-work",
-          "description": "Lead the Work guild: choose, plan, deliver, accept and recap work. Use `next` to capture prospective work or decide what comes next, `plan` to make selected work Ready, `implement` to deliver one Ready record to review, `accept` to close, cancel or prune records with human approval, `recap` for a live-session recap or handoff, and `design` to shape a new Project or model before any record exists; audit or choose a repository's forward-work adapter: local roadmap, KB Streams, GitHub Issues or Linear.",
+          "description": "Lead the Work guild: choose, plan, deliver, accept and recap work. Use `next` to capture prospective work or decide what comes next, `plan` to ready selected work, `implement` to deliver a pulled record to review, `accept` to close or cancel records, `recap` for a session recap or handoff, `design` to shape a new Project; also audit, choose or configure a repository's forward-work adapter: the local roadmap, or Linear's team, lifecycle mapping, hierarchy, dependencies, closure and remote-write safety; govern recurring work: template identity, cadence, due-run reservation and successful-run evidence for Project templates and opted-in KB Activities; `ki-repo-kb` owns Activity notes.",
           "kind": "Governance",
           "fields": [
             {
@@ -1594,7 +1091,7 @@
             },
             {
               "label": "Arguments",
-              "value": "`accept <work> | accept prune <record-or-glob>... | audit <repo> | conform <repo> | design start <subject> | design resume <id> | educate <repo> | help | implement <work> | next [--review] | next defer <item> <horizon> | plan <work>... | recap [--runtime <runtime>] [--transcript <session-file>] | refresh`"
+              "value": "`accept <work> | accept prune [<record-or-glob>...] | audit <repo> | conform <repo> | design start <subject> | design resume <id> | educate <repo> | help | implement <work> | next [--review] | next defer <item> <horizon> | plan <work>... | recap [--runtime <runtime>] [--transcript <session-file>] | refresh`"
             },
             {
               "label": "Dependencies",
@@ -1619,8 +1116,42 @@
       "name": "Repository",
       "skills": [
         {
+          "name": "ki-calendars",
+          "description": "Govern a repository's dated items (key dates, due dates, milestones): one editable home per date, calendar sets with an audience, and the committed hand-off Stoa's Calendar renders, private sets unpublished. Use to declare, audit or regenerate calendar sets; Stoa owns entries, feeds and views, `ki-repo-kb` the `journal/` period notes, and booking meetings is the provider's.",
+          "kind": "Governance",
+          "fields": [
+            {
+              "label": "Kind",
+              "value": "Governance"
+            },
+            {
+              "label": "Applicability",
+              "value": "Declaration Only"
+            },
+            {
+              "label": "Arguments",
+              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
+            },
+            {
+              "label": "Dependencies",
+              "value": "None"
+            },
+            {
+              "label": "Runtime",
+              "value": "Portable"
+            }
+          ],
+          "areas": [
+            {
+              "slug": "repository-types",
+              "title": "Repository types",
+              "group": "Dated items"
+            }
+          ]
+        },
+        {
           "name": "ki-engineering",
-          "description": "Audit or conform KI TypeScript/Bun engineering: modularity, reuse, boundary testing, package scripts, tsconfig, Biome, and toolchain consistency. Use `ki-repo` for repository configuration, `ki-authoring` for documents, and `ki-repo-mcp` for MCP specifics.",
+          "description": "Audit or conform KI engineering: language-neutral principles (intent, data handling, modularity, reuse, change review, proportionate verification) and the TypeScript/Bun profile: boundary testing, package scripts, tsconfig, Biome, toolchain consistency. Use `ki-repo` for repository configuration and `ki-repo-mcp` for MCP specifics.",
           "kind": "Governance",
           "fields": [
             {
@@ -1688,7 +1219,7 @@
         },
         {
           "name": "ki-repo-backpack",
-          "description": "Audit or design a KI-compatible harness that publishes skills, subagents, evals, and hooks as a verified installed payload. Use for source layout, prefix identity, declarations, or catalogue publication; each capability skill owns content quality.",
+          "description": "Audit or design a KI-compatible backpack that publishes skills, subagents, evals, and hooks as a verified installed payload. Use for source layout, prefix identity, declarations, or catalogue publication; each capability skill owns content quality.",
           "kind": "Governance",
           "fields": [
             {
@@ -1716,7 +1247,7 @@
             {
               "slug": "fundamentals",
               "title": "Fundamentals",
-              "group": "Skills and harness"
+              "group": "Skills and backpack"
             },
             {
               "slug": "repository-types",
@@ -1727,7 +1258,7 @@
         },
         {
           "name": "ki-repo-dotfiles-chezmoi",
-          "description": "Audit or conform KI chezmoi source repositories: source-versus-target editing, app-mutated configuration, shell and `bin/` layout, prefixes, fragments, comments, and reverse merges. Use for dotfiles structure, not a repository's personal tool choices.",
+          "description": "Audit or conform KI chezmoi source repositories: source-versus-target editing, app-mutated configuration, shell and `bin/` layout, prefixes, fragments, comments, and reverse merges; and what chezmoi renders into runtime settings: MCP servers from canonical `mcp-servers.yaml` through the `mcp-servers-json` partial, and backpack hook registrations for Claude Code and Codex. Use for dotfiles structure and that render path, not a repository's personal tool choices; `ki-env-binding` owns the MCP source contract.",
           "kind": "Governance",
           "fields": [
             {
@@ -1744,41 +1275,7 @@
             },
             {
               "label": "Dependencies",
-              "value": "`ki-authoring`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Single-type repositories"
-            }
-          ]
-        },
-        {
-          "name": "ki-repo-homebrew-tap",
-          "description": "Audit or scaffold a KI Homebrew tap and its `Formula/*.rb` distribution surface. Use for formula sources, tap shape, README publication, `brew audit`, or `brew style`; `ki-repo-tools` owns CLI repositories and `ki-repo` universal files.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Detected"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
+              "value": "`ki-authoring`, `ki-env-binding`"
             },
             {
               "label": "Runtime",
@@ -1795,7 +1292,7 @@
         },
         {
           "name": "ki-repo-kb",
-          "description": "Create, query, update, distil, or audit a KI knowledge base using Calendar, Pillars, Resources, Streams, and directional `+` and `-` areas. Use for notes, session digests, search, or zone conformance; `ki-repo-kb-streams` owns forward-work containers and `ki-authoring` general document style.",
+          "description": "Create, query, update, distil or audit a KI knowledge base: its admin, journal, pillars and resources zones, the Enactment gate, Activity notes, Live Artifact pairs and a Capital's principal governance. Use for notes, session digests, search or base conformance; `ki-work-roadmap` owns roadmap records and `ki-authoring` document style.",
           "kind": "Governance",
           "fields": [
             {
@@ -1809,142 +1306,6 @@
             {
               "label": "Arguments",
               "value": "`audit | conform | digest | extract | help | improve | educate | query <question> | refresh | save | update <note>`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-repo-kb-activities`, `ki-repo-kb-live-artifacts`, `ki-repo-kb-streams`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Knowledge bases"
-            }
-          ]
-        },
-        {
-          "name": "ki-repo-kb-activities",
-          "description": "Create, audit, and maintain Activity notes recording automation, scheduling, and agentic work adopted by a KI knowledge base. Use for activity identity, frontmatter, realisation type, index, or linked skill and scheduled-task evidence; `ki-work-recurring` owns recurring-work lifecycle and `ki-repo-kb` owns zones.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | help | educate | new <name> | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Knowledge bases"
-            }
-          ]
-        },
-        {
-          "name": "ki-repo-kb-live-artifacts",
-          "description": "Create, audit, and maintain KI Live Artifact pairs: a Markdown source and rendered HTML view for dashboards, queues, trackers, or status boards. Use for pair naming, index, or sync; `ki-repo-kb` owns zones and `ki-authoring` Markdown style.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | help | educate | new <name> | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Knowledge bases"
-            }
-          ]
-        },
-        {
-          "name": "ki-repo-kb-principal",
-          "description": "Audit or conform a designated principal KI knowledge base's governance overlay: territorial Charter, Known Lands inventory and signposting, memory root, acquired-packet scaffold, and Enactment gate. Use for principal governance declarations; designation and authority remain owner-governed, while `ki-repo-kb` owns general base structure.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | educate | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-repo-kb`, `ki-decision-records`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Knowledge bases"
-            }
-          ]
-        },
-        {
-          "name": "ki-repo-kb-streams",
-          "description": "Govern the KI knowledge-base Streams container and flat Roadmap records. Use for KB forward-work structure or migration; lifecycle actions belong to `ki-work next`, `ki-work plan`, `ki-work implement`, and `ki-work accept`, while `ki-repo-kb` owns zones.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Detected"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit | conform | help | educate | refresh`"
             },
             {
               "label": "Dependencies",
@@ -1999,75 +1360,7 @@
         },
         {
           "name": "ki-repo-packages",
-          "description": "Audit or conform a KI `packages-*` repository whose source trees consumers vendor whole: the vendored packages, one per layer, the Storybook, the custom elements manifest, locks and vendoring tools, sync paragraphs, consumers found by lock, and the release and re-vendor rule. Use `ki-repo-tools` for installed CLIs, `ki-engineering` for the toolchain, `ki-design-system` for component design, and `ki-repo` for universal files.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Single-type repositories"
-            }
-          ]
-        },
-        {
-          "name": "ki-repo-project",
-          "description": "Explain the baseline and composable structures for a non-Knowledge-Base KI Project repository. Use when orienting or migrating a Project and choosing specialised `ki-repo-*` overlays; `ki-repo` owns primary-kind declarations, `ki-work` tracker selection, and `ki-repo-kb` Knowledge Bases.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Projects"
-            }
-          ]
-        },
-        {
-          "name": "ki-repo-specifications",
-          "description": "Audit or scaffold the KI Specifications repository container: proposals, specifications, schemas, templates, examples, docs, and tooling. Use `ki-specs` for requirement records, `ki-decision-records` for decisions, and `ki-repo` for universal files.",
+          "description": "Audit or conform a KI `packages-*` repository whose source trees consumers vendor whole, and each consumer of one: locks, vendoring tools, custom elements manifest, sync paragraphs, release and re-vendor rule, and the consumer standard. Use `ki-repo-tools` for installed CLIs and `ki-design-system` for component design.",
           "kind": "Governance",
           "fields": [
             {
@@ -2101,7 +1394,7 @@
         },
         {
           "name": "ki-repo-tools",
-          "description": "Audit or scaffold a KI `tools-*` repository containing one CLI, installer, releases, changelog, CI, help, completion, and optional manual. Use `ki-repo-homebrew-tap` for formulae, `ki-engineering` for TypeScript/Bun, and `ki-repo` for universal files.",
+          "description": "Audit or scaffold a KI `tools-*` repository containing one CLI, installer, releases, changelog, CI, help, completion, and optional manual, and the Homebrew tap whose `Formula/*.rb` distributes the tools. Use `ki-engineering` for TypeScript/Bun, and `ki-repo` for universal files.",
           "kind": "Governance",
           "fields": [
             {
@@ -2135,7 +1428,7 @@
         },
         {
           "name": "ki-repo-website",
-          "description": "Govern the generator-neutral KI website seam: source root, reproducible `dist/`, and `ki:site:build`, `ki:site:dev`, and `ki:site:clean`. Use before choosing `ki-repo-website-content` or `ki-repo-website-app`; hosting is independent.",
+          "description": "Govern KI websites: the generator-neutral seam (site root, portable `dist/`, `ki:site:*` aliases) and its one implementation, an Eleventy 3 content site (Markdown or data, Nunjucks, Tailwind 4 tokens) for documentation, publication or marketing pages, or a React/Vite interactive app for a dashboard or SPA. Use to scaffold, audit or conform a site; choose hosting separately with `ki-repo-website-cloudflare`.",
           "kind": "Governance",
           "fields": [
             {
@@ -2153,40 +1446,6 @@
             {
               "label": "Dependencies",
               "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Websites"
-            }
-          ]
-        },
-        {
-          "name": "ki-repo-website-app",
-          "description": "Govern the KI interactive website implementation: one client-side React application bundled by Vite to `dist/`. Use for dashboards or single SPAs; select it instead of `ki-repo-website-content`, with `ki-repo-website` owning the neutral site lifecycle and hosting handled separately.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Detected"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | help | educate <repo> | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-repo-website`"
             },
             {
               "label": "Runtime",
@@ -2234,40 +1493,6 @@
               "group": "Websites"
             }
           ]
-        },
-        {
-          "name": "ki-repo-website-content",
-          "description": "Govern KI content sites built with Eleventy 3, Markdown or data, Nunjucks, Tailwind 4 tokens, and portable `dist/`. Use for documentation, publication, or marketing pages; use `ki-repo-website-app` for a React/Vite SPA and choose hosting separately.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Detected"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | help | educate <repo> | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "`ki-repo-website`"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "repository-types",
-              "title": "Repository types",
-              "group": "Websites"
-            }
-          ]
         }
       ]
     },
@@ -2276,7 +1501,7 @@
       "skills": [
         {
           "name": "ki-coordination",
-          "description": "Govern coordinating work under the Knowledge Islands work model: the responsive coordinator and its turn budget, the work levels and forms with their ids, openers and bootstrap, the seven states and the receive words, the mark and the one Summary with its status table and footer, the reply format, the closing glyph banner and thread line, On hold with its Stop, the work package and its message queue, route receipt and the inbox check, re-anchoring after compaction, decision classes and their life cycle, change documents, Finished, the working rules, and the three reply forms every session uses. Use while coordinating any explicitly opened work package to give a summary or banner or strike the mark, or to decide how any session replies; `ki-delegation` owns the background runs the coordinator launches.",
+          "description": "Govern coordinating work under the Knowledge Islands work model: the responsive coordinator, work levels and ids, openers and bootstrap, the six states, the mark and the Summary, and the reply forms with their footer. Use while coordinating an opened work package, to give a summary or mark, to decide how a session replies, or when an area's lead is told \"regroup your area\"; `ki-delegation` owns background runs.",
           "kind": "Governance",
           "fields": [
             {
@@ -2289,11 +1514,11 @@
             },
             {
               "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | drain | educate <repo> | help | hold | mark [only | status only] [no art] | receive | refresh | resume | send | status [no art] | summary [since <time>] [no art]`"
+              "value": "`audit <repo> | conform <repo> | drain | educate <repo> | help | mark | receive | refresh | resume | send | status | summary [since <time>]`"
             },
             {
               "label": "Dependencies",
-              "value": "`ki-delegation`, `ki-work-package`"
+              "value": "`ki-authoring`, `ki-delegation`, `ki-work-package`"
             },
             {
               "label": "Runtime",
@@ -2310,7 +1535,7 @@
         },
         {
           "name": "ki-meeting",
-          "description": "Call, hold and close a meeting: a room at one node of the work tree where named participants, each reaching it by the first route that works, make, review or look back on something together, in sittings with a roll call, one file per message, check-ins and minutes, while decisions go to a change document. Use to call a meeting, open, adjourn or join a sitting, or close one, and to choose a workshop, review or retrospective; use `ki-coordination` for coordinating work and its reports, and `ki-work-package` for the package a meeting serves.",
+          "description": "Call, hold and close a meeting: a room at one node of the work tree where named participants make, review or look back on something together, in sittings with a roll call, check-ins and minutes; decisions go to a change document. Use to call a meeting, open, adjourn or join a sitting, close one, or choose a workshop, review, retrospective or standing room.",
           "kind": "Process",
           "fields": [
             {
@@ -2343,8 +1568,8 @@
           ]
         },
         {
-          "name": "ki-trade",
-          "description": "Operate one repository's side of a declared cross-repository trade: prepare, inspect, submit, receive, release, or prune a work or knowledge record. Use for one concrete trade action; `ki-trades` owns record and route governance, while `ki-work next` owns receiver disposition.",
+          "name": "ki-work-forge",
+          "description": "Hold the forge, Knowledge Islands' agentic factory of actors, packages, machines and automations, and its reboot: a hard or soft shutdown of every actor but the guardian, then a startup down the work tree. Use to reboot the forge or run a drill, shut it down, bring the estate or one territory back, or reconcile a returning actor's packages.",
           "kind": "Process",
           "fields": [
             {
@@ -2357,11 +1582,11 @@
             },
             {
               "label": "Arguments",
-              "value": "`prepare <receiver> | observe <TRD> | submit <TRD> | abandon <TRD> | receive <TRD> | release <TRD> | prune <TRD> | routes <list|check> | standing <list|check|capture> | list | show <TRD> | help`"
+              "value": "`help | shutdown hard | shutdown soft | startup | startup <territory>`"
             },
             {
               "label": "Dependencies",
-              "value": "`ki-trades`"
+              "value": "`ki-coordination`, `ki-work-package`"
             },
             {
               "label": "Runtime",
@@ -2372,115 +1597,13 @@
             {
               "slug": "coordination",
               "title": "Coordination",
-              "group": "Trades"
-            }
-          ]
-        },
-        {
-          "name": "ki-trades",
-          "description": "Govern directional work and knowledge trades between KI repositories: routes, records, authority, receipt, decisions, release, and pruning. Use to design or audit the system; `ki-trade` performs one side and `ki-work next` owns receiver disposition.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "coordination",
-              "title": "Coordination",
-              "group": "Trades"
-            }
-          ]
-        },
-        {
-          "name": "ki-work-github-issues",
-          "description": "Define GitHub Issues configuration, lifecycle mapping, hierarchy, dependencies, review, closure, and remote-write safety as a KI work adapter. Use when GitHub Issues is selected; remote execution is unavailable, while local files use `ki-work-roadmap` and Linear uses `ki-work-linear`.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "work-and-delivery",
-              "title": "Work and delivery",
-              "group": "Work items"
-            }
-          ]
-        },
-        {
-          "name": "ki-work-linear",
-          "description": "Define Linear configuration, lifecycle mapping, hierarchy, dependencies, review, closure, and remote-write safety as a KI work adapter. Use when Linear is selected; remote execution is unavailable, while local files use `ki-work-roadmap` and GitHub Issues uses `ki-work-github-issues`.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "work-and-delivery",
-              "title": "Work and delivery",
-              "group": "Work items"
+              "group": "Delegation and programme"
             }
           ]
         },
         {
           "name": "ki-work-package",
-          "description": "Own the work package of one piece of work, `work/<territory>/<id>/` in the Cairn store: its `_index.md`, holding the definition with its routing description, goals, scope and repositories and the state for recovery, its `NN-<slug>.change.md` change documents, where decisions and open points live, and sub-packages of the same shape, plus the closed list, the writers and the tidy. Use to create, update, resume, audit, tidy or remove a package, or to pick work up without a transcript or vendor session; Git is the logbook, messages go through the Cairn store, and durable knowledge stays with its owners.",
+          "description": "Own the work package of one piece of work, `work/<territory>/<id>/` in the Cairn store: its `_index.md` (definition and state for recovery), its `NN-<slug>.change.md` change documents and its sub-packages. Use to create, update, resume, audit, tidy or remove a package, or to pick work up without a transcript or vendor session.",
           "kind": "Governance",
           "fields": [
             {
@@ -2509,40 +1632,6 @@
               "slug": "coordination",
               "title": "Coordination",
               "group": "Delegation and programme"
-            }
-          ]
-        },
-        {
-          "name": "ki-work-recurring",
-          "description": "Govern recurring-work identity, cadence, due-run reservation, and successful-run evidence for Project templates and opted-in KB Activities. Use for recurring maintenance; `ki-repo-kb-activities` owns Activity notes and `ki-env-housekeeping-*` skills own runtime cleanup.",
-          "kind": "Governance",
-          "fields": [
-            {
-              "label": "Kind",
-              "value": "Governance"
-            },
-            {
-              "label": "Applicability",
-              "value": "Declaration Only"
-            },
-            {
-              "label": "Arguments",
-              "value": "`audit <repo> | conform <repo> | educate <repo> | help | refresh`"
-            },
-            {
-              "label": "Dependencies",
-              "value": "None"
-            },
-            {
-              "label": "Runtime",
-              "value": "Portable"
-            }
-          ],
-          "areas": [
-            {
-              "slug": "work-and-delivery",
-              "title": "Work and delivery",
-              "group": "Work items"
             }
           ]
         },

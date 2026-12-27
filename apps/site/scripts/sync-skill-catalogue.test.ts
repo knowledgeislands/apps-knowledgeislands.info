@@ -12,7 +12,8 @@ import {
   parseFunctionalAreas,
   readCatalogueSources,
   SOURCE_PATHS,
-  withFunctionalAreas
+  withFunctionalAreas,
+  withoutSkills
 } from './sync-skill-catalogue.ts'
 
 /** Mirrors the upstream block's shape: a preamble stating counts, domain headings, uniform entries. */
@@ -322,6 +323,33 @@ const localFixture = async (missing?: string, catalogue: string = INDEX_PATH) =>
   git('tag', 'v1.2.3')
   return { root, git, ref: git('rev-parse', 'HEAD'), readme, functions, catalogue }
 }
+
+describe('withoutSkills', () => {
+  const joined = withFunctionalAreas(
+    parseCatalogue(block(`${governance}\n${processSkill}`)),
+    parseFunctionalAreas(areasModule(`${fundamentals},\n${delivery}`))
+  )
+
+  test('leaves an omitted skill out of its guild, its areas and the count of its kind', () => {
+    const plan = joined.domains[1].skills[0]
+    const without = withoutSkills(joined, [plan.name])
+
+    assert.equal(without.counts.total, joined.counts.total - 1)
+    assert.equal(without.counts.process, joined.counts.process - 1)
+    assert.equal(without.counts.governance, joined.counts.governance)
+    assert.ok(!without.domains.some((domain) => domain.skills.some((skill) => skill.name === plan.name)))
+    assert.ok(!without.areas.some((area) => area.groups.some((group) => group.skills.includes(plan.name))))
+    assert.ok(!without.areas.some((area) => area.groups.length === 0))
+  })
+
+  test('returns the catalogue unchanged when nothing is omitted', () => {
+    assert.equal(withoutSkills(joined, []), joined)
+  })
+
+  test('refuses to omit a skill the catalogue does not hold', () => {
+    assert.throws(() => withoutSkills(joined, ['ki-ghost']), /cannot omit ki-ghost/)
+  })
+})
 
 describe('readCatalogueSources', () => {
   test('reads both exact commit and tag blobs despite dirty files, without fetch', async (t) => {
