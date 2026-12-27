@@ -79,7 +79,7 @@ description: The Knowledge Islands operational model — Conventions, Processes,
           </div>
           <div class="card-ki">
             <h3 class="card-heading">Structure</h3>
-            <p class="card-text">Library layout: the four zones (Calendar, Pillars, Resources), routing rules for incoming knowledge, index conventions, folder naming. The map of the island.</p>
+            <p class="card-text">The four zones: <code>journal</code>, the Calendar of what happened, beside the Library; <code>pillars</code> and <code>resources</code>, the Library itself; and <code>admin</code>, which governs the island. Routing rules for incoming knowledge, index conventions and folder naming complete the map.</p>
           </div>
         </div>
       </div>
@@ -114,6 +114,37 @@ description: The Knowledge Islands operational model — Conventions, Processes,
             </div>
             <p class="process-text">External propagation — how an island proposes additions or changes to the shared Knowledge Islands model. How individual islands contribute to the archipelago.</p>
             <p class="process-note">How the island governs the commons.</p>
+          </div>
+        </div>
+
+        <div class="prose-ki pillar-intro" style="margin-top: 2rem;">
+          <p>A contribution is a proposal to improve the shared model in a way that can benefit more than one island. It complements, rather than replaces, the governance inside each island, and it runs in three steps.</p>
+        </div>
+        <div class="grid-3col grid-gap-1">
+          <div class="card-ki">
+            <h3 class="card-heading">1. Find a shared need</h3>
+            <p class="card-text">Start from a gap, pattern or better approach that could strengthen the model for other islands, not only solve a local circumstance.</p>
+          </div>
+          <div class="card-ki">
+            <h3 class="card-heading">2. Scope the proposal</h3>
+            <p class="card-text">A contribution needs clear boundaries and must be generic enough to belong in the canonical Library rather than in one territory's local practice.</p>
+          </div>
+          <div class="card-ki">
+            <h3 class="card-heading">3. The Council assesses it</h3>
+            <p class="card-text">Arcadia's Council assesses a proposal before the change enters the canonical record. Ratification is what keeps the shared model trustworthy.</p>
+          </div>
+        </div>
+        <div class="grid-2col grid-gap-1-5" style="margin-top: 1.5rem; align-items: start;">
+          <div class="prose-ki">
+            <p><strong>Contribution is not internal setup.</strong> Each island keeps its own Charter, Council and Enactment Process, described under <a href="#founding">founding an island</a>. Establishing those foundations is different from proposing a change to the shared model: setting up an island starts with <a href="/docs/get-started/">Get Started</a>, and refining the common model goes through the Contribution Process.</p>
+          </div>
+          <div class="card-ki">
+            <p class="label-caps">A shared language</p>
+            <dl style="display: grid; gap: 1rem; margin: 0;">
+              <div><dt class="heading-display">Island</dt><dd class="card-text" style="margin: 0;">A discrete knowledge store with its own boundaries and internal governance.</dd></div>
+              <div><dt class="heading-display">Territory</dt><dd class="card-text" style="margin: 0;">One or more islands under shared jurisdiction and governance.</dd></div>
+              <div><dt class="heading-display">Archipelago</dt><dd class="card-text" style="margin: 0;">A natural grouping by proximity or shared character, distinct from governance.</dd></div>
+            </dl>
           </div>
         </div>
       </div>
@@ -207,12 +238,12 @@ description: The Knowledge Islands operational model — Conventions, Processes,
             <p class="card-text">Full island membership. Ratification authority. Operates through editor interfaces and conversational AI. Source of meaning and values.</p>
           </div>
           <div class="card-ki">
-            <p class="heading-display agent-role">Claude</p>
-            <p class="card-text">Primary AI agent. Accesses the island via MCP. Runs activities, assists with connection and curation, participates in governance drafting. Does not ratify.</p>
+            <p class="heading-display agent-role">Coordinating agent</p>
+            <p class="card-text">The AI agent a person works with in a session. Reaches the island through its files and MCP servers, runs activities, assists with connection and curation, and drafts governance changes. Does not ratify.</p>
           </div>
           <div class="card-ki">
-            <p class="heading-display agent-role">ChatGPT</p>
-            <p class="card-text">Secondary AI agent. Different capability profile; complementary role. Operates under equivalent constraints to Claude — island-specific operating instructions govern both.</p>
+            <p class="heading-display agent-role">Background agent</p>
+            <p class="card-text">An agent the coordinator delegates a bounded piece of work to, often on a different model for a different strength. Reports back rather than deciding; the same island operating instructions govern every agent, whoever makes it.</p>
           </div>
         </div>
       </div>
@@ -239,13 +270,13 @@ description: The Knowledge Islands operational model — Conventions, Processes,
           </div>
           <div class="tool-tile">
             <p class="icon-row tone-accent">{{ kiIcon("stellar", 24) }}</p>
-            <p class="heading-display tool-name">Claude</p>
-            <p class="caption-xs">Primary AI — activities, curation, drafting</p>
+            <p class="heading-display tool-name">Agent hosts</p>
+            <p class="caption-xs">Coding and chat agents that load the island's skills</p>
           </div>
           <div class="tool-tile">
             <p class="icon-row tone-teal">{{ kiIcon("weave", 24) }}</p>
-            <p class="heading-display tool-name">ChatGPT</p>
-            <p class="caption-xs">Secondary AI — complementary perspective</p>
+            <p class="heading-display tool-name">Google Workspace</p>
+            <p class="caption-xs">Mail, calendar, contacts and files integration</p>
           </div>
           <div class="tool-tile">
             <p class="icon-row tone-accent">{{ kiIcon("grid", 24) }}</p>
@@ -260,14 +291,136 @@ description: The Knowledge Islands operational model — Conventions, Processes,
         </div>
       </div>
 
+
+      <!-- Founding an island: moved here from Get Started, which is now the practical first run -->
+      <div id="founding">
+        <div class="pillar-head">
+          <span class="tone-ok">{{ kiIcon("island", 28) }}</span>
+          <div>
+            <h2 class="pillar-title">Founding an Island</h2>
+            <p class="caption-md">What an island needs before it is a Knowledge Island, how knowledge enters it, and how islands relate.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 3rem;">
+          <div>
+        <h3 class="card-heading" style="font-size: 1.25rem;">The three foundations</h3>
+    <p class="prose-ki" style="max-width: none; margin-bottom: 2.5rem;">Every island requires three things before it can function as a Knowledge Island: a Charter, a Council, and a Contribution Process. These are not optional — they are what distinguishes a Knowledge Island from a folder of notes.</p>
+
+    <div class="grid-3col" style="gap: 1.5rem;">
+      <div class="card-ki">
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+          <div class="symbol-circle" style="margin-bottom: 0;">{{ kiIcon("compass", 20) }}</div>
+          <h4 style="font-size: 1rem; margin: 0;">The Charter</h4>
+        </div>
+        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">An identity document that declares the island's name, its principal, its council, and its <strong>adoption table</strong> — which activities are enacted as-specified and which are vetoed or adapted.</p>
+        <p style="font-size: 0.875rem; color: var(--color-ink-light);">Required fields: island name · principal · task prefix · council roster · adoption decisions</p>
+      </div>
+      <div class="card-ki">
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+          <div class="symbol-circle symbol-circle-forest" style="margin-bottom: 0;">{{ kiIcon("tree", 20) }}</div>
+          <h4 style="font-size: 1rem; margin: 0;">The Council</h4>
+        </div>
+        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">The governing body of the island — the people who ratify proposals, hold governance authority, and ensure the island meets its constitutional baseline. Council membership, citizenship records, and integration configuration all live in the island's <code>admin</code> zone.</p>
+        <p style="font-size: 0.875rem; color: var(--color-ink-light);">Holds: council · citizenship · integrations · routing · calendar</p>
+      </div>
+      <div class="card-ki">
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+          <div class="symbol-circle symbol-circle-teal" style="margin-bottom: 0;">{{ kiIcon("harbour", 20) }}</div>
+          <h4 style="font-size: 1rem; margin: 0;">Contribution Process</h4>
+        </div>
+        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">The island's own gate for every change to its canonical Library, the Enactment Process above; the Contribution Process is how it proposes changes to the shared model. Without a defined process, the Library drifts — entries accumulate without ratification, structure erodes. The process is what keeps the Library trustworthy.</p>
+        <p style="font-size: 0.875rem; color: var(--color-ink-light);">Gate for: all Pillar changes · new conventions · activity adoption</p>
+      </div>
+    </div>
+          </div>
+          <div>
+        <h3 class="card-heading" style="font-size: 1.25rem;">From Port to Library</h3>
+    <p class="prose-ki" style="max-width: none; margin-bottom: 2.5rem;">Nothing arrives in the Library directly. Every piece of knowledge travels a defined path: from outside the island, through the Port, into Streams where it forms, and only then — if it passes the Enactment Process — into the canonical Library.</p>
+
+    <!-- Flow steps -->
+    <div style="display: flex; flex-direction: column; gap: 0;">
+      <!-- Step 1 -->
+      <div style="display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--color-border);">
+        <div style="width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-ocean); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          {{ kiIcon("harbour", 20) }}
+        </div>
+        <div>
+          <h3 style="font-size: 1.0625rem; margin-bottom: 0.375rem;">1 — Port receives</h3>
+          <p class="text-muted" style="font-size: 0.9375rem;">Material arrives from outside — email, notes, conversations, linked references. The Port is the point of entry: nothing has been assessed yet, nothing is canonical. It exists so material is not lost before someone can look at it.</p>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div style="display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--color-border);">
+        <div style="width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-teal); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          {{ kiIcon("current", 20) }}
+        </div>
+        <div>
+          <h3 style="font-size: 1.0625rem; margin-bottom: 0.375rem;">2 — Streams form it</h3>
+          <p class="text-muted" style="font-size: 0.9375rem;">From the Port, material moves into Streams — the living edge where knowledge is forming but not yet canonical. Notes connect to other notes. Patterns emerge. A Stream is always in motion; it is the island's working memory.</p>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div style="display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--color-border);">
+        <div style="width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-forest); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          {{ kiIcon("lighthouse", 20) }}
+        </div>
+        <div>
+          <h3 style="font-size: 1.0625rem; margin-bottom: 0.375rem;">3 — Enactment assesses</h3>
+          <p class="text-muted" style="font-size: 0.9375rem;">A council member proposes a change via the Enactment Process — the governance gate. Proposals must be scoped, generic enough to belong in the canonical Library, and ratified by the Council before they alter any Pillar. Visitors can identify gaps; only council members may propose changes.</p>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div style="display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem 0;">
+        <div style="width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-gold); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          {{ kiIcon("book", 20) }}
+        </div>
+        <div>
+          <h3 style="font-size: 1.0625rem; margin-bottom: 0.375rem;">4 — Library holds it</h3>
+          <p class="text-muted" style="font-size: 0.9375rem;">Ratified knowledge enters the Library — the canonical record. Its pillars hold the model and its resources hold reference material, while the journal beside it, the Calendar, holds what happened. Once in the Library, knowledge is stable — changes require a new Enactment proposal.</p>
+        </div>
+      </div>
+    </div>
+          </div>
+          <div>
+        <h3 class="card-heading" style="font-size: 1.25rem;">Territories and archipelagos</h3>
+    <p class="prose-ki" style="max-width: none; margin-bottom: 2.5rem;">No island is an island forever. Knowledge Islands are designed to federate — to share conventions, propose changes to the canonical model, and form territories without surrendering independence.</p>
+
+    <div class="grid-2col" style="gap: 2rem; align-items: start;">
+      <div>
+        <h4 style="font-size: 1.125rem; margin-bottom: 1rem;">Territories</h4>
+        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">A <strong>territory</strong> is one or more islands under shared jurisdiction. The key member is the <strong>Capital</strong>, the seat of governance, holding the Charter for the whole territory. Any additional islands in the territory are <strong>satellites</strong>: they share governance conventions but maintain their own stores and may have distinct scope or audience.</p>
+        <p class="text-muted" style="font-size: 0.9375rem;">The boundary rule is simple: if customs exist between two stores — if material doesn't flow freely without controls — they are separate territories. If everything flows freely, they are one island.</p>
+      </div>
+      <div>
+        <h4 style="font-size: 1.125rem; margin-bottom: 1rem;">Archipelagos</h4>
+        <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 1rem;">An <strong>archipelago</strong> is a geographic concept — a natural grouping of islands by proximity or shared character, independent of governance. A territory may contain one archipelago or span several; an archipelago may sit wholly within one territory or straddle two. Islands that share a common parent model can propose changes to that canonical model via the Contribution Process, but the change must be generic enough to benefit all islands, not just the proposing territory.</p>
+        <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.25rem; margin-top: 1rem;">
+          <p style="font-size: 0.875rem; color: var(--color-ink); margin: 0; line-height: 1.6;"><strong>Arcadia in an archipelago:</strong> Arcadia is the canonical instance — the model's source of truth. An island adopting Arcadia's model references it; if they find a gap or a better approach, they can propose a change via the Contribution Process. The change is assessed by Arcadia's Council before any update to the canonical Library.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--color-ocean); border-radius: var(--radius-lg);">
+      <div style="display: flex; align-items: flex-start; gap: 1.25rem;">
+        <div style="flex-shrink: 0; color: var(--color-parchment); margin-top: 0.125rem;">{{ kiIcon("archipelago", 24) }}</div>
+        <div>
+          <p style="color: var(--color-parchment); font-size: 0.9375rem; line-height: 1.7; margin: 0;"><strong style="color: white;">The boundary principle.</strong> Independent knowledge stores with shared governance are a <em>territory</em>. Islands in geographic proximity or sharing a natural character form an <em>archipelago</em>. These are orthogonal structures — a territory may span multiple archipelagos; an archipelago may bridge multiple territories. The governance question (whose Enactment Process ratifies a change?) is always answered by territory, not by geography.</p>
+        </div>
+      </div>
+    </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Arcadia callout -->
       <div class="dark-callout">
         <p class="overline-gold">The Living Instance</p>
-        <h3 class="heading-display-light dark-callout-title">Arcadia implements every part of this model.</h3>
+        <h3 class="heading-display-light dark-callout-title">Arcadia is where this model is put to work.</h3>
         <p class="dark-callout-text">
-          From conventions and governance to activities and agent operating patterns — Arcadia is the canonical reference implementation. The model is not aspirational. It is working.
+          Arcadia is the reference implementation: its conventions, governance, activities and agent operating patterns are where the model is tested. Its chart shows what is in place today; the parts not yet enacted there are named as such.
         </p>
-        <a href="/philosophy/" class="btn-ghost-light">← Back to Philosophy</a>
+        <a href="/arcadia/" class="btn-ghost-light">See Arcadia →</a>
       </div>
 
     </div>
