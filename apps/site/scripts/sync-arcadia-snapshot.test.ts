@@ -208,6 +208,25 @@ describe('buildArcadiaSnapshot', () => {
     ])
   })
 
+  test('leaves an archived repository off the chart, with a note', async () => {
+    const notes: string[] = []
+    const snapshot = await buildArcadiaSnapshot(
+      parseRoster(toml(members)),
+      parseInventory(knownLands(rows)),
+      ref,
+      '2026-10-19',
+      {
+        probe: async (repository) => (repository === url('ki-design') ? 'archived' : probe(repository)),
+        note: (line) => notes.push(line)
+      }
+    )
+    assert.deepEqual(
+      snapshot.islands.map((island) => island.name),
+      ['ki-principal', 'apps-knowledgeislands.info']
+    )
+    assert.deepEqual(notes, [`skipped ${url('ki-design')}: archived on GitHub, so no longer in use`])
+  })
+
   test('refuses a roster and an inventory that disagree', async () => {
     await assert.rejects(
       buildArcadiaSnapshot(

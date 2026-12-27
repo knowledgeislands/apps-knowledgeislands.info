@@ -4,8 +4,8 @@
 //   bun run --cwd apps/site sync:arcadia
 //
 // Taken from knowledgeislands/ki-principal admin/governance/known-lands.md (roles) and .ki.toml (the roster),
-// which must agree. Only knowledgeislands repositories are charted, and of those only the ones GitHub shows
-// to an anonymous visitor and the ones src/_data/privateRepositories.json5 declares private, which the page
+// which must agree. Only knowledgeislands repositories in use are charted: the ones GitHub shows unarchived
+// to an anonymous visitor, and the ones src/_data/privateRepositories.json5 declares private, which the page
 // names without a link; nothing about the others is recorded. The ref below must match the ref declared for
 // both files in the sources frontmatter of src/arcadia/index.njk; verify:provenance fails the build when
 // they disagree.

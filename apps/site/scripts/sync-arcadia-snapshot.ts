@@ -26,6 +26,10 @@
  * the sync, because "GitHub would not say" is not "public". The shared GitHub client is deliberately not used
  * here, because it sends a token, and a token would show private repositories.
  *
+ * Arcadia shows only what is in use now, so a public repository GitHub marks archived is left off the chart
+ * with a one-line note: a retired repository cannot stay on the map. A declared private repository is not
+ * asked, so its archived flag cannot be read without a token; retiring one means removing it from the roster.
+ *
  * Usage: bun scripts/sync-arcadia-snapshot.ts [--from <path-to-ki-principal>] [--charted YYYY-MM-DD]
  *        (default: ../ki-principal beside this repository, charted today in UTC)
  */
@@ -162,17 +166,26 @@ export function parseInventory(markdown: string): InventoryRow[] {
   return rows
 }
 
-/** The answer an anonymous visitor gets for a repository: shown, or not there for them. */
-export type Visibility = 'public' | 'not-public'
+/** The answer an anonymous visitor gets for a repository: shown and in use, shown but archived, or not there. */
+export type Visibility = 'public' | 'archived' | 'not-public'
 
 /**
- * Asks GitHub for the repository page as a stranger would. Only 200 is public and only 404 is not; a redirect
- * (a renamed repository), a refusal or an outage stops the sync rather than guessing either way.
+ * Asks GitHub's API for the repository as a stranger would, with no token. A 200 is public, and archived when
+ * GitHub's `archived` flag is set; only 404 is not public. A redirect (a renamed repository), a refusal, a rate
+ * limit or an outage stops the sync rather than guessing either way.
  */
 export const probeVisibility = async (url: string): Promise<Visibility> => {
-  const response = await fetch(url, { method: 'HEAD', redirect: 'manual', headers: { 'user-agent': 'ki-website' } })
-  if (response.status === 200) return 'public'
+  const api = url.replace(/^https:\/\/github\.com\//, 'https://api.github.com/repos/')
+  const response = await fetch(api, {
+    redirect: 'manual',
+    headers: { 'user-agent': 'ki-website', accept: 'application/vnd.github+json' }
+  })
   if (response.status === 404) return 'not-public'
+  if (response.status === 200) {
+    const { archived } = (await response.json()) as { archived?: unknown }
+    if (typeof archived !== 'boolean') throw new Error(`${api} gave no archived flag; cannot tell whether it is in use`)
+    return archived ? 'archived' : 'public'
+  }
   throw new Error(`${url} answered HTTP ${response.status} to an anonymous request; cannot tell whether it is public`)
 }
 
@@ -224,7 +237,11 @@ export async function buildArcadiaSnapshot(
       note(`skipped ${url}: outside the ${ISLAND_OWNER} organisation, which is all /arcadia/ charts`)
       continue
     }
-    if (!isPrivateRepositoryUrl(url, privateRepositories) && (await probe(url)) !== 'public') continue
+    if (!isPrivateRepositoryUrl(url, privateRepositories)) {
+      const visibility = await probe(url)
+      if (visibility === 'archived') note(`skipped ${url}: archived on GitHub, so no longer in use`)
+      if (visibility !== 'public') continue
+    }
     const row = byUrl.get(url) as InventoryRow
     islands.push({ name: row.name, repository: url, role: row.role, concern: row.concern })
   }
@@ -248,8 +265,8 @@ export const renderSnapshot = (snapshot: ArcadiaSnapshot): string =>
     '//   bun run --cwd apps/site sync:arcadia',
     '//',
     `// Taken from ${SOURCE_REPOSITORY} ${INVENTORY_PATH} (roles) and ${ROSTER_PATH} (the roster),`,
-    `// which must agree. Only ${ISLAND_OWNER} repositories are charted, and of those only the ones GitHub shows`,
-    `// to an anonymous visitor and the ones ${PRIVATE_REPOSITORIES_PATH} declares private, which the page`,
+    `// which must agree. Only ${ISLAND_OWNER} repositories in use are charted: the ones GitHub shows unarchived`,
+    `// to an anonymous visitor, and the ones ${PRIVATE_REPOSITORIES_PATH} declares private, which the page`,
     '// names without a link; nothing about the others is recorded. The ref below must match the ref declared for',
     '// both files in the sources frontmatter of src/arcadia/index.njk; verify:provenance fails the build when',
     '// they disagree.',
