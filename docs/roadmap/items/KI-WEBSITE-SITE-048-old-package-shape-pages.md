@@ -2,7 +2,7 @@
 ki-id: KI-WEBSITE-SITE-048
 ki-area: SITE
 title: Old package shape pages
-ki-project: website
+ki-theme: website
 ki-priority: low
 ki-size: s
 ki-status: triage
@@ -11,7 +11,7 @@ ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-11-29T22:12:00Z
-ki-updated-at: 2026-12-03T03:55:00Z
+ki-updated-at: 2026-12-27T16:25:14Z
 ---
 
 # Old package shape pages
