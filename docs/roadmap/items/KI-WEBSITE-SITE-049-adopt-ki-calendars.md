@@ -6,12 +6,13 @@ ki-project: website
 ki-priority: low
 ki-size: s
 ki-assignee: work/ki.apex
-ki-status: triage
+ki-status: cancelled
+ki-resolution: rejected
 ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-06T03:00:00Z
-ki-updated-at: 2026-12-06T03:00:00Z
+ki-updated-at: 2026-12-27T12:10:00Z
 ---
 
 # KI-WEBSITE-SITE-049: Adopt ki-calendars
@@ -28,6 +29,10 @@ The `ki-calendars` skill, KI-HARNESS-GOV-243, was accepted. Step 2 of [Timelines
 
 - **In:** finding where this repository's dated items live now, choosing a registry file or dated frontmatter, declaring the sets, sources and targets in `.ki.toml`, and checking the committed hand-off with the repository's own vendored Stoa.
 - **Out:** the skill itself; Stoa's calendar output; Google sync; publishing any private set.
+
+## Cancelled
+
+Cancelled on Kris's word: the site does not adopt `ki-calendars`. Nothing was started.
 
 ## Discussion
 
