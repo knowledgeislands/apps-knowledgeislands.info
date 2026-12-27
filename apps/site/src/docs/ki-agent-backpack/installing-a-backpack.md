@@ -15,10 +15,10 @@ sources:
     governs: 'Verified installation and native capability resolution'
     reviewed: '2026-10-25'
   - repository: knowledgeislands/ki-agentic-harness
-    path: docs/decisions/ADR-KI-HARNESS-012-compatible-harness-publication-and-governed-rubric-boundary.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+    path: docs/decisions/ADR-KI-HARNESS-006-compatible-harness-publication-and-governed-rubric-boundary.md
+    ref: 1b5cb0f7df1207819989db6af6d2b399276ba8b6
     governs: 'The compatible harness payload and host boundary'
-    reviewed: '2026-10-25'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agentic-harness
     path: skills/keystone/ki-bootstrap/SKILL.md
     ref: 8897008fcee7b2c71a22115735ed038efccf7f32

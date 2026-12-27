@@ -5,15 +5,15 @@ order: 1
 permalink: /docs/ki-agent-backpack/how-the-backpack-works/
 sources:
   - repository: knowledgeislands/ki-agentic-harness
-    path: docs/decisions/ADR-KI-HARNESS-003-mechanical-first-agent-judgment-progressively-enhances.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+    path: docs/decisions/ADR-KI-HARNESS-002-mechanical-first-agent-judgment-progressively-enhances.md
+    ref: 1b5cb0f7df1207819989db6af6d2b399276ba8b6
     governs: 'The mechanical baseline and the judgement that enhances it'
-    reviewed: '2026-10-25'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agentic-harness
-    path: docs/decisions/ADR-KI-HARNESS-012-compatible-harness-publication-and-governed-rubric-boundary.md
-    ref: 8897008fcee7b2c71a22115735ed038efccf7f32
+    path: docs/decisions/ADR-KI-HARNESS-006-compatible-harness-publication-and-governed-rubric-boundary.md
+    ref: 1b5cb0f7df1207819989db6af6d2b399276ba8b6
     governs: 'Compatible publication and the boundary between harness and host'
-    reviewed: '2026-10-25'
+    reviewed: '2026-12-27'
   - repository: knowledgeislands/ki-agentic-harness
     path: skills/repo-structure/ki-repo-harness/SKILL.md
     ref: 8897008fcee7b2c71a22115735ed038efccf7f32

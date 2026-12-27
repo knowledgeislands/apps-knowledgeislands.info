@@ -4,10 +4,10 @@ description: Model-specific prompting guidance for leading frontier and open-wei
 order: 1
 sources:
   - repository: knowledgeislands/ki-agentic-harness
-    path: docs/decisions/ADR-KI-HARNESS-009-portable-model-types-not-vendor-model-names-in-governance-config.md
-    ref: 7dcee9dc3aa33c863c77cb56d1bab762d026dbbb
+    path: docs/decisions/SDR-KI-HARNESS-002-runtime-portable-contracts-and-executor-positioning.md
+    ref: 1b5cb0f7df1207819989db6af6d2b399276ba8b6
     governs: 'The portable model-type framing these per-model guides are indexed under'
-    reviewed: '2026-09-21'
+    reviewed: '2026-12-27'
 ---
 
 # Prompting Guides
@@ -33,7 +33,7 @@ The model pick — how to trade cost against capability — is governed by the `
 
 ### Portable model types — one vocabulary across runtimes
 
-The KI backpack declares work by a portable **model type** (purpose), not a vendor's model name; each runtime resolves the type to a concrete model ([ADR-KI-HARNESS-009](https://github.com/knowledgeislands/ki-agent-backpack/blob/main/docs/decisions/ADR-KI-HARNESS-009-portable-model-types-not-vendor-model-names-in-governance-config.md), governed by `ki-env-tokenomics`). The type is the stable thing; the columns below are the volatile resolution.
+The KI backpack declares work by a portable **model type** (purpose), not a vendor's model name; each runtime resolves the type to a concrete model ([SDR-KI-HARNESS-002](https://github.com/knowledgeislands/ki-agent-backpack/blob/main/docs/decisions/SDR-KI-HARNESS-002-runtime-portable-contracts-and-executor-positioning.md), governed by `ki-env-tokenomics`). The type is the stable thing; the columns below are the volatile resolution.
 
 | Type | Purpose | Claude Code | Codex (GPT-5.6) |
 | --- | --- | --- | --- |
